@@ -371,6 +371,16 @@ Half an hour later, in the project chat, on what isvara.io has that nobody else 
 
 **Result:** isvara's [design-directions.md](https://github.com/e1-rahabok/isvara/blob/main/spec/design-directions.md#the-sp5-corrections-from-the-author), section The SP5 corrections, from the author: the corrections lead the home page and the CIO brief, each with the mistake it corrects and its knowledge file. Three have no knowledge file yet.
 
+A few minutes later, in the project chat, answering two of the questions in isvara's Q-ISVARA-4:
+
+> > Which sites do you admire, and why?
+> None. I came up with my books and The SP5 Framework because the whole observability software players and IT Framework get the fundamental. The first computer was invented decades ago, and yet we're still running operations reactively. Complaint-based Operations, alert-driven operations, fire fighting. My entire book aimed solely at transforming from reactive to proactive. From alert-driven to insight driven.
+>
+> > After three minutes, what should a CIO feel and do?
+> They should feel that there is hope. The world does have an answer. While my book is specific to VMware, the concept is applicable to private cloud.
+
+**Result:** the [brief](../brief.md), section Users: a CIO's first visit must leave hope. isvara's [design-directions.md](https://github.com/e1-rahabok/isvara/blob/main/spec/design-directions.md#the-goal-of-the-site-from-the-author): the site's goal, the test of hope applied to every direction, and the home page opening with the answer. Q-ISVARA-4 is answered.
+
 ## Answers in the question files of the other repositories
 
 - **Q-ISVARA-2**, where first visits arrive ([OPEN-QUESTIONS.md](https://github.com/e1-rahabok/isvara/blob/main/OPEN-QUESTIONS.md)):
