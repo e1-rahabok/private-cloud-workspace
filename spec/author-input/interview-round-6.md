@@ -1,6 +1,6 @@
 # Interview, round 6
 
-Questions answered by the author on 2026-11-28: four in [OPEN-QUESTIONS.md](../../OPEN-QUESTIONS.md), and thirteen in the question files of private-cloud-manager, PCM-Adapter, isvara and agent-e2. The answers are as written, with what follows from each. IDs are explained in the [glossary](../glossary.md).
+Questions answered by the author on 2026-11-28: five in [OPEN-QUESTIONS.md](../../OPEN-QUESTIONS.md), and thirteen in the question files of private-cloud-manager, PCM-Adapter, isvara and agent-e2. The answers are as written, with what follows from each. IDs are explained in the [glossary](../glossary.md).
 
 ## Q-WS-136 The injection guard and the evals once Agent E2 answers
 
@@ -45,6 +45,16 @@ The question: the brief said "PCM runs as a Linux container, with VKS integratio
 **Answer:** "PCM is already running in a VM in the lab. [the address of PCM's L2 capacity page on the lab VM] is PCM." The address is left out here: it is a private address in the author's lab.
 
 **Result:** SCOPE-3 in the [brief](../brief.md): in release 1.0 PCM runs on the Linux VM in the lab, as the system design says. The Linux container with VKS integration is listed under SCOPE-19, after release 1.0.
+
+## Q-WS-141 What may be spent without asking the author
+
+The question: every run that spends the author's money on the Vercel AI Gateway started only on the author's go, after Claude had told the author its cost, its time and what it proves. Some runs cost little and come often: the check of about 36 questions before and after the fix of a bad answer costs under US$1, and Agent E2's answer set costs about US$2. Below what amount may a run start without asking, and how much may such runs spend in a month?
+
+The answer came on the offer of the answer set, with the score band of a value in a question off and on, about US$2 a run:
+
+**Answer:** "Go ahead on the score band check. Anything under $10 no need my approval"
+
+**Result:** CONSTRAINT-1 in the [brief](../brief.md): every step that spends the author's money names its need first; a step under US$10 then starts without asking, under a spending limit below US$10, and its report gives what it spent; a step of US$10 or more waits for the author's go. No monthly amount was given: the author tracks spending on vercel.com. DESIGN-31 and DESIGN-19 in the [system design](../design/system.md): the answer set's runner stops at US$9 unless it is given another limit, and a change to what the model reads gets a run of the answer set with the change, off and on when a setting switches it. The [test plan](../test-plan.md), section Tests for each kind of change. The workspace's [CLAUDE-PROJECT.md](../../CLAUDE-PROJECT.md), section Spending, and the CLAUDE-PROJECT.md of each other repository.
 
 ## Corrections
 
@@ -281,7 +291,7 @@ Asking for the cause:
 
 > Do you need Opus to investigate why The Architect hallucinated and believed a full run is needed and it didn't need to inform me? What should I have to avoid the double mistakes? What was missing since we're doing SDD?
 
-**Result:** CONSTRAINT-1: a run that spends the author's money starts only on the author's go, after Claude has told the author its cost, its time and what it proves, and a budget caps a run without approving one. DESIGN-31 and the [test plan](../test-plan.md), section Tests for each kind of change: each test is sized to what changed, and no test runs because a milestone closes. [CLAUDE.md](../../CLAUDE.md) of all five repositories, sections Roles, Before acting, Replies to the author and Spending: the author's money is input, and the state of work is read on main before it is reported. Q-WS-141 in [OPEN-QUESTIONS.md](../../OPEN-QUESTIONS.md) asks what may be spent without asking.
+**Result:** CONSTRAINT-1: a run that spends the author's money starts only on the author's go, after Claude has told the author its cost, its time and what it proves, and a budget caps a run without approving one. DESIGN-31 and the [test plan](../test-plan.md), section Tests for each kind of change: each test is sized to what changed, and no test runs because a milestone closes. [CLAUDE.md](../../CLAUDE.md) of all five repositories, sections Roles, Before acting, Replies to the author and Spending: the author's money is input, and the state of work is read on main before it is reported. [Q-WS-141](#q-ws-141-what-may-be-spent-without-asking-the-author) asked what may be spent without asking.
 
 On that result, which led with cost and time:
 

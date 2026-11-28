@@ -201,6 +201,8 @@ The author's reason fits on one line: "The best documentation is No Documentatio
 
 **Approved, then marked done.** The project chat thanked the author and called M3 "approved" and "being marked done". The author objected to both. The thanks broke the author's account rule, "Do not speak like human. Bullet points. Short sentence." And the verb was wrong: "Approve means you are asking for my permission to do something, not to mark something as done." Finished work is reviewed; then the agent marks it done. The roadmap, the review pages and their generator had said "approval" for finished milestones since M1, so every session repeated it. The brief, section Users, now holds both rules, the glossary defines Approval and Review, the [CLAUDE.md](../CLAUDE.md) of all five repositories asks for an approval only before a step starts, and the generator fails a review page that asks for an approval. The flagged phrases now catch the old wording in every repository.
 
+**A limit on asking.** A question had waited since the morning: what may be spent without asking. The author answered it with a go for one check: "Go ahead on the score band check. Anything under $10 no need my approval". The agent had just parked that check in M8 under the need rule, because one run there covers every earlier change. That reason did not hold: a run at the end cannot tell which change moved a result, so each change to what the model reads is a need of its own. The brief now lets a step under US$10 start once its need is named, a step of US$10 or more still waits for the author's go, the [test plan](../spec/test-plan.md) runs the answer set with each such change, off and on when a setting switches it, and the runner stops at US$9 unless given another limit. The first live run of the answer set then stopped on its second grade, after 4 cents: the grader's cap of 800 tokens counted its reasoning, and one reply in two ended before its JSON. The scripted tests had never seen a real reply. Three calls found the cause.
+
 ## Lessons
 
 - The agent's first survey was useful precisely because it was wrong in places. Each error pointed to a missing document.
@@ -218,6 +220,9 @@ The author's reason fits on one line: "The best documentation is No Documentatio
 - Ask what each planned item is for. An item whose purpose takes more than a sentence to explain is a candidate for later.
 - A deferral is a decision, with its own line in the plan after the release.
 - Name the need of each step before its cost. A rule on cost alone lets a cheap, useless step through and hands the person the gate.
+- Test each change when it is made. A test parked until one final run cannot tell which change moved the result.
+- Ask the person for a limit below which the agent spends without asking. A question for every small run costs more of their attention than the run costs money.
+- Run a new paid tool once on one question before the set. Scripted tests never see a real reply, and a cap can cut it.
 - Give each kind of consent its own word, and put the word in the glossary and in the generator. A word a tool prints is the word every session repeats.
 - When the person defers a piece of scope, write it into the brief's list of what comes later, in their words, with the work it carries. A deferral kept only in chat is proposed again by the next session.
 - When two documents disagree, find the master before proposing a change. The newer document is often the copy that drifted.
