@@ -320,6 +320,18 @@ On security work proposed for customers who install the product themselves, such
 
 **Result:** SCOPE-12 in the [brief](../brief.md): customers deploy the product themselves, on premises, under a licence, after release 1.0, with signed releases, a software bill of materials and build provenance; release 1.0 keeps its own security checks. CONSTRAINT-4 and RISK-2: the licence is chosen after release 1.0.
 
+### isvara.io's look and its audience
+
+In a new thread, about the rebuilt isvara.io's design:
+
+> What does it take for you to think creatively, to push beyond what is common on the internet? What I'm trying to say is the Isvara design, the one that you have created, seems to be fairly common. It is good, but it is not unique. It is not game-changing, and it is ordinary. And looking at the content, are you able to push it so that it stands out and try something unique? I'm not sure whether that is possible. That is why I'm asking, what do you need
+
+A minute later, in the project chat:
+
+> It should impress CIO and C level executive
+
+**Result:** the [brief](../brief.md), section Users: isvara.io's first visit must impress a CIO or another C-level executive. SCOPE-8: the rebuilt site gets a look of its own in place of the Signal design. isvara's [design-directions.md](https://github.com/e1-rahabok/isvara/blob/main/spec/design-directions.md) draws four directions and chooses one; the author's taste is asked in isvara's [OPEN-QUESTIONS.md](https://github.com/e1-rahabok/isvara/blob/main/OPEN-QUESTIONS.md), Q-ISVARA-4.
+
 ## Answers in the question files of the other repositories
 
 - **Q-ISVARA-2**, where first visits arrive ([OPEN-QUESTIONS.md](https://github.com/e1-rahabok/isvara/blob/main/OPEN-QUESTIONS.md)):

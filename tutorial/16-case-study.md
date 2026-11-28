@@ -203,6 +203,8 @@ The author's reason fits on one line: "The best documentation is No Documentatio
 
 **A limit on asking.** A question had waited since the morning: what may be spent without asking. The author answered it with a go for one check: "Go ahead on the score band check. Anything under $10 no need my approval". The agent had just parked that check in M8 under the need rule, because one run there covers every earlier change. That reason did not hold: a run at the end cannot tell which change moved a result, so each change to what the model reads is a need of its own. The brief now lets a step under US$10 start once its need is named, a step of US$10 or more still waits for the author's go, the [test plan](../spec/test-plan.md) runs the answer set with each such change, off and on when a setting switches it, and the runner stops at US$9 unless given another limit. The first live run of the answer set then stopped on its second grade, after 4 cents: the grader's cap of 800 tokens counted its reasoning, and one reply in two ended before its JSON. The scripted tests had never seen a real reply. Three calls found the cause.
 
+**An ordinary look.** The rebuild of isvara.io had kept the site's design because the author had said early on that the look and feel would not change. The specification named no audience for the look and no reason to keep it. Weeks later the author found the design "good, but it is not unique", and named the visitor it must impress: a CIO. The agent read the knowledge files before drawing anything, and counted what only they hold: 1,178 corrections of common misreadings, layers, field evidence. Four directions came from those forms of the content, and one was chosen, with what would make it fail. The brief now names the audience of the first visit and gives the site a look of its own.
+
 ## Lessons
 
 - The agent's first survey was useful precisely because it was wrong in places. Each error pointed to a missing document.
@@ -310,3 +312,5 @@ The author's reason fits on one line: "The best documentation is No Documentatio
 - Write down which test each kind of change needs before the first argument about it. Without the table, every correction produces a new judgement.
 - A request for a key is a request for what the key pays for. Name the run and its price in the same message.
 - Read main before saying what another session has built. A session's memory of another thread's plan is out of date as soon as that thread merges.
+- Name who a look must impress before keeping it. A design carried forward with no audience cannot be judged until someone finds it ordinary.
+- Draw design directions from the content's own forms, counted, before any page layout. Directions drawn from page templates repeat the patterns of those templates.
