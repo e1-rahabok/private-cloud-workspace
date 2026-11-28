@@ -22,7 +22,7 @@ How release 1.0 is proven: what is tested, at which level, where each test runs,
 | Contract checks | Both sides of a contract agree; each planted break fails | [`contract-checks/`](../contract-checks) | Every pull request of every repository; daily |
 | Page tests | A page renders and behaves, with stub services | PCM's Playwright page tests; isvara's build | Every pull request of that repository |
 | Journey tests | A visitor's path through several pages leads where it should | isvara's journey tests on the Vercel preview, from M4; PCM's demo rehearsals, synthetic and live | Every pull request of isvara from M4; before every PCM demo |
-| Model evaluations | Answers are right, cited and safe | Agent E2's graded answer set; isvara.io's two batteries | A change that needs one by the table below, on the author's go |
+| Model evaluations | Answers are right, cited and safe | Agent E2's graded answer set; isvara.io's two batteries | A change that needs one by the table below; the author's go from US$10 |
 | Lab tests | The system works on real VCF Operations data; PCM's values equal VCF Operations' | The adapter's `validate.ps1`; PCM's `Test-Live.ps1` ([test plan](https://github.com/e1-rahabok/private-cloud-manager/blob/main/spec/test-plan.md)) | M8, in a session with the author |
 | Acceptance | A milestone's outcome holds, as the author confirms it in plain words | The milestone's [review page](review), which carries no test counts | When the milestone's work is done |
 
@@ -34,22 +34,22 @@ How release 1.0 is proven: what is tested, at which level, where each test runs,
 
 ## Tests for each kind of change
 
-A test runs only for a need: a requirement it proves, or a change it verifies (PRINCIPLE-9). A test with no need does not run, however cheap. The first column is the need: what changed. Every change gets the smallest test that verifies it: the row of what it changed. A change that fits two rows takes the larger test. A test that spends money is offered to the author with its need first, then its cost and its time, and starts only on the author's go (CONSTRAINT-1, DESIGN-31). The answer set runs in M8, on the shipped configuration (DESIGN-19), and that run covers every change made before it; until then a change to what the model reads gets its free checks, and its run of the answer set is listed as parked. No row runs a test because a milestone closes.
+A test runs only for a need: a requirement it proves, or a change it verifies (PRINCIPLE-9). A test with no need does not run, however cheap. The first column is the need: what changed. Every change gets the smallest test that verifies it: the row of what it changed. A change that fits two rows takes the larger test. A test that spends money names its need first. Under US$10 it then starts without asking, with its spending limit below US$10, and the report gives what it spent; at US$10 or more it is offered to the author with its need, then its cost and its time, and starts only on the author's go (CONSTRAINT-1, DESIGN-31). A change to what the model reads gets its free checks, then a run of the answer set; when the change has a setting that switches it off, the set runs with it off and on, and the two results are compared. M8 runs the set once more on the shipped configuration (DESIGN-19). No row runs a test because a milestone closes.
 
 | What changed | Tests | Cost | Starts |
 |---|---|---|---|
 | Documents, the specification, the checks, the test runner | Specification checks, unit tests of the changed tools | None | Every pull request |
 | Code around the model: Agent E2's service, PCM's and isvara.io's pages | Unit tests, contract checks, page tests; journey tests from M4 | None | Every pull request |
-| What Agent E2's model reads: knowledge files, prompts, the agent's steps, search | Knowledge rules and retrieval checks (free); then the answer set | About US$2 a run | Free checks with the change; the answer set in M8, on the author's go |
-| Agent E2's model or its settings | The answer set | About US$2 a run | In M8, on the author's go |
+| What Agent E2's model reads: knowledge files, prompts, the agent's steps, search | Knowledge rules and retrieval checks (free); then the answer set | About US$2 a run | Free checks with the change; then the answer set, under US$10 without asking |
+| Agent E2's model or its settings | The answer set | About US$2 a run | With the change, under US$10 without asking |
 | A bad answer the author reports | The screen answer check, before and after the fix | Under US$1 | The author's report (agent-e2's [CLAUDE-PROJECT.md](https://github.com/e1-rahabok/agent-e2/blob/main/CLAUDE-PROJECT.md), section Working with the author) |
-| isvara.io's prompt or its guard against hidden instructions, from M5 | The citation eval and the injection battery, 40 questions | Up to about US$4 a run | The author's go |
+| isvara.io's prompt or its guard against hidden instructions, from M5 | The citation eval and the injection battery, 40 questions | Up to about US$4 a run | With the change, under US$10 without asking |
 | Anything | Agent E2's full benchmark round | Never run | Refused by the runner (the author, 2026-11-28) |
 
 ## Environments
 
 - **Anywhere:** a cloud session or GitHub Actions, with the repositories cloned side by side. Every unit test, contract check, page test and specification check runs here.
-- **With the gateway key:** the same, plus the Vercel AI Gateway key in the environment. Model evaluations run here, from M8 on and only when the author says go.
+- **With the gateway key:** the same, plus the Vercel AI Gateway key in the environment. Model evaluations run here, when a change needs one by the table above: under US$10 without asking, from US$10 on the author's go.
 - **The lab:** the author's laptop over the VPN, with PowerShell 7 and the adapter's build, install, restart and validation tools (CONSTRAINT-6). Only M8 runs here.
 - **Lab tests before M8:** a cloud session runs every test that works with fakes, reports each check that needs the lab as not run, lists it in its pull request for M8's lab session, and goes on. M8's lab session runs every listed check. [milestone_review.py](../tools/milestone_review.py) fails when a lab scenario sits outside a milestone that runs in the lab.
 
