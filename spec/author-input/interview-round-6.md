@@ -381,6 +381,12 @@ A few minutes later, in the project chat, answering two of the questions in isva
 
 **Result:** the [brief](../brief.md), section Users: a CIO's first visit must leave hope. isvara's [design-directions.md](https://github.com/e1-rahabok/isvara/blob/main/spec/design-directions.md#the-goal-of-the-site-from-the-author): the site's goal, the test of hope applied to every direction, and the home page opening with the answer. Q-ISVARA-4 is answered.
 
+Twenty minutes later, with a screenshot of GitHub showing "Error rendering embedded code. Invalid image source." for a sketch:
+
+> images don't render. https://github.com/e1-rahabok/isvara/blob/main/spec/directions/cross-section-home.svg is an example
+
+**Result:** three sketches repeated an attribute, which is not XML, so GitHub showed no image. isvara's R-REPO-012 in [specification-drawings.md](https://github.com/e1-rahabok/isvara/blob/main/spec/requirements/specification-drawings.md): every drawing under [`spec/`](..) is a standalone image GitHub shows, checked in CI.
+
 ## Answers in the question files of the other repositories
 
 - **Q-ISVARA-2**, where first visits arrive ([OPEN-QUESTIONS.md](https://github.com/e1-rahabok/isvara/blob/main/OPEN-QUESTIONS.md)):
