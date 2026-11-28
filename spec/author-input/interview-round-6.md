@@ -289,6 +289,19 @@ On that result, which led with cost and time:
 
 **Result:** PRINCIPLE-9 in the [brief](../brief.md): nothing is planned, built or run without a need it serves, and a step with no need is dropped whatever it costs. [CLAUDE.md](../../CLAUDE.md) of all five repositories, section Need, before every other rule. The [test plan](../test-plan.md), section Tests for each kind of change, opens with the need, and the answer set runs only in the milestone the roadmap gives it. CONSTRAINT-1 and DESIGN-31: an offer of a paid run names its need first.
 
+### Approval and review
+
+On a message in the project chat, "Thank you. M3 is approved and is being marked done.":
+
+> Don't speak like human. That's the global rule in my account. Why did you ignore it?
+>
+> What do you mean by approved and then being marked as completed?
+> The word approve implies that the work is not yet done. So I approve for you to start the work. If it is to mark something done or not, that is called a review. That is not an approve. Review means you have done the work. I review, then you mark as done. Approve means you are asking for my permission to do something, not to mark something as done.
+
+The author's account rule, as the author set it: "Do not speak like human. Bullet points. Short sentence."
+
+**Result:** the [brief](../brief.md), section Users: an approval is the author's permission to start a step; a review is the author's look at finished work, after which Claude marks it done; Claude writes to the author as a tool reports. The [glossary](../glossary.md) defines Approval and Review. [CLAUDE.md](../../CLAUDE.md) of all five repositories, sections Order of work and Replies to the author. A milestone is reviewed, never approved: the roadmap, the review pages and their generator, the test plan, DEPENDENCY-1 and R-WS-015 say so, and the [flagged phrases](../../writing/flagged-phrases.yaml) catch the old wording.
+
 ## Answers in the question files of the other repositories
 
 - **Q-ISVARA-2**, where first visits arrive ([OPEN-QUESTIONS.md](https://github.com/e1-rahabok/isvara/blob/main/OPEN-QUESTIONS.md)):

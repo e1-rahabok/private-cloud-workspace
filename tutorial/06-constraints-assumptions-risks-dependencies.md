@@ -66,7 +66,7 @@ A dependency is anything the work needs that someone else delivers. Writing it d
 
 - **Services** (DEPENDENCY-9): VCF Operations and vCenter in the lab, Vercel for hosting and the model gateway, GitHub Actions for the checks, and Broadcom's documentation. Each entry names who provides it and which milestone needs it.
 - **Other repositories:** a contract's owner changes first and its consumers follow, so pull requests merge in order of ownership: agent-e2, PCM-Adapter, private-cloud-manager, isvara ([chapter 12](12-slices-and-sessions.md)).
-- **People:** the author's answers, the approval of each milestone (DEPENDENCY-1), and a lab session with the author's laptop (DEPENDENCY-7). One answer in this project was "will supply later. remind me". The question stayed open with a trigger: it is asked again when the milestone that needs it starts.
+- **People:** the author's answers, the review of each milestone (DEPENDENCY-1), and a lab session with the author's laptop (DEPENDENCY-7). One answer in this project was "will supply later. remind me". The question stayed open with a trigger: it is asked again when the milestone that needs it starts.
 - **Upstream releases:** Agent E2's knowledge follows the current vSphere and VCF releases, so a new Broadcom release is a dependency with work attached.
 
 ## Division of work

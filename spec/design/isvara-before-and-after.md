@@ -10,7 +10,7 @@ Each item names its basis:
 - **Round 2:** decided by Claude at the author's request on 2026-11-26 ([interview round 2](../author-input/interview-round-2.md)), with its ID.
 - **Claude's call:** decided in this document, with its reason, under the author's delegation of the plan's details ([isvara-plan.md](isvara-plan.md)). These are the items to review first.
 
-To review: write "Approved" under the heading Review at the end, or name a feature and the change.
+To review: write "Reviewed" under the heading Review at the end, or name a feature and the change.
 
 ## The site in one view
 
@@ -154,7 +154,7 @@ All from the plan's Protection table (Author, DESIGN-12; Round 2, Q-WS-61, Q-WS-
   - **Daily question:** one question a day for everyone, with the share of visitors who got it right.
   - **2am game:** kept; its debriefs cite articles, and its numbers are checked against the knowledge files. Its nightly board, one per UTC day, stays as it is. Claude's call: SCOPE-9's dropped global board is the quiz's.
 - **Comparing scores:** anonymous percentiles and a share card; no global board and no event board (Author, SCOPE-9; round 6).
-- **Quiz questions:** written from the misconceptions of the files they cite, each with the files' fingerprints, checked by a judge, and stopped from building when a cited file changes, as the exam's are (Round 2, Q-WS-112). Claude's call: the pool holds at least 10 questions for every topic with at least 10 articles; the author approves the exam's ten and reviews 20 quiz questions, since the quiz is open-book practice.
+- **Quiz questions:** written from the misconceptions of the files they cite, each with the files' fingerprints, checked by a judge, and stopped from building when a cited file changes, as the exam's are (Round 2, Q-WS-112). Claude's call: the pool holds at least 10 questions for every topic with at least 10 articles; the author reviews the exam's ten and reviews 20 quiz questions, since the quiz is open-book practice.
 - **Header:** the exam sits in Practice beside the 2am game. Claude's call: the new header has one entry for practice (see Header and home page).
 
 ### Tools

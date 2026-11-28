@@ -43,7 +43,7 @@ Arrows: `-->` solid, `..>` dashed.
 | [design/](design) | Designs of one feature or model: the knowledge model, the isvara.io plan | Claude |
 | [test-plan.md](test-plan.md) | Test levels, environments, data, criteria, traceability, known gaps | Together |
 | [glossary.md](glossary.md) | Every ID, prefix and short name | Together |
-| [review/](review) | One page per milestone, for the author's approval | Generated |
+| [review/](review) | One page per milestone, for the author's review | Generated |
 
 - The workspace specifies only where the repositories meet (DESIGN-4). Each repository keeps its own requirements, design notes and tests, in the folder [tools/requirement_files.py](../tools/requirement_files.py) names, and the tools read them all.
 - [OPEN-QUESTIONS.md](../OPEN-QUESTIONS.md) holds the input still needed from the author.
