@@ -41,6 +41,8 @@ Every short name and ID used in this workspace, with what it means and where it 
 | Release 1.0 | The goal: PCM as a lab demo, a cloud model, isvara.io public on Vercel |
 | Release | A scope of work for all repositories at once, set only in the roadmap (DESIGN-21) |
 | Milestone | A step toward release 1.0 in the roadmap |
+| Approval | The author's permission to start a step not yet done ([brief](brief.md#users)) |
+| Review | The author's look at finished work; then Claude marks it done ([brief](brief.md#users)) |
 | On-premises deployment | After release 1.0, out of scope: customers run everything on premises, with a local model |
 | Stage 1, stage 2 | In the interview records: release 1.0, and the on-premises deployment |
 | The Book | Private Cloud Management, 5th edition: four Parts and an Executive Summary. 6th edition planned for 2027 |
@@ -51,7 +53,7 @@ Every short name and ID used in this workspace, with what it means and where it 
 | Suite API | VCF Operations' REST API, which PCM and the VCF vCommunity Adapter tools read |
 | PCM-Adapter | The repository of the VCF vCommunity Adapter |
 | VCF vCommunity Adapter | The management pack in VCF Operations that computes the KPIs of PCM's scenario 7 ([system design](design/system.md)) |
-| Review page | One page per milestone, [spec/review](review), in plain words, for the author's approval (R-WS-015) |
+| Review page | One page per milestone, [spec/review](review), in plain words, for the author's review (R-WS-015) |
 | Slice | A thin piece of a milestone, end to end, for one narrow case |
 | Learning path | One of isvara.io's three ways into the knowledge: Architecture, IT management, Product ([knowledge model](design/knowledge-model.md)) |
 | Lens | One of four ways to know a topic ([knowledge model](design/knowledge-model.md)) |

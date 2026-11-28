@@ -1,6 +1,6 @@
 # Test plan
 
-How release 1.0 is proven: what is tested, at which level, where each test runs, on which data, when a pull request and a milestone may pass, and how each test traces back to the author's input. Claude writes and runs the tests; the author sets the acceptance bar and approves each milestone. The test scenarios themselves are in the [requirements](requirements), one or more under each requirement. IDs are explained in the [glossary](glossary.md).
+How release 1.0 is proven: what is tested, at which level, where each test runs, on which data, when a pull request and a milestone may pass, and how each test traces back to the author's input. Claude writes and runs the tests; the author sets the acceptance bar and reviews each milestone. The test scenarios themselves are in the [requirements](requirements), one or more under each requirement. IDs are explained in the [glossary](glossary.md).
 
 ## Approach
 
@@ -71,9 +71,9 @@ A test runs only for a need: a requirement it proves, or a change it verifies (P
 ## Entry and exit criteria
 
 - **A pull request may merge** when every check its repository runs has reported and passed, and its text lists any lab check it could not run. Claude merges its own pull requests, and Dependabot's (DESIGN-25), once the checks pass.
-- **A build milestone may start** when the milestone before it is approved and the repositories it changes run their own tests in CI (section Own tests in CI).
-- **A milestone is done** when every test scenario of its requirements passes, every listed lab check has run (M8), its review page is current, and the author approves it (DEPENDENCY-1).
-- **Release 1.0 is done** when the author approves M8 and the measures of GOAL-4 hold.
+- **A build milestone may start** when the milestone before it is reviewed and done, and the repositories it changes run their own tests in CI (section Own tests in CI).
+- **A milestone is done** when every test scenario of its requirements passes, every listed lab check has run (M8), its review page is current, and the author has reviewed it (DEPENDENCY-1).
+- **Release 1.0 is done** when the author has reviewed M8 and the measures of GOAL-4 hold.
 
 ## Traceability
 
