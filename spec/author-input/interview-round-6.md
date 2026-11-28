@@ -283,6 +283,12 @@ Asking for the cause:
 
 **Result:** CONSTRAINT-1: a run that spends the author's money starts only on the author's go, after Claude has told the author its cost, its time and what it proves, and a budget caps a run without approving one. DESIGN-31 and the [test plan](../test-plan.md), section Tests for each kind of change: each test is sized to what changed, and no test runs because a milestone closes. [CLAUDE.md](../../CLAUDE.md) of all five repositories, sections Roles, Before acting, Replies to the author and Spending: the author's money is input, and the state of work is read on main before it is reported. Q-WS-141 in [OPEN-QUESTIONS.md](../../OPEN-QUESTIONS.md) asks what may be spent without asking.
 
+On that result, which led with cost and time:
+
+> Money and time are just secondary. The primary is the need. There was no need in the first place.
+
+**Result:** PRINCIPLE-9 in the [brief](../brief.md): nothing is planned, built or run without a need it serves, and a step with no need is dropped whatever it costs. [CLAUDE.md](../../CLAUDE.md) of all five repositories, section Need, before every other rule. The [test plan](../test-plan.md), section Tests for each kind of change, opens with the need, and the answer set runs only in the milestone the roadmap gives it. CONSTRAINT-1 and DESIGN-31: an offer of a paid run names its need first.
+
 ## Answers in the question files of the other repositories
 
 - **Q-ISVARA-2**, where first visits arrive ([OPEN-QUESTIONS.md](https://github.com/e1-rahabok/isvara/blob/main/OPEN-QUESTIONS.md)):
