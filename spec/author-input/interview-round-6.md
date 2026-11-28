@@ -387,6 +387,18 @@ Twenty minutes later, with a screenshot of GitHub showing "Error rendering embed
 
 **Result:** three sketches repeated an attribute, which is not XML, so GitHub showed no image. isvara's R-REPO-012 in [specification-drawings.md](https://github.com/e1-rahabok/isvara/blob/main/spec/requirements/specification-drawings.md): every drawing under [`spec/`](..) is a standalone image GitHub shows, checked in CI.
 
+The next morning, 2026-11-29, in this thread:
+
+> Another input in what's unique in isvara 2.0
+>
+> Operationalize Your World (authored and led by Iwan Rahabok) is an enterprise private cloud operations transformation framework, interactive workshop program, and reference curriculum designed for VMware Cloud Foundation (VCF) and SDDC environments.
+>
+> Core Purpose
+> Service-Centric Operations: Bridges the gap between technical SDDC architecture and business-level IaaS service delivery.
+> Proactive Management: Shifts IT operations away from reactive firefighting and alert fatigue toward proactive performance troubleshooting, while maximizing capacity utilisation.
+
+**Result:** isvara's [design-directions.md](https://github.com/e1-rahabok/isvara/blob/main/spec/design-directions.md#the-goal-of-the-site-from-the-author): the site stands on Operationalize Your World; the home page names it, and the CIO brief opens with its two purposes. The [brief](../brief.md), section Users, names it as the source of the CIO's hope.
+
 ## Answers in the question files of the other repositories
 
 - **Q-ISVARA-2**, where first visits arrive ([OPEN-QUESTIONS.md](https://github.com/e1-rahabok/isvara/blob/main/OPEN-QUESTIONS.md)):
