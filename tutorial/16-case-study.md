@@ -219,6 +219,7 @@ The author's reason fits on one line: "The best documentation is No Documentatio
 - A deferral is a decision, with its own line in the plan after the release.
 - Name the need of each step before its cost. A rule on cost alone lets a cheap, useless step through and hands the person the gate.
 - Give each kind of consent its own word, and put the word in the glossary and in the generator. A word a tool prints is the word every session repeats.
+- When the person defers a piece of scope, write it into the brief's list of what comes later, in their words, with the work it carries. A deferral kept only in chat is proposed again by the next session.
 - When two documents disagree, find the master before proposing a change. The newer document is often the copy that drifted.
 - A number in a test scenario is no design decision. Where the requirements are silent, the person's knowledge of the user sets the number.
 - A name says who a project belongs to. Even when the person delegates naming, the agent should check the choice with them.
