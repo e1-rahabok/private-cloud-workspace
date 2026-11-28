@@ -34,14 +34,14 @@ How release 1.0 is proven: what is tested, at which level, where each test runs,
 
 ## Tests for each kind of change
 
-Every change gets the smallest test that proves it: the row of what it changed. A change that fits two rows takes the larger test. A test that spends money is offered to the author with its cost, its time and what it proves, and starts only on the author's go (CONSTRAINT-1, DESIGN-31). No row runs a test because a milestone closes.
+A test runs only for a need: a requirement it proves, or a change it verifies (PRINCIPLE-9). A test with no need does not run, however cheap. The first column is the need: what changed. Every change gets the smallest test that verifies it: the row of what it changed. A change that fits two rows takes the larger test. A test that spends money is offered to the author with its need first, then its cost and its time, and starts only on the author's go (CONSTRAINT-1, DESIGN-31). The answer set runs in M8, on the shipped configuration (DESIGN-19), and that run covers every change made before it; until then a change to what the model reads gets its free checks, and its run of the answer set is listed as parked. No row runs a test because a milestone closes.
 
 | What changed | Tests | Cost | Starts |
 |---|---|---|---|
 | Documents, the specification, the checks, the test runner | Specification checks, unit tests of the changed tools | None | Every pull request |
 | Code around the model: Agent E2's service, PCM's and isvara.io's pages | Unit tests, contract checks, page tests; journey tests from M4 | None | Every pull request |
-| What Agent E2's model reads: knowledge files, prompts, the agent's steps, search | Knowledge rules and retrieval checks (free); then the answer set | About US$2 a run | Free checks with the change; the answer set on the author's go |
-| Agent E2's model or its settings | The answer set | About US$2 a run | The author's go |
+| What Agent E2's model reads: knowledge files, prompts, the agent's steps, search | Knowledge rules and retrieval checks (free); then the answer set | About US$2 a run | Free checks with the change; the answer set in M8, on the author's go |
+| Agent E2's model or its settings | The answer set | About US$2 a run | In M8, on the author's go |
 | A bad answer the author reports | The screen answer check, before and after the fix | Under US$1 | The author's report (agent-e2's [CLAUDE-PROJECT.md](https://github.com/e1-rahabok/agent-e2/blob/main/CLAUDE-PROJECT.md), section Working with the author) |
 | isvara.io's prompt or its guard against hidden instructions, from M5 | The citation eval and the injection battery, 40 questions | Up to about US$4 a run | The author's go |
 | Anything | Agent E2's full benchmark round | Never run | Refused by the runner (the author, 2026-11-28) |
