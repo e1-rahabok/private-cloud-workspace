@@ -3,7 +3,7 @@
 ROADMAP.md format the gate reads:
 - A milestone is a heading `### M<n> <title>`. The numbers run M1, M2, M3 in file order, with no gap and no
   M0 (DESIGN-21). It is done when the heading ends with `: done`. Claude writes `: done` only after the author
-  has approved the milestone.
+  has reviewed the milestone.
 - No file or folder is owned by two milestones (DESIGN-21).
 - The open milestone is the first one, in file order, that is not done.
 - Its next item is the first `- [ ]` line in its section.
@@ -74,7 +74,7 @@ def status(hook: bool) -> int:
         print("Milestone gate: every milestone in ROADMAP.md is done.")
         return 0
     m = ms[i]
-    nxt = m["next"] or "no open item; ask the author to approve the milestone"
+    nxt = m["next"] or "no open item; ask the author to review the milestone"
     for p in structure(ms):
         print(f"Milestone gate: FAIL {p}")
     if hook:

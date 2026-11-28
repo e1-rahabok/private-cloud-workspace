@@ -1,4 +1,4 @@
-"""Write one review page per milestone, in plain words, for the author's approval.
+"""Write one review page per milestone, in plain words, for the author's review.
 
 R-WS-015 (DESIGN-30). The author is the expert in private cloud operations and is not a software developer, so a
 page says what the milestone set out to do and why, what changes, what the author is asked to do, what the author
@@ -61,6 +61,7 @@ ID_TOKEN = re.compile(
     r"(?:DESIGN|GOAL|SCOPE|PRINCIPLE|CONSTRAINT|ASSUMPTION|RISK|DEPENDENCY)-\d+)\b")
 FILE_NAME = re.compile(r"\b[\w-]+(?:\.[\w-]+)*\.(?:md|py|ya?ml|json|ps1|mjs|tsx?|sh|txt)\b")
 TEST_COUNT = re.compile(r"\bTests:|\b\d+ (?:anywhere|lab)\b")
+APPROVAL = re.compile(r"\bapprov\w*", re.I)  # a milestone is reviewed, never approved (brief, section Users)
 ANSWER_OF_THE_AUTHOR = re.compile(r"\bQ-[A-Z0-9]+-[A-Z]?\d+|\bthe author\b|\bauthor's\b", re.I)
 QUOTE = re.compile(r"[\"“]([^\"”]{15,}?)[\"”]")
 
@@ -151,8 +152,8 @@ def roadmap_sections(text: str) -> dict[str, dict]:
         out[m.group(1)] = {
             "title": raw[: state.start()] if state else raw, "done": bool(state and state.group(1) == "done"),
             "fields": fields, "body": body,
-            "open_work": [w for done, w in work if done == " " and not w.startswith("Approval:")],
-            "planned": any(not w.startswith("Approval:") for _, w in work),
+            "open_work": [w for done, w in work if done == " " and not w.startswith("Review:")],
+            "planned": any(not w.startswith("Review:") for _, w in work),
         }
     return out
 
@@ -318,7 +319,7 @@ def tested_line(section: dict, has_lab: bool, state: str) -> str:
     if state == "later":
         return "Nothing of this milestone is built yet, so nothing has been tested."
     if section["open_work"] or not section["planned"]:
-        line = "The work of this milestone is not finished, so I have not asked for your approval and not every test has run."
+        line = "The work of this milestone is not finished, so I have not asked for your review and not every test has run."
     else:
         line = "I ran every test of this milestone, and all of them pass."
     if has_lab:
@@ -328,14 +329,14 @@ def tested_line(section: dict, has_lab: bool, state: str) -> str:
 
 def status_line(section: dict, state: str, current: str | None) -> str:
     if state == "done":
-        return "Approved."
+        return "Reviewed by you and marked done."
     if state == "later":
-        return f"Not started: this milestone opens after {current} is approved. This page shows what the plan says so far." if current else "Not started."
+        return f"Not started: this milestone opens after {current} is reviewed and done. This page shows what the plan says so far." if current else "Not started."
     if not section["planned"]:
         return "Not ready: the work of this milestone is not planned yet."
     if section["open_work"]:
         return "Not ready: some of this milestone's work is still open."
-    return "Ready for your approval."
+    return "Ready for your review."
 
 
 def page(mid: str, title: str, ids: list[str], reqs: dict[str, dict], section: dict, brief: dict[str, dict],
@@ -378,7 +379,7 @@ def page(mid: str, title: str, ids: list[str], reqs: dict[str, dict], section: d
              f"## {SECTIONS[0]}", "", plain(f.get("plain", LATER)), "",
              f"## {SECTIONS[1]}", "", plain(f.get("changes", LATER)), "",
              f"## {SECTIONS[2]}", "", plain(f.get("need") or (("In the plan, the author " + section["fields"]["author"].strip()) if f.get("author") else LATER)), "",
-             "To approve, tell me “approved”. To correct something, name the item and say what is wrong. I change the plan first, then rebuild what follows from it.", "",
+             "When you have reviewed it, tell me “reviewed”. To correct something, name the item and say what is wrong. I change the plan first, then rebuild what follows from it.", "",
              f"## {SECTIONS[3]}", "",
              "Each item below rests on what you told me; “the author” in an item is you. Say so when one is wrong or incomplete.", ""]
     lines += block(mine) or ["Nothing in this milestone rests on your input.", ""]
@@ -418,9 +419,15 @@ def page(mid: str, title: str, ids: list[str], reqs: dict[str, dict], section: d
 
 
 def page_problems(mid: str, text: str, section: dict, open_milestone_id: str | None) -> list[str]:
-    """What is wrong with a page's text (R-WS-015): a count, an ID, a file name, or a missing section."""
+    """What is wrong with a page's text (R-WS-015): a count, an ID, a file name, a missing section, or an approval
+    asked for or reported where the page asks for the review."""
     problems = []
     visible = re.sub(r"\]\([^)]*\)", "]", text)
+    status = next((line for line in text.splitlines()[1:] if line.strip()), "")
+    asked = re.search(rf"^## {re.escape(SECTIONS[2])}\n(.*?)(?=^## |\Z)", text, re.S | re.M)
+    for part in (status, asked.group(1) if asked else ""):
+        for m in APPROVAL.finditer(part):
+            problems.append(f"spec/review/{mid}.md says “{m.group(0)}”: a milestone is reviewed, never approved (R-WS-015)")
     for pattern, what in ((TEST_COUNT, "a test count"), (ID_TOKEN, "an ID"), (FILE_NAME, "a file name")):
         for m in pattern.finditer(visible):
             problems.append(f"spec/review/{mid}.md carries {what}: “{m.group(0)}” (R-WS-015)")

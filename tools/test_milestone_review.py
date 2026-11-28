@@ -20,18 +20,18 @@ BRIEF_TEXT = """## Constraints
 ROADMAP_TEXT = """### M1 First: done
 
 - [x] Done work.
-- [x] Approval: the author approves M1.
+- [x] Review: the author reviewed M1.
 
 ### M2 Second
 
 - **In plain words:** Two parts hold one fact, and a check compares them.
 - **What changes:** Nothing for visitors. For you, one name for one KPI.
 - **Left out on purpose:** The lab checks wait for the lab session with you.
-- **What I need from you:** confirm the facts marked as your input, and approve the milestone.
+- **What I need from you:** confirm the facts marked as your input, and review the milestone.
 - **Risks:** RISK-1 (in the brief).
 - [x] A finished piece of work.
 - [ ] An open piece of work.
-- [ ] Approval: the author approves M2.
+- [ ] Review: the author reviews M2.
 
 ### M3 Third
 
@@ -107,9 +107,19 @@ class PlantedPages(unittest.TestCase):
     def test_finished_work_says_every_test_passes_with_no_count(self):
         self.sections["M2"]["open_work"] = []
         text = self.build()
-        self.assertIn("Ready for your approval.", text)
+        self.assertIn("Ready for your review.", text)
         self.assertIn("I ran every test of this milestone, and all of them pass.", text)
         self.assertEqual(review.page_problems("M2", text, self.sections["M2"], "M2"), [])
+
+    def test_a_page_asks_for_the_review_and_never_for_an_approval(self):
+        self.sections["M2"]["open_work"] = []
+        text = self.build()
+        self.assertNotRegex(text.split("## Input needed from you")[1].split("## ")[0], r"(?i)approv")
+        asked = text.replace("Ready for your review.", "Ready for your approval.")
+        self.assertTrue(any("never approved" in p for p in review.page_problems("M2", asked, self.sections["M2"], "M2")))
+        self.sections["M2"]["fields"]["need"] = "confirm the facts, and approve the milestone."
+        text = self.build()
+        self.assertTrue(any("never approved" in p for p in review.page_problems("M2", text, self.sections["M2"], "M2")))
 
     def test_a_milestone_that_has_not_opened_says_so_and_claims_no_test(self):
         text = review.page("M3", "Third", [], {}, self.sections["M3"], self.brief, "later", "M2")
