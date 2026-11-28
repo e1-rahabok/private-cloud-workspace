@@ -302,6 +302,14 @@ The author's account rule, as the author set it: "Do not speak like human. Bulle
 
 **Result:** the [brief](../brief.md), section Users: an approval is the author's permission to start a step; a review is the author's look at finished work, after which Claude marks it done; Claude writes to the author as a tool reports. The [glossary](../glossary.md) defines Approval and Review. [CLAUDE.md](../../CLAUDE.md) of all five repositories, sections Order of work and Replies to the author. A milestone is reviewed, never approved: the roadmap, the review pages and their generator, the test plan, DEPENDENCY-1 and R-WS-015 say so, and the [flagged phrases](../../writing/flagged-phrases.yaml) catch the old wording.
 
+### Customers' deployment and licence
+
+On security work proposed for customers who install the product themselves, such as signed releases, a software bill of materials, build provenance and a licence:
+
+> Customers self-deploy and license after release 1. Don't worry about it now.
+
+**Result:** SCOPE-12 in the [brief](../brief.md): customers deploy the product themselves, on premises, under a licence, after release 1.0, with signed releases, a software bill of materials and build provenance; release 1.0 keeps its own security checks. CONSTRAINT-4 and RISK-2: the licence is chosen after release 1.0.
+
 ## Answers in the question files of the other repositories
 
 - **Q-ISVARA-2**, where first visits arrive ([OPEN-QUESTIONS.md](https://github.com/e1-rahabok/isvara/blob/main/OPEN-QUESTIONS.md)):
