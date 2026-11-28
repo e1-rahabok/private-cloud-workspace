@@ -205,6 +205,8 @@ The author's reason fits on one line: "The best documentation is No Documentatio
 
 **An ordinary look.** The rebuild of isvara.io had kept the site's design because the author had said early on that the look and feel would not change. The specification named no audience for the look and no reason to keep it. Weeks later the author found the design "good, but it is not unique", and named the visitor it must impress: a CIO. The agent read the knowledge files before drawing anything, and counted what only they hold: 1,178 corrections of common misreadings, layers, field evidence. Four directions came from those forms of the content, and one was chosen, with what would make it fail. The brief now names the audience of the first visit and gives the site a look of its own.
 
+**Sketches that showed nowhere.** The agent checked its sketches by drawing them inside an HTML page, where a browser forgives broken XML. GitHub shows an SVG as an image, which must be well-formed XML. Three sketches repeated an attribute, and the author saw "Invalid image source" in place of each. A check now reads every drawing as strict XML in CI, and it failed on the three before the fix.
+
 ## Lessons
 
 - The agent's first survey was useful precisely because it was wrong in places. Each error pointed to a missing document.
@@ -314,3 +316,4 @@ The author's reason fits on one line: "The best documentation is No Documentatio
 - Read main before saying what another session has built. A session's memory of another thread's plan is out of date as soon as that thread merges.
 - Name who a look must impress before keeping it. A design carried forward with no audience cannot be judged until someone finds it ordinary.
 - Draw design directions from the content's own forms, counted, before any page layout. Directions drawn from page templates repeat the patterns of those templates.
+- Check a drawing the way its reader opens it. A render that forgives more than the reader's viewer passes files the reader cannot see.
