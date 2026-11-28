@@ -332,6 +332,45 @@ A minute later, in the project chat:
 
 **Result:** the [brief](../brief.md), section Users: isvara.io's first visit must impress a CIO or another C-level executive. SCOPE-8: the rebuilt site gets a look of its own in place of the Signal design. isvara's [design-directions.md](https://github.com/e1-rahabok/isvara/blob/main/spec/design-directions.md) draws four directions and chooses one; the author's taste is asked in isvara's [OPEN-QUESTIONS.md](https://github.com/e1-rahabok/isvara/blob/main/OPEN-QUESTIONS.md), Q-ISVARA-4.
 
+Half an hour later, in the project chat, on what isvara.io has that nobody else has:
+
+> The SP5 Framework corrects common industry mistakes. Here are some of them. If you are not a master of IT Operations Management, you won't appreciate them.
+>
+> "SLA is not measured on infrastructure"
+> A vSphere cluster running 1000 VM does not have 1 SLA. It has 1000 SLA.
+>
+> "Is it up? Is it fast? Is it safe?"
+> The 3 major quantification of the present health. Quantify each. 0 - 100%.
+>
+> "Insight & Alert"
+> Leading indicators and lagging indicators. Proactive and reactive. Master when to use which one.
+>
+> "Dashboard is personal + situational"
+> Each person has a role. The role has questions to answer. Daily, weekly, monthly. There is a dashboard for each cadence.
+>
+> "Alert is a guard rail. It's the last, not the first"
+> Use live streaming screen + proactive daily check to gain insight and prevent alert in the first place.
+>
+> The Triple See method of observability.
+> See Contention first, then Consumption, and then Context.
+>
+> "You walk from where you stand"
+> Implement KPI and achieve proactive operations. Then socialize SLA.
+>
+> "Do not manage utilization"
+> It is not something you can control. What you manage is performance and capacity.
+>
+> "Performance & Capacity"
+> Speed and Space. Quality and Quantity. The Yin and Yang of private cloud operations"
+>
+> "Do not automate what you cannot operate."
+> You're just speeding up problems. Master operations by quantifying performance. 0 - 100%. Green, yellow, orange, red. Simple 25% per band.
+>
+> "Who is the real architect of an IT system? "
+> The owner of the hands on the keyboard figuring out the root cause when there is a massive problem that no one knows why. That's your real architect. The team who drew the architecture diagrams are not.
+
+**Result:** isvara's [design-directions.md](https://github.com/e1-rahabok/isvara/blob/main/spec/design-directions.md#the-sp5-corrections-from-the-author), section The SP5 corrections, from the author: the corrections lead the home page and the CIO brief, each with the mistake it corrects and its knowledge file. Three have no knowledge file yet.
+
 ## Answers in the question files of the other repositories
 
 - **Q-ISVARA-2**, where first visits arrive ([OPEN-QUESTIONS.md](https://github.com/e1-rahabok/isvara/blob/main/OPEN-QUESTIONS.md)):
