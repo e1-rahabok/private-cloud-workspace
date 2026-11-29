@@ -8,14 +8,20 @@ The knowledge covers running an existing private cloud: monitoring, troubleshoot
 
 ## Three learning paths
 
-The paths are how a reader looks for knowledge, and the backbone of isvara.io.
+The paths are how a reader looks for the technical knowledge, and the backbone of isvara.io. The SP5 framework (strategy, SLA, the operating model, people and process) sits outside them: it is read one way, in its own order (the author, 2026-11-29: "best explained in just one way").
 
 | Path | Topics | Agent E2 tag |
 |---|---|---|
-| Architecture | CPU, memory, storage, network | `technology` |
-| IT management | SP5's five pillars: availability, performance, security, capacity, value; with monitoring, troubleshooting | `pillar` |
-| Product | vSphere, vSAN, NSX, VCF Operations, Kubernetes, Windows, Linux, by object type | `product`, `object` |
+| Object | Guest OS, VM, ESXi, cluster, datastore | `object`, `product` |
+| Technology | CPU, memory, storage, network | `technology` |
+| Operations | performance, capacity, availability, configuration | `pillar` |
 
+- The products (vSphere, vSAN, NSX, VCF Operations, Kubernetes, Windows, Linux) fold into the objects they hold.
+- Operations holds three of SP5's pillars and configuration, which the Book gives chapters of its own. Security and value are read with the framework: the Book treats them for the whole cloud, at no object's level.
+
+- Each path is a start. It branches to the other two paths, and each of those to the last one: VM, then CPU, then performance; or performance, then VM, then CPU. Six routes, three levels, the same end pages (the author, 2026-11-29).
+- Each level holds the Book's own sections: a technology's first level is how it works; an object and a technology together are its counters; all three together are how it is managed.
+- A point of the grid that the Book does not cover is not shown.
 - The glossary (`term-meaning`) serves search and sits under no lens.
 - The paths overlap on purpose. CPU, performance and the cluster meet in the cluster's CPU contention; a reader can arrive by any of the three and move to the others from there.
 - On isvara.io, the paths lead into the Book, the author's Word book: each topic is a course of the Book's sections, kept in a course map the author reviews (DESIGN-3). Agent E2's own files carry the same paths as tags.

@@ -39,7 +39,7 @@ The author called this the hard part: the book as HTML pages wastes the web, and
 ### Courses: one topic in teaching order
 
 - **Before:** `/guide` shows a node map of the five books and their chapters.
-- **After:** `/learn` opens four ways in: the Book in its order, Architecture, IT management and Product (Author, SCOPE-9). Each topic of a path is a course at `/learn/architecture/cpu`, `/learn/management/performance` or `/learn/product/vsphere/cluster`.
+- **After:** `/learn` opens the Book in its order, the SP5 framework in its order, and three starts: Object, Technology and Operations (Author, SCOPE-9). Each start branches to the other two, three levels deep, for example `/learn/vm/cpu/performance`, and every route ends at the same pages of the Book.
 - **Lessons:** how it works, how it is measured, how it is managed, when it goes wrong, check yourself; the four lenses of the [knowledge model](knowledge-model.md) give the order (Author, 2026-11-29: "proper training material").
 - **Each lesson:** what the reader will be able to do, what to read first, and the Book's sections in order. A lesson the Book lacks says so and offers "Know this area? Write to us".
 - **Crossings:** a course narrows by the other two paths, each narrowing with its own address, for example `/learn/architecture/cpu?pillar=performance&object=cluster` (the [plan](isvara-plan.md), SCOPE-9).

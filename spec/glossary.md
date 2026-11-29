@@ -57,7 +57,7 @@ Every short name and ID used in this workspace, with what it means and where it 
 | Fleet Console | isvara's browser-only copy of the vSphere Client; hidden (R-TOOL-007); the base of Your own vCenter |
 | Review page | One page per milestone, [spec/review](review), in plain words, for the author's review (R-WS-015) |
 | Slice | A thin piece of a milestone, end to end, for one narrow case |
-| Learning path | One of isvara.io's three ways into the knowledge: Architecture, IT management, Product ([knowledge model](design/knowledge-model.md)) |
+| Learning path | Object, Technology or Operations: a start into the technical knowledge ([knowledge model](design/knowledge-model.md)) |
 | Lens | One of four ways to know a topic ([knowledge model](design/knowledge-model.md)) |
 | Demo scenario | One entry of PCM's demo control; 7 is live, 1 to 6 synthetic |
 | PCM scenario story | A condition planted in PCM's synthetic data, with the result each workspace must show (PCM D-132) |
