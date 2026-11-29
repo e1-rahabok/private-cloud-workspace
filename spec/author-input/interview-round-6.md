@@ -405,6 +405,52 @@ Later that morning, in another thread:
 
 **Result:** the site is designed for a weekly visit. The home page carries the correction of the week (deep, the author's corrections first, with a question to take to the team) and a quiz of five questions on it (fun, a score to share). The daily question stays on the Practice page only. isvara's [design-directions.md](https://github.com/e1-rahabok/isvara/blob/main/spec/design-directions.md), section The rhythm of a visit, and R-PRACTICE-008.
 
+Five hours later, in the project chat, a review of the whole experience:
+
+> Hi The Architect,
+> Review the isvara overall requirements. The relevant docs are under https://github.com/e1-rahabok/isvara/tree/main/spec
+>
+> I have some suggestions for your consideration.
+>
+> A VMware Admin comes to the site to solve his problem. So he will:
+>
+> * Search. Can it return image, not just text? There are many images in the repositories.
+> * Ask. This is Agent E2.
+> * Read. If he has more time. This is the book optimized. It is the main content of site as it takes up screen real estate. Remember the 3 way of consumption you design? Show it to me. This replaces https://isvara.io/guide as it's nothing the book in markdown format. It's not a joy to consume.
+>
+> He may not know that there are 2 useful and cool demoes:
+> Demo: PCM
+> Demo: Your own vCenter
+>
+> He does not know that the Big Picture consists of the 6 parts fit together.
+>
+> Some suggestions to make the site more fun, more personal:
+> Quote of the week. Make him think. Click to see detail. The details have text, infographics, and links.
+> Quiz of the week. Take a fun Quiz. See how you score.
+>
+> Download. He knows there is book + files to download.
+>
+> Tutorial. SDD. How the whole thing is built using SDD.
+>
+> About Us. Keep the current one.
+> Health Check. Untouch for now. Need a material from
+> Game: 2am. Needs update as the content is wrong. Metrics, thresholds should be based on
+>
+> ========== LATER after Release 1
+> Infographics. A number of infographics. From my other site. They are grouped so it's logical.
+> Sign a guest book. Your LinkedIn profile, environment size.
+> Contribute: email your real world story. Give examples from my PowerPoint.
+>
+> Above is my feedback. Do you agree The Architect? Does it make sense? What other information do ou need?
+>
+> Update the overall isvara.io UX philosophy, strategy, plan and design. Do not implement yet.
+
+Three minutes later:
+
+> The current health check and the 2 AM game are basically outdated. Leave them as they are. We will change them later on.
+
+**Result:** isvara's [visitor-experience.md](https://github.com/e1-rahabok/isvara/blob/main/spec/visitor-experience.md#philosophy-strategy-and-plan), section Philosophy, strategy and plan: search, Ask and Read first, Read the main content; the home page shows the two demos and the big picture; the quote of the week (renamed from the correction of the week) opens a page of detail (R-SITE-012); search returns figures (R-CONTENT-013); the header is Read, Ask, Demos, Practice, Tools, How it's built, Download, About us. The health check and the 2am game move to after release 1.0 (R-TOOL-006, R-PRACTICE-007). Infographics and the guest book are kept as ideas. Whether the Contribute page waits is asked in isvara's Q-ISVARA-5.
+
 ### Your own vCenter
 
 In a new thread, with four screenshots of isvara.io/fleet and isvara.io/estate:

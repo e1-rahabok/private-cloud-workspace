@@ -40,7 +40,7 @@ The author's answer to what would bring an administrator back weekly (2026-11-26
 
 | Feature | Decision | Note |
 |---|---|---|
-| Home page | Rebuild | The three paths, Ask, search, this week's changes, the correction of the week and its quiz |
+| Home page | Rebuild | The three paths, Ask, search, this week's changes, the quote of the week and its quiz |
 | Articles | New | One per knowledge file, with source link and reading time |
 | Infographics | New, core | Generated SVG with text underneath; first: the I/O path |
 | Ask Agent E2 | Rebuild | Replaces AskIO; conversations, screenshots, CSV files, sources |
@@ -91,7 +91,7 @@ From release 1.0 (DESIGN-11):
 - **Comparing scores:** as anonymous percentiles ("you beat 78% of visitors on this round"), and a share card for LinkedIn. There is no global board and no board for an event (round 6), because an open-book quiz proves little at the top and an anonymous board attracts abuse.
 - **Exam:** ten short, very hard questions; a wrong answer loses marks and a blank scores 0 (SCOPE-10). Requirements: isvara's [exam.md](https://github.com/e1-rahabok/isvara/blob/main/spec/requirements/exam.md).
 - **Daily question:** one question a day, with how many visitors got it right, on the Practice page only.
-- **Quiz of the week:** five questions on the correction of the week, with a score to share; on the home page (isvara's [design-directions.md](https://github.com/e1-rahabok/isvara/blob/main/spec/design-directions.md), section The rhythm of a visit).
+- **Quiz of the week:** five questions on the quote of the week, with a score to share; on the home page (isvara's [design-directions.md](https://github.com/e1-rahabok/isvara/blob/main/spec/design-directions.md), section The rhythm of a visit).
 
 ## Knowing what changed
 
