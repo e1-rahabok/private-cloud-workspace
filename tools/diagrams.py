@@ -47,25 +47,34 @@ def system() -> None:
     k.finish(str(ROOT / "images" / "system.svg"))
 
 
+def part(x, y, w, role, name, lines, kind, h=None):
+    """A part with a two-line title: its role, then its name."""
+    k.box(x, y, w, role, [" "] + lines, kind, h=h)
+    k.t(x + 10, y + 38, name, 12, "bold")
+
+
 def parts() -> None:
-    """README.md: the five parts, who each is for, and what flows between them."""
-    k.begin(960, 500)
-    k.t(20, 30, "One body of knowledge, five parts", 16, "bold")
+    """README.md: the six parts, who each is for, and what flows between them."""
+    k.begin(960, 560)
+    k.t(20, 30, "One body of knowledge, six parts", 16, "bold")
     k.legend(20, 44, [("By people, for people", "prod"), ("For AI to read", "method"),
                       ("For people, built with AI", "shared"), ("No AI", "white")])
 
-    k.box(20, 90, 250, "The Book", ["Private Cloud Management: Executive", "Summary and 4 parts, with spreadsheets,", "slides, diagrams. By people, for people."], "prod")
-    k.box(355, 230, 250, "Agent E2: the brain", ["Holds the knowledge, for AI to read.", "Answers questions; defines every", "KPI, threshold and metric name."], "method")
-    k.box(690, 90, 250, "isvara.io", ["Public website for learning:", "articles, tools, practice, Ask.", "Articles written by AI from Agent E2.", "The Book to download."], "shared")
-    k.box(690, 380, 250, "Private Cloud Manager (PCM)", ["Web app for operations teams.", "Shows the KPIs; Agent E2 explains", "them. A demo in release 1.0."], "shared")
-    k.box(20, 380, 250, "VCF vCommunity Adapter", ["Management pack for VCF", "Operations. Calculates the", "Agent E2 KPIs; adds features.", "No AI."], "white")
+    part(20, 100, 250, "The Book", "Private Cloud Management, 5th edition", ["Executive Summary and 4 parts, with", "spreadsheets, slides, diagrams."], "prod", h=100)
+    part(355, 100, 250, "The Workshop", "Operationalize Your World", ["A 1-day workshop for VMware IT", "practitioners, on the SP5 Framework."], "prod", h=100)
+    part(690, 100, 250, "The Site", "isvara.io", ["Public website for learning:", "articles, tools, practice, Ask.", "Articles written by AI from Agent E2.", "The Book to download."], "shared", h=120)
+    part(355, 270, 250, "The AI Brain", "Agent E2", ["Holds the knowledge, for AI to read.", "Answers questions; defines every", "KPI, threshold and metric name."], "method", h=100)
+    part(20, 440, 250, "The Data", "VCF vCommunity Adapter", ["Management pack for VCF Operations.", "Calculates the Agent E2 KPIs;", "adds features. No AI."], "white", h=100)
+    part(690, 440, 250, "The Demo", "Private Cloud Manager (PCM)", ["Web app for operations teams.", "Shows the KPIs; Agent E2 explains", "them. A demo in release 1.0."], "shared", h=100)
 
-    k.arrow([(270, 110), (690, 110)], "the Book to download", 480, 103)
-    k.arrow([(145, 171), (145, 250), (355, 250)], "extracted; kept in agreement", 145, 215)
-    k.arrow([(605, 250), (780, 250), (780, 186)], "articles; Ask Agent E2", 690, 243)
-    k.arrow([(420, 311), (420, 428), (270, 428)], "KPI definitions, names", 345, 421)
-    k.arrow([(540, 311), (540, 400), (690, 400)], "explains the KPIs", 615, 393)
-    k.arrow([(270, 455), (690, 455)], "KPIs, read from VCF Operations", 480, 448)
+    k.arrow([(145, 100), (145, 78), (815, 78), (815, 100)], "the Book to download", 480, 71)
+    k.arrow([(270, 150), (355, 150)], "SP5", 312, 143)
+    k.arrow([(605, 150), (690, 150)], "stands behind", 648, 143)
+    k.arrow([(145, 200), (145, 320), (355, 320)], "extracted; kept in agreement", 145, 260)
+    k.arrow([(605, 320), (780, 320), (780, 220)], "articles; Ask Agent E2", 690, 313)
+    k.arrow([(420, 370), (420, 490), (270, 490)], "KPI definitions, names", 345, 483)
+    k.arrow([(540, 370), (540, 470), (690, 470)], "explains the KPIs", 615, 463)
+    k.arrow([(270, 520), (690, 520)], "KPIs, read from VCF Operations", 480, 513)
     k.finish(str(ROOT / "images" / "parts.svg"))
 
 

@@ -15,9 +15,9 @@ PCM and isvara.io are two web apps. Both get their knowledge from Agent E2. The 
 
 ## The parts
 
-The Book, the workshop, Agent E2, isvara.io, PCM and the adapter carry the same knowledge, for the same audience, in different forms. The Book is for people to read. Agent E2 holds the knowledge for AI. isvara.io teaches it, PCM applies it to a live private cloud, and the adapter computes its KPIs inside VCF Operations.
+The Book, the workshop, isvara.io, PCM, Agent E2 and the adapter carry the same knowledge, for the same audience, in different forms. The Book is for people to read. The workshop, Operationalize Your World, is a 1-day program that teaches it to VMware IT practitioners. Agent E2 holds the knowledge for AI. isvara.io teaches it, PCM applies it to a live private cloud, and the adapter computes its KPIs inside VCF Operations.
 
-![The five parts and what flows between them: the Book to isvara.io and to Agent E2; Agent E2 to isvara.io, PCM and the adapter; the adapter to PCM](images/parts.svg)
+![The six parts and what flows between them: the Book to the workshop, isvara.io and Agent E2; the workshop to isvara.io; Agent E2 to isvara.io, PCM and the adapter; the adapter to PCM](images/parts.svg)
 
 <details>
 <summary>Text of the diagram, for readers that cannot see it</summary>
@@ -25,19 +25,22 @@ The Book, the workshop, Agent E2, isvara.io, PCM and the adapter carry the same 
 Colour key: green = By people, for people; blue = For AI to read; purple = For people, built with AI; white = No AI.
 
 Boxes, nested as drawn:
-- n1 **The Book** (By people, for people): Private Cloud Management: Executive Summary and 4 parts, with spreadsheets, slides, diagrams. By people, for people.
-- n2 **isvara.io** (For people, built with AI): Public website for learning: articles, tools, practice, Ask. Articles written by AI from Agent E2. The Book to download.
-- n3 **Agent E2: the brain** (For AI to read): Holds the knowledge, for AI to read. Answers questions; defines every KPI, threshold and metric name.
-- n4 **VCF vCommunity Adapter** (No AI): Management pack for VCF Operations. Calculates the Agent E2 KPIs; adds features. No AI.
-- n5 **Private Cloud Manager (PCM)** (For people, built with AI): Web app for operations teams. Shows the KPIs; Agent E2 explains them. A demo in release 1.0.
+- n1 **The Book** (By people, for people): Private Cloud Management, 5th edition Executive Summary and 4 parts, with spreadsheets, slides, diagrams.
+- n2 **The Workshop** (By people, for people): Operationalize Your World A 1-day workshop for VMware IT practitioners, on the SP5 Framework.
+- n3 **The Site** (For people, built with AI): isvara.io Public website for learning: articles, tools, practice, Ask. Articles written by AI from Agent E2. The Book to download.
+- n4 **The AI Brain** (For AI to read): Agent E2 Holds the knowledge, for AI to read. Answers questions; defines every KPI, threshold and metric name.
+- n5 **The Data** (No AI): VCF vCommunity Adapter Management pack for VCF Operations. Calculates the Agent E2 KPIs; adds features. No AI.
+- n6 **The Demo** (For people, built with AI): Private Cloud Manager (PCM) Web app for operations teams. Shows the KPIs; Agent E2 explains them. A demo in release 1.0.
 
 Arrows (from, to, label):
-- n1 The Book --> n2 isvara.io: the Book to download
-- n1 The Book --> n3 Agent E2: the brain: extracted; kept in agreement
-- n3 Agent E2: the brain --> n2 isvara.io: articles; Ask Agent E2
-- n3 Agent E2: the brain --> n4 VCF vCommunity Adapter: KPI definitions, names
-- n3 Agent E2: the brain --> n5 Private Cloud Manager (PCM): explains the KPIs
-- n4 VCF vCommunity Adapter --> n5 Private Cloud Manager (PCM): KPIs, read from VCF Operations
+- n1 The Book --> n3 The Site: the Book to download
+- n1 The Book --> n2 The Workshop: SP5
+- n2 The Workshop --> n3 The Site: stands behind
+- n1 The Book --> n4 The AI Brain: extracted; kept in agreement
+- n4 The AI Brain --> n3 The Site: articles; Ask Agent E2
+- n4 The AI Brain --> n5 The Data: KPI definitions, names
+- n4 The AI Brain --> n6 The Demo: explains the KPIs
+- n5 The Data --> n6 The Demo: KPIs, read from VCF Operations
 
 Arrows: `-->` solid, `..>` dashed.
 
