@@ -4,7 +4,7 @@ The design of the rebuilt isvara.io for release 1.0. It replaces the earlier dra
 
 ## Purpose
 
-- The public place where VMware administrators and architects learn to master the operation of a private cloud, ask an expert, practise, and contribute. It is never installed or copied by customers.
+- The public place where VMware administrators and architects learn to master the operation of a private cloud, ask an expert, practise, and write in with corrections. It is never installed or copied by customers.
 - The goal: recognised worldwide as the authority on large-scale private cloud performance and capacity management, based on VCF ([intent](../brief.md)).
 - The problem to solve: nothing brings people back today, and they cannot tell what has changed.
 - The look and feel stay; the functionality is new; the old site goes (Q-WS-44).
@@ -44,7 +44,7 @@ The author's answer to what would bring an administrator back weekly (2026-11-26
 | Articles | New | One per knowledge file, with source link and reading time |
 | Infographics | New, core | Generated SVG with text underneath; first: the I/O path |
 | Ask Agent E2 | Rebuild | Replaces AskIO; conversations, screenshots, CSV files, sources |
-| Contribute | New | A correction, a link, a screenshot or a file, for review |
+| Write to us | New | Email and LinkedIn messages: corrections, additions, feedback, stories |
 | Quiz and mastery map | New | Rounds by path; shows strong and weak lenses |
 | Exam | New | Ten very hard questions; marks lost for a wrong answer |
 | 2am game | Keep | Debriefs cite articles; numbers checked against the knowledge |
@@ -72,17 +72,16 @@ The author's answer to what would bring an administrator back weekly (2026-11-26
 - While Agent E2 works, the visitor sees its stage ("reading the knowledge base", "checking the answer") and the time so far, and a message if it stops responding (Q-WS-57).
 - A question about design, installation or upgrades gets a short reply that Agent E2 covers operations, with a pointer to Broadcom's documentation (SCOPE-2).
 
-## Contributions
+## Messages from readers
 
 From release 1.0 (DESIGN-11):
 
-- **What can be sent:** a correction, an addition, something to review or a question (with the sender's answer if they have one), in one area, with a note, one link and up to three files.
-- **Screen:** before anything is stored, a model refuses spam, advertising, explicit or abusive text, hidden instructions and text unrelated to private cloud; nothing refused is kept.
-- **A reader's question:** once accepted, it becomes knowledge, and its answer reaches the site through the article it changes, listed in What's New as "Asked by a reader". Readers never answer readers on the site, and their own words and images are never shown (RISK-11).
-- **Where it goes:** a private queue. Nothing is published automatically. Each week AI sorts the queue and the author decides; an accepted item becomes a source note in agent-e2, with credit if the contributor gave a public profile link.
-- **Credit:** on request, a name and one public profile link, checked by the author; shown on the article, in What's New and on `/contributors` (no ranks, no company, no country), with a badge to post and a tag in the weekly post with consent.
-- **Agreement:** "By submitting, you confirm that you may share this, that it holds no confidential customer data, and that it may be used, changed and published in Agent E2 and isvara.io, with credit if you give a profile link."
-- **Kept:** files until processed, and at most 30 days; no IP address with a contribution.
+- **How:** every message comes by email or a LinkedIn message: feedback, a correction, an addition, a question, a compliment or a story. A survey is a LinkedIn poll. The site has no form, queue or upload for them.
+- **Where:** "Write to us" on `/team` lists the kinds with their subject lines; "Report a mistake" on each article opens the visitor's mail program with the article filled in.
+- **Spam:** the address is for isvara.io alone and forwarded; no page's HTML holds it, the browser builds it on a click, and the mail provider filters what still arrives; one setting replaces it.
+- **A reader's question:** once accepted, it becomes knowledge, and its answer reaches the site through the article it changes, listed in What's New as "Asked by a reader". The sender's own words and images are never shown (RISK-11).
+- **Credit:** on request, a name linked to the sender's profile, on the article and in What's New, and a tag in the weekly post when asked.
+- **Kept:** nothing on the site.
 
 ## Practice
 
@@ -105,14 +104,14 @@ From release 1.0 (DESIGN-11):
 | Threat | Protection |
 |---|---|
 | A flood of requests | Vercel's platform protection and firewall rate limits; an "under attack" switch |
-| Bots | An invisible bot check before Ask and Contribute; a hidden field bots fill in |
-| One visitor submitting endlessly | 3 contributions a day per address; limits on Ask per hour and day |
+| Bots | An invisible bot check before Ask; a hidden field bots fill in; no form for messages |
+| One visitor submitting endlessly | Limits on Ask per hour and day |
 | A huge file | Signed upload to storage with a size limit (DESIGN-12) |
 | A disguised file | PNG, JPEG and CSV only, checked by content; image metadata removed |
 | Pornographic or violent images | A model call checks each image is an IT screenshot; others are deleted unseen |
-| Instructions hidden in text | The injection guard before Agent E2; contributions are reviewed as data |
-| Cost | A daily ceiling on model calls within US$50 a month; 100 contributions a day in total |
-| Anything unforeseen | One switch closes Ask or Contribute without a redeploy |
+| Instructions hidden in text | The injection guard before Agent E2; messages are read as data |
+| Cost | A daily ceiling on model calls within US$50 a month |
+| Anything unforeseen | One switch closes Ask without a redeploy |
 
 The exact Vercel features and limits are checked against the current plan before building.
 
@@ -125,13 +124,13 @@ The exact Vercel features and limits are checked against the current plan before
 
 - **Search visibility,** from Google Search Console: position and impressions for about 20 searches that define the field, monthly.
 - **Returning visitors and questions asked,** from the site's counters and question log, monthly.
-- **Contributions** received and accepted.
+- **Messages** accepted into the knowledge, counted by the author.
 
 ## Order of work
 
 The milestones of [ROADMAP.md](../../ROADMAP.md), detailed in the [before and after](isvara-before-and-after.md):
 
 1. M4 reading: Agent E2's export, articles and the three paths, search, the page checks, the first infographic (the I/O path), old links redirected.
-2. M5 Ask and contributions: Ask Agent E2 with protection, contributions.
+2. M5 Ask and messages from readers: Ask Agent E2 with protection; messages by email and LinkedIn.
 3. M6 practice and tools: quiz, quiz of the week, mastery map, exam, daily question; calculators rebuilt on the catalog.
 4. M7 switch-over: What's New, the manual, the header and home page, and the switch from the parallel site in one release (DESIGN-29).

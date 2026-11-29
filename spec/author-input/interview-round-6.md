@@ -467,6 +467,18 @@ In a new thread, with four screenshots of isvara.io/fleet and isvara.io/estate:
 
 **Result:** the [brief](../brief.md), SCOPE-20, and DESIGN-35 in the [system design](../design/system.md): a new demo page, "Your own vCenter", that copies the Fleet Console's features as its starting point. It is M9, the last milestone of [ROADMAP.md](../../ROADMAP.md). isvara's [your-own-vcenter.md](https://github.com/e1-rahabok/isvara/blob/main/spec/requirements/your-own-vcenter.md) holds R-VCENTER-001 to R-VCENTER-008. The health check stays as it is (R-VCENTER-007). The screenshots still show the retired "Ask iO" button: the copy leaves it out (R-VCENTER-005).
 
+### Engagement by email and LinkedIn
+
+Answer to Q-ISVARA-5, whether the Contribute page stays in release 1.0, on 2026-11-29:
+
+> I worry about spam. Are you confident you can protect the site?
+>
+> Engagement types: feedback, contribution, errata, compliment, surveys, share a story, etc.
+>
+> Since isvara is a small team, can feedback simply come as email and LinkedIn message? I don't envisage a lot of feedback.
+
+**Result:** the [brief](../brief.md), SCOPE-11, and DESIGN-11 in the [system design](../design/system.md): every message comes by email or a LinkedIn message, and the site has no Contribute page, queue or form for it. isvara's [write-to-us.md](https://github.com/e1-rahabok/isvara/blob/main/spec/requirements/write-to-us.md) holds the requirements, with the address kept from address collectors.
+
 ## Answers in the question files of the other repositories
 
 - **Q-ISVARA-2**, where first visits arrive ([OPEN-QUESTIONS.md](https://github.com/e1-rahabok/isvara/blob/main/OPEN-QUESTIONS.md)):
