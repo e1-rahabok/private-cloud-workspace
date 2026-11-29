@@ -329,3 +329,5 @@ The author's reason fits on one line: "The best documentation is No Documentatio
 - Write the setup into the tutorial before the method. A reader who copies the method without the setup prompts repeats the first days of this project.
 - Write the tutorial from the best practice, step by step, and use the project as its example. A tutorial grown from one project's events tells what happened there and leaves out what a beginner must do first.
 - Name the role in every drawing of who acts. A drawing that says "the agent" or "Claude" between approval and review told the person they talk to whoever builds, which the two sessions forbid.
+- Treat a report of many agents as a direction. The person asked to work like a team of a thousand agents; the tutorial gained the conditions and the order that make each added agent safe, and no number to aim at.
+- Place an independent part where it can ship first. The tutorial needed nothing of the new site, yet sat in a later milestone with it; it moved to its own milestone, on the parallel site, in the current look.
