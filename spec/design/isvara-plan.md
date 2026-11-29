@@ -30,8 +30,8 @@ The author's answer to what would bring an administrator back weekly (2026-11-26
 
 ## Structure
 
-- **Three learning paths** as the navigation: Architecture (CPU, memory, storage, network), IT management (the five pillars: availability, performance, security, capacity, value), and Product (vSphere, vSAN, NSX, VCF Operations, Kubernetes, Windows, Linux, each by object type). They come from the knowledge files' tags ([knowledge model](knowledge-model.md)).
-- **Crossings:** a reader narrows by any path and then by the others, for example CPU, then performance, then the cluster. Every narrowing has its own address and can be bookmarked.
+- **The SP5 framework, then three learning paths** as the navigation. The framework (strategy, SLA, the operating model) is read in its own order. The paths are Object (Guest OS, VM, ESXi, cluster, datastore, with the products by their objects), Technology (CPU, memory, storage, network) and Operations (performance, capacity, availability and configuration; security and value are read with the framework). Each path starts a route that branches to the other two, three levels deep ([knowledge model](knowledge-model.md)).
+- **Crossings:** a reader narrows by any path and then by the others, for example CPU, then the cluster, then performance. Every narrowing has its own address and can be bookmarked.
 - **Where the reader is:** a trail at the top of each page of the Book, the previous and next page, the courses that use it, and a link wherever it names another chapter.
 - **Scale:** after release 1.0 ([SCOPE-16](../brief.md)), the reader says once whether their estate is small or large; "At large scale" notes are shown first for large estates.
 - **Search:** one box over the Book, its figures, the glossary, misreadings and metric names, with the words people use mapped to the knowledge base's terms. An advanced switch allows regular expressions.

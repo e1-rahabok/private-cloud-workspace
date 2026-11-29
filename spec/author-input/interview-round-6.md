@@ -485,7 +485,7 @@ Reply to the explanation of the three paths and four lenses, 2026-11-29, quoting
 
 > No need to show this on the "The Book", as it's 1 coherent guide. It's not a collection of independent article. It is the Microsoft Word book, but fully taking advantage of online features. It's a "book" that is presented in multiple ways, with links everywhere so readers don't have to follow 1 path.
 
-**Result:** isvara's [visitor-experience.md](https://github.com/e1-rahabok/isvara/blob/main/spec/visitor-experience.md#the-book-one-guide-four-ways-in): Read is the Book, one guide, read in its order or entered by the three paths, with links between its pages and no Level labels. Where its text comes from is [Q-WS-142](../../OPEN-QUESTIONS.md).
+**Result:** isvara's [visitor-experience.md](https://github.com/e1-rahabok/isvara/blob/main/spec/visitor-experience.md#the-book-the-framework-and-three-starts): Read is the Book, one guide, read in its order or entered by the three paths, with links between its pages and no Level labels. Where its text comes from is [Q-WS-142](../../OPEN-QUESTIONS.md).
 
 ### No counts on the screen
 
@@ -507,6 +507,22 @@ Then:
 > Since you take from the book, then update the spec. Where should I place the book? Google Drive?
 
 **Result:** SCOPE-9 in the [brief](../brief.md) and DESIGN-3 in the [system design](../design/system.md): the Book is the Word book, read in its order or as a course per topic, and no page is written from Agent E2's knowledge. The structure for review, with the CPU course: isvara's [book-structure.md](https://github.com/e1-rahabok/isvara/blob/main/spec/book-structure.md). The books stay in the site's media store on Vercel, where the weekly refresh reads them; no Google Drive copy.
+
+### The Book's structure: three starts and the SP5 framework
+
+On the structure plan, 2026-11-29:
+
+> Think about the overall structure, because I think you need multiple structures. For example, when we go by objects such as virtual machines, we can then branch out to either CPU technology, or we branch out to operations such as capacity or performance. The same thing when we have a starting branch of operations such as performance. From performance, we can go to object, VM or ESXi, or we can go to technology such as CPU.
+>
+> So there are 3 starting chapters. Each can branch to 2. From each sub branch it finally further branches to the 3rd level.
+>
+> Thoughts?
+
+Then, on the reply that strategy, SLA and the operating model fit no point of the grid:
+
+> Strategy SLA operating model is something outside. It's not the same with VM CPU performance. They are two different things. The strategy SLA belongs to the SP5 framework, which was probably best explained in just one way.
+
+**Result:** the [knowledge model](../design/knowledge-model.md), section Three learning paths, and SCOPE-9 in the [brief](../brief.md): the Book has two parts. The SP5 framework is read one way, in its order. The technical part is a grid of three paths, object, technology and operations: each path is a start that branches to the other two, three levels deep, and every route ends at the same pages. The map of every section: isvara's [book-structure.md](https://github.com/e1-rahabok/isvara/blob/main/spec/book-structure.md).
 
 ## Answers in the question files of the other repositories
 
