@@ -24,8 +24,8 @@ Boxes, nested as drawn:
 - n4 **M3 Agent E2 for both** (Done): Jobs, files, sources, grader, Day 2 only
 - n5 **M8 PCM live demo** (Not started): Adapter fixes, live L2; every lab test
 - n6 **M3.5 PCM public demo** (In progress): Synthetic demo online; Agent E2 within limits
-- n7 **M4 isvara.io reading** (Not started): Export, articles, paths, search, infographics
-- n8 **M5 isvara.io Ask** (Not started): Agent E2, contributions, protection
+- n7 **M4 isvara.io reading** (Not started): The Book, courses, search, infographics
+- n8 **M5 isvara.io Ask** (Not started): Agent E2, messages, protection
 - n9 **M7 isvara.io switch-over** (Not started): Home, What's New, manual; old links redirected
 - n10 **M3.6 Tutorial online** (Not started): The method tutorial on the parallel isvara.io
 - n11 **M6 isvara.io practice** (Not started): Quiz, exam, daily question; catalog calculators
@@ -187,27 +187,27 @@ Claude's working method, about how Claude works and never about the product, rev
 
 ### M4 isvara.io reading
 
-- **Outcome:** on the parallel site (DESIGN-29), a visitor reads every Agent E2 knowledge file as an article, finds it through the three learning paths and through search, and sees the first infographic. Every fact and number on an article comes from Agent E2's export; the tools follow in M6.
+- **Outcome:** on the parallel site (DESIGN-29), a visitor reads the Book, the author's Word book made for the screen, in its own order or as a course on each topic of the three learning paths, finds any section through search, and sees the first infographic. The courses come from a structure the author reviews first; the tools follow in M6.
 - **Needs:** M2 for the checks, and the author's review of the [before and after](spec/design/isvara-before-and-after.md), which the author asked for before anything is built (Q-WS-41). It does not need M3.
-- **Runs:** in a cloud session. The rewrite of each article and its checks need the Vercel AI Gateway key.
-- **In plain words:** isvara.io today is a reading site over the books. M4 builds the parallel site where every Agent E2 knowledge file becomes an article, with three learning paths and search. Before anything is built, you review a page that shows the old site and the new one side by side.
-- **What changes:** for visitors of isvara.io, nothing: the live site stays as it is, and the parallel site is live but not advertised. For you, one page to read first, the before and after, and later the articles on the parallel site.
+- **Runs:** in a cloud session. No page is written by a model.
+- **In plain words:** isvara.io today is a reading site over the books. M4 builds the parallel site where the same books are read in their order or as courses, topic by topic, with search. Before anything is built, you review the structure of the Book and the first course, CPU; then you read the CPU course on the parallel site before the next is made.
+- **What changes:** for visitors of isvara.io, nothing: the live site stays as it is, and the parallel site is live but not advertised. For you, the structure of the Book to read first, then the CPU course on the parallel site.
 - **Left out on purpose:** Ask and messages from readers (M5), practice and tools (M6), the switch-over of isvara.io (M7), PCM's live demo (M8).
-- **What I need from you:** read the [before and after](spec/design/isvara-before-and-after.md) and tell me what to change. Nothing is built until you have read it.
-- **Requirements:** R-CONTENT-002 to R-CONTENT-021 and R-CONTENT-023 (isvara's [content.md](https://github.com/e1-rahabok/isvara/blob/main/spec/requirements/content.md)), R-JOURNEY-001 and R-JOURNEY-002 (isvara's [journeys.md](https://github.com/e1-rahabok/isvara/blob/main/spec/requirements/journeys.md)), R-E2-027 and R-E2-028 (agent-e2's [knowledge-export.md](https://github.com/e1-rahabok/agent-e2/blob/main/project/requirements/knowledge-export.md)), R-EXPORT-001 and R-EXPORT-002 (the workspace's [knowledge-export.md](spec/requirements/knowledge-export.md), contract C4); and the move of isvara.io's plan and before and after from this repository to isvara (DESIGN-4).
+- **What I need from you:** read the [structure of the Book](https://github.com/e1-rahabok/isvara/blob/main/spec/book-structure.md) and tell me what to change. Nothing is built until you have read it.
+- **Requirements:** R-CONTENT-002 to R-CONTENT-021, R-CONTENT-023 and R-CONTENT-024 (isvara's [content.md](https://github.com/e1-rahabok/isvara/blob/main/spec/requirements/content.md)), R-JOURNEY-001 and R-JOURNEY-002 (isvara's [journeys.md](https://github.com/e1-rahabok/isvara/blob/main/spec/requirements/journeys.md)), R-E2-027 and R-E2-028 (agent-e2's [knowledge-export.md](https://github.com/e1-rahabok/agent-e2/blob/main/project/requirements/knowledge-export.md)), R-EXPORT-001 and R-EXPORT-002 (the workspace's [knowledge-export.md](spec/requirements/knowledge-export.md), contract C4); and the move of isvara.io's plan and before and after from this repository to isvara (DESIGN-4).
 
 ### M5 isvara.io Ask and messages from readers
 
 - **Outcome:** on the parallel site, a visitor asks Agent E2 a question, with screenshots and CSV files, follows its progress and opens its sources; writes to isvara.io by email or a LinkedIn message, with no form on the site; and the protection layers stop floods, bots, unsafe files and hidden instructions.
-- **Needs:** M3 for the Agent E2 API, and M4 for the articles that sources open. The injection guard is decided (DESIGN-10).
+- **Needs:** M3 for the Agent E2 API, and M4 for the Book that sources open. The injection guard is decided (DESIGN-10).
 - **Runs:** in a cloud session. The public Agent E2 runs where M3.5 chose (DESIGN-16): Vercel's container runtime in the Agent ISV team. M5 sets it up, before the first visitor question, and the demo's questions open on the same host.
 - [ ] The public Agent E2 on a long-running host, with a secret for each caller (DESIGN-16). Set up when the first visitor question needs it: Ask here, or the demo's questions, whichever comes first.
 - **Requirements:** R-ASK-001 to R-ASK-012 ([ask.md](https://github.com/e1-rahabok/isvara/blob/main/spec/requirements/ask.md)), R-WRITE-001 to R-WRITE-005 ([write-to-us.md](https://github.com/e1-rahabok/isvara/blob/main/spec/requirements/write-to-us.md)), R-PROTECT-001 to R-PROTECT-008 ([protection.md](https://github.com/e1-rahabok/isvara/blob/main/spec/requirements/protection.md)), R-JOURNEY-003 and R-JOURNEY-006 ([journeys.md](https://github.com/e1-rahabok/isvara/blob/main/spec/requirements/journeys.md)).
 
 ### M6 isvara.io practice and tools
 
-- **Outcome:** the quiz with its mastery map, the exam, the daily question and the 2am game's debriefs link to articles; the calculators and the RVTools health check take every number from Agent E2's catalog; the dropped tools are gone.
-- **Needs:** M4 for the articles.
+- **Outcome:** the quiz with its mastery map, the exam, the daily question and the 2am game's debriefs link to the Book; the calculators and the RVTools health check take every number from Agent E2's catalog; the dropped tools are gone.
+- **Needs:** M4 for the Book.
 - **Runs:** in a cloud session. The author reviews the exam's ten questions once (Q-WS-113).
 - **Requirements:** R-EXAM-001 to R-EXAM-016 (isvara's [exam.md](https://github.com/e1-rahabok/isvara/blob/main/spec/requirements/exam.md)), R-CONTENT-001 (isvara's [content.md](https://github.com/e1-rahabok/isvara/blob/main/spec/requirements/content.md)), R-PRACTICE-001 to R-PRACTICE-006 and R-PRACTICE-008 ([practice.md](https://github.com/e1-rahabok/isvara/blob/main/spec/requirements/practice.md)), R-TOOL-001 to R-TOOL-005 and R-TOOL-007 ([tools.md](https://github.com/e1-rahabok/isvara/blob/main/spec/requirements/tools.md)), R-JOURNEY-005 and R-JOURNEY-007 ([journeys.md](https://github.com/e1-rahabok/isvara/blob/main/spec/requirements/journeys.md)).
 

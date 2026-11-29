@@ -18,7 +18,7 @@ The paths are how a reader looks for knowledge, and the backbone of isvara.io.
 
 - The glossary (`term-meaning`) serves search and sits under no lens.
 - The paths overlap on purpose. CPU, performance and the cluster meet in the cluster's CPU contention; a reader can arrive by any of the three and move to the others from there.
-- Every path is generated from the tags each knowledge file already carries, so isvara.io holds no structure of its own.
+- On isvara.io, the paths lead into the Book, the author's Word book: each topic is a course of the Book's sections, kept in a course map the author reviews (DESIGN-3). Agent E2's own files carry the same paths as tags.
 - Configuration and inventory are not pillars: they sit under all five ([SP5 overview](https://github.com/e1-rahabok/agent-e2/blob/main/knowledge/sp5-framework/concepts/overview.md), section The five pillars). A `what-to-set` file appears under the pillars its `pillar` tag names.
 
 ## Four lenses: the completeness check
