@@ -13,9 +13,9 @@ The parent repository of four repositories that are built and tested as one inte
 
 PCM and isvara.io are two web apps. Both get their knowledge from Agent E2. The [system design](spec/design/system.md) has the whole picture.
 
-## The parts and their audiences
+## The parts
 
-The Book, Agent E2, isvara.io, PCM and the adapter carry the same knowledge, for the same audience, in different forms. The Book is for people to read. Agent E2 holds the knowledge for AI. isvara.io teaches it, PCM applies it to a live private cloud, and the adapter computes its KPIs inside VCF Operations.
+The Book, the workshop, Agent E2, isvara.io, PCM and the adapter carry the same knowledge, for the same audience, in different forms. The Book is for people to read. Agent E2 holds the knowledge for AI. isvara.io teaches it, PCM applies it to a live private cloud, and the adapter computes its KPIs inside VCF Operations.
 
 ![The five parts and what flows between them: the Book to isvara.io and to Agent E2; Agent E2 to isvara.io, PCM and the adapter; the adapter to PCM](images/parts.svg)
 
