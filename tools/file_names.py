@@ -30,7 +30,7 @@ EXEMPT = {
     "agent-e2": ["knowledge/", "benchmark/questions/"],
     "PCM-Adapter": ["Management Pack/content/"],
 }
-REVIEW_PAGE = re.compile(r"^spec/review/M\d+\.md$")
+REVIEW_PAGE = re.compile(r"^spec/review/M\d+(?:\.\d+)?\.md$")
 
 
 def tracked(clone: Path) -> list[str]:

@@ -28,6 +28,10 @@ class StatusCheck(unittest.TestCase):
     def test_open_milestone_may_have_unticked_lines(self):
         self.assertEqual(sc.unticked_in_done(GOOD), [])
 
+    def test_half_numbered_milestone_after_a_done_one_keeps_its_own_lines(self):
+        roadmap = GOOD.replace("### M2 Second", "### M1.5 Inserted\n\n- [ ] Its work.\n\n### M2 Second")
+        self.assertEqual(sc.unticked_in_done(roadmap), [])
+
     def test_matching_image_and_description_pass(self):
         self.assertEqual(sc.image_problems(PAGE, "<svg a/>", "<svg a/>", ALT), [])
 

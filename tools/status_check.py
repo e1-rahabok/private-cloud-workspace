@@ -18,7 +18,7 @@ ROOT = HERE.parent
 
 import diagrams  # noqa: E402
 
-HEADING = re.compile(r"^### (M\d+) (.+?)\s*$", re.M)
+HEADING = re.compile(r"^### (M\d+(?:\.\d+)?) (.+?)\s*$", re.M)
 ALT = re.compile(r"!\[(Release 1\.0 milestones[^\]]*)\]\(images/roadmap\.svg\)")
 
 

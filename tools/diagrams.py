@@ -34,7 +34,7 @@ def system() -> None:
     k.box(40, 370, 260, "VCF vCommunity Adapter", ["Computes the KPIs inside VCF", "Operations, under vCommunity|"], "prod")
 
     k.box(680, 90, 260, "isvara.io", ["Public learning site;", "on Vercel; no live system"], "shared")
-    k.box(680, 230, 260, "Agent E2 for isvara.io", ["Where it runs: measured and chosen", "in M5 (Q-WS-4)"], "method", dash=True)
+    k.box(680, 230, 260, "Agent E2 for isvara.io", ["Where it runs: measured and chosen", "in M3.5 (Q-WS-4)"], "method", dash=True)
     k.box(680, 390, 260, "Vercel AI Gateway", ["Cloud model for release 1.0"], "guest")
 
     k.arrow([(270, 130), (350, 130)], "C3", 310, 123)
@@ -81,14 +81,15 @@ def roadmap_alt() -> str:
     """The description of the roadmap image, as ROADMAP.md holds it, written from the same states."""
     states = milestone_states()
     runs: list[tuple[str, list[str]]] = []
-    for mid in sorted(states, key=lambda s: int(s[1:])):
-        if runs and runs[-1][0] == states[mid] and int(mid[1:]) == int(runs[-1][1][-1][1:]) + 1:
+    order = list(states)  # ROADMAP.md's order, which the gate checks (DESIGN-21)
+    for n, mid in enumerate(order):
+        if runs and runs[-1][0] == states[mid] and order[n - 1] == runs[-1][1][-1]:
             runs[-1][1].append(mid)
         else:
             runs.append((states[mid], [mid]))
     parts = [f"{r[1][0]} to {r[1][-1]} {r[0]}" if len(r[1]) > 2 else " and ".join(r[1]) + f" {r[0]}" if len(r[1]) == 2 else f"{r[1][0]} {r[0]}" for r in runs]
     return ("Release 1.0 milestones and what each depends on: Claude's method done before them; " + "; ".join(parts)
-            + "; M1 leads to M2; M2 to M3 and M4; M3 to M5 and M8; M4 to M5 and M6; M5 and M6 to M7")
+            + "; M1 leads to M2; M2 to M3 and M4; M3 to M3.5, M5 and M8; M4 to M5 and M6; M5 and M6 to M7")
 
 
 KIND = {"done": "prod", "in progress": "guest", "not started": "white"}
@@ -109,6 +110,7 @@ def roadmap(out: str | None = None) -> None:
     b(230, 80, "M1 Release 1.0 specified", ["Every requirement, isvara.io", "design; no code"], st["M1"])
     b(440, 80, "M2 Contracts, clean-up", ["Checks in every repository;", "names, PCM folders"], st["M2"])
     b(650, 80, "M3 Agent E2 for both", ["Jobs, files, sources,", "grader, Day 2 only"], st["M3"])
+    b(230, 200, "M3.5 PCM public demo", ["Synthetic demo online;", "Agent E2 within limits"], st["M3.5"])
     b(860, 80, "M8 PCM live demo", ["Adapter fixes, live L2;", "every lab test"], st["M8"])
     b(440, 200, "M4 isvara.io reading", ["Export, articles, paths,", "search, infographics"], st["M4"])
     b(650, 200, "M5 isvara.io Ask", ["Agent E2, contributions,", "protection"], st["M5"])
@@ -120,6 +122,7 @@ def roadmap(out: str | None = None) -> None:
     k.arrow([(630, 115), (650, 115)])
     k.arrow([(840, 115), (860, 115)])
     k.arrow([(535, 150), (535, 200)])
+    k.arrow([(700, 150), (700, 175), (325, 175), (325, 200)])
     k.arrow([(745, 150), (745, 200)])
     k.arrow([(630, 235), (650, 235)])
     k.arrow([(840, 235), (860, 235)])

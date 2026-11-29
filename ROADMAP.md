@@ -10,7 +10,7 @@ VMware administrators have the author's knowledge inside their own private cloud
 
 What release 1.0 holds and why is in the [brief](spec/brief.md): its goals and success (GOAL-4, GOAL-5), its scope (SCOPE-1 to SCOPE-11) and what waits until after it (SCOPE-12 to SCOPE-19). How it is built is in the [system design](spec/design/system.md), and how it is proven in the [test plan](spec/test-plan.md). isvara.io's rebuild comes first and is most of the work (M4 to M7); PCM's live demo comes last (M8), because it needs the lab.
 
-![Release 1.0 milestones and what each depends on: Claude's method done before them; M1 to M3 done; M4 in progress; M5 to M8 not started; M1 leads to M2; M2 to M3 and M4; M3 to M5 and M8; M4 to M5 and M6; M5 and M6 to M7](images/roadmap.svg)
+![Release 1.0 milestones and what each depends on: Claude's method done before them; M1 to M3 done; M3.5 in progress; M4 to M8 not started; M1 leads to M2; M2 to M3 and M4; M3 to M3.5, M5 and M8; M4 to M5 and M6; M5 and M6 to M7](images/roadmap.svg)
 
 <details>
 <summary>Text of the diagram, for readers that cannot see it</summary>
@@ -23,22 +23,24 @@ Boxes, nested as drawn:
 - n3 **M2 Contracts, clean-up** (Done): Checks in every repository; names, PCM folders
 - n4 **M3 Agent E2 for both** (Done): Jobs, files, sources, grader, Day 2 only
 - n5 **M8 PCM live demo** (Not started): Adapter fixes, live L2; every lab test
-- n6 **M4 isvara.io reading** (In progress): Export, articles, paths, search, infographics
-- n7 **M5 isvara.io Ask** (Not started): Agent E2, contributions, protection
-- n8 **M7 isvara.io switch-over** (Not started): Home, What's New, manual; old links redirected
-- n9 **M6 isvara.io practice** (Not started): Quiz, exam, daily question; catalog calculators
+- n6 **M3.5 PCM public demo** (In progress): Synthetic demo online; Agent E2 within limits
+- n7 **M4 isvara.io reading** (Not started): Export, articles, paths, search, infographics
+- n8 **M5 isvara.io Ask** (Not started): Agent E2, contributions, protection
+- n9 **M7 isvara.io switch-over** (Not started): Home, What's New, manual; old links redirected
+- n10 **M6 isvara.io practice** (Not started): Quiz, exam, daily question; catalog calculators
 
 Arrows (from, to, label):
 - n1 Claude's method --> n2 M1 Release 1.0 specified
 - n2 M1 Release 1.0 specified --> n3 M2 Contracts, clean-up
 - n3 M2 Contracts, clean-up --> n4 M3 Agent E2 for both
 - n4 M3 Agent E2 for both --> n5 M8 PCM live demo
-- n3 M2 Contracts, clean-up --> n6 M4 isvara.io reading
-- n4 M3 Agent E2 for both --> n7 M5 isvara.io Ask
-- n6 M4 isvara.io reading --> n7 M5 isvara.io Ask
-- n7 M5 isvara.io Ask --> n8 M7 isvara.io switch-over
-- n6 M4 isvara.io reading --> n9 M6 isvara.io practice
-- n9 M6 isvara.io practice --> n8 M7 isvara.io switch-over
+- n3 M2 Contracts, clean-up --> n7 M4 isvara.io reading
+- n4 M3 Agent E2 for both --> n6 M3.5 PCM public demo
+- n4 M3 Agent E2 for both --> n8 M5 isvara.io Ask
+- n7 M4 isvara.io reading --> n8 M5 isvara.io Ask
+- n8 M5 isvara.io Ask --> n9 M7 isvara.io switch-over
+- n7 M4 isvara.io reading --> n10 M6 isvara.io practice
+- n10 M6 isvara.io practice --> n9 M7 isvara.io switch-over
 
 Arrows: `-->` solid, `..>` dashed.
 
@@ -46,8 +48,8 @@ Arrows: `-->` solid, `..>` dashed.
 
 ## Rules of the milestones
 
-- The milestones are numbered from M1 in the order of work . One is open at a time: the first whose heading does not end with ": done".
-- [tools/milestone_gate.py](tools/milestone_gate.py) shows the open milestone and its next item at every prompt. It fails a pull request that changes a file owned only by a later milestone, and fails when two milestones own one file or the numbers do not run M1, M2, M3 in order.
+- The milestones are numbered from M1 in the order of work. A milestone added later between two takes a half number, such as M3.5, so no other number changes (DESIGN-21). One is open at a time: the first whose heading does not end with ": done".
+- [tools/milestone_gate.py](tools/milestone_gate.py) shows the open milestone and its next item at every prompt. It fails a pull request that changes a file owned only by a later milestone, and fails when two milestones own one file or the numbers do not run M1, M2, M3 in order, with a half number only between two whole ones.
 - Each requirement belongs to exactly one milestone, or to the list after release 1.0. [tools/milestone_review.py](tools/milestone_review.py) fails otherwise, and writes one review page per milestone from the requirement files.
 - A build milestone is done when every test scenario of its requirements passes ([tools/spec_check.py](tools/spec_check.py) checks that each requirement has one). Every test scenario that needs the lab sits in M8, the only milestone that runs in the lab; the review tool fails otherwise. Before M8, a check that needs the lab, such as the adapter's live validation after a code change, is reported as not run and listed in the pull request, and the line of work goes on ([test plan](spec/test-plan.md), section Environments). M8's lab session runs every listed check.
 - When a milestone opens, its first pull request writes its work items, one `- [ ]` line each, so the gate shows the next one.
@@ -133,7 +135,7 @@ Claude's working method, about how Claude works and never about the product, rev
 - **Runs:** in a cloud session, on the free automatic checks only. No model is called and no gateway key is needed. The full benchmark round never runs, and the graded answer set does not run in M3: the author, 2026-11-28, since the work of M3 is a service around the harness that changes no knowledge, so no accuracy test is warranted (CONSTRAINT-1, DESIGN-31). The answer set and its grader are built and wait in M8.
 - **In plain words:** PCM and isvara.io both ask Agent E2 questions, and an answer can take minutes. M3 builds the one Agent E2 service that both call. A question starts a job that shows its stage, so the person sees that Agent E2 is still working and has not stopped. A question can carry a VMware screenshot or a CSV file, and a conversation continues over several turns. Every answer lists the knowledge files it used, with title and number, so a reader can open the source, and it reports its time and use. A missing fact is said, never guessed, and a question about installation or design points to Broadcom's documentation. The model is Gemma 4 31B through Vercel AI Gateway. The service wraps the answering that exists: no knowledge file and no model setting changes. One addition, kept at your request: the band of a stated value comes from the catalog's limits, worked out by code.
 - **What changes:** for customers and visitors, nothing yet: PCM and isvara.io keep working as they do today and move to the new calls in later milestones. For you, nothing changes in what Agent E2 knows. One small change to how it answers: when a question or screenshot states a value, code works out its band from the catalog, which you expect to improve answers.
-- **Left out on purpose:** the pages of isvara.io that call Agent E2, with their protection against floods, bots and hidden instructions, and the public hosting of Agent E2, which is chosen after measuring: M5. PCM's live demo: M8. Knowledge about installation and design (Day 0 and Day 1). A review gate on knowledge files, and a larger answer set of about 40 questions: after release 1.0. Agent E2 on your own hardware with a local model: after release 1.0.
+- **Left out on purpose:** the pages of isvara.io that call Agent E2, with their protection against floods, bots and hidden instructions, and the public hosting of Agent E2, which is chosen after measuring: M3.5. PCM's live demo: M8. Knowledge about installation and design (Day 0 and Day 1). A review gate on knowledge files, and a larger answer set of about 40 questions: after release 1.0. Agent E2 on your own hardware with a local model: after release 1.0.
 - **What I need from you:** nothing. M3 closes on the free automatic checks, and your review of this page.
 - **Risks:** RISK-1, RISK-4, RISK-10 (in the [brief](spec/brief.md)).
 - **Requirements:** R-WS-008 (the C5 check, in [workspace.md](spec/requirements/workspace.md)); R-E2-001 to R-E2-003, R-E2-007 to R-E2-019, R-E2-021 to R-E2-025 (agent-e2's [answer-service.md](https://github.com/e1-rahabok/agent-e2/blob/main/project/requirements/answer-service.md); R-E2-009, R-E2-017 and R-E2-019 in the workspace's [agent-e2-api.md](spec/requirements/agent-e2-api.md)); R-E2-029 to R-E2-031 (agent-e2's [test-spending.md](https://github.com/e1-rahabok/agent-e2/blob/main/project/requirements/test-spending.md)).
@@ -147,6 +149,23 @@ Claude's working method, about how Claude works and never about the product, rev
 - [x] The answer set of 14 free-text questions, its automatic grader (Claude Haiku 5.5 at low effort) and its keys checked by an independent agent are built ([agent-e2#509](https://github.com/e1-rahabok/agent-e2/pull/509), [#106](https://github.com/e1-rahabok/private-cloud-workspace/pull/106)). Your grade on about 20 answers and the pass on the shipped configuration are in M8. Before M8 the set runs with each change to what Agent E2's model reads: a run under US$10 starts without asking, one of US$10 or more waits for your go (CONSTRAINT-1).
 - [x] At the author's request, 2026-11-28: an unchanged benchmark answer is reused, a round stops at its budget, and the runner refuses to start the full round (R-E2-029 to R-E2-031) ([agent-e2#507](https://github.com/e1-rahabok/agent-e2/pull/507), [#99](https://github.com/e1-rahabok/private-cloud-workspace/pull/99)). The grade reuse is built with the grader.
 - [x] Review: the author reviewed M3, 2026-11-28.
+
+### M3.5 PCM public demo
+
+- **Outcome:** anyone on the internet opens PCM's synthetic ACME demo at its own address, with PCM's look, all six roles and Agent E2's panel answering live questions within spam and spending limits; the parallel isvara.io links to it. The live demo, entry 7 of the drop-down, is not in it.
+- **Needs:** M3 for the Agent E2 service. It needs no lab and none of isvara.io's rebuild.
+- **Runs:** in a cloud session. The public Agent E2's hosting is measured and chosen here (DESIGN-16). A new hosting account, or a spending ceiling above the one in the requirements, would need the author.
+- **In plain words:** today PCM's demo runs only on your lab server, behind the VPN. M3.5 puts the same demo on the internet, built from the same code: one setting decides whether a copy runs as your private lab server, with the live demo and VCF Operations, or as the public demo, where the live parts are never loaded. Visitors will ask Agent E2 questions in the demo, with limits that stop spam and a daily spending ceiling of its own; questions open once Agent E2 meets its accuracy limits, or when you say so, and until then the demo shows the stored explanations. The parallel isvara.io gets a link that opens it in a new tab.
+- **What changes:** for visitors, a public PCM demo at its own address, not yet indexed by search engines and linked only from the parallel isvara.io. For you, nothing on the lab server: it keeps running as it does.
+- **Left out on purpose:** the live demo and anything that reads VCF Operations (M8). The link on the live isvara.io, which waits for the switch-over (M7). The accuracy work on Agent E2 (M8): until it meets its limits, the demo's questions stay closed.
+- **What I need from you:** nothing to start. Your review of the demo once it is up.
+- **Risks:** RISK-1, RISK-10 (in the [brief](spec/brief.md)).
+- **Requirements:** R-PUBLIC-001 to R-PUBLIC-004 (private-cloud-manager's [public-demo.md](https://github.com/e1-rahabok/private-cloud-manager/blob/main/spec/requirements/public-demo.md)), R-E2-032 (agent-e2's [answer-service.md](https://github.com/e1-rahabok/agent-e2/blob/main/project/requirements/answer-service.md)), R-SITE-011 (isvara's [site.md](https://github.com/e1-rahabok/isvara/blob/main/spec/requirements/site.md)).
+- [ ] One PCM codebase with two deployment modes: the lab mode unchanged, the public mode with no live entry, no live route and no VCF Operations setting, and a check that fails the build when one gets in (R-PUBLIC-004).
+- [ ] The public Agent E2's hosting measured and chosen, and the service taking a secret for each caller (DESIGN-16, R-E2-032).
+- [ ] The public demo deployed at its own address, rebuilt from the same code on each merge, not indexed (R-PUBLIC-001, R-PUBLIC-002).
+- [ ] Questions to Agent E2 with the flood limit, bot check, per-address limit, daily ceiling and the switch, closed until Agent E2 meets its accuracy limits (R-PUBLIC-003).
+- [ ] The parallel isvara.io links to the demo (R-SITE-011).
 
 ### M4 isvara.io reading
 
@@ -163,7 +182,7 @@ Claude's working method, about how Claude works and never about the product, rev
 
 - **Outcome:** on the parallel site, a visitor asks Agent E2 a question, with screenshots and CSV files, follows its progress and opens its sources; sends a contribution to a private queue; and the protection layers stop floods, bots, unsafe files and hidden instructions.
 - **Needs:** M3 for the Agent E2 API, and M4 for the articles that sources open. The injection guard is decided (DESIGN-10).
-- **Runs:** in a cloud session. Where the public Agent E2 runs is chosen after measuring (Q-WS-4); a new hosting account would need the author.
+- **Runs:** in a cloud session. The public Agent E2 runs where M3.5 chose (DESIGN-16).
 - **Requirements:** R-ASK-001 to R-ASK-012 ([ask.md](https://github.com/e1-rahabok/isvara/blob/main/spec/requirements/ask.md)), R-CONTRIB-001 to R-CONTRIB-009 ([contributions.md](https://github.com/e1-rahabok/isvara/blob/main/spec/requirements/contributions.md)), R-PROTECT-001 to R-PROTECT-008 ([protection.md](https://github.com/e1-rahabok/isvara/blob/main/spec/requirements/protection.md)), R-JOURNEY-003 and R-JOURNEY-006 ([journeys.md](https://github.com/e1-rahabok/isvara/blob/main/spec/requirements/journeys.md)).
 
 ### M6 isvara.io practice and tools
@@ -178,7 +197,7 @@ Claude's working method, about how Claude works and never about the product, rev
 - **Outcome:** isvara.io serves the rebuilt site: the home page, What's New with its weekly summary, the manual for copying the product privately, downloads and the MCP endpoint on Agent E2; every old address redirects to the page that covers it.
 - **Needs:** M4, M5 and M6.
 - **Runs:** in a cloud session. The author approves the switch after comparing the parallel site with isvara.io side by side (CONSTRAINT-10); the fork's `main` then merges into the original's (DESIGN-29).
-- **Requirements:** R-SITE-001 to R-SITE-011 ([site.md](https://github.com/e1-rahabok/isvara/blob/main/spec/requirements/site.md)), R-DEPLOY-004 ([deployment.md](https://github.com/e1-rahabok/isvara/blob/main/spec/requirements/deployment.md)), R-JOURNEY-004 and R-JOURNEY-008 ([journeys.md](https://github.com/e1-rahabok/isvara/blob/main/spec/requirements/journeys.md)); R-REPO-009 (PCM-Adapter's [clean-up.md](https://github.com/e1-rahabok/PCM-Adapter/blob/main/spec/requirements/clean-up.md)).
+- **Requirements:** R-SITE-001 to R-SITE-010 ([site.md](https://github.com/e1-rahabok/isvara/blob/main/spec/requirements/site.md)), R-DEPLOY-004 ([deployment.md](https://github.com/e1-rahabok/isvara/blob/main/spec/requirements/deployment.md)), R-JOURNEY-004 and R-JOURNEY-008 ([journeys.md](https://github.com/e1-rahabok/isvara/blob/main/spec/requirements/journeys.md)); R-REPO-009 (PCM-Adapter's [clean-up.md](https://github.com/e1-rahabok/PCM-Adapter/blob/main/spec/requirements/clean-up.md)).
 
 ### M8 PCM live demo
 
@@ -186,7 +205,7 @@ Claude's working method, about how Claude works and never about the product, rev
 - **Needs:** M2 for the catalog names, M3 for Agent E2's jobs and facts.
 - **Runs:** in the lab, from the author's laptop over the VPN, with the adapter's build, install, restart and validation tools. A cloud session writes the code and the tests that run anywhere.
 - **First slice:** one lab cluster's Cluster Performance on the L2 Performance tab (R-LIVE-001, R-LIVE-024, R-LIVE-030), then the rest.
-- **Requirements:** R-ADP-018 to R-ADP-023 and R-ADP-026 ([adapter.md](https://github.com/e1-rahabok/PCM-Adapter/blob/main/spec/requirements/adapter.md)), R-LIVE-001 to R-LIVE-033, R-LIVE-035 to R-LIVE-040 and R-E2-020 (private-cloud-manager's [live-demo.md](https://github.com/e1-rahabok/private-cloud-manager/blob/main/spec/requirements/live-demo.md)), R-PUBLIC-001 to R-PUBLIC-003 (private-cloud-manager's [public-demo.md](https://github.com/e1-rahabok/private-cloud-manager/blob/main/spec/requirements/public-demo.md)), R-E2-026 (agent-e2's [answer-service.md](https://github.com/e1-rahabok/agent-e2/blob/main/project/requirements/answer-service.md)); the check of contract C2 (KPI metric keys).
+- **Requirements:** R-ADP-018 to R-ADP-023 and R-ADP-026 ([adapter.md](https://github.com/e1-rahabok/PCM-Adapter/blob/main/spec/requirements/adapter.md)), R-LIVE-001 to R-LIVE-033, R-LIVE-035 to R-LIVE-040 and R-E2-020 (private-cloud-manager's [live-demo.md](https://github.com/e1-rahabok/private-cloud-manager/blob/main/spec/requirements/live-demo.md)), R-E2-026 (agent-e2's [answer-service.md](https://github.com/e1-rahabok/agent-e2/blob/main/project/requirements/answer-service.md)); the check of contract C2 (KPI metric keys).
 - **Release 1.0 is done** when the author has reviewed M8.
 
 ## Waiting for the author

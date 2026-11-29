@@ -43,7 +43,7 @@ from requirement_files import OWNER, ReqFile, add_repos_argument, files
 ROOT = Path(__file__).resolve().parents[1]
 OUT_DIR = ROOT / "spec" / "review"
 
-MILESTONE = re.compile(r"^### (M\d+) (.+)$", re.M)
+MILESTONE = re.compile(r"^### (M\d+(?:\.\d+)?) (.+)$", re.M)
 ID = r"R-[A-Z0-9]+-\d{3}"
 RANGE = re.compile(rf"({ID}) to ({ID})")
 SINGLE = re.compile(rf"\b({ID})\b")
@@ -128,7 +128,7 @@ def requirements(req_files: list[ReqFile]) -> dict[str, dict]:
                 "dropped": title.startswith("Dropped:"),
                 "why": why.group(1).strip() if why else "", "source": source.group(1).strip() if source else "",
                 "anywhere": where.count("anywhere"), "lab": where.count("lab"),
-                "milestones": set(re.findall(r"\bM\d+\b", ms.group(1))) if ms else set(),
+                "milestones": set(re.findall(r"\bM\d+(?:\.\d+)?\b", ms.group(1))) if ms else set(),
                 "after": bool(ms and re.search(r"after release 1\.0", ms.group(1), re.I)),
             }
     return reqs
