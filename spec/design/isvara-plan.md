@@ -15,7 +15,7 @@ The author's answer to what would bring an administrator back weekly (2026-11-26
 
 | Reason | Served by |
 |---|---|
-| Learning | The three learning paths, articles, infographics, the quiz and its mastery map |
+| Learning | The Book with its four ways in and courses, infographics, the quiz and its mastery map |
 | An expert to ask | Agent E2, with screenshots and CSV files |
 | Tools | Calculators and checks built on Agent E2's catalog |
 | Knowing what changed | A weekly summary, posted where the audience already is |
@@ -32,9 +32,9 @@ The author's answer to what would bring an administrator back weekly (2026-11-26
 
 - **Three learning paths** as the navigation: Architecture (CPU, memory, storage, network), IT management (the five pillars: availability, performance, security, capacity, value), and Product (vSphere, vSAN, NSX, VCF Operations, Kubernetes, Windows, Linux, each by object type). They come from the knowledge files' tags ([knowledge model](knowledge-model.md)).
 - **Crossings:** a reader narrows by any path and then by the others, for example CPU, then performance, then the cluster. Every narrowing has its own address and can be bookmarked.
-- **Where the reader is:** a trail at the top of each article, chips for its other paths, the neighbouring articles in its topic, and "read with" links at the end.
+- **Where the reader is:** a trail at the top of each page of the Book, the previous and next page, the courses that use it, and a link wherever it names another chapter.
 - **Scale:** after release 1.0 ([SCOPE-16](../brief.md)), the reader says once whether their estate is small or large; "At large scale" notes are shown first for large estates.
-- **Search:** one box over articles, the glossary, misreadings and metric names, with the words people use mapped to the knowledge base's terms. An advanced switch allows regular expressions.
+- **Search:** one box over the Book, its figures, the glossary, misreadings and metric names, with the words people use mapped to the knowledge base's terms. An advanced switch allows regular expressions.
 
 ## Features
 
@@ -47,7 +47,7 @@ The author's answer to what would bring an administrator back weekly (2026-11-26
 | Write to us | New | Email and LinkedIn messages: corrections, additions, feedback, stories |
 | Quiz and mastery map | New | Rounds by path; shows strong and weak lenses |
 | Exam | New | Ten very hard questions; marks lost for a wrong answer |
-| 2am game | Keep | Debriefs cite articles; numbers checked against the knowledge |
+| 2am game | Keep | Debriefs cite the Book; numbers checked against the knowledge |
 | Calculators | Rebuild | Numbers from Agent E2's catalog; capacity planner first |
 | RVTools health check | Keep | Each check grounded in a catalog row or a file |
 | Fleet Console | Hidden | Back once its checks come from the catalog |
@@ -56,7 +56,7 @@ The author's answer to what would bring an administrator back weekly (2026-11-26
 | Manual | New | Copying the product privately; the two ways to deploy |
 | Downloads | Keep | Books, spreadsheets, diagrams; weekly refresh |
 | MCP endpoint | Keep | Its ask tool calls Agent E2 |
-| Old `/read` links | Redirect | To the article that covers the same section |
+| Old `/read` links | Keep | The Book keeps today's addresses |
 | Operations Score | Drop | Replaced by the KPIs the VCF vCommunity Adapter publishes |
 | Self-assessment | Drop | The quiz's mastery map replaces it |
 | Cost calculator, SLA builder | Drop | No source in Agent E2's knowledge |
@@ -68,7 +68,7 @@ The author's answer to what would bring an administrator back weekly (2026-11-26
 
 - A conversation over several turns. Agent E2 may ask for more: another screenshot, a CSV file, a longer history, the way the author probes wider and deeper.
 - Screenshots and CSV files can be attached (Q-WS-I1). The visitor removes IP addresses and host names first and confirms it in a box; a CSV file that seems to hold an IP address gets a reminder. No masking in 1.0 (PRINCIPLE-3). isvara.io keeps no copy of an attachment.
-- Each answer lists its sources as links to the articles and the sections it used.
+- Each answer lists its sources as links to the Book's sections or the knowledge files it used.
 - While Agent E2 works, the visitor sees its stage ("reading the knowledge base", "checking the answer") and the time so far, and a message if it stops responding (Q-WS-57).
 - A question about design, installation or upgrades gets a short reply that Agent E2 covers operations, with a pointer to Broadcom's documentation (SCOPE-2).
 
@@ -77,10 +77,10 @@ The author's answer to what would bring an administrator back weekly (2026-11-26
 From release 1.0 (DESIGN-11):
 
 - **How:** every message comes by email or a LinkedIn message: feedback, a correction, an addition, a question, a compliment or a story. A survey is a LinkedIn poll. The site has no form, queue or upload for them.
-- **Where:** "Write to us" on `/team` lists the kinds with their subject lines; "Report a mistake" on each article opens the visitor's mail program with the article filled in.
+- **Where:** "Write to us" on `/team` lists the kinds with their subject lines; "Report a mistake" on each page of the Book opens the visitor's mail program with the page filled in.
 - **Spam:** the address is for isvara.io alone and forwarded; no page's HTML holds it, the browser builds it on a click, and the mail provider filters what still arrives; one setting replaces it.
-- **A reader's question:** once accepted, it becomes knowledge, and its answer reaches the site through the article it changes, listed in What's New as "Asked by a reader". The sender's own words and images are never shown (RISK-11).
-- **Credit:** on request, a name linked to the sender's profile, on the article and in What's New, and a tag in the weekly post when asked.
+- **A reader's question:** once accepted, it becomes knowledge, and its answer reaches the site through Ask and, when the author adds it, the Book, listed in What's New as "Asked by a reader". The sender's own words and images are never shown (RISK-11).
+- **Credit:** on request, a name linked to the sender's profile, on the page and in What's New, and a tag in the weekly post when asked.
 - **Kept:** nothing on the site.
 
 ## Practice
@@ -96,7 +96,7 @@ From release 1.0 (DESIGN-11):
 
 - A weekly summary of what changed in the knowledge and on the site, including corrections, marked as such.
 - Claude drafts the week's post; the author posts it to LinkedIn, X, Reddit and VMUG channels (Q-WS-16).
-- Each article shows "last changed" and, when there is one, "corrected on".
+- Each page of the Book shows "last changed" and, when there is one, "corrected on".
 - An email newsletter waits until after 1.0: it needs a provider and the visitor's consent.
 
 ## Protection
@@ -130,7 +130,7 @@ The exact Vercel features and limits are checked against the current plan before
 
 The milestones of [ROADMAP.md](../../ROADMAP.md), detailed in the [before and after](isvara-before-and-after.md):
 
-1. M4 reading: Agent E2's export, articles and the three paths, search, the page checks, the first infographic (the I/O path), old links redirected.
+1. M4 reading: the Book with its four ways in and courses, search, the link checks, the first infographic (the I/O path), old links redirected.
 2. M5 Ask and messages from readers: Ask Agent E2 with protection; messages by email and LinkedIn.
 3. M6 practice and tools: quiz, quiz of the week, mastery map, exam, daily question; calculators rebuilt on the catalog.
 4. M7 switch-over: What's New, the manual, the header and home page, and the switch from the parallel site in one release (DESIGN-29).

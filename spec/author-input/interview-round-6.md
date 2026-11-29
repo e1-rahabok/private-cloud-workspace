@@ -496,6 +496,18 @@ Two minutes later, with a screenshot of the Read sketch showing "CPU 42, Memory 
 
 **Result:** isvara's [site.md](https://github.com/e1-rahabok/isvara/blob/main/spec/requirements/site.md), R-SITE-001: no page shows a count of visits, articles or pages; "Since your last visit" and This week show titles; the visit counts stay on the admin page.
 
+### Q-WS-142 The Book from the Word book
+
+Q-WS-142, where the Book's text comes from. Answer on the decision card, 2026-11-29: "Your Word book, made for screen". Before it, on the explanation of the three paths:
+
+> Hi The Architect, how do you plan to design the knowledge? For example, if someone wants to master the CPU topic, how do you organise the pages? It should feel like a proper training material, not a collection of random articles. Remember Agent E2 knowledge folder is written for AI. The project folder contain a folder called source, which is written for human. Shouldn't you have a plan so we can review the structure and organisation? After that, do you plan to generate the pages in advance for review first?
+
+Then:
+
+> Since you take from the book, then update the spec. Where should I place the book? Google Drive?
+
+**Result:** SCOPE-9 in the [brief](../brief.md) and DESIGN-3 in the [system design](../design/system.md): the Book is the Word book, read in its order or as a course per topic, and no page is written from Agent E2's knowledge. The structure for review, with the CPU course: isvara's [book-structure.md](https://github.com/e1-rahabok/isvara/blob/main/spec/book-structure.md). The books stay in the site's media store on Vercel, where the weekly refresh reads them; no Google Drive copy.
+
 ## Answers in the question files of the other repositories
 
 - **Q-ISVARA-2**, where first visits arrive ([OPEN-QUESTIONS.md](https://github.com/e1-rahabok/isvara/blob/main/OPEN-QUESTIONS.md)):

@@ -15,85 +15,52 @@ To review: write "Reviewed" under the heading Review at the end, or name a featu
 ## The site in one view
 
 - **Before:** a reading site over the author's five books (the Executive Summary and Parts 1 to 4), converted from Word into HTML chapters. AskIO answers from the whole book in its context. Ten tools, an RVTools health check, the 2am game and downloads sit around it.
-- **After:** a site over Agent E2's knowledge base. Each knowledge file becomes an article, reached through the three learning paths and their crossings. Agent E2 answers questions. Visitors contribute corrections and files, practise with a quiz and an exam, and see what changed each week. The books stay downloadable.
+- **After:** the Book, the author's Word book, read in its order or as a course per topic through the three learning paths. Agent E2 answers questions. Visitors contribute corrections and files, practise with a quiz and an exam, and see what changed each week. The books stay downloadable.
 - **Kept:** the two themes, light and dark; the 2am game, the RVTools health check, downloads, the MCP endpoint and Team.
-- **Changed look:** the Signal design gives way to a look drawn from the content, chosen in isvara's [design-directions.md](https://github.com/e1-rahabok/isvara/blob/main/spec/design-directions.md): every article opens with a common misreading, struck through, then what is true and the evidence (Author, SCOPE-8, 2026-11-28).
+- **Changed look:** the Signal design gives way to a look drawn from the content, chosen in isvara's [design-directions.md](https://github.com/e1-rahabok/isvara/blob/main/spec/design-directions.md): a page opens with a common misreading, struck through, then what is true and the evidence (Author, SCOPE-8, 2026-11-28).
 - **Gone:** the book reader, AskIO, the Operations Score, the self-assessment, the cost calculator and the SLA builder (Author, SCOPE-9); Homelabs, removed already in M2 (Author, R-REPO-011).
 - **What a visitor sees:** who comes and why, how a first visit and a return differ, the addresses to bookmark, the site map, the header and menu, a wireframe of each page and the seven journeys through them are drawn in isvara's [visitor-experience.md](https://github.com/e1-rahabok/isvara/blob/main/spec/visitor-experience.md), and each journey is tested by [journeys.md](https://github.com/e1-rahabok/isvara/blob/main/spec/requirements/journeys.md). This document lists the features; that one shows how a visitor moves through them. Review both together (DEPENDENCY-3).
 
 ## Knowledge presented for the web
 
-The author called this the hard part: the book as HTML pages wastes the web, and the site should offer several ways to slice the knowledge (answer to Q-WS-43). The design uses what each knowledge file already carries, so isvara.io adds no structure of its own (Author, DESIGN-2, SCOPE-9).
+The author called this the hard part: the book as HTML pages wastes the web, and the site should offer several ways to slice the knowledge (answer to Q-WS-43). The Book stays the author's Word book, one coherent guide, and the web gives it four ways in, courses and links everywhere (Author, Q-WS-142; DESIGN-3). The structure, with the CPU course, is isvara's [book-structure.md](https://github.com/e1-rahabok/isvara/blob/main/spec/book-structure.md), reviewed by the author before any page is made.
 
-### Contents of a knowledge file
-
-- A title, sections, and a Misconceptions section in almost every file.
-- Metadata: its form (`retriever_guide`: how-it-works, metric-meaning, what-to-set, health-check, troubleshooting, decision-tree), its tags for the three paths (`technology`, `pillar`, `product`, `object`), and for metrics the `layer` and `metric_class`.
-- Links: `related` (read together) and `internal_derive` (the files it builds on).
-- Images with their own tags, and in some files a Mermaid diagram.
-- `source.path`: the book heading the file came from, where it came from a book.
-- Catalog rows: the limits, bands and models in [Agent E2's catalog](https://github.com/e1-rahabok/agent-e2/tree/main/knowledge/catalog).
-
-### Articles
+### Pages of the Book
 
 - **Before:** a chapter page is a slice of a book, up to about 25,000 words, at `/read/<book>/<page>`.
-- **After:** one article per knowledge file, at `/articles/<id>`, for example `/articles/vsphere/technology/cpu/metrics/virtual-motherboard/ready` (Round 2, Q-WS-101 for the source view).
-- **The text:** an AI rewrite into plain prose that keeps every fact, number and section of the file, adds none, and follows the writing rules (Author, Q-WS-42; DESIGN-7).
-- **Common misreadings:** the file's Misconceptions as a box at the end, each with its correction (Author, SCOPE-8).
-- **Numbers:** every limit and band is drawn from the catalog row, never typed by hand (R-CONTENT-001). A metric's five limits show as a coloured band bar; a reader moves a slider to see a value's band. Claude's call: the catalog makes numbers interactive at no cost in accuracy.
-- **Diagrams:** a Mermaid diagram in the file is drawn as an SVG, with its text underneath. Claude's call: the same rule the workspace follows (R-WS-004).
-- **Flows:** a troubleshooting, decision-tree or health-check file shows its checks as steps a reader opens one by one, with the branch to the next file. Claude's call: a flow is a sequence, and a reader at 2 a.m. wants the next step.
-- **Where the reader is:** a trail at the top (path, topic, article), chips for the article's other paths, "Read first" from `internal_derive`, "Read with" from `related`, and the neighbours in the same topic (the [plan](isvara-plan.md), SCOPE-9).
-- **Source:** a link to `/articles/<id>/source`, the file as the model reads it, with the note that it is written for an AI model (Author, Q-WS-45; Round 2, Q-WS-101).
-- **Footer:** "Written by AI from Agent E2's knowledge base, which is still being reviewed." (Round 2, Q-WS-103).
+- **After:** the same pages at the same addresses, with the Word book's own text, tables and figures, converted each week from the books in the media store (Author, Q-WS-142).
+- **Where the reader is:** a trail (the Book, the Part, the chapter), the previous and next page in the book's order, the courses that use the page, and, when the reader came from a course, the lesson and "Next lesson". Claude's call: the author asked for links everywhere.
+- **Links:** where a page names another chapter or section by its title, the title links to it (Author, 2026-11-29).
+- **Figures:** open at full size, with their captions.
 - **Dates:** "last changed", and "corrected on" when the weekly summary marked a change as a correction (the [plan](isvara-plan.md), SCOPE-9).
-- **Ask about this article:** opens Ask with the article named, so Agent E2 reads it first (Round 2, Q-WS-97; R-E2-022).
+- **Ask about this page:** opens Ask with the chapter and section named (Round 2, Q-WS-97).
+- **Numbers:** the Book's own. Each week the refresh lists the limits it states that differ from Agent E2's catalog, for the author (RISK-6). Claude's call: the author decides which one to correct.
 
-### Four lenses on every topic
-
-A knowledge file's form says which lens it serves. The lenses are a completeness check, and the quiz uses them to tell a reader what they are missing ([knowledge model](knowledge-model.md)).
-
-| Lens | Forms |
-|---|---|
-| How it works | how-it-works |
-| How it is measured | metric-meaning; the catalog |
-| How it is managed | what-to-set, health-check, decision-tree; the SP5 framework files |
-| How it fails | troubleshooting |
-
-- The mapping is the [knowledge model](knowledge-model.md)'s, which adds `what-to-set` under managed; no file gets a new tag. The glossary serves search and sits under no lens.
-
-### Three paths and their crossings
+### Courses: one topic in teaching order
 
 - **Before:** `/guide` shows a node map of the five books and their chapters.
-- **After:** `/learn` opens the three paths (Author, SCOPE-9):
-  - Architecture: CPU, memory, storage, network, from the `technology` tag.
-  - IT management: availability, performance, security, capacity and value, from the `pillar` tag.
-  - Product: vSphere, vSAN, NSX, VCF Operations, Kubernetes, Windows, Linux, then by object type, from the `product` and `object` tags.
-- **Topic pages:** `/learn/architecture/cpu`, `/learn/management/performance`, `/learn/product/vsphere/cluster`. Each shows its articles in four columns, one per lens, so a gap is visible.
-- **Crossings:** any topic page narrows by the other two paths, and each narrowing has its own address, for example `/learn/architecture/cpu?pillar=performance&object=cluster` (the [plan](isvara-plan.md), SCOPE-9).
-- **Start here:** each topic page lists its articles in a reading order where every article comes after the files it builds on (`internal_derive`), and how it works comes before how it is measured, managed and how it fails. Claude's call: this answers the order question of Q-WS-43 from data the files already hold.
-- **Empty lens:** a lens column with no article says so and offers "Know this area? Write to us". Claude's call: the knowledge model asks the coverage table to show where help is needed.
-- **Tag `system`:** files tagged `system` (across CPU, memory, storage and network) show under Architecture as "Across resources". Claude's call: the tag exists in the files and the plan's list of four leaves it out.
-- **Value:** the files tagged `value` show under IT management, value, and nothing new is added for it (Author, SCOPE-15).
+- **After:** `/learn` opens four ways in: the Book in its order, Architecture, IT management and Product (Author, SCOPE-9). Each topic of a path is a course at `/learn/architecture/cpu`, `/learn/management/performance` or `/learn/product/vsphere/cluster`.
+- **Lessons:** how it works, how it is measured, how it is managed, when it goes wrong, check yourself; the four lenses of the [knowledge model](knowledge-model.md) give the order (Author, 2026-11-29: "proper training material").
+- **Each lesson:** what the reader will be able to do, what to read first, and the Book's sections in order. A lesson the Book lacks says so and offers "Know this area? Write to us".
+- **Crossings:** a course narrows by the other two paths, each narrowing with its own address, for example `/learn/architecture/cpu?pillar=performance&object=cluster` (the [plan](isvara-plan.md), SCOPE-9).
+- **Review first:** each course is outlined in the structure for the author's review, then built on the parallel site for the author to read, before the next one (Author, 2026-11-29).
+- **No labels of depth and no counts** on any page (Author, 2026-11-29).
 
 ### Search
 
 - **Before:** the ⌘K palette scans the books' headings and text.
-- **After:** the palette searches articles, the glossary, misreadings and metric names. The words people use map to the knowledge base's terms through Agent E2's `user-terms` catalog. A switch allows regular expressions (the [plan](isvara-plan.md), SCOPE-9).
+- **After:** the palette searches the Book's sections and figures, and the glossary, misreadings and metric names of Agent E2's export. The words people use map to their terms through Agent E2's `user-terms` catalog. A switch allows regular expressions (the [plan](isvara-plan.md), SCOPE-9).
 - Claude's call: the index is built at build time in the browser bundle, with no search service, as today.
 
 ### Infographics
 
-- **After:** a core feature (Author, SCOPE-9). Each is an SVG drawn by code from a knowledge file, with its text underneath. The first is the I/O path, from application to array (the knowledge model's example of each team reading its own layer).
-- Claude's call: an infographic draws only facts of the files it cites, and each cites them.
+- **After:** a core feature (Author, SCOPE-9). Each is an SVG drawn by code, with its text underneath, citing the sections of the Book it draws on. The first is the I/O path, from application to array.
+- Claude's call: the author reviews each before it is published.
 
-### The rewrite and its checks
+### Agent E2's knowledge on the site
 
-- **When:** every article is rewritten once; after that, each week, only the files changed by that week's knowledge commits (the [plan](isvara-plan.md), SCOPE-9).
-- **Model:** Gemma 4 31B and one stronger model are tried on a pilot article; the cheaper one that passes the checks is used (Round 2, Q-WS-106).
-- **Checks before publishing:** every number of the file appears, every section appears, the misreadings appear, the wording passes the style check, every link resolves, and a judge finds no claim the file does not support (the [plan](isvara-plan.md), SCOPE-9).
-- **Where the rewrites live:** committed to isvara with the knowledge commit they were written from, so pages are static and reviewable in a pull request. Claude's call: a page then never calls a model when a visitor reads it.
-- **Where the knowledge comes from:** Agent E2's export (contract C4), read at a pinned agent-e2 commit. A weekly workflow moves the pin, rewrites the changed files and opens a pull request. Claude's call: the pin makes every build repeatable, and the pull request shows the week's changes.
+- **Where it shows:** Ask's answers, search's terms, the tools' numbers, and a knowledge file at `/knowledge/<id>` opened from a citation where the Book has no section, with the note that it is written for an AI model (Author, Q-WS-45).
+- **Where it does not:** no page of the Book is written from it (Author, Q-WS-142).
 
 ## Feature by feature
 
@@ -101,14 +68,13 @@ A knowledge file's form says which lens it serves. The lenses are a completeness
 
 | Feature | Before | After | Basis |
 |---|---|---|---|
-| Book reader | `/read/<book>/<page>` chapters | Redirect to the article for that book heading | Round 2, Q-WS-100 |
 | Guide map | `/guide`, `/guide/<book>`, `/map` | Redirect to `/learn` | Claude's call |
 | Self-assessment | `/assess`, `/result` | Gone; the mastery map replaces it | Author, SCOPE-9 |
 | Operations Score | `/tools/ops-score` dial | Gone | Author, SCOPE-9; Q-WS-49 |
 | SLA builder | `/tools/sla-builder` | Gone | Author, SCOPE-9 |
 | Cost calculator | `/tools/cost-calculator` | Gone | Author, SCOPE-9 |
 
-- **Redirects:** each old `/read/<book>/<page>` address goes to the article whose `source.path` names that page's first heading, from a frozen copy of the old chapter index; an address with no match goes to `/learn`. A `#fragment` never reaches the server, so the browser keeps it across the redirect and a script on the article takes the reader to the article of that heading. Every redirect is permanent, so search engines move their links. Claude's call for the mechanism.
+- **Redirects:** `/guide`, `/guide/<book>` and `/map` go to `/learn`; the `/read` addresses stay (Q-WS-142). Every redirect is permanent, so search engines move their links.
 
 ### Ask
 
@@ -117,10 +83,10 @@ A knowledge file's form says which lens it serves. The lenses are a completeness
   - a conversation over several turns, where Agent E2 may ask for another screenshot, a CSV file or a longer history;
   - up to 5 screenshots of 5 MB and 3 CSV files of 2 MB, with a box the visitor ticks to confirm IP addresses and host names are removed (Round 2, Q-WS-95; Author, DESIGN-11);
   - the stage and the time so far while Agent E2 works, read every 10 seconds, and a message when it stops responding (Author, ASSUMPTION-2; R-ASK-002);
-  - sources as links to articles and their source view (Author, Q-WS-45);
+  - sources as links to the Book's section or the knowledge file, with its note (Author, Q-WS-45; R-CONTENT-024);
   - Day 0 and Day 1 questions answered with a pointer to Broadcom's documentation (Author, SCOPE-2);
   - thumbs up and down kept, stored with the question, the answer and Agent E2's trace ID (Round 2, Q-WS-61).
-- **Kept from AskIO:** select-to-ask in an article, the Ask button and ⌘I, the shared thread across pages, the names of an RVTools report swapped for stand-ins before they leave the browser.
+- **Kept from AskIO:** select-to-ask on a page of the Book, the Ask button and ⌘I, the shared thread across pages, the names of an RVTools report swapped for stand-ins before they leave the browser.
 - **The injection guard** stays in isvara.io, before Agent E2 is called (Author, Q-WS-47, SCOPE-8): the pre-scan and the fenced user turn. Rule 4 of AskIO's prompt, the layer that stops an attack today, loses its place when Agent E2 writes the prompt. In its place, one small model call reads the fenced turn before Agent E2 and flags an instruction aimed at the assistant; a flagged question gets a fixed reply. The two eval batteries are rewritten for Agent E2, and a page for people explains the guard and the batteries (Author, Q-WS-136, DESIGN-10; the question's text in [round 6](../author-input/interview-round-6.md)).
 - **Where Agent E2 runs:** measured in M5 on a Vercel Python function and a small container host; a container host is preferred, since answer jobs live in memory (Author, Q-WS-4; Round 2, Q-WS-94). It answers only calls carrying isvara.io's secret (Round 2, Q-WS-98).
 - **Sample questions:** four, answered by Agent E2 ahead of time and served from a cache, as today. Claude's call: a first visitor sees an answer at once, at no model cost.
@@ -128,9 +94,9 @@ A knowledge file's form says which lens it serves. The lenses are a completeness
 ### Messages from readers
 
 - **Before:** none.
-- **After:** email and LinkedIn messages only (Author, 2026-11-29; DESIGN-11): "Write to us" on `/team` with the six kinds and their subject lines; "Report a mistake" on each article opens the visitor's mail program with the article filled in. No form, queue, upload or admin page.
+- **After:** email and LinkedIn messages only (Author, 2026-11-29; DESIGN-11): "Write to us" on `/team` with the six kinds and their subject lines; "Report a mistake" on each page of the Book opens the visitor's mail program with the page filled in. No form, queue, upload or admin page.
 - **Spam:** an address for isvara.io alone, never in a page's HTML, built by the browser on a click, filtered by the mail provider, replaced by one setting (Claude's call).
-- **Credit:** a name linked to a profile on request, on the article and in What's New (Author, DESIGN-11).
+- **Credit:** a name linked to a profile on request, on the page and in What's New (Author, DESIGN-11).
 - **Kept:** nothing on the site.
 
 ### Protection
@@ -153,9 +119,9 @@ All from the plan's Protection table (Author, DESIGN-12; Round 2, Q-WS-61, Q-WS-
   - **Exam:** `/exam`, ten very hard questions, four options, +3 and −1, dated (Author, SCOPE-10; Round 2, Q-WS-109 to Q-WS-118; requirements in isvara's [exam.md](https://github.com/e1-rahabok/isvara/blob/main/spec/requirements/exam.md)).
   - **Daily question:** one question a day for everyone, with the share of visitors who got it right, on the Practice page.
   - **Quiz of the week:** five questions on the quote of the week, with a score to share, on the home page.
-  - **2am game:** kept; its debriefs cite articles, and its numbers are checked against the knowledge files. Its nightly board, one per UTC day, stays as it is. Claude's call: SCOPE-9's dropped global board is the quiz's.
+  - **2am game:** kept; its debriefs cite the Book, and its numbers are checked against the knowledge files. Its nightly board, one per UTC day, stays as it is. Claude's call: SCOPE-9's dropped global board is the quiz's.
 - **Comparing scores:** anonymous percentiles and a share card; no global board and no event board (Author, SCOPE-9; round 6).
-- **Quiz questions:** written from the misconceptions of the files they cite, each with the files' fingerprints, checked by a judge, and stopped from building when a cited file changes, as the exam's are (Round 2, Q-WS-112). Claude's call: the pool holds at least 10 questions for every topic with at least 10 articles; the author reviews the exam's ten and reviews 20 quiz questions, since the quiz is open-book practice.
+- **Quiz questions:** written from the misconceptions of the files they cite, each with the files' fingerprints, checked by a judge, and stopped from building when a cited file changes, as the exam's are (Round 2, Q-WS-112). Claude's call: the pool holds at least 10 questions for every topic whose course has at least 10 sections of the Book; the author reviews the exam's ten and reviews 20 quiz questions, since the quiz is open-book practice.
 - **Header:** the exam sits in Practice beside the 2am game. Claude's call: the new header has one entry for practice (see Header and home page).
 
 ### Tools
@@ -165,12 +131,12 @@ Each tool stays only where Agent E2 holds its knowledge (Author, DESIGN-2; Q-WS-
 | Tool | After | Basis |
 |---|---|---|
 | Capacity planner | Rebuilt on the catalog and Agent E2's capacity model; first | Author, SCOPE-9 |
-| Failover capacity | Kept; its articles cited in place of chapters | Claude's call |
+| Failover capacity | Kept; cites the Book's sections | Claude's call |
 | Super metric builder | Kept; metric keys and presets from Agent E2's files | Claude's call |
 | Dashboard blueprint | Rebuilt from Agent E2's dashboard files | Claude's call |
 | Cluster KPI | Gone in release 1.0 | Claude's call |
 | Maturity | Gone with the self-assessment | Claude's call |
-| Advanced troubleshooting | Kept, as the author's talk; cites articles | Claude's call |
+| Advanced troubleshooting | Kept, as the author's talk; cites the Book | Claude's call |
 | RVTools health check | Kept; each check grounded in a catalog row or a file | Author, SCOPE-9 |
 | Fleet Console | Hidden until its checks come from the catalog | Author, SCOPE-9; Round 2, Q-WS-107 |
 | Your own vCenter | New, last (M9): a copy of the Fleet Console, no guide checks | Author, 2026-11-29; SCOPE-20 |
@@ -178,10 +144,10 @@ Each tool stays only where Agent E2 holds its knowledge (Author, DESIGN-2; Q-WS-
 - **Failover capacity:** its arithmetic is the cluster's hosts and admission control, which Agent E2's cluster files explain; it holds no threshold of its own.
 - **Super metric builder:** its metric keys and presets come from the knowledge files that name VCF Operations keys and hold super-metric examples; a key no file names is typed by the reader, as today.
 - **Dashboard blueprint:** its personas and dashboards come from Agent E2's `sp5-framework/outputs` files, so its content has one master.
-- **Cluster KPI:** a second copy of the KPI scoring, which the VCF vCommunity Adapter implements and Agent E2 explains (DESIGN-4). The articles show each KPI's parts and limits from the catalog. Revisit after release 1.0 with a check against the adapter's scoring.
+- **Cluster KPI:** a second copy of the KPI scoring, which the VCF vCommunity Adapter implements and Agent E2 explains (DESIGN-4). The Book explains each KPI's parts; Ask answers from the catalog. Revisit after release 1.0 with a check against the adapter's scoring.
 - **Maturity:** its fifteen questions are isvara.io's own knowledge; an organisation's SP5 maturity needs files in Agent E2 first, after release 1.0.
 - **Advanced troubleshooting:** a talk, like the downloads, the author's own work; it computes nothing.
-- **RVTools health check:** a check with five catalog limits shows the band those limits give its value; a check whose article gives one limit shows red or green; a check with neither shows as "to review". Each cluster shows how many checks sit in each band, and the 0 to 100 cluster score goes with the Operations Score curve and the Cluster KPI weights it was built on. Claude's call: a band read from the catalog's limits needs no scoring code, so isvara.io holds no copy of the KPI scoring, for the reason Cluster KPI goes. The Contention area used the Operations Score curve. After, a counter is scored only where the catalog has a row for the same metric and statistic: CPU Ready and disk latency have peak rows; memory latency and a count of dropped packets have none today, so they show unscored, as "to review". Claude's call for the Contention area, since the curve goes.
+- **RVTools health check:** a check with five catalog limits shows the band those limits give its value; a check whose section of the Book gives one limit shows red or green; a check with neither shows as "to review". Each cluster shows how many checks sit in each band, and the 0 to 100 cluster score goes with the Operations Score curve and the Cluster KPI weights it was built on. Claude's call: a band read from the catalog's limits needs no scoring code, so isvara.io holds no copy of the KPI scoring, for the reason Cluster KPI goes. The Contention area used the Operations Score curve. After, a counter is scored only where the catalog has a row for the same metric and statistic: CPU Ready and disk latency have peak rows; memory latency and a count of dropped packets have none today, so they show unscored, as "to review". Claude's call for the Contention area, since the curve goes.
 
 ### MCP endpoint
 
@@ -191,13 +157,13 @@ Each tool stays only where Agent E2 holds its knowledge (Author, DESIGN-2; Q-WS-
   - `ops_score` goes with the Operations Score, in M6;
   - `health_check` stays, scored as the health check is;
   - `fleet_view` is hidden with the Fleet Console;
-  - the resources are the articles and the catalog, from the export, in place of the books.
+  - the resources are the Book's chapters and the catalog of the export.
 - Claude's call for `fleet_view`: it opens a page that is hidden.
 
 ### The weekly What's New page
 
 - **Before:** nothing tells a returning visitor what changed (the failure named in [brief](../brief.md)).
-- **After:** `/whats-new`, one entry a week: the articles added, changed and corrected, and the site's own changes. Claude drafts the week's post; the author posts it to LinkedIn, X, Reddit and VMUG channels (Author, Q-WS-16; SCOPE-9 through the plan).
+- **After:** `/whats-new`, one entry a week: the pages of the Book added, changed and corrected, and the site's own changes. Claude drafts the week's post; the author posts it to LinkedIn, X, Reddit and VMUG channels (Author, Q-WS-16; SCOPE-9 through the plan).
 - An email newsletter comes after release 1.0 (the [plan](isvara-plan.md), SCOPE-9).
 
 ### Manual
@@ -224,7 +190,7 @@ Each tool stays only where Agent E2 holds its knowledge (Author, DESIGN-2; Q-WS-
 ### Behind the pages
 
 - **Telemetry:** the question log, visits, feedback, downloads and tool usage stay, best-effort as today. The question log adds the answer, the trace ID and the rating (Round 2, Q-WS-61).
-- **SEO:** every article and topic page gets its own title, description and canonical address, structured data, and a place in the sitemap and `llms.txt`, under the rules isvara.io follows today. Claude's call: the same rules, applied to the new pages.
+- **SEO:** every page of the Book and every course gets its own title, description and canonical address, structured data, and a place in the sitemap and `llms.txt`, under the rules isvara.io follows today. Claude's call: the same rules, applied to the new pages.
 - **Switch-over:** built on a branch with a Vercel preview and switched in one release (Author, SCOPE-8; Q-WS-55).
 - **isvara's own rules:** its CLAUDE-PROJECT.md describes the "load-and-ask" design without a retrieval pipeline. That design retires, and the file is rewritten in M4's first pull request (Author, Q-WS-48).
 
@@ -232,7 +198,7 @@ Each tool stays only where Agent E2 holds its knowledge (Author, DESIGN-2; Q-WS-
 
 The plan's order, mapped to the milestones:
 
-1. M4 isvara.io reading: Agent E2's export (C4), articles, paths, search, the page checks, the first infographic, redirects from old addresses.
+1. M4 isvara.io reading: the Book with its courses, search, the link checks, the first infographic, redirects from old addresses.
 2. M5 isvara.io Ask and messages from readers: Ask Agent E2 with protection, the public Agent E2's host, messages by email and LinkedIn.
 3. M6 isvara.io practice and tools: quiz, quiz of the week, mastery map, exam, daily question, the tools of the table above.
 4. M7 isvara.io switched over: home page, What's New, manual, header, downloads, MCP, the switch from the preview.
