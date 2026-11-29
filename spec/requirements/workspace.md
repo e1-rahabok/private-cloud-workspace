@@ -287,7 +287,7 @@ Test scenarios:
 
 Why: the tutorial teaches spec-driven development to anyone, for any project; this project and isvara.io are a worked example of it. It had no requirement of its own, so it grew from this project's events and left out steps a beginner needs first: setting up the agent before the first prompt, and running the architect and the implementer as separate sessions. The project's mistakes show where the steps had gaps; they are not the steps.
 
-Source: the author, 2026-11-29: "The tutorial is from the ideal best practice, the step-by-step explaining SDD and how to do it. The website is just an example of how is it being done. The tutorial is actually independent of the project." And: "What do you think should be in the tutorial? What else? So that other people can learn SDD."; DESIGN-34; GOAL-6; R-CONTENT-022 in isvara's [content.md](https://github.com/e1-rahabok/isvara/blob/main/spec/requirements/content.md).
+Source: the author, 2026-11-29: "The tutorial is from the ideal best practice, the step-by-step explaining SDD and how to do it. The website is just an example of how is it being done. The tutorial is actually independent of the project." And: "What do you think should be in the tutorial? What else? So that other people can learn SDD." And: "the tutorial consists of only text, no infographics, no diagrams, and if you think those are useful to explain, go ahead."; DESIGN-34; GOAL-6; R-CONTENT-022 in isvara's [content.md](https://github.com/e1-rahabok/isvara/blob/main/spec/requirements/content.md).
 
 Milestone: M4.
 
@@ -298,7 +298,9 @@ Milestone: M4.
 - And the setup gives text a reader can copy: the working rules file, the project instructions, what goes into memory, the architect's first prompt and the hand-off to the implementer
 - And each sign that the method is failing comes with the question the person asks the agent and the rule or check that prevents it
 - And a gap that this project's work shows in a step changes that step, in the same change that records the event in the case log
+- And three drawings show what text shows poorly: the steps in order, the two sessions joined by the hand-off, and approval and review around one step; each is drawn by [`tools/diagrams.py`](../../tools/diagrams.py) with its text underneath (R-WS-004), and names nothing of this project
 
 Test scenarios:
 - T-WS-017a (anywhere, a fresh reviewer in a new session given only the tutorial): sets up a new project from the README's steps and the setup section alone, and lists every step that needed this project's files; the list is empty.
 - T-WS-017b (anywhere, a fresh reviewer): every sign of failure names its question and a rule in [templates/CLAUDE.md](../../tutorial/templates/CLAUDE.md) or a check that a reader can copy.
+- T-WS-017c (anywhere, automated by [tools/docs.py](../../tools/docs.py) and the strict drawing check on every pull request): the three drawings are well-formed, and the text under each equals the drawing.
