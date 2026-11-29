@@ -282,3 +282,23 @@ Milestone: M2.
 Test scenarios:
 - T-WS-016a (anywhere, automated by [tools/test_status_check.py](../../tools/test_status_check.py)): a done milestone with an unticked line fails; an image that shows a done milestone as not started fails; a description that names another state than the headings fails; a roadmap whose image and description match its headings passes.
 - T-WS-016b (anywhere, automated by [tools/status_check.py](../../tools/status_check.py), run by run_all.py and on every pull request): the repository's own roadmap passes.
+
+### R-WS-017 The tutorial teaches spec-driven development step by step, as best practice
+
+Why: the tutorial teaches spec-driven development to anyone, for any project; this project and isvara.io are a worked example of it. It had no requirement of its own, so it grew from this project's events and left out steps a beginner needs first: setting up the agent before the first prompt, and running the architect and the implementer as separate sessions. The project's mistakes show where the steps had gaps; they are not the steps.
+
+Source: the author, 2026-11-29: "The tutorial is from the ideal best practice, the step-by-step explaining SDD and how to do it. The website is just an example of how is it being done. The tutorial is actually independent of the project." And: "What do you think should be in the tutorial? What else? So that other people can learn SDD."; DESIGN-34; GOAL-6; R-CONTENT-022 in isvara's [content.md](https://github.com/e1-rahabok/isvara/blob/main/spec/requirements/content.md).
+
+Milestone: M4.
+
+- Given the tutorial in [tutorial/](../../tutorial)
+- When a reader who has never used the method opens its README
+- Then the README gives the steps in the order a project takes them: what a specification is and why, setting up the agent before the first prompt, who gives input and who decides, approving work before it starts and reviewing it when it is finished, the order of work, need before cost, checks, and the signs that the method is failing
+- And each step states the best practice for any project, and this project appears only as an example of a step
+- And the setup gives text a reader can copy: the working rules file, the project instructions, what goes into memory, the architect's first prompt and the hand-off to the implementer
+- And each sign that the method is failing comes with the question the person asks the agent and the rule or check that prevents it
+- And a gap that this project's work shows in a step changes that step, in the same change that records the event in the case log
+
+Test scenarios:
+- T-WS-017a (anywhere, a fresh reviewer in a new session given only the tutorial): sets up a new project from the README's steps and the setup section alone, and lists every step that needed this project's files; the list is empty.
+- T-WS-017b (anywhere, a fresh reviewer): every sign of failure names its question and a rule in [templates/CLAUDE.md](../../tutorial/templates/CLAUDE.md) or a check that a reader can copy.
