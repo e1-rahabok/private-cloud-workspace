@@ -317,3 +317,5 @@ The author's reason fits on one line: "The best documentation is No Documentatio
 - Name who a look must impress before keeping it. A design carried forward with no audience cannot be judged until someone finds it ordinary.
 - Draw design directions from the content's own forms, counted, before any page layout. Directions drawn from page templates repeat the patterns of those templates.
 - Check a drawing the way its reader opens it. A render that forgives more than the reader's viewer passes files the reader cannot see.
+- A milestone added between two takes a half number. The agent first renumbered every later milestone, more than 400 references in five repositories; the author asked why not M3.5. Numbers are names that people and other sessions already use, so the agent kept them and taught the milestone check the half number.
+- Read main again before answering about a milestone. The milestone this thread called the open one was already done, and another thread had merged a design for the public demo.

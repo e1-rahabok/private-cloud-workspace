@@ -2,7 +2,7 @@
 
 ROADMAP.md format the gate reads:
 - A milestone is a heading `### M<n> <title>`. The numbers run M1, M2, M3 in file order, with no gap and no
-  M0 (DESIGN-21). It is done when the heading ends with `: done`. Claude writes `: done` only after the author
+  M0; a milestone inserted later between two takes a number between them, such as M3.5 (DESIGN-21). It is done when the heading ends with `: done`. Claude writes `: done` only after the author
   has reviewed the milestone.
 - No file or folder is owned by two milestones (DESIGN-21).
 - The open milestone is the first one, in file order, that is not done.
@@ -24,7 +24,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-HEADING = re.compile(r"^### (M-?\d+) (.+?)\s*$", re.M)
+HEADING = re.compile(r"^### (M-?\d+(?:\.\d+)?) (.+?)\s*$", re.M)
 FILES = re.compile(r"^- Files in this repository: (.+)$", re.M)
 ITEM = re.compile(r"^- \[ \] (.+)$", re.M)
 
@@ -51,9 +51,18 @@ def owns(path: str, pattern: str) -> bool:
 def structure(ms: list[dict]) -> list[str]:
     """Problems with the milestones themselves: numbering and files owned twice (DESIGN-21)."""
     problems = []
-    for n, m in enumerate(ms, 1):
-        if m["id"] != f"M{n}":
-            problems.append(f"milestone {n} in ROADMAP.md is {m['id']}: number them M1, M2, M3 in order")
+    whole, prev = 0, None
+    for m in ms:
+        ok = re.fullmatch(r"M(\d+)(?:\.(\d+))?", m["id"])
+        if ok and ok.group(2) is None and int(ok.group(1)) == whole + 1:
+            whole, prev = whole + 1, m["id"]
+            continue
+        if ok and ok.group(2) is not None and int(ok.group(1)) == whole and whole > 0 \
+                and (prev is None or float(m["id"][1:]) > float(prev[1:])):
+            prev = m["id"]
+            continue
+        problems.append(f"milestone {m['id']} in ROADMAP.md is out of order: number them M1, M2, M3 in order, "
+                        f"with a milestone inserted later between two as M2.5")
     for i, a in enumerate(ms):
         for b in ms[i + 1:]:
             for p in a["files"]:

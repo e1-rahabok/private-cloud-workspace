@@ -33,7 +33,7 @@ def system() -> None:
     k.box(40, 370, 260, "VCF vCommunity Adapter", ["Computes the KPIs inside VCF", "Operations, under vCommunity|"], "prod")
 
     k.box(680, 90, 260, "isvara.io", ["Public learning site;", "on Vercel; no live system"], "shared")
-    k.box(680, 230, 260, "Agent E2 for isvara.io", ["Where it runs: measured and chosen", "in M5 (Q-WS-4)"], "method", dash=True)
+    k.box(680, 230, 260, "Agent E2 for isvara.io", ["Where it runs: measured and chosen", "in M3.5 (Q-WS-4)"], "method", dash=True)
     k.box(680, 390, 260, "Vercel AI Gateway", ["Cloud model for release 1.0"], "guest")
 
     k.arrow([(270, 130), (350, 130)], "C3", 310, 123)
@@ -80,8 +80,9 @@ def roadmap() -> None:
 
     b(20, 80, "Claude's method", ["Rules, gate, hook;", "done before the milestones"], "prod")
     b(230, 80, "M1 Release 1.0 specified", ["Every requirement, isvara.io", "design; no code"], "prod")
-    b(440, 80, "M2 Contracts, clean-up", ["Checks in every repository;", "names, PCM folders"], "guest")
-    b(650, 80, "M3 Agent E2 for both", ["Jobs, files, sources,", "grader, Day 2 only"], "white")
+    b(440, 80, "M2 Contracts, clean-up", ["Checks in every repository;", "names, PCM folders"], "prod")
+    b(650, 80, "M3 Agent E2 for both", ["Jobs, files, sources,", "grader, Day 2 only"], "prod")
+    b(230, 200, "M3.5 PCM public demo", ["Synthetic demo online;", "Agent E2 within limits"], "white")
     b(860, 80, "M8 PCM live demo", ["Adapter fixes, live L2;", "every lab test"], "white")
     b(440, 200, "M4 isvara.io reading", ["Export, articles, paths,", "search, infographics"], "white")
     b(650, 200, "M5 isvara.io Ask", ["Agent E2, contributions,", "protection"], "white")
@@ -93,6 +94,7 @@ def roadmap() -> None:
     k.arrow([(630, 115), (650, 115)])
     k.arrow([(840, 115), (860, 115)])
     k.arrow([(535, 150), (535, 200)])
+    k.arrow([(700, 150), (700, 175), (325, 175), (325, 200)])
     k.arrow([(745, 150), (745, 200)])
     k.arrow([(630, 235), (650, 235)])
     k.arrow([(840, 235), (860, 235)])
