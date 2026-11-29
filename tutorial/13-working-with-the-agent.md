@@ -23,7 +23,7 @@ Colour key: green = The person; blue = Architect session; grey = Implementer ses
 
 Boxes, nested as drawn:
 - n1 **The person** (The person): Domain expert and user; gives input, reviews
-- n2 **Architect session** (Architect session): The one the person talks to; writes the specification and the hand-off; no code
+- n2 **Architect session** (Architect session): The one the person talks to; writes the specification and hand-off; reviews each build
 - n3 **Implementer session** (Implementer session): Starts from the hand-off; reads the specification; changes no specification file
 - n4 **Specification** (Specification): Brief, requirements, design, test plan, roadmap; merged before the build
 - n5 **Code and tests** (Code and tests): Built only from the merged specification
@@ -32,7 +32,7 @@ Arrows (from, to, label):
 - n1 The person --> n2 Architect session: input
 - n2 Architect session --> n1 The person: questions, results
 - n2 Architect session --> n3 Implementer session: hand-off
-- n3 Implementer session --> n2 Architect session: report
+- n3 Implementer session --> n2 Architect session: report, for review
 - n2 Architect session --> n4 Specification: writes, merges
 - n3 Implementer session --> n5 Code and tests: builds
 
@@ -127,7 +127,7 @@ The person is the expert in the field, and may not be a software developer. Writ
 
 ## Approval and review
 
-![Approval and review around one step: the person approves, the architect updates the specification and hands off, the implementer builds and reports, the architect checks and reports, the person reviews, the architect marks it done](../images/tutorial-approval.svg)
+![One step from approval to done: the person approves, the architect updates the specification and hands off, the implementer builds and reports, the architect reviews against the requirements and the test plan and sends failures back, the architect marks it done and reports, the person may review](../images/tutorial-approval.svg)
 
 <details>
 <summary>Text of the diagram, for readers that cannot see it</summary>
@@ -135,28 +135,29 @@ The person is the expert in the field, and may not be a software developer. Writ
 Colour key: green = The person; blue = Architect session; grey = Implementer session.
 
 Boxes, nested as drawn:
-- n1 **1 Approve** (The person): The person gives the architect permission to start the step
+- n1 **1 Approve** (The person): The person gives the architect input or permission to start
 - n2 **2 Plan, hand off** (Architect session): The architect updates the specification and hands off the build
 - n3 **3 Build** (Implementer session): The implementer builds and reports to the architect
-- n4 **4 Check, report** (Architect session): The architect checks it against the specification, reports
-- n5 **5 Review** (The person): The person reads the finished work
-- n6 **6 Done** (Architect session): The architect marks it done
+- n4 **4 Architect review** (Architect session): Against the requirements and the test plan
+- n5 **5 Done, report** (Architect session): The architect marks it done and reports the result
+- n6 **6 Person's review** (The person): Optional: the person reads the finished work
 
 Arrows (from, to, label):
 - n1 1 Approve --> n2 2 Plan, hand off
 - n2 2 Plan, hand off --> n3 3 Build
-- n3 3 Build --> n4 4 Check, report
-- n4 4 Check, report --> n5 5 Review
-- n5 5 Review --> n6 6 Done
+- n3 3 Build --> n4 4 Architect review
+- n4 4 Architect review --> n5 5 Done, report
+- n5 5 Done, report --> n6 6 Person's review
+- n4 4 Architect review --> n3 3 Build: fails: back to build
 
 Notes on the diagram:
-- The person talks only to the architect: at approval, at review, and for any input in between.
+- The person talks only to the architect. Dashed: optional.
 
 Arrows: `-->` solid, `..>` dashed.
 
 </details>
 
-Two words, two moments. **Approval** is the person's permission to start a step: a paid test, a change to a live system, a step that cannot be undone. The architect asks for it before the step and names what the step is for. Then the architect updates the specification and hands the build to the implementer, which builds and reports back to the architect. The architect checks the result against the specification and reports it. **Review** is the person reading that finished work; after it, the architect marks the work done. The person talks only to the architect throughout. Finished work is never "approved", and a review is never asked of work that has not finished. Keep the two words in the glossary and in every tool that prints them, because a word a tool prints is the word every session repeats. In this project, a milestone called "approved" after the work was done read to the author as a request for permission that had never been asked.
+Two words, two moments. **Approval** is the person's permission to start a step: a paid test, a change to a live system, a step that cannot be undone. The architect asks for it before the step and names what the step is for. Then the architect updates the specification and hands the build to the implementer, which builds and reports back to the architect. **Review** comes next, and the architect does it: the work is read against the requirements and the test plan, and sent back to the implementer when it fails. When it passes, the architect marks the step done and reports the result. The person may then review the finished work too; that review is optional for a step. A milestone is marked done only after the person has reviewed it from its review page. The person talks only to the architect throughout. Finished work is never "approved", and a review is never asked of work that has not finished. Keep the two words in the glossary and in every tool that prints them, because a word a tool prints is the word every session repeats. In this project, a milestone called "approved" after the work was done read to the author as a request for permission that had never been asked.
 
 ## Need before cost
 
