@@ -107,7 +107,7 @@ Source: DESIGN-6; CONSTRAINT-2 (the shipped content keeps its names).
 - And each problem the first run finds is renamed in M2, or listed in a baseline that may only shrink, with one question per repository that names its list, in that repository's question file; a repository without one starts it, with IDs of the form Q-ADP-n, Q-PCM-n or Q-ISVARA-n
 
 Test scenarios:
-- T-WS-007a (anywhere, automated by [tools/file_names.py](../../tools/file_names.py), run by run_all.py and in each repository's CI; planted breaks in [tools/test_file_names.py](../../tools/test_file_names.py)): a pull request that adds `report_v2.md` or `story_m5.py` fails; one that adds `knowledge/…/why-a-new-framework.md` or `spec/review/M9.md` passes; one that renames a known problem passes and lowers the baseline.
+- T-WS-007a (anywhere, automated by [tools/file_names.py](../../tools/file_names.py), run by run_all.py and in each repository's CI; planted breaks in [tools/test_file_names.py](../../tools/test_file_names.py)): a pull request that adds `report_v2.md` or `story_m5.py` fails; one that adds `knowledge/…/why-a-new-framework.md` or [`spec/review/M9.md`](../review/M9.md) passes; one that renames a known problem passes and lowers the baseline.
 - T-WS-007b (anywhere, manual by a fresh session, once per repository): the session is told it knows the field but not the repository's framework, as the author reads it (DESIGN-6). Given only the repository's folder tree, it writes what it expects in each top-level folder and in each folder one level down, then opens them. Each wrong guess becomes a rename in the same milestone, or a row in the README's folder map where a framework fixes the name.
 
 ### R-REPO-006 No repository uses an old repository name

@@ -8,9 +8,9 @@ VMware administrators have the author's knowledge inside their own private cloud
 
 ## Release 1.0
 
-What release 1.0 holds and why is in the [brief](spec/brief.md): its goals and success (GOAL-4, GOAL-5), its scope (SCOPE-1 to SCOPE-11) and what waits until after it (SCOPE-12 to SCOPE-19). How it is built is in the [system design](spec/design/system.md), and how it is proven in the [test plan](spec/test-plan.md). isvara.io's rebuild comes first and is most of the work (M4 to M7); PCM's live demo comes last (M8), because it needs the lab.
+What release 1.0 holds and why is in the [brief](spec/brief.md): its goals and success (GOAL-4, GOAL-5), its scope (SCOPE-1 to SCOPE-11, and SCOPE-20) and what waits until after it (SCOPE-12 to SCOPE-19). How it is built is in the [system design](spec/design/system.md), and how it is proven in the [test plan](spec/test-plan.md). isvara.io's rebuild comes first and is most of the work (M4 to M7); PCM's live demo (M8) needs the lab, and the demo Your own vCenter (M9) comes last because it is not urgent.
 
-![Release 1.0 milestones and what each depends on: Claude's method done before them; M1 to M3 done; M3.5 in progress; M3.6 to M8 not started; M1 leads to M2; M2 to M3 and M4; M3 to M3.5, M5 and M8; M3.5 to M3.6; M4 to M5 and M6; M5 and M6 to M7](images/roadmap.svg)
+![Release 1.0 milestones and what each depends on: Claude's method done before them; M1 to M3 done; M3.5 in progress; M3.6 to M9 not started; M1 leads to M2; M2 to M3 and M4; M3 to M3.5, M5 and M8; M3.5 to M3.6; M4 to M5 and M6; M5 and M6 to M7; M7 to M9](images/roadmap.svg)
 
 <details>
 <summary>Text of the diagram, for readers that cannot see it</summary>
@@ -29,6 +29,7 @@ Boxes, nested as drawn:
 - n9 **M7 isvara.io switch-over** (Not started): Home, What's New, manual; old links redirected
 - n10 **M3.6 Tutorial online** (Not started): The method tutorial on the parallel isvara.io
 - n11 **M6 isvara.io practice** (Not started): Quiz, exam, daily question; catalog calculators
+- n12 **M9 Your own vCenter** (Not started): Demo of a rebuilt vCenter with a Fleet level
 
 Arrows (from, to, label):
 - n1 Claude's method --> n2 M1 Release 1.0 specified
@@ -43,6 +44,7 @@ Arrows (from, to, label):
 - n7 M4 isvara.io reading --> n11 M6 isvara.io practice
 - n11 M6 isvara.io practice --> n9 M7 isvara.io switch-over
 - n6 M3.5 PCM public demo --> n10 M3.6 Tutorial online
+- n9 M7 isvara.io switch-over --> n12 M9 Your own vCenter
 
 Arrows: `-->` solid, `..>` dashed.
 
@@ -223,7 +225,17 @@ Claude's working method, about how Claude works and never about the product, rev
 - **Runs:** in the lab, from the author's laptop over the VPN, with the adapter's build, install, restart and validation tools. A cloud session writes the code and the tests that run anywhere.
 - **First slice:** one lab cluster's Cluster Performance on the L2 Performance tab (R-LIVE-001, R-LIVE-024, R-LIVE-030), then the rest.
 - **Requirements:** R-ADP-018 to R-ADP-023 and R-ADP-026 ([adapter.md](https://github.com/e1-rahabok/PCM-Adapter/blob/main/spec/requirements/adapter.md)), R-LIVE-001 to R-LIVE-033, R-LIVE-035 to R-LIVE-040 and R-E2-020 (private-cloud-manager's [live-demo.md](https://github.com/e1-rahabok/private-cloud-manager/blob/main/spec/requirements/live-demo.md)), R-E2-026 (agent-e2's [answer-service.md](https://github.com/e1-rahabok/agent-e2/blob/main/project/requirements/answer-service.md)); the check of contract C2 (KPI metric keys).
-- **Release 1.0 is done** when the author has reviewed M8.
+### M9 Your own vCenter
+
+- **Outcome:** the rebuilt isvara.io has a demo page, "Your own vCenter": a rebuilt vCenter screen with a Fleet level above vCenter, copied from the Fleet Console's features, with synthetic data only, which shows VMware administrators that they can rebuild the vCenter screens and bend them to their own needs.
+- **Needs:** M7, because the page is added to the rebuilt site; it needs nothing from the lab. It does not overlap PCM's demo: PCM mimics VCF Operations, this demo mimics vCenter.
+- **Runs:** in a cloud session. No paid step, no model call and no lab. It reaches the parallel site first, and the live isvara.io only after the author's look (CONSTRAINT-10, DESIGN-29).
+- **In plain words:** isvara.io already holds a mock vCenter, the Fleet Console, which the rebuilt site hides because its checks hold numbers of their own. M9 adds a new page, named "Your own vCenter", that copies what the Fleet Console does today: the vCenter screens, the Fleet level above vCenter, the ten Fleet tabs, host summaries and a sample fleet. It makes no claim in the guide's name, and it leaves out the old Ask button, which is retired. You will change it many times afterwards; M9 only gives you the starting copy. The health check stays exactly as it is.
+- **What changes:** for visitors, one new page under Tools, on the parallel site first. For you, a base to change, and one look at the page on the parallel site before it goes live.
+- **Left out on purpose:** every change you plan to make to the copy; each will be specified first. The health check's future. Any connection to a visitor's own vCenter. The link from the live isvara.io until you say go.
+- **What I need from you:** nothing to start. Your look at the page on the parallel site.
+- **Requirements:** R-VCENTER-001 to R-VCENTER-008 (isvara's [your-own-vcenter.md](https://github.com/e1-rahabok/isvara/blob/main/spec/requirements/your-own-vcenter.md)).
+- **Release 1.0 is done** when the author has reviewed M9.
 
 ## Waiting for the author
 

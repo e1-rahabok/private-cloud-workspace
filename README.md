@@ -34,7 +34,7 @@ Boxes, nested as drawn:
 
 Arrows (from, to, label):
 - n1 The Book --> n3 The Site: the Book to download
-- n1 The Book --> n2 The Workshop: SP5
+- n1 The Book --> n2 The Workshop: SP5 Framework
 - n2 The Workshop --> n3 The Site: stands behind
 - n1 The Book --> n4 The AI Brain: extracted; kept in agreement
 - n4 The AI Brain --> n3 The Site: articles; Ask Agent E2

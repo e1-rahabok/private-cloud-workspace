@@ -51,6 +51,7 @@ The author's answer to what would bring an administrator back weekly (2026-11-26
 | Calculators | Rebuild | Numbers from Agent E2's catalog; capacity planner first |
 | RVTools health check | Keep | Each check grounded in a catalog row or a file |
 | Fleet Console | Hidden | Back once its checks come from the catalog |
+| Your own vCenter | New, last (M9) | A copy of the Fleet Console's features; synthetic data |
 | What's New | New | A weekly summary; also posted to the audience's channels |
 | Manual | New | Copying the product privately; the two ways to deploy |
 | Downloads | Keep | Books, spreadsheets, diagrams; weekly refresh |
