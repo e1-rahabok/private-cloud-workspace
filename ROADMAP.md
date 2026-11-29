@@ -10,7 +10,7 @@ VMware administrators have the author's knowledge inside their own private cloud
 
 What release 1.0 holds and why is in the [brief](spec/brief.md): its goals and success (GOAL-4, GOAL-5), its scope (SCOPE-1 to SCOPE-11) and what waits until after it (SCOPE-12 to SCOPE-19). How it is built is in the [system design](spec/design/system.md), and how it is proven in the [test plan](spec/test-plan.md). isvara.io's rebuild comes first and is most of the work (M4 to M7); PCM's live demo comes last (M8), because it needs the lab.
 
-![Release 1.0 milestones and what each depends on: Claude's method done before them; M1 to M3 done; M3.5 in progress; M4 to M8 not started; M1 leads to M2; M2 to M3 and M4; M3 to M3.5, M5 and M8; M4 to M5 and M6; M5 and M6 to M7](images/roadmap.svg)
+![Release 1.0 milestones and what each depends on: Claude's method done before them; M1 to M3 done; M3.5 in progress; M3.6 to M8 not started; M1 leads to M2; M2 to M3 and M4; M3 to M3.5, M5 and M8; M3.5 to M3.6; M4 to M5 and M6; M5 and M6 to M7](images/roadmap.svg)
 
 <details>
 <summary>Text of the diagram, for readers that cannot see it</summary>
@@ -27,7 +27,8 @@ Boxes, nested as drawn:
 - n7 **M4 isvara.io reading** (Not started): Export, articles, paths, search, infographics
 - n8 **M5 isvara.io Ask** (Not started): Agent E2, contributions, protection
 - n9 **M7 isvara.io switch-over** (Not started): Home, What's New, manual; old links redirected
-- n10 **M6 isvara.io practice** (Not started): Quiz, exam, daily question; catalog calculators
+- n10 **M3.6 Tutorial online** (Not started): The method tutorial on the parallel isvara.io
+- n11 **M6 isvara.io practice** (Not started): Quiz, exam, daily question; catalog calculators
 
 Arrows (from, to, label):
 - n1 Claude's method --> n2 M1 Release 1.0 specified
@@ -39,8 +40,9 @@ Arrows (from, to, label):
 - n4 M3 Agent E2 for both --> n8 M5 isvara.io Ask
 - n7 M4 isvara.io reading --> n8 M5 isvara.io Ask
 - n8 M5 isvara.io Ask --> n9 M7 isvara.io switch-over
-- n7 M4 isvara.io reading --> n10 M6 isvara.io practice
-- n10 M6 isvara.io practice --> n9 M7 isvara.io switch-over
+- n7 M4 isvara.io reading --> n11 M6 isvara.io practice
+- n11 M6 isvara.io practice --> n9 M7 isvara.io switch-over
+- n6 M3.5 PCM public demo --> n10 M3.6 Tutorial online
 
 Arrows: `-->` solid, `..>` dashed.
 
@@ -169,6 +171,18 @@ Claude's working method, about how Claude works and never about the product, rev
 - [x] The platform's flood limit (60 requests a minute per address) and bot check on the demo, set in the Vercel firewall (R-PUBLIC-003).
 - [x] The parallel isvara.io links to the demo through one setting, empty until the demo has an address (R-SITE-011) ([isvara#43](https://github.com/e1-rahabok/isvara/pull/43)).
 
+### M3.6 Tutorial online
+
+- **Outcome:** a reader opens the tutorial on spec-driven development on the parallel isvara.io, one chapter a page, in the order of its steps, with its drawings and templates, and with no sign-in and no jump to GitHub. The menu and the footer of the parallel site link to it.
+- **Needs:** nothing from M4 to M8. The tutorial is independent of the product: it teaches the method, and this project is only its example (R-WS-017). The site shows it in its current look; the new look of M4 to M7 restyles it with every other page.
+- **Runs:** in a cloud session. No paid step and no lab.
+- **In plain words:** the tutorial is finished text in the workspace. M3.6 puts it on the parallel isvara.io now, as a set of pages, so readers can follow it before the rest of the new site exists. The live isvara.io gets the link only at the switch-over (M7), like every other change.
+- **What changes:** for visitors of the parallel site, a tutorial with a link in the menu and the footer. For visitors of the live isvara.io, nothing yet.
+- **Left out on purpose:** the link on the live isvara.io (M7). The site's new look (M4 to M7).
+- **What I need from you:** nothing to start. Your review of the tutorial on the parallel site once it is up.
+- **Risks:** RISK-1 (in the [brief](spec/brief.md)).
+- **Requirements:** R-WS-017 (the workspace's [workspace.md](spec/requirements/workspace.md), the tutorial's content), R-CONTENT-022 (isvara's [content.md](https://github.com/e1-rahabok/isvara/blob/main/spec/requirements/content.md), the tutorial's pages).
+
 ### M4 isvara.io reading
 
 - **Outcome:** on the parallel site (DESIGN-29), a visitor reads every Agent E2 knowledge file as an article, finds it through the three learning paths and through search, and sees the first infographic. Every fact and number on an article comes from Agent E2's export; the tools follow in M6.
@@ -178,7 +192,7 @@ Claude's working method, about how Claude works and never about the product, rev
 - **What changes:** for visitors of isvara.io, nothing: the live site stays as it is, and the parallel site is live but not advertised. For you, one page to read first, the before and after, and later the articles on the parallel site.
 - **Left out on purpose:** Ask and contributions (M5), practice and tools (M6), the switch-over of isvara.io (M7), PCM's live demo (M8).
 - **What I need from you:** read the [before and after](spec/design/isvara-before-and-after.md) and tell me what to change. Nothing is built until you have read it.
-- **Requirements:** R-CONTENT-002 to R-CONTENT-023 (isvara's [content.md](https://github.com/e1-rahabok/isvara/blob/main/spec/requirements/content.md)), R-JOURNEY-001 and R-JOURNEY-002 (isvara's [journeys.md](https://github.com/e1-rahabok/isvara/blob/main/spec/requirements/journeys.md)), R-E2-027 and R-E2-028 (agent-e2's [knowledge-export.md](https://github.com/e1-rahabok/agent-e2/blob/main/project/requirements/knowledge-export.md)), R-EXPORT-001 and R-EXPORT-002 (the workspace's [knowledge-export.md](spec/requirements/knowledge-export.md), contract C4), R-WS-017 (the workspace's [workspace.md](spec/requirements/workspace.md), the tutorial); and the move of isvara.io's plan and before and after from this repository to isvara (DESIGN-4).
+- **Requirements:** R-CONTENT-002 to R-CONTENT-021 and R-CONTENT-023 (isvara's [content.md](https://github.com/e1-rahabok/isvara/blob/main/spec/requirements/content.md)), R-JOURNEY-001 and R-JOURNEY-002 (isvara's [journeys.md](https://github.com/e1-rahabok/isvara/blob/main/spec/requirements/journeys.md)), R-E2-027 and R-E2-028 (agent-e2's [knowledge-export.md](https://github.com/e1-rahabok/agent-e2/blob/main/project/requirements/knowledge-export.md)), R-EXPORT-001 and R-EXPORT-002 (the workspace's [knowledge-export.md](spec/requirements/knowledge-export.md), contract C4); and the move of isvara.io's plan and before and after from this repository to isvara (DESIGN-4).
 
 ### M5 isvara.io Ask and contributions
 
