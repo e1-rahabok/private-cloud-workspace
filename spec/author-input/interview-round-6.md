@@ -524,6 +524,14 @@ Then, on the reply that strategy, SLA and the operating model fit no point of th
 
 **Result:** the [knowledge model](../design/knowledge-model.md), section Three learning paths, and SCOPE-9 in the [brief](../brief.md): the Book has two parts. The SP5 framework is read one way, in its order. The technical part is a grid of three paths, object, technology and operations: each path is a start that branches to the other two, three levels deep, and every route ends at the same pages. The map of every section: isvara's [book-structure.md](https://github.com/e1-rahabok/isvara/blob/main/spec/book-structure.md).
 
+### Super Metrics left out of the Book
+
+On the map of the Book, 2026-11-29:
+
+> Drop supermetric.
+
+**Result:** isvara's [content.md](https://github.com/e1-rahabok/isvara/blob/main/spec/requirements/content.md), R-CONTENT-002: Part 4's Super Metrics chapter has no page on isvara.io, no place in the map and no search result; the downloaded Word book keeps it. The super metric builder among the tools is a separate thing and stays.
+
 ## Answers in the question files of the other repositories
 
 - **Q-ISVARA-2**, where first visits arrive ([OPEN-QUESTIONS.md](https://github.com/e1-rahabok/isvara/blob/main/OPEN-QUESTIONS.md)):
