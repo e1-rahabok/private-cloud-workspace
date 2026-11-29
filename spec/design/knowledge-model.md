@@ -45,7 +45,7 @@ Examples from the field:
 
 ## Depth
 
-Each topic, in each lens, runs from Level 100 (name it) to Level 400 (explain the mechanism, know when the reading misleads, combine facts to a conclusion). The levels are Agent E2's ([KNOWLEDGE-ENGINEERING.md](https://github.com/e1-rahabok/agent-e2/blob/main/KNOWLEDGE-ENGINEERING.md), section Misconceptions and Level 400). The knowledge base is written at Level 400 and assumes 100 and 200.
+Each topic, in each lens, runs from Level 100 (name it) to Level 400 (explain the mechanism, know when the reading misleads, combine facts to a conclusion). The levels are Agent E2's ([KNOWLEDGE-ENGINEERING.md](https://github.com/e1-rahabok/agent-e2/blob/main/KNOWLEDGE-ENGINEERING.md), section Misconceptions and Level 400). The knowledge base is written at Level 400 and assumes 100 and 200. The levels check Agent E2's knowledge; isvara.io's Book shows none, because it is one coherent guide (the author, 2026-11-29).
 
 ## Experience: the deepest gap
 
@@ -82,7 +82,7 @@ Breadth grows through messages from the vCommunity, by email and LinkedIn (DESIG
 ## Uses
 
 - **Agent E2:** the lenses check each topic for completeness; the paths match its tags; the experience forms are its next step.
-- **isvara.io:** the paths are the navigation; the lenses drive the quiz's diagnosis ("strong in how CPU works, weak in how it is measured"); the coverage table invites corrections and additions by email.
+- **isvara.io:** the paths are ways into one book, beside its own order, and the Book shows no levels; the lenses drive the quiz's diagnosis ("strong in how CPU works, weak in how it is measured"); the coverage table invites corrections and additions by email.
 - **PCM:** the lenses explain why the L2 workspace shows the same object from several angles: the KPI (managed), its parts (measured) and the troubleshooting flow (fails).
 
 ## Proposals for agent-e2
