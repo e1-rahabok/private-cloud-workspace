@@ -399,6 +399,12 @@ The next morning, 2026-11-29, in this thread:
 
 **Result:** isvara's [design-directions.md](https://github.com/e1-rahabok/isvara/blob/main/spec/design-directions.md#the-goal-of-the-site-from-the-author): the site stands on Operationalize Your World; the home page names it, and the CIO brief opens with its two purposes. The [brief](../brief.md), section Users, names it as the source of the CIO's hope.
 
+Later that morning, in another thread:
+
+> Hi, the architect. Does it make sense to encourage daily visit or weekly visit is more practical? I'm thinking weekly because we don't have enough content to keep them coming that changes frequently. And for weekly visit, then how does the design look like? Should it have quote of the day for them to think through? Should it have questions of the day or quiz of the day that is fun? So the quote is deep and the quiz is fun.
+
+**Result:** the site is designed for a weekly visit. The home page carries the correction of the week (deep, the author's corrections first, with a question to take to the team) and a quiz of five questions on it (fun, a score to share). The daily question stays on the Practice page only. isvara's [design-directions.md](https://github.com/e1-rahabok/isvara/blob/main/spec/design-directions.md), section The rhythm of a visit, and R-PRACTICE-008.
+
 ## Answers in the question files of the other repositories
 
 - **Q-ISVARA-2**, where first visits arrive ([OPEN-QUESTIONS.md](https://github.com/e1-rahabok/isvara/blob/main/OPEN-QUESTIONS.md)):
