@@ -303,4 +303,4 @@ Milestone: M4.
 Test scenarios:
 - T-WS-017a (anywhere, a fresh reviewer in a new session given only the tutorial): sets up a new project from the README's steps and the setup section alone, and lists every step that needed this project's files; the list is empty.
 - T-WS-017b (anywhere, a fresh reviewer): every sign of failure names its question and a rule in [templates/CLAUDE.md](../../tutorial/templates/CLAUDE.md) or a check that a reader can copy.
-- T-WS-017c (anywhere, automated by [tools/docs.py](../../tools/docs.py) and the strict drawing check on every pull request): the three drawings are well-formed, and the text under each equals the drawing.
+- T-WS-017c (anywhere, automated by [tools/docs.py](../../tools/docs.py) on every pull request, which reads each drawing as strict XML): the three drawings are well-formed, and the text under each equals the drawing.
