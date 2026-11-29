@@ -181,7 +181,7 @@ Claude's working method, about how Claude works and never about the product, rev
 
 ### M8 PCM live demo
 
-- **Outcome:** PCM's live demo shows the lab's L2 workspace for performance and capacity, read from VCF Operations; the VCF vCommunity Adapter publishes no value built from a partial read; Agent E2 explains a real lab KPI correctly; and every test scenario of release 1.0 that needs the lab has run, with every lab check that an earlier pull request listed as not run.
+- **Outcome:** PCM's live demo shows the lab's L2 workspace for performance and capacity, read from VCF Operations; the VCF vCommunity Adapter publishes no value built from a partial read; Agent E2 explains a real lab KPI correctly; and every test scenario of release 1.0 that needs the lab has run, with every lab check that an earlier pull request listed as not run. The same milestone builds PCM's public demo: the synthetic ACME demo on a site of its own that isvara.io links to, with no lab behind it and limited questions to Agent E2 (DESIGN-32).
 - **Needs:** M2 for the catalog names, M3 for Agent E2's jobs and facts.
 - **Runs:** in the lab, from the author's laptop over the VPN, with the adapter's build, install, restart and validation tools. A cloud session writes the code and the tests that run anywhere.
 - **First slice:** one lab cluster's Cluster Performance on the L2 Performance tab (R-LIVE-001, R-LIVE-024, R-LIVE-030), then the rest.
