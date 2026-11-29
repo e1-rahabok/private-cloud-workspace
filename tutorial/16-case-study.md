@@ -207,6 +207,8 @@ The author's reason fits on one line: "The best documentation is No Documentatio
 
 **Sketches that showed nowhere.** The agent checked its sketches by drawing them inside an HTML page, where a browser forgives broken XML. GitHub shows an SVG as an image, which must be well-formed XML. Three sketches repeated an attribute, and the author saw "Invalid image source" in place of each. A check now reads every drawing as strict XML in CI, and it failed on the three before the fix.
 
+**Done in one place, not started in another.** The author opened the roadmap and saw M3 done, then looked at the roadmap image and saw M3 not started and M2 in progress. M3 was marked done after the author's review, and its seven work lines were still unticked. The image, its description and the work lines were each written by hand at other times, and no check compared them. As architect, the agent wrote one rule: the milestone headings of the roadmap are the only record of status. The image and its description are now drawn from them, and a check fails when they differ or when a done milestone has an unticked line. The check failed on its first run, on the M3 lines and on the image.
+
 ## Lessons
 
 - The agent's first survey was useful precisely because it was wrong in places. Each error pointed to a missing document.
@@ -319,3 +321,4 @@ The author's reason fits on one line: "The best documentation is No Documentatio
 - Check a drawing the way its reader opens it. A render that forgives more than the reader's viewer passes files the reader cannot see.
 - A milestone added between two takes a half number. The agent first renumbered every later milestone, more than 400 references in five repositories; the author asked why not M3.5. Numbers are names that people and other sessions already use, so the agent kept them and taught the milestone check the half number.
 - Read main again before answering about a milestone. The milestone this thread called the open one was already done, and another thread had merged a design for the public demo.
+- Keep each fact in one place and draw every other copy from it. A copy written by hand gives the person two answers to one question.
