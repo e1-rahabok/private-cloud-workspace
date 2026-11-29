@@ -34,7 +34,7 @@ Arrows: `-->` solid, `..>` dashed.
 
 </details>
 
-## What the person keeps
+## The person's part
 
 Stepping back does not mean leaving. However many agents run, these stay with the person:
 
@@ -56,7 +56,7 @@ Each role is a session of its own, with its own rules file section and its own h
 - **Security reviewer.** Reads each change against the project's security baseline: secrets, rights, dependencies, what a visitor can reach.
 - **Release.** Merges only when every check has passed and every review has reported, in the order the project sets, and deploys only where the person has allowed it.
 
-## What must be true before the person steps back
+## Conditions before the person steps back
 
 Each condition replaces a moment where the person used to catch a mistake. Add agents only when it holds.
 
