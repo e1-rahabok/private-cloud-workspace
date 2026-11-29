@@ -123,7 +123,7 @@ Arrows: `-->` solid, `..>` dashed.
 8. **Let scripts hold the rules.** A rule only the agent remembers slips; a check that fails does not ([chapter 11](11-checks.md)).
 9. **Watch for the signs that the method is failing,** and ask the question that brings it back ([chapter 18](18-signs-of-failure.md)).
 
-Then try it on your own work ([chapter 17](17-your-first-project.md)). The case log ([chapter 16](16-case-study.md)) shows each step in one real project.
+Then try it on your own work ([chapter 17](17-your-first-project.md)). The case log ([chapter 16](16-case-study.md)) shows each step in one real project. Once the steps hold, add agents one role at a time ([chapter 19](19-from-two-agents-to-many.md)).
 
 ## Chapters
 
@@ -147,6 +147,7 @@ Then try it on your own work ([chapter 17](17-your-first-project.md)). The case 
 | [16. Case study log](16-case-study.md) | What actually happened in this project, mistakes included | 30 min |
 | [17. Your first project](17-your-first-project.md) | A week-long plan to try the method on your own work | 10 min |
 | [18. Signs of failure](18-signs-of-failure.md) | How to tell the method is slipping, and what to do | 10 min |
+| [19. From two agents to many](19-from-two-agents-to-many.md) | Growing to many agents, each in one role | 15 min |
 
 The [templates](templates) folder has empty versions of each file, to start your own project.
 

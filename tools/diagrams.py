@@ -89,7 +89,7 @@ def roadmap_alt() -> str:
             runs.append((states[mid], [mid]))
     parts = [f"{r[1][0]} to {r[1][-1]} {r[0]}" if len(r[1]) > 2 else " and ".join(r[1]) + f" {r[0]}" if len(r[1]) == 2 else f"{r[1][0]} {r[0]}" for r in runs]
     return ("Release 1.0 milestones and what each depends on: Claude's method done before them; " + "; ".join(parts)
-            + "; M1 leads to M2; M2 to M3 and M4; M3 to M3.5, M5 and M8; M4 to M5 and M6; M5 and M6 to M7")
+            + "; M1 leads to M2; M2 to M3 and M4; M3 to M3.5, M5 and M8; M3.5 to M3.6; M4 to M5 and M6; M5 and M6 to M7")
 
 
 KIND = {"done": "prod", "in progress": "guest", "not started": "white"}
@@ -111,6 +111,7 @@ def roadmap(out: str | None = None) -> None:
     b(440, 80, "M2 Contracts, clean-up", ["Checks in every repository;", "names, PCM folders"], st["M2"])
     b(650, 80, "M3 Agent E2 for both", ["Jobs, files, sources,", "grader, Day 2 only"], st["M3"])
     b(230, 200, "M3.5 PCM public demo", ["Synthetic demo online;", "Agent E2 within limits"], st["M3.5"])
+    b(230, 320, "M3.6 Tutorial online", ["The method tutorial on", "the parallel isvara.io"], st["M3.6"])
     b(860, 80, "M8 PCM live demo", ["Adapter fixes, live L2;", "every lab test"], st["M8"])
     b(440, 200, "M4 isvara.io reading", ["Export, articles, paths,", "search, infographics"], st["M4"])
     b(650, 200, "M5 isvara.io Ask", ["Agent E2, contributions,", "protection"], st["M5"])
@@ -128,6 +129,7 @@ def roadmap(out: str | None = None) -> None:
     k.arrow([(840, 235), (860, 235)])
     k.arrow([(535, 270), (535, 355), (650, 355)])
     k.arrow([(840, 355), (955, 355), (955, 270)])
+    k.arrow([(325, 270), (325, 320)])
     k.finish(out or str(ROOT / "images" / "roadmap.svg"))
 
 
@@ -225,6 +227,30 @@ def tutorial_approval() -> None:
     k.finish(str(ROOT / "images" / "tutorial-approval.svg"))
 
 
+def tutorial_agents() -> None:
+    """tutorial/19: many agents around one specification; the person talks only to the architect."""
+    k.begin(1060, 400)
+    k.t(20, 26, "Many agents around one specification", 16, "bold")
+    k.legend(20, 40, [("The person", "prod"), ("Architect", "method"), ("Builders", "data"), ("Checkers", "guest")])
+    w, h = 170, 90
+    k.box(20, 160, w, "The person", ["Goals, scope, money,", "facts from the field,", "milestone review"], "prod", h=h)
+    k.box(240, 160, w, "Architect", ["Keeps the specification,", "hands off slices,", "reviews and reports"], "method", h=h)
+    k.box(460, 70, w, "Specification reviewer", ["Reads every change", "to the specification", "before a build"], "guest", h=h)
+    k.box(460, 250, w, "Implementers", ["One per slice or", "repository, each on", "its own branch"], "data", h=h)
+    k.box(680, 190, w, "Tester", ["Tests from the", "test plan, never", "from the code"], "guest", h=h)
+    k.box(680, 300, w, "Security reviewer", ["Secrets, rights,", "dependencies, what", "a visitor can reach"], "guest", h=h)
+    k.box(880, 250, 160, "Release", ["Merges only when", "every check and", "review has passed"], "data", h=h)
+    k.arrow([(190, 205), (240, 205)], "input", 215, 195)
+    k.arrow([(410, 185), (435, 185), (435, 115), (460, 115)], "change", 410, 140)
+    k.arrow([(410, 225), (435, 225), (435, 295), (460, 295)], "hand-off", 400, 280)
+    k.arrow([(630, 280), (655, 280), (655, 235), (680, 235)])
+    k.arrow([(630, 310), (655, 310), (655, 345), (680, 345)])
+    k.arrow([(850, 235), (865, 235), (865, 280), (880, 280)])
+    k.arrow([(850, 345), (865, 345), (865, 310), (880, 310)])
+    k.t(20, 385, "Every result reports back to the architect. Only the architect talks to the person.", 11.5, "normal", "#555")
+    k.finish(str(ROOT / "images" / "tutorial-agents.svg"))
+
+
 def write_roadmap_alt() -> None:
     """Put the description line of the roadmap image into ROADMAP.md."""
     import re
@@ -244,3 +270,4 @@ if __name__ == "__main__":
     tutorial_steps()
     tutorial_sessions()
     tutorial_approval()
+    tutorial_agents()
