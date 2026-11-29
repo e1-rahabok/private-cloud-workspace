@@ -96,6 +96,14 @@ The rule came from a correction the agent handled as a prompt. The author pointe
 
 The person is the expert in the field, and may not be a software developer. Write each reply for the person's background, which the brief's section on users states. Name each thing by what it does. An ID, an abbreviation, a tool name or a file path means something to the agent and nothing to the person; link a file only when the person must open it. The author of this project put it plainly: "Jargons like LPG and CI are aliens to me as I'm not a software developer. I'm just a vibe coder."
 
+## Approval and review
+
+Two words, two moments. **Approval** is the person's permission to start a step: a paid test, a change to a live system, a step that cannot be undone. The agent asks for it before the step and names what the step is for. **Review** is the person reading finished work; after it, the agent marks the work done. Finished work is never "approved", and a review is never asked of work that has not finished. Keep the two words in the glossary and in every tool that prints them, because a word a tool prints is the word every session repeats. In this project, a milestone called "approved" after the work was done read to the author as a request for permission that had never been asked.
+
+## Need before cost
+
+Every step that enters a plan names its need first: the goal or requirement it serves, or the change it verifies. A step with no need is dropped, however cheap. Only then does cost decide how the step is done: the smallest test that proves the change, a spending limit below the person's standing amount, and the person's go for anything above it. A rule on cost alone lets a cheap, useless step through and makes the person the gate. In this project a full test round that verified no change was about to run because it fitted the budget; the person stopped it with "There was no need in the first place."
+
 ## Choosing a model and effort
 
 Use the strongest model and a high reasoning effort where a mistake spreads: surveying the system, writing the map and the requirements, and reviewing finished work against the requirements. A cheaper, faster model is fine for work that is already fully specified.
