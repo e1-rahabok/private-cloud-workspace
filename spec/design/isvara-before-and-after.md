@@ -72,7 +72,7 @@ A knowledge file's form says which lens it serves. The lenses are a completeness
 - **Topic pages:** `/learn/architecture/cpu`, `/learn/management/performance`, `/learn/product/vsphere/cluster`. Each shows its articles in four columns, one per lens, so a gap is visible.
 - **Crossings:** any topic page narrows by the other two paths, and each narrowing has its own address, for example `/learn/architecture/cpu?pillar=performance&object=cluster` (the [plan](isvara-plan.md), SCOPE-9).
 - **Start here:** each topic page lists its articles in a reading order where every article comes after the files it builds on (`internal_derive`), and how it works comes before how it is measured, managed and how it fails. Claude's call: this answers the order question of Q-WS-43 from data the files already hold.
-- **Empty lens:** a lens column with no article says so and links to Contribute. Claude's call: the knowledge model asks the coverage table to show where help is needed.
+- **Empty lens:** a lens column with no article says so and offers "Know this area? Write to us". Claude's call: the knowledge model asks the coverage table to show where help is needed.
 - **Tag `system`:** files tagged `system` (across CPU, memory, storage and network) show under Architecture as "Across resources". Claude's call: the tag exists in the files and the plan's list of four leaves it out.
 - **Value:** the files tagged `value` show under IT management, value, and nothing new is added for it (Author, SCOPE-15).
 
@@ -125,25 +125,24 @@ A knowledge file's form says which lens it serves. The lenses are a completeness
 - **Where Agent E2 runs:** measured in M5 on a Vercel Python function and a small container host; a container host is preferred, since answer jobs live in memory (Author, Q-WS-4; Round 2, Q-WS-94). It answers only calls carrying isvara.io's secret (Round 2, Q-WS-98).
 - **Sample questions:** four, answered by Agent E2 ahead of time and served from a cache, as today. Claude's call: a first visitor sees an answer at once, at no model cost.
 
-### Contributions
+### Messages from readers
 
 - **Before:** none.
-- **After:** `/contribute` (Author, DESIGN-11): a correction, an addition, something to review or a question; a screen refuses spam and explicit text before anything is stored; one area, a note of up to 2,000 characters, one link and up to three files (PNG, JPEG, CSV).
-- **Queue:** private; nothing is published by itself. Each week AI sorts the queue and the author decides; accepted items become source notes in agent-e2, with credit when the contributor gave a public profile link (Author, DESIGN-11).
-- **Credit:** a name and a profile link on request, on the article, in What's New and on `/contributors`, without ranks, company or country (Author, DESIGN-11).
-- **Kept:** files until processed and at most 30 days; no IP address with a contribution; no email address asked (Author, DESIGN-11).
-- **Review page:** a key-gated `/admin/contributions`, like today's `/admin/questions`. Claude's call: the author already reviews questions there.
+- **After:** email and LinkedIn messages only (Author, 2026-11-29; DESIGN-11): "Write to us" on `/team` with the six kinds and their subject lines; "Report a mistake" on each article opens the visitor's mail program with the article filled in. No form, queue, upload or admin page.
+- **Spam:** an address for isvara.io alone, never in a page's HTML, built by the browser on a click, filtered by the mail provider, replaced by one setting (Claude's call).
+- **Credit:** a name linked to a profile on request, on the article and in What's New (Author, DESIGN-11).
+- **Kept:** nothing on the site.
 
 ### Protection
 
 All from the plan's Protection table (Author, DESIGN-12; Round 2, Q-WS-61, Q-WS-104, Q-WS-105):
 
 - Vercel's firewall rate limits, 60 requests a minute per address (Claude's call), and an "under attack" switch against floods.
-- An invisible bot check and a hidden field before Ask and Contribute.
-- 10 questions an hour and 30 a day per address; 3 contributions a day per address; 100 contributions a day in all.
+- An invisible bot check and a hidden field before Ask.
+- 10 questions an hour and 30 a day per address.
 - Files checked by content, image metadata removed, and every image checked by a model to be an IT screenshot.
 - A daily stop on model spending of about US$1.65, within US$50 a month on the gateway, counted from tokens and a price table, over Ask and isvara.io's own model calls; the weekly rewrites report their cost in their pull requests (Claude's call for the counting).
-- One switch each that closes Ask or Contribute without a redeploy.
+- One switch that closes Ask without a redeploy.
 
 ### Practice
 
@@ -219,7 +218,7 @@ Each tool stays only where Agent E2 holds its knowledge (Author, DESIGN-2; Q-WS-
 ### Header and home page
 
 - **Before:** Guide, Tools, Health check, Score, 2am, MCP and Team, then the visits counter and Download.
-- **After:** Learn, Ask, Practice, Tools and What's New in the header, then search, the visits counter, the theme switch and Download. Contribute, the manual, MCP and Team sit in the footer and the menu. Claude's call: the header carries the plan's four return reasons (learning, an expert to ask, tools, knowing what changed) and practice.
+- **After:** Learn, Ask, Practice, Tools and What's New in the header, then search, the visits counter, the theme switch and Download. Write to us, the manual, MCP and Team sit in the footer and the menu. Claude's call: the header carries the plan's four return reasons (learning, an expert to ask, tools, knowing what changed) and practice.
 - **Home page:** the three paths, Ask, search, this week's changes, the quote of the week and its quiz (the [plan](isvara-plan.md), SCOPE-9; a weekly visit, the author, 2026-11-29).
 
 ### Behind the pages
@@ -234,7 +233,7 @@ Each tool stays only where Agent E2 holds its knowledge (Author, DESIGN-2; Q-WS-
 The plan's order, mapped to the milestones:
 
 1. M4 isvara.io reading: Agent E2's export (C4), articles, paths, search, the page checks, the first infographic, redirects from old addresses.
-2. M5 isvara.io Ask and contributions: Ask Agent E2 with protection, the public Agent E2's host, contributions.
+2. M5 isvara.io Ask and messages from readers: Ask Agent E2 with protection, the public Agent E2's host, messages by email and LinkedIn.
 3. M6 isvara.io practice and tools: quiz, quiz of the week, mastery map, exam, daily question, the tools of the table above.
 4. M7 isvara.io switched over: home page, What's New, manual, header, downloads, MCP, the switch from the preview.
 

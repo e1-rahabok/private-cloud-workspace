@@ -77,12 +77,12 @@ Once the notes exist, the isvara.io reader says once whether their estate is sma
 | vSAN, NSX, Kubernetes (VKS), physical servers, switches and arrays | Little or none |
 | Workloads: backup, antivirus, databases, VDI | None, beyond mentions |
 
-Breadth grows through contributions at isvara.io (DESIGN-11): the coverage table, by area and lens, shows the vCommunity exactly where help is needed.
+Breadth grows through messages from the vCommunity, by email and LinkedIn (DESIGN-11): the coverage table, by area and lens, shows the vCommunity exactly where help is needed.
 
 ## Uses
 
 - **Agent E2:** the lenses check each topic for completeness; the paths match its tags; the experience forms are its next step.
-- **isvara.io:** the paths are the navigation; the lenses drive the quiz's diagnosis ("strong in how CPU works, weak in how it is measured"); the coverage table invites contributions.
+- **isvara.io:** the paths are the navigation; the lenses drive the quiz's diagnosis ("strong in how CPU works, weak in how it is measured"); the coverage table invites corrections and additions by email.
 - **PCM:** the lenses explain why the L2 workspace shows the same object from several angles: the KPI (managed), its parts (measured) and the troubleshooting flow (fails).
 
 ## Proposals for agent-e2

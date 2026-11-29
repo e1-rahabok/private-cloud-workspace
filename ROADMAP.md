@@ -192,17 +192,17 @@ Claude's working method, about how Claude works and never about the product, rev
 - **Runs:** in a cloud session. The rewrite of each article and its checks need the Vercel AI Gateway key.
 - **In plain words:** isvara.io today is a reading site over the books. M4 builds the parallel site where every Agent E2 knowledge file becomes an article, with three learning paths and search. Before anything is built, you review a page that shows the old site and the new one side by side.
 - **What changes:** for visitors of isvara.io, nothing: the live site stays as it is, and the parallel site is live but not advertised. For you, one page to read first, the before and after, and later the articles on the parallel site.
-- **Left out on purpose:** Ask and contributions (M5), practice and tools (M6), the switch-over of isvara.io (M7), PCM's live demo (M8).
+- **Left out on purpose:** Ask and messages from readers (M5), practice and tools (M6), the switch-over of isvara.io (M7), PCM's live demo (M8).
 - **What I need from you:** read the [before and after](spec/design/isvara-before-and-after.md) and tell me what to change. Nothing is built until you have read it.
 - **Requirements:** R-CONTENT-002 to R-CONTENT-021 and R-CONTENT-023 (isvara's [content.md](https://github.com/e1-rahabok/isvara/blob/main/spec/requirements/content.md)), R-JOURNEY-001 and R-JOURNEY-002 (isvara's [journeys.md](https://github.com/e1-rahabok/isvara/blob/main/spec/requirements/journeys.md)), R-E2-027 and R-E2-028 (agent-e2's [knowledge-export.md](https://github.com/e1-rahabok/agent-e2/blob/main/project/requirements/knowledge-export.md)), R-EXPORT-001 and R-EXPORT-002 (the workspace's [knowledge-export.md](spec/requirements/knowledge-export.md), contract C4); and the move of isvara.io's plan and before and after from this repository to isvara (DESIGN-4).
 
-### M5 isvara.io Ask and contributions
+### M5 isvara.io Ask and messages from readers
 
-- **Outcome:** on the parallel site, a visitor asks Agent E2 a question, with screenshots and CSV files, follows its progress and opens its sources; sends a contribution to a private queue; and the protection layers stop floods, bots, unsafe files and hidden instructions.
+- **Outcome:** on the parallel site, a visitor asks Agent E2 a question, with screenshots and CSV files, follows its progress and opens its sources; writes to isvara.io by email or a LinkedIn message, with no form on the site; and the protection layers stop floods, bots, unsafe files and hidden instructions.
 - **Needs:** M3 for the Agent E2 API, and M4 for the articles that sources open. The injection guard is decided (DESIGN-10).
 - **Runs:** in a cloud session. The public Agent E2 runs where M3.5 chose (DESIGN-16): Vercel's container runtime in the Agent ISV team. M5 sets it up, before the first visitor question, and the demo's questions open on the same host.
 - [ ] The public Agent E2 on a long-running host, with a secret for each caller (DESIGN-16). Set up when the first visitor question needs it: Ask here, or the demo's questions, whichever comes first.
-- **Requirements:** R-ASK-001 to R-ASK-012 ([ask.md](https://github.com/e1-rahabok/isvara/blob/main/spec/requirements/ask.md)), R-CONTRIB-001 to R-CONTRIB-009 ([contributions.md](https://github.com/e1-rahabok/isvara/blob/main/spec/requirements/contributions.md)), R-PROTECT-001 to R-PROTECT-008 ([protection.md](https://github.com/e1-rahabok/isvara/blob/main/spec/requirements/protection.md)), R-JOURNEY-003 and R-JOURNEY-006 ([journeys.md](https://github.com/e1-rahabok/isvara/blob/main/spec/requirements/journeys.md)).
+- **Requirements:** R-ASK-001 to R-ASK-012 ([ask.md](https://github.com/e1-rahabok/isvara/blob/main/spec/requirements/ask.md)), R-WRITE-001 to R-WRITE-005 ([write-to-us.md](https://github.com/e1-rahabok/isvara/blob/main/spec/requirements/write-to-us.md)), R-PROTECT-001 to R-PROTECT-008 ([protection.md](https://github.com/e1-rahabok/isvara/blob/main/spec/requirements/protection.md)), R-JOURNEY-003 and R-JOURNEY-006 ([journeys.md](https://github.com/e1-rahabok/isvara/blob/main/spec/requirements/journeys.md)).
 
 ### M6 isvara.io practice and tools
 
