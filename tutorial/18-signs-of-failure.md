@@ -1,0 +1,57 @@
+# 18. Signs of failure
+
+The method slips back into prompt and fix without anyone deciding it should. Each sign below is something the person can see, the question that brings the agent back, and the rule or check that stops it happening again. The rules are in the [CLAUDE.md template](templates/CLAUDE.md); a check is a script that fails a change ([chapter 11](11-checks.md)). The examples come from this project.
+
+## Building before thinking
+
+- **Sign:** the agent replies to a suggestion by changing files in the same turn.
+- **Question:** "What is strong and weak in my idea, and what do you recommend?"
+- **Prevention:** the rule that a suggestion gets strengths, weaknesses, gaps and a recommendation before any file changes, and two sessions, so the one you talk to has no code to change ([chapter 13](13-working-with-the-agent.md), section Setting up the agent).
+- **Example:** asked to move a milestone earlier, the agent renumbered every later milestone in five repositories; a half number, M3.5, kept every existing name.
+
+## Fixing the sentence instead of the specification
+
+- **Sign:** after a correction, the same wrong fact turns up in another file.
+- **Question:** "Why did the specification miss this, and what does it say now?"
+- **Prevention:** the architect changes the specification first, then the implementer searches for the fact it states, in any wording ([chapter 13](13-working-with-the-agent.md), section The architect, then the implementer).
+- **Example:** a corrected sentence about where the books are kept left three other sentences that said the same thing in other words.
+
+## Asking the person to decide the design
+
+- **Sign:** a question offers options, or asks the person to approve a design choice or to merge.
+- **Question:** "What input do you need from me to decide this yourself?"
+- **Prevention:** the rule to ask the person only for input, with the working assumption stated ([chapter 5](05-the-interview.md)).
+- **Example:** the agent asked the author to merge a pull request whose checks had passed; the author does not read branches.
+
+## Two answers to one question
+
+- **Sign:** two documents, or a document and its picture, disagree.
+- **Question:** "Which file is the master, and what checks the copies?"
+- **Prevention:** one master for each fact, every copy drawn from it by a script, and a check that fails when they differ ([chapter 9](09-seams-and-owners.md)).
+- **Example:** the roadmap said a milestone was done while its image said not started; the image is now drawn from the roadmap's headings, and a check compares them.
+
+## Spending without a need
+
+- **Sign:** a paid run is proposed because it fits the budget.
+- **Question:** "Which requirement or change does this run prove?"
+- **Prevention:** need before cost, the smallest test for the change, and a limit on every paid run ([chapter 13](13-working-with-the-agent.md), section Need before cost).
+- **Example:** three full test rounds in one week spent about US$350, mostly on questions that had not changed.
+
+## Work reported done that nobody saw working
+
+- **Sign:** the agent says it is done, and the person is the first to open it the way a user would.
+- **Question:** "How did you check it the way the user will see it?"
+- **Prevention:** a test at the level the user meets it, such as a page test in a real browser or a strict read of a drawing, in the checks of every change ([chapter 10](10-test-plan-and-traceability.md)).
+- **Example:** drawings that a forgiving viewer showed failed to appear on GitHub; a check now reads every drawing the strict way.
+
+## Replies the person cannot read
+
+- **Sign:** replies full of IDs, abbreviations, file paths and tool names.
+- **Question:** "What does this mean for me, in plain words?"
+- **Prevention:** the rule to write for the person's background, as the brief's users section states it, and to name each thing by what it does ([chapter 13](13-working-with-the-agent.md)).
+
+## The same explanation every session
+
+- **Sign:** each new session needs the system explained again.
+- **Question:** "Which file should have told you this?"
+- **Prevention:** every answer goes into the file it changes, and every session starts by reading the files ([chapter 12](12-slices-and-sessions.md)).
