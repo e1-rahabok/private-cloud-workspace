@@ -127,32 +127,36 @@ The person is the expert in the field, and may not be a software developer. Writ
 
 ## Approval and review
 
-![Approval and review around one step: approval by the person, the step by the agent, review by the person, then done marked by the agent](../images/tutorial-approval.svg)
+![Approval and review around one step: the person approves, the architect updates the specification and hands off, the implementer builds and reports, the architect checks and reports, the person reviews, the architect marks it done](../images/tutorial-approval.svg)
 
 <details>
 <summary>Text of the diagram, for readers that cannot see it</summary>
 
-Colour key: green = The person; blue = The agent.
+Colour key: green = The person; blue = Architect session; grey = Implementer session.
 
 Boxes, nested as drawn:
-- n1 **1 Approval** (The person): Permission to start a step; the agent names its need and its cost first
-- n2 **2 The step** (The agent): The agent works; it asks only for missing input
-- n3 **3 Review** (The person): The person reads the finished work
-- n4 **4 Done** (The agent): The agent marks the work done after the review
+- n1 **1 Approve** (The person): The person gives the architect permission to start the step
+- n2 **2 Plan, hand off** (Architect session): The architect updates the specification and hands off the build
+- n3 **3 Build** (Implementer session): The implementer builds and reports to the architect
+- n4 **4 Check, report** (Architect session): The architect checks it against the specification, reports
+- n5 **5 Review** (The person): The person reads the finished work
+- n6 **6 Done** (Architect session): The architect marks it done
 
 Arrows (from, to, label):
-- n1 1 Approval --> n2 2 The step
-- n2 2 The step --> n3 3 Review
-- n3 3 Review --> n4 4 Done
+- n1 1 Approve --> n2 2 Plan, hand off
+- n2 2 Plan, hand off --> n3 3 Build
+- n3 3 Build --> n4 4 Check, report
+- n4 4 Check, report --> n5 5 Review
+- n5 5 Review --> n6 6 Done
 
 Notes on the diagram:
-- Approval comes before a step and review after it. Finished work is reviewed, then marked done.
+- The person talks only to the architect: at approval, at review, and for any input in between.
 
 Arrows: `-->` solid, `..>` dashed.
 
 </details>
 
-Two words, two moments. **Approval** is the person's permission to start a step: a paid test, a change to a live system, a step that cannot be undone. The agent asks for it before the step and names what the step is for. **Review** is the person reading finished work; after it, the agent marks the work done. Finished work is never "approved", and a review is never asked of work that has not finished. Keep the two words in the glossary and in every tool that prints them, because a word a tool prints is the word every session repeats. In this project, a milestone called "approved" after the work was done read to the author as a request for permission that had never been asked.
+Two words, two moments. **Approval** is the person's permission to start a step: a paid test, a change to a live system, a step that cannot be undone. The architect asks for it before the step and names what the step is for. Then the architect updates the specification and hands the build to the implementer, which builds and reports back to the architect. The architect checks the result against the specification and reports it. **Review** is the person reading that finished work; after it, the architect marks the work done. The person talks only to the architect throughout. Finished work is never "approved", and a review is never asked of work that has not finished. Keep the two words in the glossary and in every tool that prints them, because a word a tool prints is the word every session repeats. In this project, a milestone called "approved" after the work was done read to the author as a request for permission that had never been asked.
 
 ## Need before cost
 

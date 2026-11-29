@@ -1,10 +1,10 @@
 # 18. Signs of failure
 
-The method slips back into prompt and fix without anyone deciding it should. Each sign below is something the person can see, the question that brings the agent back, and the rule or check that stops it happening again. The rules are in the [CLAUDE.md template](templates/CLAUDE.md); a check is a script that fails a change ([chapter 11](11-checks.md)). The examples come from this project.
+The method slips back into prompt and fix without anyone deciding it should. Each sign below is something the person can see, the question to ask the architect, and the rule or check that stops it happening again. The rules are in the [CLAUDE.md template](templates/CLAUDE.md); a check is a script that fails a change ([chapter 11](11-checks.md)). The examples come from this project.
 
 ## Building before thinking
 
-- **Sign:** the agent replies to a suggestion by changing files in the same turn.
+- **Sign:** the session you talk to replies to a suggestion by changing files in the same turn.
 - **Question:** "What is strong and weak in my idea, and what do you recommend?"
 - **Prevention:** the rule that a suggestion gets strengths, weaknesses, gaps and a recommendation before any file changes, and two sessions, so the one you talk to has no code to change ([chapter 13](13-working-with-the-agent.md), section Setting up the agent).
 - **Example:** asked to move a milestone earlier, the agent renumbered every later milestone in five repositories; a half number, M3.5, kept every existing name.
@@ -39,7 +39,7 @@ The method slips back into prompt and fix without anyone deciding it should. Eac
 
 ## Work reported done that nobody saw working
 
-- **Sign:** the agent says it is done, and the person is the first to open it the way a user would.
+- **Sign:** the architect reports work done, and the person is the first to open it the way a user would.
 - **Question:** "How did you check it the way the user will see it?"
 - **Prevention:** a test at the level the user meets it, such as a page test in a real browser or a strict read of a drawing, in the checks of every change ([chapter 10](10-test-plan-and-traceability.md)).
 - **Example:** drawings that a forgiving viewer showed failed to appear on GitHub; a check now reads every drawing the strict way.

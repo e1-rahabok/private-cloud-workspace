@@ -136,7 +136,7 @@ def spec_chain() -> None:
     k.begin(1060, 270)
     k.t(20, 26, "The specification, from the author's input to the code", 16, "bold")
     k.legend(20, 40, [("The author's input", "prod"), ("Written together", "guest"),
-                      ("Claude decides", "method"), ("Code", "white")])
+                      ("The architect decides", "method"), ("Code", "white")])
     w, h = 160, 84
     k.box(20, 100, w, "Author input", ["Answers to questions,", "word for word", "author-input/"], "prod", h=h)
     k.box(210, 100, w, "Brief", ["Goals, scope, principles,", "constraints, assumptions,", "risks, dependencies"], "prod", h=h)
@@ -158,12 +158,12 @@ def tutorial_steps() -> None:
     """tutorial/README.md: the nine steps of the method, in the order a project takes them."""
     k.begin(1060, 300)
     k.t(20, 26, "Spec-driven development: the steps in order", 16, "bold")
-    k.legend(20, 40, [("Led by the person", "prod"), ("Together", "guest"), ("Led by the agent", "method"), ("Background", "white")])
+    k.legend(20, 40, [("Led by the person", "prod"), ("Person and architect together", "guest"), ("Led by the architect", "method"), ("Background", "white")])
     w, h = 190, 80
     xs = [20, 230, 440, 650, 860]
     row1 = [("1 What a specification is", ["The files that say what", "to build and why"], "white"),
-            ("2 Set up the agent", ["Rules file, instructions,", "memory, two sessions"], "method"),
-            ("3 Input and decisions", ["The person gives input;", "the agent decides"], "guest"),
+            ("2 Set up the agent", ["Rules file, instructions,", "memory, two sessions"], "prod"),
+            ("3 Input and decisions", ["The person gives input;", "the architect decides"], "guest"),
             ("4 Write the specification", ["Map, goals, requirements,", "design, test plan"], "guest"),
             ("5 Approve, then review", ["Permission before a step;", "review after it"], "prod")]
     row2 = [("6 One milestone at a time", ["The earliest open one,", "in small slices"], "method"),
@@ -204,19 +204,23 @@ def tutorial_sessions() -> None:
 
 
 def tutorial_approval() -> None:
-    """tutorial/13: approval before a step, review after it, then done."""
-    k.begin(1060, 220)
+    """tutorial/13: approval before a step and review after it, with the role that acts at each point."""
+    k.begin(1060, 230)
     k.t(20, 26, "Approval and review around one step", 16, "bold")
-    k.legend(20, 40, [("The person", "prod"), ("The agent", "method")])
-    w, h = 220, 90
-    k.box(20, 80, w, "1 Approval", ["Permission to start a step;", "the agent names its need", "and its cost first"], "prod", h=h)
-    k.box(280, 80, w, "2 The step", ["The agent works; it asks", "only for missing input"], "method", h=h)
-    k.box(540, 80, w, "3 Review", ["The person reads the", "finished work"], "prod", h=h)
-    k.box(800, 80, w, "4 Done", ["The agent marks the work", "done after the review"], "method", h=h)
-    k.arrow([(240, 125), (280, 125)])
-    k.arrow([(500, 125), (540, 125)])
-    k.arrow([(760, 125), (800, 125)])
-    k.t(20, 205, "Approval comes before a step and review after it. Finished work is reviewed, then marked done.", 11.5, "normal", "#555")
+    k.legend(20, 40, [("The person", "prod"), ("Architect session", "method"), ("Implementer session", "data")])
+    w, h = 155, 100
+    steps = [("1 Approve", ["The person gives the", "architect permission", "to start the step"], "prod"),
+             ("2 Plan, hand off", ["The architect updates", "the specification and", "hands off the build"], "method"),
+             ("3 Build", ["The implementer builds", "and reports to the", "architect"], "data"),
+             ("4 Check, report", ["The architect checks", "it against the", "specification, reports"], "method"),
+             ("5 Review", ["The person reads the", "finished work"], "prod"),
+             ("6 Done", ["The architect marks", "it done"], "method")]
+    for n, (title, lines, kind) in enumerate(steps):
+        x = 20 + n * (w + 20)
+        k.box(x, 80, w, title, lines, kind, h=h)
+        if n:
+            k.arrow([(x - 20, 130), (x, 130)])
+    k.t(20, 215, "The person talks only to the architect: at approval, at review, and for any input in between.", 11.5, "normal", "#555")
     k.finish(str(ROOT / "images" / "tutorial-approval.svg"))
 
 
