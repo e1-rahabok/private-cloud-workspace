@@ -479,6 +479,23 @@ Answer to Q-ISVARA-5, whether the Contribute page stays in release 1.0, on 2026-
 
 **Result:** the [brief](../brief.md), SCOPE-11, and DESIGN-11 in the [system design](../design/system.md): every message comes by email or a LinkedIn message, and the site has no Contribute page, queue or form for it. isvara's [write-to-us.md](https://github.com/e1-rahabok/isvara/blob/main/spec/requirements/write-to-us.md) holds the requirements, with the address kept from address collectors.
 
+### The Book is one guide
+
+Reply to the explanation of the three paths and four lenses, 2026-11-29, quoting "Depth runs from Level 100 to 400.":
+
+> No need to show this on the "The Book", as it's 1 coherent guide. It's not a collection of independent article. It is the Microsoft Word book, but fully taking advantage of online features. It's a "book" that is presented in multiple ways, with links everywhere so readers don't have to follow 1 path.
+
+**Result:** isvara's [visitor-experience.md](https://github.com/e1-rahabok/isvara/blob/main/spec/visitor-experience.md#the-book-one-guide-four-ways-in): Read is the Book, one guide, read in its order or entered by the three paths, with links between its pages and no Level labels. Where its text comes from is [Q-WS-142](../../OPEN-QUESTIONS.md).
+
+### No counts on the screen
+
+Two minutes later, with a screenshot of the Read sketch showing "CPU 42, Memory 35" and "Articles per topic":
+
+> you told me that counts can get wrong. So minimize it.
+> Also, it's a guidebook. Count is not that relevant, and will only clutter the screen. Visitors are here to learn, not to count the number of articles.
+
+**Result:** isvara's [site.md](https://github.com/e1-rahabok/isvara/blob/main/spec/requirements/site.md), R-SITE-001: no page shows a count of visits, articles or pages; "Since your last visit" and This week show titles; the visit counts stay on the admin page.
+
 ## Answers in the question files of the other repositories
 
 - **Q-ISVARA-2**, where first visits arrive ([OPEN-QUESTIONS.md](https://github.com/e1-rahabok/isvara/blob/main/OPEN-QUESTIONS.md)):
