@@ -14,6 +14,35 @@ Rules written in a chat are forgotten when the chat ends. Put them where every n
 
 **4. Two kinds of session.** The architect is the session you talk to. The implementer is a second session that the architect starts, and you never talk to it. Start the architect with:
 
+![Two sessions: the person gives input to the architect session, which writes and merges the specification and gives the hand-off to the implementer session, which builds the code and tests and reports to the architect](../images/tutorial-sessions.svg)
+
+<details>
+<summary>Text of the diagram, for readers that cannot see it</summary>
+
+Colour key: green = The person; blue = Architect session; grey = Implementer session; orange = Specification; white = Code and tests.
+
+Boxes, nested as drawn:
+- n1 **The person** (The person): Domain expert and user; gives input, reviews
+- n2 **Architect session** (Architect session): The one the person talks to; writes the specification and the hand-off; no code
+- n3 **Implementer session** (Implementer session): Starts from the hand-off; reads the specification; changes no specification file
+- n4 **Specification** (Specification): Brief, requirements, design, test plan, roadmap; merged before the build
+- n5 **Code and tests** (Code and tests): Built only from the merged specification
+
+Arrows (from, to, label):
+- n1 The person --> n2 Architect session: input
+- n2 Architect session --> n1 The person: questions, results
+- n2 Architect session --> n3 Implementer session: hand-off
+- n3 Implementer session --> n2 Architect session: report
+- n2 Architect session --> n4 Specification: writes, merges
+- n3 Implementer session --> n5 Code and tests: builds
+
+Notes on the diagram:
+- The person never talks to the implementer. When the specification is wrong or silent, the implementer stops and reports.
+
+Arrows: `-->` solid, `..>` dashed.
+
+</details>
+
 > You are the architect. Read CLAUDE.md, ROADMAP.md, the brief and the design. Name the open milestone. Change only the specification: the brief, the requirements, the design, the test plan and the roadmap. When it is merged, write a hand-off for the build and stop.
 
 The hand-off is the implementer's first and only prompt:
@@ -97,6 +126,31 @@ The rule came from a correction the agent handled as a prompt. The author pointe
 The person is the expert in the field, and may not be a software developer. Write each reply for the person's background, which the brief's section on users states. Name each thing by what it does. An ID, an abbreviation, a tool name or a file path means something to the agent and nothing to the person; link a file only when the person must open it. The author of this project put it plainly: "Jargons like LPG and CI are aliens to me as I'm not a software developer. I'm just a vibe coder."
 
 ## Approval and review
+
+![Approval and review around one step: approval by the person, the step by the agent, review by the person, then done marked by the agent](../images/tutorial-approval.svg)
+
+<details>
+<summary>Text of the diagram, for readers that cannot see it</summary>
+
+Colour key: green = The person; blue = The agent.
+
+Boxes, nested as drawn:
+- n1 **1 Approval** (The person): Permission to start a step; the agent names its need and its cost first
+- n2 **2 The step** (The agent): The agent works; it asks only for missing input
+- n3 **3 Review** (The person): The person reads the finished work
+- n4 **4 Done** (The agent): The agent marks the work done after the review
+
+Arrows (from, to, label):
+- n1 1 Approval --> n2 2 The step
+- n2 2 The step --> n3 3 Review
+- n3 3 Review --> n4 4 Done
+
+Notes on the diagram:
+- Approval comes before a step and review after it. Finished work is reviewed, then marked done.
+
+Arrows: `-->` solid, `..>` dashed.
+
+</details>
 
 Two words, two moments. **Approval** is the person's permission to start a step: a paid test, a change to a live system, a step that cannot be undone. The agent asks for it before the step and names what the step is for. **Review** is the person reading finished work; after it, the agent marks the work done. Finished work is never "approved", and a review is never asked of work that has not finished. Keep the two words in the glossary and in every tool that prints them, because a word a tool prints is the word every session repeats. In this project, a milestone called "approved" after the work was done read to the author as a request for permission that had never been asked.
 

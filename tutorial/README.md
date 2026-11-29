@@ -81,6 +81,38 @@ Spec-driven development has real costs, and the tutorial does not hide them:
 
 Read the chapters in this order the first time. Each step is the practice for any project; this project and isvara.io appear only as examples.
 
+![The nine steps in order: what a specification is, set up the agent, input and decisions, write the specification, approve then review, one milestone at a time, need before cost, scripts hold the rules, signs of failure](../images/tutorial-steps.svg)
+
+<details>
+<summary>Text of the diagram, for readers that cannot see it</summary>
+
+Colour key: green = Led by the person; orange = Together; blue = Led by the agent; white = Background.
+
+Boxes, nested as drawn:
+- n1 **1 What a specification is** (Background): The files that say what to build and why
+- n2 **2 Set up the agent** (Led by the agent): Rules file, instructions, memory, two sessions
+- n3 **3 Input and decisions** (Together): The person gives input; the agent decides
+- n4 **4 Write the specification** (Together): Map, goals, requirements, design, test plan
+- n5 **5 Approve, then review** (Led by the person): Permission before a step; review after it
+- n6 **6 One milestone at a time** (Led by the agent): The earliest open one, in small slices
+- n7 **7 Need before cost** (Together): What a step serves first, then what it costs
+- n8 **8 Scripts hold the rules** (Led by the agent): A check fails when a rule is broken
+- n9 **9 Signs of failure** (Led by the person): Ask the question that brings the method back
+
+Arrows (from, to, label):
+- n1 1 What a specification is --> n2 2 Set up the agent
+- n2 2 Set up the agent --> n3 3 Input and decisions
+- n3 3 Input and decisions --> n4 4 Write the specification
+- n4 4 Write the specification --> n5 5 Approve, then review
+- n6 6 One milestone at a time --> n7 7 Need before cost
+- n7 7 Need before cost --> n8 8 Scripts hold the rules
+- n8 8 Scripts hold the rules --> n9 9 Signs of failure
+- n5 5 Approve, then review --> n6 6 One milestone at a time
+
+Arrows: `-->` solid, `..>` dashed.
+
+</details>
+
 1. **Know what a specification is and why it comes first.** The specification is the set of files that say what to build and why: the brief, the requirements, the design and the test plan. People maintain it, and the code is built from it ([chapters 1](01-why-small-chats-fail.md) and [2](02-the-method.md)).
 2. **Set up the agent before the first prompt.** The working rules file, the project instructions, memory, and two sessions: an architect you talk to and an implementer that builds ([chapter 13](13-working-with-the-agent.md), section Setting up the agent).
 3. **Give input; let the agent decide.** You give goals, scope, requirements, constraints, assumptions and reasons. The agent decides the design and shows its reasons ([chapter 13](13-working-with-the-agent.md), sections Division of work and The agent as co-architect; [chapter 5](05-the-interview.md)).
