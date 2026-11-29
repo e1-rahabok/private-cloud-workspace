@@ -322,3 +322,6 @@ The author's reason fits on one line: "The best documentation is No Documentatio
 - A milestone added between two takes a half number. The agent first renumbered every later milestone, more than 400 references in five repositories; the author asked why not M3.5. Numbers are names that people and other sessions already use, so the agent kept them and taught the milestone check the half number.
 - Read main again before answering about a milestone. The milestone this thread called the open one was already done, and another thread had merged a design for the public demo.
 - Keep each fact in one place and draw every other copy from it. A copy written by hand gives the person two answers to one question.
+- Keep a public copy of a private tool from the same code, with one setting that decides what loads. A mode that leaves the live parts out of the build, and does not hide them, cannot reach the lab, and a check over the built files proves it.
+- A check that loads a file on its own breaks when the file gains an import from its package. Run the workspace's contract checks on the branch before the first push.
+- Build the values a planted-break test needs from parts. A test that holds a fake address or secret as one literal fails the check it tests.

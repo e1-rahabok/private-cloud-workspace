@@ -161,11 +161,13 @@ Claude's working method, about how Claude works and never about the product, rev
 - **What I need from you:** nothing to start. Your review of the demo once it is up.
 - **Risks:** RISK-1, RISK-10 (in the [brief](spec/brief.md)).
 - **Requirements:** R-PUBLIC-001 to R-PUBLIC-004 (private-cloud-manager's [public-demo.md](https://github.com/e1-rahabok/private-cloud-manager/blob/main/spec/requirements/public-demo.md)), R-E2-032 (agent-e2's [answer-service.md](https://github.com/e1-rahabok/agent-e2/blob/main/project/requirements/answer-service.md)), R-SITE-011 (isvara's [site.md](https://github.com/e1-rahabok/isvara/blob/main/spec/requirements/site.md)).
-- [ ] One PCM codebase with two deployment modes: the lab mode unchanged, the public mode with no live entry, no live route and no VCF Operations setting, and a check that fails the build when one gets in (R-PUBLIC-004).
-- [ ] The public Agent E2's hosting measured and chosen, and the service taking a secret for each caller (DESIGN-16, R-E2-032).
-- [ ] The public demo deployed at its own address, rebuilt from the same code on each merge, not indexed (R-PUBLIC-001, R-PUBLIC-002).
-- [ ] Questions to Agent E2 with the flood limit, bot check, per-address limit, daily ceiling and the switch, closed until Agent E2 meets its accuracy limits (R-PUBLIC-003).
-- [ ] The parallel isvara.io links to the demo (R-SITE-011).
+- [x] One PCM codebase with two deployment modes: the lab mode unchanged, the public mode with no live entry, no live route and no VCF Operations setting, and a check that fails the build when one gets in (R-PUBLIC-004) ([private-cloud-manager#112](https://github.com/e1-rahabok/private-cloud-manager/pull/112)).
+- [x] The service taking a secret for each caller (R-E2-032) ([agent-e2#520](https://github.com/e1-rahabok/agent-e2/pull/520)).
+- [ ] The public Agent E2's hosting measured and chosen (DESIGN-16). Measuring needs model calls, so it waits for the author's go on the spending.
+- [ ] The public demo deployed at its own address, rebuilt from the same code on each merge, not indexed (R-PUBLIC-001, R-PUBLIC-002). The build and its check are done ([private-cloud-manager#112](https://github.com/e1-rahabok/private-cloud-manager/pull/112)); the Vercel project, its settings and the address are not.
+- [x] PCM's own checks before any question reaches Agent E2: the switch (closed at first), the daily ceiling, the per-address limit, the filter on the text, the AI note (R-PUBLIC-003) ([private-cloud-manager#112](https://github.com/e1-rahabok/private-cloud-manager/pull/112)).
+- [ ] The platform's flood limit and bot check on the demo, set in the Vercel firewall (R-PUBLIC-003).
+- [x] The parallel isvara.io links to the demo through one setting, empty until the demo has an address (R-SITE-011) ([isvara#43](https://github.com/e1-rahabok/isvara/pull/43)).
 
 ### M4 isvara.io reading
 
