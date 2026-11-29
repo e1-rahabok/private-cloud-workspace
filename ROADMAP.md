@@ -209,7 +209,7 @@ Claude's working method, about how Claude works and never about the product, rev
 - **Outcome:** the quiz with its mastery map, the exam, the daily question and the 2am game's debriefs link to articles; the calculators and the RVTools health check take every number from Agent E2's catalog; the dropped tools are gone.
 - **Needs:** M4 for the articles.
 - **Runs:** in a cloud session. The author reviews the exam's ten questions once (Q-WS-113).
-- **Requirements:** R-EXAM-001 to R-EXAM-016 (isvara's [exam.md](https://github.com/e1-rahabok/isvara/blob/main/spec/requirements/exam.md)), R-CONTENT-001 (isvara's [content.md](https://github.com/e1-rahabok/isvara/blob/main/spec/requirements/content.md)), R-PRACTICE-001 to R-PRACTICE-007 ([practice.md](https://github.com/e1-rahabok/isvara/blob/main/spec/requirements/practice.md)), R-TOOL-001 to R-TOOL-007 ([tools.md](https://github.com/e1-rahabok/isvara/blob/main/spec/requirements/tools.md)), R-JOURNEY-005 and R-JOURNEY-007 ([journeys.md](https://github.com/e1-rahabok/isvara/blob/main/spec/requirements/journeys.md)).
+- **Requirements:** R-EXAM-001 to R-EXAM-016 (isvara's [exam.md](https://github.com/e1-rahabok/isvara/blob/main/spec/requirements/exam.md)), R-CONTENT-001 (isvara's [content.md](https://github.com/e1-rahabok/isvara/blob/main/spec/requirements/content.md)), R-PRACTICE-001 to R-PRACTICE-006 and R-PRACTICE-008 ([practice.md](https://github.com/e1-rahabok/isvara/blob/main/spec/requirements/practice.md)), R-TOOL-001 to R-TOOL-005 and R-TOOL-007 ([tools.md](https://github.com/e1-rahabok/isvara/blob/main/spec/requirements/tools.md)), R-JOURNEY-005 and R-JOURNEY-007 ([journeys.md](https://github.com/e1-rahabok/isvara/blob/main/spec/requirements/journeys.md)).
 
 ### M7 isvara.io switched over
 
@@ -244,3 +244,5 @@ What each milestone needs from the author is in the [brief](spec/brief.md), sect
 ## After release 1.0
 
 The work after release 1.0, with its reasons, is in the [brief](spec/brief.md), section Out of release 1.0 (SCOPE-12 to SCOPE-19).
+
+- isvara.io's RVTools health check and 2am game, which stay as they are until then (the author, 2026-11-29): R-TOOL-006 and R-PRACTICE-007.

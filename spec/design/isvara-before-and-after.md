@@ -153,7 +153,7 @@ All from the plan's Protection table (Author, DESIGN-12; Round 2, Q-WS-61, Q-WS-
   - **Mastery map:** the paths as a grid against the four lenses, filled in as the visitor proves each part ("strong in how CPU works, weak in how it is measured"), kept in the browser.
   - **Exam:** `/exam`, ten very hard questions, four options, +3 and −1, dated (Author, SCOPE-10; Round 2, Q-WS-109 to Q-WS-118; requirements in isvara's [exam.md](https://github.com/e1-rahabok/isvara/blob/main/spec/requirements/exam.md)).
   - **Daily question:** one question a day for everyone, with the share of visitors who got it right, on the Practice page.
-  - **Quiz of the week:** five questions on the correction of the week, with a score to share, on the home page.
+  - **Quiz of the week:** five questions on the quote of the week, with a score to share, on the home page.
   - **2am game:** kept; its debriefs cite articles, and its numbers are checked against the knowledge files. Its nightly board, one per UTC day, stays as it is. Claude's call: SCOPE-9's dropped global board is the quiz's.
 - **Comparing scores:** anonymous percentiles and a share card; no global board and no event board (Author, SCOPE-9; round 6).
 - **Quiz questions:** written from the misconceptions of the files they cite, each with the files' fingerprints, checked by a judge, and stopped from building when a cited file changes, as the exam's are (Round 2, Q-WS-112). Claude's call: the pool holds at least 10 questions for every topic with at least 10 articles; the author reviews the exam's ten and reviews 20 quiz questions, since the quiz is open-book practice.
@@ -220,7 +220,7 @@ Each tool stays only where Agent E2 holds its knowledge (Author, DESIGN-2; Q-WS-
 
 - **Before:** Guide, Tools, Health check, Score, 2am, MCP and Team, then the visits counter and Download.
 - **After:** Learn, Ask, Practice, Tools and What's New in the header, then search, the visits counter, the theme switch and Download. Contribute, the manual, MCP and Team sit in the footer and the menu. Claude's call: the header carries the plan's four return reasons (learning, an expert to ask, tools, knowing what changed) and practice.
-- **Home page:** the three paths, Ask, search, this week's changes, the correction of the week and its quiz (the [plan](isvara-plan.md), SCOPE-9; a weekly visit, the author, 2026-11-29).
+- **Home page:** the three paths, Ask, search, this week's changes, the quote of the week and its quiz (the [plan](isvara-plan.md), SCOPE-9; a weekly visit, the author, 2026-11-29).
 
 ### Behind the pages
 
@@ -235,7 +235,7 @@ The plan's order, mapped to the milestones:
 
 1. M4 isvara.io reading: Agent E2's export (C4), articles, paths, search, the page checks, the first infographic, redirects from old addresses.
 2. M5 isvara.io Ask and contributions: Ask Agent E2 with protection, the public Agent E2's host, contributions.
-3. M6 isvara.io practice and tools: quiz, quiz of the week, mastery map, exam, daily question, 2am debriefs, the tools of the table above.
+3. M6 isvara.io practice and tools: quiz, quiz of the week, mastery map, exam, daily question, the tools of the table above.
 4. M7 isvara.io switched over: home page, What's New, manual, header, downloads, MCP, the switch from the preview.
 
 ## Review
