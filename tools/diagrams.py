@@ -14,6 +14,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT.parent / "agent-e2" / "project" / "tools"))
+sys.path.insert(0, str(ROOT / "tools"))
 import diagram_kit as k  # noqa: E402
 
 
@@ -68,8 +69,34 @@ def parts() -> None:
     k.finish(str(ROOT / "images" / "parts.svg"))
 
 
-def roadmap() -> None:
+def milestone_states() -> dict[str, str]:
+    """State of each milestone, from the headings of ROADMAP.md alone (DESIGN-33): done, in progress, not started."""
+    import milestone_gate
+    ms = milestone_gate.milestones()
+    i = milestone_gate.open_milestone(ms)
+    return {m["id"]: "done" if m["done"] else "in progress" if n == i else "not started" for n, m in enumerate(ms)}
+
+
+def roadmap_alt() -> str:
+    """The description of the roadmap image, as ROADMAP.md holds it, written from the same states."""
+    states = milestone_states()
+    runs: list[tuple[str, list[str]]] = []
+    for mid in sorted(states, key=lambda s: int(s[1:])):
+        if runs and runs[-1][0] == states[mid] and int(mid[1:]) == int(runs[-1][1][-1][1:]) + 1:
+            runs[-1][1].append(mid)
+        else:
+            runs.append((states[mid], [mid]))
+    parts = [f"{r[1][0]} to {r[1][-1]} {r[0]}" if len(r[1]) > 2 else " and ".join(r[1]) + f" {r[0]}" if len(r[1]) == 2 else f"{r[1][0]} {r[0]}" for r in runs]
+    return ("Release 1.0 milestones and what each depends on: Claude's method done before them; " + "; ".join(parts)
+            + "; M1 leads to M2; M2 to M3 and M4; M3 to M5 and M8; M4 to M5 and M6; M5 and M6 to M7")
+
+
+KIND = {"done": "prod", "in progress": "guest", "not started": "white"}
+
+
+def roadmap(out: str | None = None) -> None:
     """ROADMAP.md: the milestones of release 1.0, their state and what each depends on."""
+    st = {m: KIND[s] for m, s in milestone_states().items()}
     k.begin(1060, 410)
     k.t(20, 26, "Release 1.0: milestones and what each depends on", 16, "bold")
     k.legend(20, 40, [("Done", "prod"), ("In progress", "guest"), ("Not started", "white")])
@@ -79,14 +106,14 @@ def roadmap() -> None:
         k.box(x, y, w, title, lines, kind, h=h)
 
     b(20, 80, "Claude's method", ["Rules, gate, hook;", "done before the milestones"], "prod")
-    b(230, 80, "M1 Release 1.0 specified", ["Every requirement, isvara.io", "design; no code"], "prod")
-    b(440, 80, "M2 Contracts, clean-up", ["Checks in every repository;", "names, PCM folders"], "guest")
-    b(650, 80, "M3 Agent E2 for both", ["Jobs, files, sources,", "grader, Day 2 only"], "white")
-    b(860, 80, "M8 PCM live demo", ["Adapter fixes, live L2;", "every lab test"], "white")
-    b(440, 200, "M4 isvara.io reading", ["Export, articles, paths,", "search, infographics"], "white")
-    b(650, 200, "M5 isvara.io Ask", ["Agent E2, contributions,", "protection"], "white")
-    b(860, 200, "M7 isvara.io switch-over", ["Home, What's New, manual;", "old links redirected"], "white")
-    b(650, 320, "M6 isvara.io practice", ["Quiz, exam, daily question;", "catalog calculators"], "white")
+    b(230, 80, "M1 Release 1.0 specified", ["Every requirement, isvara.io", "design; no code"], st["M1"])
+    b(440, 80, "M2 Contracts, clean-up", ["Checks in every repository;", "names, PCM folders"], st["M2"])
+    b(650, 80, "M3 Agent E2 for both", ["Jobs, files, sources,", "grader, Day 2 only"], st["M3"])
+    b(860, 80, "M8 PCM live demo", ["Adapter fixes, live L2;", "every lab test"], st["M8"])
+    b(440, 200, "M4 isvara.io reading", ["Export, articles, paths,", "search, infographics"], st["M4"])
+    b(650, 200, "M5 isvara.io Ask", ["Agent E2, contributions,", "protection"], st["M5"])
+    b(860, 200, "M7 isvara.io switch-over", ["Home, What's New, manual;", "old links redirected"], st["M7"])
+    b(650, 320, "M6 isvara.io practice", ["Quiz, exam, daily question;", "catalog calculators"], st["M6"])
 
     k.arrow([(210, 115), (230, 115)])
     k.arrow([(420, 115), (440, 115)])
@@ -98,7 +125,7 @@ def roadmap() -> None:
     k.arrow([(840, 235), (860, 235)])
     k.arrow([(535, 270), (535, 355), (650, 355)])
     k.arrow([(840, 355), (955, 355), (955, 270)])
-    k.finish(str(ROOT / "images" / "roadmap.svg"))
+    k.finish(out or str(ROOT / "images" / "roadmap.svg"))
 
 
 def spec_chain() -> None:
@@ -124,8 +151,19 @@ def spec_chain() -> None:
     k.finish(str(ROOT / "images" / "spec-chain.svg"))
 
 
+def write_roadmap_alt() -> None:
+    """Put the description line of the roadmap image into ROADMAP.md."""
+    import re
+    path = ROOT / "ROADMAP.md"
+    text = path.read_text(encoding="utf-8")
+    path.write_text(re.sub(r"!\[Release 1\.0 milestones[^\]]*\]\(images/roadmap\.svg\)",
+                           lambda m: f"![{roadmap_alt()}](images/roadmap.svg)", text), encoding="utf-8")
+
+
 if __name__ == "__main__":
+    sys.path.insert(0, str(ROOT / "tools"))
     system()
     roadmap()
+    write_roadmap_alt()
     parts()
     spec_chain()
