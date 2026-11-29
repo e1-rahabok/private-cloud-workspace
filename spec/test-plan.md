@@ -51,6 +51,7 @@ A test runs only for a need: a requirement it proves, or a change it verifies (P
 - **Anywhere:** a cloud session or GitHub Actions, with the repositories cloned side by side. Every unit test, contract check, page test and specification check runs here.
 - **With the gateway key:** the same, plus the Vercel AI Gateway key in the environment. Model evaluations run here, when a change needs one by the table above: under US$10 without asking, from US$10 on the author's go.
 - **The lab:** the author's laptop over the VPN, with PowerShell 7 and the adapter's build, install, restart and validation tools (CONSTRAINT-6). Only M8 runs here.
+- **The public PCM demo:** needs no lab. Its scenarios (T-PUBLIC-001a to T-PUBLIC-003b) run anywhere, against a fake Agent E2 and with no gateway key; none spends money (DESIGN-32).
 - **Lab tests before M8:** a cloud session runs every test that works with fakes, reports each check that needs the lab as not run, lists it in its pull request for M8's lab session, and goes on. M8's lab session runs every listed check. [milestone_review.py](../tools/milestone_review.py) fails when a lab scenario sits outside a milestone that runs in the lab.
 
 ## Test data
