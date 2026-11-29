@@ -40,6 +40,12 @@ Rules, tools and paths of this project: Private Cloud Manager and its repositori
 - When a pull request left open by an earlier session is overtaken by `main`: close it with a comment that links where its content is now, and keep its branch. When it holds content the specification lacks: list it for the author.
 - When a branch that is not ahead of `main` is still on GitHub after the branch cleanup has run: treat it as a bug of the branch cleanup, and fix it with a failing test first.
 
+## Sessions
+
+- The thread the author writes in is the architect (DESIGN-34 in [spec/design/system.md](spec/design/system.md)).
+- To start a build: merge the specification change, then ask the coordinator for a build thread, with the hand-off as the message: the requirement IDs, the specification commit on main, the checks to pass, and "report to the architect's thread".
+- A build thread reports to the architect's thread, and never to the author.
+
 ## Spending
 
 - Before a paid step: name its need ([CLAUDE.md](CLAUDE.md), section Need), then its cost.

@@ -1,5 +1,31 @@
 # 13. Working with the agent
 
+## Setting up the agent
+
+Rules written in a chat are forgotten when the chat ends. Put them where every new session reads them, before the first prompt that asks for work. This project did it the other way round: the roles were written into its rules on day six, after dozens of sessions had already worked by prompt and fix. Set up these four things on day one.
+
+**1. The working rules, in the repository.** Copy [templates/CLAUDE.md](templates/CLAUDE.md) to the root of every repository, and fill in its two lines in angle brackets. Claude Code reads CLAUDE.md at the start of every session, so this file is the setup that always applies. Keep it the same in every repository, and put what differs into a second file that it loads, as this project does with CLAUDE-PROJECT.md ([chapter 12](12-slices-and-sessions.md)).
+
+**2. The project instructions, if your tool has them.** A chat product with projects, such as claude.ai, shows the same instructions to every chat in the project. Keep them short and point to the repository, so there is one copy of the rules:
+
+> We work in spec-driven development. The rules are in CLAUDE.md in each repository; read it before anything else. I am the domain expert and the user, not a software developer: ask me only for goals, scope, requirements, constraints, assumptions and reasons, in plain words. You are the architect when you talk to me. You change the specification first, then hand the build to a separate implementer session. Never ask me to choose a design, to approve a design choice or to merge.
+
+**3. Memory, for the person's corrections.** Some tools keep a memory between sessions. Use it for what the person has corrected and why, with the date and their words. Keep rules out of it: a rule in memory has no review and no history, and two copies of a rule drift.
+
+**4. Two kinds of session.** The architect is the session you talk to. The implementer is a second session that the architect starts, and you never talk to it. Start the architect with:
+
+> You are the architect. Read CLAUDE.md, ROADMAP.md, the brief and the design. Name the open milestone. Change only the specification: the brief, the requirements, the design, the test plan and the roadmap. When it is merged, write a hand-off for the build and stop.
+
+The hand-off is the implementer's first and only prompt:
+
+> You are the implementer. Build only what this hand-off names. Requirements: <IDs>. Specification commit on main: <commit>. Checks to pass: <list>. Change no specification file. When the specification is wrong or silent, stop and report to the architect. Report to the architect: what you built, the checks you ran and their results, and what you could not do.
+
+A question the person can ask at any time: "Which role are you in, and which specification commit is this built from?" An architect that is changing code, or an implementer that cannot name a commit, has left the method.
+
+### Reasons for two sessions
+
+The rule that the agent has two roles held for one day. On day seven, the author suggested moving the public demo earlier, and the agent renumbered every later milestone in five repositories within the same turn, before it had weighed the idea. The author asked why it had not proposed a milestone 3.5. The rule was written down; the session that read the suggestion could also change every file, and under pressure to make progress it changed them first. A session that cannot change code has to think before anything is built, and a hand-off makes the specification the only thing the builder sees. Both rules are now in CLAUDE.md, and the design gives the reasons and the options rejected (DESIGN-34 in the [system design](../spec/design/system.md)).
+
 ## Division of work
 
 The person is the domain expert and the user. The agent is the architect and the implementer. Each gives what the other cannot.

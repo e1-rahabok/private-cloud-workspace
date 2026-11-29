@@ -23,6 +23,7 @@ The rest of this chapter uses the first row: an inventory script and the dashboa
 ## Day 1: the map and the brief
 
 - Copy the [templates](templates) into the repository.
+- Set up the agent before the first prompt: CLAUDE.md, the project instructions, memory and the two kinds of session ([chapter 13](13-working-with-the-agent.md), section Setting up the agent).
 - Ask the agent to read the script and the dashboard and draft the structure section of DESIGN.md. The prompt is in the [templates README](templates/README.md).
 - Read its draft. Count what it got wrong, and fix the documents ([chapter 3](03-map.md)). Typical mistakes: it describes what you plan as if it already exists, or it misses that the dashboard expects memory in GB while the script writes MB.
 - Write the goals and scope of BRIEF.md yourself, in a few lines ([chapter 4](04-goals-and-scope.md)): who reads the dashboard, what they decide from it, and what is out, for example other vendors' hypervisors.

@@ -325,3 +325,5 @@ The author's reason fits on one line: "The best documentation is No Documentatio
 - Keep a public copy of a private tool from the same code, with one setting that decides what loads. A mode that leaves the live parts out of the build, and does not hide them, cannot reach the lab, and a check over the built files proves it.
 - A check that loads a file on its own breaks when the file gains an import from its package. Run the workspace's contract checks on the branch before the first push.
 - Build the values a planted-break test needs from parts. A test that holds a fake address or secret as one literal fails the check it tests.
+- Put the roles where a session cannot skip them. Two roles written into one session's rules held for a day; a session that talks to the person and has no code to change cannot build before it thinks.
+- Write the setup into the tutorial before the method. A reader who copies the method without the setup prompts repeats the first days of this project.

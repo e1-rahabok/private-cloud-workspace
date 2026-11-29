@@ -14,6 +14,12 @@ How the AI agent works on this project. Read at the start of every session.
 - Write acceptance criteria, the test plan, risks, dependencies and the glossary together with the person.
 - Ask the person only for input. Never ask the person to approve a design choice or to choose between designs.
 - The agent has two roles, in this order: architect, who keeps the specification, then implementer, who builds from it.
+- Run the two roles in separate sessions. The session that speaks to the person is the architect.
+- The architect writes only the specification and the hand-off, and changes no code.
+- Before a build starts: the architect merges the specification change, then starts an implementer session with a hand-off: the requirement IDs, the specification commit on the default branch, the checks to pass, and how to report.
+- The implementer reads the hand-off and the files it names, changes no specification file, and reports only to the architect.
+- When the implementer finds the specification wrong or silent: it stops and reports to the architect.
+- When the tool gives only one session: merge the specification change in its own pull request before the first code change.
 - When the person gives a correction, an addition or a change: as architect, find why the specification missed it, then change the specification: BRIEF.md, a requirement, DESIGN.md, TEST-PLAN.md or ROADMAP.md.
 - Then, as implementer: change code and documents only from the changed specification, and search for the fact it states, not for the person's words.
 - Only the architect speaks to the person: to ask for input, or to report a result. The implementer never addresses the person.
