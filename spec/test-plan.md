@@ -41,6 +41,7 @@ A test runs only for a need: a requirement it proves, or a change it verifies (P
 |---|---|---|---|
 | Documents, the specification, the checks, the test runner | Specification checks, unit tests of the changed tools | None | Every pull request |
 | Code around the model: Agent E2's service, PCM's and isvara.io's pages | Unit tests, contract checks, page tests; journey tests from M4 | None | Every pull request |
+| Your own vCenter page, from M9 | Its page tests and build checks (R-VCENTER-001 to R-VCENTER-008); the author's look on the parallel site | None; no model call | Every pull request; the author's look before the live merge |
 | What Agent E2's model reads: knowledge files, prompts, the agent's steps, search | Knowledge rules and retrieval checks (free); then the answer set | About US$2 a run | Free checks with the change; then the answer set, under US$10 without asking |
 | Agent E2's model or its settings | The answer set | About US$2 a run | With the change, under US$10 without asking |
 | A bad answer the author reports | The screen answer check, before and after the fix | Under US$1 | The author's report (agent-e2's [CLAUDE-PROJECT.md](https://github.com/e1-rahabok/agent-e2/blob/main/CLAUDE-PROJECT.md), section Working with the author) |

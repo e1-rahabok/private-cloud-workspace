@@ -174,6 +174,7 @@ Each tool stays only where Agent E2 holds its knowledge (Author, DESIGN-2; Q-WS-
 | Advanced troubleshooting | Kept, as the author's talk; cites articles | Claude's call |
 | RVTools health check | Kept; each check grounded in a catalog row or a file | Author, SCOPE-9 |
 | Fleet Console | Hidden until its checks come from the catalog | Author, SCOPE-9; Round 2, Q-WS-107 |
+| Your own vCenter | New, last (M9): a copy of the Fleet Console, no guide checks | Author, 2026-11-29; SCOPE-20 |
 
 - **Failover capacity:** its arithmetic is the cluster's hosts and admission control, which Agent E2's cluster files explain; it holds no threshold of its own.
 - **Super metric builder:** its metric keys and presets come from the knowledge files that name VCF Operations keys and hold super-metric examples; a key no file names is typed by the reader, as today.

@@ -405,6 +405,22 @@ Later that morning, in another thread:
 
 **Result:** the site is designed for a weekly visit. The home page carries the correction of the week (deep, the author's corrections first, with a question to take to the team) and a quiz of five questions on it (fun, a score to share). The daily question stays on the Practice page only. isvara's [design-directions.md](https://github.com/e1-rahabok/isvara/blob/main/spec/design-directions.md), section The rhythm of a visit, and R-PRACTICE-008.
 
+### Your own vCenter
+
+In a new thread, with four screenshots of isvara.io/fleet and isvara.io/estate:
+
+> https://isvara.io/fleet has a demo of a fake or mock vCenter Server. It adds extra features such as Fleet, which shows up above vCenter in the inventory hierarchy. This demo opens the eyes of many VMware Admins that they can reverse engineer vCenter UI, and hence customize to meet their unique requirements.
+>
+> I does not overlap with PCM demo, as PCM mimics VCF Operations.
+>
+> Call the demo "Your own vCenter".
+>
+> Copy the existing features, as I will make many changes. The current demo (Health Check) remains as they are, as I'm unsure what to do with this. It does not use best practices of SP5 Framework, so for Release 1.0, keep them as they are.
+>
+> Is it clear? If yes, update the spec. This can be the last milestone as it's not urgent.
+
+**Result:** the [brief](../brief.md), SCOPE-20, and DESIGN-35 in the [system design](../design/system.md): a new demo page, "Your own vCenter", that copies the Fleet Console's features as its starting point. It is M9, the last milestone of [ROADMAP.md](../../ROADMAP.md). isvara's [your-own-vcenter.md](https://github.com/e1-rahabok/isvara/blob/main/spec/requirements/your-own-vcenter.md) holds R-VCENTER-001 to R-VCENTER-008. The health check stays as it is (R-VCENTER-007). The screenshots still show the retired "Ask iO" button: the copy leaves it out (R-VCENTER-005).
+
 ## Answers in the question files of the other repositories
 
 - **Q-ISVARA-2**, where first visits arrive ([OPEN-QUESTIONS.md](https://github.com/e1-rahabok/isvara/blob/main/OPEN-QUESTIONS.md)):
