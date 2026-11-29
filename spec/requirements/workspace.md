@@ -262,3 +262,23 @@ Test scenarios:
 ## Questions for round two
 
 - None.
+
+### R-WS-016 One document holds each milestone's status, and everything else is drawn from it
+
+Why: on 2026-11-28 the roadmap marked M3 done while the roadmap image still showed M3 as not started and M2 as in progress, and M3's seven work lines stayed unticked. The author saw two answers to one question. The image, its text and the unticked lines were written by hand at other times than the heading, and no check compared them (DEPENDENCY-1, the author reviews from what the documents say).
+
+Source: the author, 2026-11-29: "how come M3 says it's done but image says not done? I thought we're doing SDD?"; DESIGN-33; DESIGN-21.
+
+Milestone: M2.
+
+- Given [ROADMAP.md](../../ROADMAP.md), where a milestone is done when its heading ends with `: done` and the open milestone is the first that is not done
+- When a milestone's heading ends with `: done`
+- Then none of its work lines is unticked: a line that did not run is rewritten as what was built and where it runs, and ticked, or the milestone is not done
+- And the roadmap image and the text of its description show each milestone as done, in progress (the open milestone) or not started, exactly as the headings say
+- And the image and the description are written by [`tools/diagrams.py`](../../tools/diagrams.py) from the headings, never by hand
+- And no other document states a milestone's status in words that the headings do not give
+- And the check fails when any of these differ, and runs on every pull request
+
+Test scenarios:
+- T-WS-016a (anywhere, automated by [tools/test_status_check.py](../../tools/test_status_check.py)): a done milestone with an unticked line fails; an image that shows a done milestone as not started fails; a description that names another state than the headings fails; a roadmap whose image and description match its headings passes.
+- T-WS-016b (anywhere, automated by [tools/status_check.py](../../tools/status_check.py), run by run_all.py and on every pull request): the repository's own roadmap passes.
