@@ -154,6 +154,72 @@ def spec_chain() -> None:
     k.finish(str(ROOT / "images" / "spec-chain.svg"))
 
 
+def tutorial_steps() -> None:
+    """tutorial/README.md: the nine steps of the method, in the order a project takes them."""
+    k.begin(1060, 300)
+    k.t(20, 26, "Spec-driven development: the steps in order", 16, "bold")
+    k.legend(20, 40, [("Led by the person", "prod"), ("Together", "guest"), ("Led by the agent", "method"), ("Background", "white")])
+    w, h = 190, 80
+    xs = [20, 230, 440, 650, 860]
+    row1 = [("1 What a specification is", ["The files that say what", "to build and why"], "white"),
+            ("2 Set up the agent", ["Rules file, instructions,", "memory, two sessions"], "method"),
+            ("3 Input and decisions", ["The person gives input;", "the agent decides"], "guest"),
+            ("4 Write the specification", ["Map, goals, requirements,", "design, test plan"], "guest"),
+            ("5 Approve, then review", ["Permission before a step;", "review after it"], "prod")]
+    row2 = [("6 One milestone at a time", ["The earliest open one,", "in small slices"], "method"),
+            ("7 Need before cost", ["What a step serves first,", "then what it costs"], "guest"),
+            ("8 Scripts hold the rules", ["A check fails when", "a rule is broken"], "method"),
+            ("9 Signs of failure", ["Ask the question that", "brings the method back"], "prod")]
+    for x, (title, lines, kind) in zip(xs, row1):
+        k.box(x, 70, w, title, lines, kind, h=h)
+    for x, (title, lines, kind) in zip(xs, row2):
+        k.box(x, 200, w, title, lines, kind, h=h)
+    for a in xs[:4]:
+        k.arrow([(a + w, 110), (a + w + 20, 110)])
+    for a in xs[:3]:
+        k.arrow([(a + w, 240), (a + w + 20, 240)])
+    k.arrow([(955, 150), (955, 175), (115, 175), (115, 200)])
+    k.finish(str(ROOT / "images" / "tutorial-steps.svg"))
+
+
+def tutorial_sessions() -> None:
+    """tutorial/13: the architect and the implementer as two sessions, joined by the hand-off."""
+    k.begin(1060, 380)
+    k.t(20, 26, "Two sessions: the architect and the implementer", 16, "bold")
+    k.legend(20, 40, [("The person", "prod"), ("Architect session", "method"), ("Implementer session", "data"),
+                      ("Specification", "guest"), ("Code and tests", "white")])
+    k.box(20, 90, 180, "The person", ["Domain expert and user;", "gives input, reviews"], "prod", h=80)
+    k.box(320, 90, 240, "Architect session", ["The one the person talks to;", "writes the specification", "and the hand-off; no code"], "method", h=80)
+    k.box(720, 90, 240, "Implementer session", ["Starts from the hand-off;", "reads the specification;", "changes no specification file"], "data", h=80)
+    k.box(320, 260, 240, "Specification", ["Brief, requirements, design,", "test plan, roadmap;", "merged before the build"], "guest", h=80)
+    k.box(720, 260, 240, "Code and tests", ["Built only from the", "merged specification"], "white", h=80)
+    k.arrow([(200, 115), (320, 115)], "input", 260, 108)
+    k.arrow([(320, 150), (200, 150)], "questions, results", 260, 168)
+    k.arrow([(560, 115), (720, 115)], "hand-off", 640, 108)
+    k.arrow([(720, 150), (560, 150)], "report", 640, 168)
+    k.arrow([(440, 170), (440, 260)], "writes, merges", 440, 218)
+    k.arrow([(840, 170), (840, 260)], "builds", 840, 218)
+    k.t(20, 365, "The person never talks to the implementer. When the specification is wrong or silent, the implementer stops and reports.", 11.5, "normal", "#555")
+    k.finish(str(ROOT / "images" / "tutorial-sessions.svg"))
+
+
+def tutorial_approval() -> None:
+    """tutorial/13: approval before a step, review after it, then done."""
+    k.begin(1060, 220)
+    k.t(20, 26, "Approval and review around one step", 16, "bold")
+    k.legend(20, 40, [("The person", "prod"), ("The agent", "method")])
+    w, h = 220, 90
+    k.box(20, 80, w, "1 Approval", ["Permission to start a step;", "the agent names its need", "and its cost first"], "prod", h=h)
+    k.box(280, 80, w, "2 The step", ["The agent works; it asks", "only for missing input"], "method", h=h)
+    k.box(540, 80, w, "3 Review", ["The person reads the", "finished work"], "prod", h=h)
+    k.box(800, 80, w, "4 Done", ["The agent marks the work", "done after the review"], "method", h=h)
+    k.arrow([(240, 125), (280, 125)])
+    k.arrow([(500, 125), (540, 125)])
+    k.arrow([(760, 125), (800, 125)])
+    k.t(20, 205, "Approval comes before a step and review after it. Finished work is reviewed, then marked done.", 11.5, "normal", "#555")
+    k.finish(str(ROOT / "images" / "tutorial-approval.svg"))
+
+
 def write_roadmap_alt() -> None:
     """Put the description line of the roadmap image into ROADMAP.md."""
     import re
@@ -170,3 +236,6 @@ if __name__ == "__main__":
     write_roadmap_alt()
     parts()
     spec_chain()
+    tutorial_steps()
+    tutorial_sessions()
+    tutorial_approval()

@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="220" viewBox="0 0 1060 220" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#555555"/></marker></defs>
+<rect width="1060" height="220" fill="#ffffff"/>
+<text x="20" y="26" font-size="16" font-weight="bold" fill="#222" text-anchor="start">Approval and review around one step</text>
+<rect x="20" y="40" width="14" height="14" rx="3" fill="#e6f4e4" stroke="#2e7d32" stroke-width="1.4"/>
+<text x="40" y="52" font-size="11.5" font-weight="normal" fill="#333" text-anchor="start">The person</text>
+<rect x="125.0" y="40" width="14" height="14" rx="3" fill="#e4edfa" stroke="#1f5fae" stroke-width="1.4"/>
+<text x="145.0" y="52" font-size="11.5" font-weight="normal" fill="#333" text-anchor="start">The agent</text>
+<rect x="20" y="80" width="220" height="90" rx="6" fill="#e6f4e4" stroke="#2e7d32" stroke-width="1.4"/>
+<text x="30" y="99" font-size="13" font-weight="bold" fill="#173a16" text-anchor="start">1 Approval</text>
+<text x="30" y="118" font-size="11.5" font-weight="normal" fill="#173a16" text-anchor="start">Permission to start a step;</text>
+<text x="30" y="133" font-size="11.5" font-weight="normal" fill="#173a16" text-anchor="start">the agent names its need</text>
+<text x="30" y="148" font-size="11.5" font-weight="normal" fill="#173a16" text-anchor="start">and its cost first</text>
+<rect x="280" y="80" width="220" height="90" rx="6" fill="#e4edfa" stroke="#1f5fae" stroke-width="1.4"/>
+<text x="290" y="99" font-size="13" font-weight="bold" fill="#0d2a4d" text-anchor="start">2 The step</text>
+<text x="290" y="118" font-size="11.5" font-weight="normal" fill="#0d2a4d" text-anchor="start">The agent works; it asks</text>
+<text x="290" y="133" font-size="11.5" font-weight="normal" fill="#0d2a4d" text-anchor="start">only for missing input</text>
+<rect x="540" y="80" width="220" height="90" rx="6" fill="#e6f4e4" stroke="#2e7d32" stroke-width="1.4"/>
+<text x="550" y="99" font-size="13" font-weight="bold" fill="#173a16" text-anchor="start">3 Review</text>
+<text x="550" y="118" font-size="11.5" font-weight="normal" fill="#173a16" text-anchor="start">The person reads the</text>
+<text x="550" y="133" font-size="11.5" font-weight="normal" fill="#173a16" text-anchor="start">finished work</text>
+<rect x="800" y="80" width="220" height="90" rx="6" fill="#e4edfa" stroke="#1f5fae" stroke-width="1.4"/>
+<text x="810" y="99" font-size="13" font-weight="bold" fill="#0d2a4d" text-anchor="start">4 Done</text>
+<text x="810" y="118" font-size="11.5" font-weight="normal" fill="#0d2a4d" text-anchor="start">The agent marks the work</text>
+<text x="810" y="133" font-size="11.5" font-weight="normal" fill="#0d2a4d" text-anchor="start">done after the review</text>
+<path d="M 240 125 L 280 125" fill="none" stroke="#555555" stroke-width="1.5" marker-end="url(#ah)"/>
+<path d="M 500 125 L 540 125" fill="none" stroke="#555555" stroke-width="1.5" marker-end="url(#ah)"/>
+<path d="M 760 125 L 800 125" fill="none" stroke="#555555" stroke-width="1.5" marker-end="url(#ah)"/>
+<text x="20" y="205" font-size="11.5" font-weight="normal" fill="#555" text-anchor="start">Approval comes before a step and review after it. Finished work is reviewed, then marked done.</text>
+</svg>
