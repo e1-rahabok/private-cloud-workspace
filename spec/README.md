@@ -7,10 +7,10 @@ What the product must do, how it is built, and how each part is proven, written 
 <details>
 <summary>Text of the diagram, for readers that cannot see it</summary>
 
-Colour key: green = The author's input; orange = Written together; blue = Claude decides; white = Code.
+Colour key: green = The author's input; orange = Written together; blue = The architect decides; white = Code.
 
 Boxes, nested as drawn:
-- n1 **System design** (Claude decides): How, and why: DESIGN-n with rejected options; contracts C1 to C5
+- n1 **System design** (The architect decides): How, and why: DESIGN-n with rejected options; contracts C1 to C5
 - n2 **Author input** (The author's input): Answers to questions, word for word author-input/
 - n3 **Brief** (The author's input): Goals, scope, principles, constraints, assumptions, risks, dependencies
 - n4 **Requirements** (Written together): What each part must do: Why, Source, Given, When, Then; scenarios

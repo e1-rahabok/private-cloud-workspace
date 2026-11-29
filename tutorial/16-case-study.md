@@ -328,3 +328,4 @@ The author's reason fits on one line: "The best documentation is No Documentatio
 - Put the roles where a session cannot skip them. Two roles written into one session's rules held for a day; a session that talks to the person and has no code to change cannot build before it thinks.
 - Write the setup into the tutorial before the method. A reader who copies the method without the setup prompts repeats the first days of this project.
 - Write the tutorial from the best practice, step by step, and use the project as its example. A tutorial grown from one project's events tells what happened there and leaves out what a beginner must do first.
+- Name the role in every drawing of who acts. A drawing that says "the agent" or "Claude" between approval and review told the person they talk to whoever builds, which the two sessions forbid.

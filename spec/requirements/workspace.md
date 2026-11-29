@@ -287,7 +287,7 @@ Test scenarios:
 
 Why: the tutorial teaches spec-driven development to anyone, for any project; this project and isvara.io are a worked example of it. It had no requirement of its own, so it grew from this project's events and left out steps a beginner needs first: setting up the agent before the first prompt, and running the architect and the implementer as separate sessions. The project's mistakes show where the steps had gaps; they are not the steps.
 
-Source: the author, 2026-11-29: "The tutorial is from the ideal best practice, the step-by-step explaining SDD and how to do it. The website is just an example of how is it being done. The tutorial is actually independent of the project." And: "What do you think should be in the tutorial? What else? So that other people can learn SDD." And: "the tutorial consists of only text, no infographics, no diagrams, and if you think those are useful to explain, go ahead."; DESIGN-34; GOAL-6; R-CONTENT-022 in isvara's [content.md](https://github.com/e1-rahabok/isvara/blob/main/spec/requirements/content.md).
+Source: the author, 2026-11-29: "The tutorial is from the ideal best practice, the step-by-step explaining SDD and how to do it. The website is just an example of how is it being done. The tutorial is actually independent of the project." And: "What do you think should be in the tutorial? What else? So that other people can learn SDD." And: "the tutorial consists of only text, no infographics, no diagrams, and if you think those are useful to explain, go ahead." And, on a drawing that showed "Claude" working between approval and review: "I thought that I'm only talking to the architect. How should it work?" And: "The architect reviews what the implementer has done, and according to the requirements and the test plan, then my review is optional."; DESIGN-34; GOAL-6; R-CONTENT-022 in isvara's [content.md](https://github.com/e1-rahabok/isvara/blob/main/spec/requirements/content.md).
 
 Milestone: M4.
 
@@ -298,6 +298,8 @@ Milestone: M4.
 - And the setup gives text a reader can copy: the working rules file, the project instructions, what goes into memory, the architect's first prompt and the hand-off to the implementer
 - And each sign that the method is failing comes with the question the person asks the agent and the rule or check that prevents it
 - And a gap that this project's work shows in a step changes that step, in the same change that records the event in the case log
+- And the tutorial shows each step in this order: the person gives input or approves; the architect updates the specification and hands off; the implementer builds and reports to the architect; the architect reviews the work against the requirements and the test plan and sends it back when it fails; the architect marks the step done and reports the result; the person may review it
+- And wherever the tutorial says who acts with the person, it names the role: the person talks only to the architect, and the implementer reaches the person only through the architect's report
 - And three drawings show what text shows poorly: the steps in order, the two sessions joined by the hand-off, and approval and review around one step; each is drawn by [`tools/diagrams.py`](../../tools/diagrams.py) with its text underneath (R-WS-004), and names nothing of this project
 
 Test scenarios:
