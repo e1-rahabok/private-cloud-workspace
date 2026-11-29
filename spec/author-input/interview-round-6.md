@@ -532,6 +532,14 @@ On the map of the Book, 2026-11-29:
 
 **Result:** isvara's [content.md](https://github.com/e1-rahabok/isvara/blob/main/spec/requirements/content.md), R-CONTENT-002: Part 4's Super Metrics chapter has no page on isvara.io, no place in the map and no search result; the downloaded Word book keeps it. The super metric builder among the tools is a separate thing and stays.
 
+### Only the author's text in release 1.0
+
+2026-11-29:
+
+> For the release 1.0, only take from my books, which I will supply. plus certain files from the project source folder, which I will specify.
+
+**Result:** CONSTRAINT-11 in the [brief](../brief.md). It also answers Q-ISVARA-8, how a gap in the Book is filled ([isvara's OPEN-QUESTIONS.md](https://github.com/e1-rahabok/isvara/blob/main/OPEN-QUESTIONS.md)): only from the author's books or the source files the author names; no page is written from Agent E2's knowledge or by Claude. Which files: Q-ISVARA-9.
+
 ## Answers in the question files of the other repositories
 
 - **Q-ISVARA-2**, where first visits arrive ([OPEN-QUESTIONS.md](https://github.com/e1-rahabok/isvara/blob/main/OPEN-QUESTIONS.md)):
