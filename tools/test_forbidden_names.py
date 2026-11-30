@@ -53,6 +53,11 @@ class PlantedOldNames(unittest.TestCase):
                          "tutorial/10.md": "`pcm_proto` stops being true\n"}) as tmp:
             self.assertEqual(names.problems_in("private-cloud-workspace", Path(tmp)), [])
 
+    def test_the_tutorial_copy_on_the_website_passes_and_other_content_fails(self):
+        with clone_with({"content/tutorial/14.md": "`pcm_proto` stops being true\n", "content/other.md": "`pcm_proto`\n"}) as tmp:
+            problems = names.problems_in("isvara", Path(tmp))
+        self.assertEqual([p.split(":")[1].strip() for p in problems], ["content/other.md"])
+
     def test_files_that_forbid_the_names_pass(self):
         with clone_with({"spec/requirements/x.md": "no VCF-vCommunity-Adapter\n",
                          "DECISIONS.md": "private-cloud-management was renamed\n"}) as tmp:

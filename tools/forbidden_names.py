@@ -15,7 +15,7 @@ that name the old names to forbid them, give them as examples, or record them as
   as `pcm/core/spec/catalog/`, is a new path.
 
 Outside every rule: decision logs, the interview records, agent-e2's record of the author's answers, the adapter's
-dated engineering reviews, the workspace's tutorial (it gives the old names as examples) and these checks' own planted
+dated engineering reviews, the workspace's tutorial and isvara's unchanged copy of it in `content/tutorial/` (it gives the old names as examples) and these checks' own planted
 breaks. Outside R-REPO-006 also: every requirement file and review page, which name the old repository names to forbid
 them. Outside R-REPO-007 and R-REPO-008 also: only the requirement files that forbid PCM's old paths; any other
 requirement file that links an old path fails, as T-REPO-008e asks.
@@ -37,6 +37,7 @@ REPOS = ["private-cloud-workspace", "agent-e2", "PCM-Adapter", "private-cloud-ma
 RECORDS = {
     "private-cloud-workspace": ["DECISIONS.md", "spec/author-input/", "tutorial/", "tools/forbidden_names.py",
                                 "tools/test_forbidden_names.py", "tools/test_file_names.py"],
+    "isvara": ["content/tutorial/"],
     "agent-e2": ["project/author-questions-resolved.md"],
     "PCM-Adapter": ["docs/development-guide/engineering-review/"],
     "private-cloud-manager": ["decisions.md"],
