@@ -336,3 +336,11 @@ The author's reason fits on one line: "The best documentation is No Documentatio
 - Keep the author's picture of the product beside its pieces. The knowledge model cut the knowledge into files, and the site's design turned each file into a page; the author sees one book read many ways. A data model is not a reading experience.
 - Ask where the reader's text comes from before designing its pages. The plan rewrote the knowledge base into articles because the knowledge base was the one master; the author's answer was the Word book, which already reads as one guide and needs no rewrite.
 - Map the reader's starting points before drawing a tree. The first structure gave the Book three separate paths; the author starts from an object, a technology or an operation and branches to the other two, so the structure became one grid of points with routes through it. The frame the grid works inside, the SP5 framework, stays one reading in its order.
+- Put a tester between the builder and the person. With two roles the person was the first to open each build, and about 4 in 10 of the person's messages caught a defect. A third session, QA, now runs every test of a build before it merges and shows proof for each.
+- Ask every result for its proof. A roadmap line was ticked on the builder's word while the builder's own pull request listed a test as not run.
+- Test the goal of a design, beyond its check. A map of every folder, with a check that the map matched the disk, passed while a fresh reader still could not say where the pages' code was.
+- Put a framework's project one level down. The names it fixes then stop being the first thing a reader meets, and the top level reads as a table of contents: three folders scored 5 out of 5 with a fresh reader, eleven scored 3.
+- Keep rules in the repository and pointers in the tool's memory. A memory the tool fills by itself grew to 21 files, a second copy of the rules that no check read, stale in places.
+- Do what a reply promises in the same session, or write it into the plan first. An offer made in the chat and written nowhere was forgotten by every later session.
+- Name every session that speaks to the person, the one that relays too. A session the method did not name answered from memory and asked the person to choose.
+

@@ -43,6 +43,8 @@ Every short name and ID used in this workspace, with what it means and where it 
 | Milestone | A step toward release 1.0 in the roadmap |
 | Approval | The author's permission to start a step not yet done ([brief](brief.md#users)) |
 | Review | The author's look at finished work; then Claude marks it done ([brief](brief.md#users)) |
+| QA | Quality assurance: the session that tests each build before it merges, with proof (DESIGN-36) |
+| Coordinator | The session that answers in the project chat; it relays and decides nothing (DESIGN-34) |
 | On-premises deployment | After release 1.0, out of scope: customers run everything on premises, with a local model |
 | Stage 1, stage 2 | In the interview records: release 1.0, and the on-premises deployment |
 | The Book | Private Cloud Management, 5th edition: four Parts and an Executive Summary. 6th edition planned for 2027 |

@@ -285,9 +285,9 @@ Test scenarios:
 
 ### R-WS-017 The tutorial teaches spec-driven development step by step, as best practice
 
-Why: the tutorial teaches spec-driven development to anyone, for any project; this project and isvara.io are a worked example of it. It had no requirement of its own, so it grew from this project's events and left out steps a beginner needs first: setting up the agent before the first prompt, and running the architect and the implementer as separate sessions. The project's mistakes show where the steps had gaps; they are not the steps.
+Why: the tutorial teaches spec-driven development to anyone, for any project; this project and isvara.io are a worked example of it. It had no requirement of its own, so it grew from this project's events and left out steps a beginner needs first: setting up the agent before the first prompt, and running the architect and the implementer as separate sessions. The project's mistakes show where the steps had gaps; they are not the steps. On 2026-11-30 the author was still the tester of each build, and the rules had a second copy in the platform's memory: the steps lacked a tester between the build and the person, and said too little about where rules live.
 
-Source: the author, 2026-11-29: "The tutorial is from the ideal best practice, the step-by-step explaining SDD and how to do it. The website is just an example of how is it being done. The tutorial is actually independent of the project." And: "What do you think should be in the tutorial? What else? So that other people can learn SDD." And: "the tutorial consists of only text, no infographics, no diagrams, and if you think those are useful to explain, go ahead." And, on a drawing that showed "Claude" working between approval and review: "I thought that I'm only talking to the architect. How should it work?" And: "The architect reviews what the implementer has done, and according to the requirements and the test plan, then my review is optional." And: "Because Anthropic Claude Boris said that he has 1000 agents that do the plan, the review, the QA, the build, everything. Boris doesn't really get involved. I want to go towards that. Can you teach me how to do that based on this tutorial?" And: "it is independent and it can be done earlier."; DESIGN-34; GOAL-6; R-CONTENT-022 in isvara's [content.md](https://github.com/e1-rahabok/isvara/blob/main/spec/requirements/content.md).
+Source: the author, 2026-11-29: "The tutorial is from the ideal best practice, the step-by-step explaining SDD and how to do it. The website is just an example of how is it being done. The tutorial is actually independent of the project." And: "What do you think should be in the tutorial? What else? So that other people can learn SDD." And: "the tutorial consists of only text, no infographics, no diagrams, and if you think those are useful to explain, go ahead." And, on a drawing that showed "Claude" working between approval and review: "I thought that I'm only talking to the architect. How should it work?" And: "The architect reviews what the implementer has done, and according to the requirements and the test plan, then my review is optional." And: "Because Anthropic Claude Boris said that he has 1000 agents that do the plan, the review, the QA, the build, everything. Boris doesn't really get involved. I want to go towards that. Can you teach me how to do that based on this tutorial?" And: "it is independent and it can be done earlier." And, 2026-11-30: "You have 2 roles: The Architect and The Implementer. Yet I've been playing the QA person"; DESIGN-34; DESIGN-36; DESIGN-22; GOAL-6; R-CONTENT-022 in isvara's [content.md](https://github.com/e1-rahabok/isvara/blob/main/spec/requirements/content.md).
 
 Milestone: M3.6.
 
@@ -295,15 +295,57 @@ Milestone: M3.6.
 - When a reader who has never used the method opens its README
 - Then the README gives the steps in the order a project takes them: what a specification is and why, setting up the agent before the first prompt, who gives input and who decides, approving work before it starts and reviewing it when it is finished, the order of work, need before cost, checks, and the signs that the method is failing
 - And each step states the best practice for any project, and this project appears only as an example of a step
-- And the setup gives text a reader can copy: the working rules file, the project instructions, what goes into memory, the architect's first prompt and the hand-off to the implementer
+- And the setup gives text a reader can copy: the working rules file, the project instructions and the memory, each a pointer to the rules file, the architect's first prompt, and the hand-offs to the implementer and to QA
 - And each sign that the method is failing comes with the question the person asks the agent and the rule or check that prevents it
 - And a gap that this project's work shows in a step changes that step, in the same change that records the event in the case log
-- And the tutorial shows each step in this order: the person gives input or approves; the architect updates the specification and hands off; the implementer builds and reports to the architect; the architect reviews the work against the requirements and the test plan and sends it back when it fails; the architect marks the step done and reports the result; the person may review it
-- And wherever the tutorial says who acts with the person, it names the role: the person talks only to the architect, and the implementer reaches the person only through the architect's report
+- And the tutorial shows each step in this order: the person gives input or approves; the architect updates the specification and hands off; the implementer builds and asks for QA; QA tests the build against the requirements and the test plan, shows its proof, and sends it back when a test fails; the implementer merges; the architect marks the step done and reports what QA saw; the person may review it
+- And wherever the tutorial says who acts with the person, it names the role: the person talks only to the architect, and the implementer and QA reach the person only through the architect's report
 - And a chapter shows how to grow from two sessions to many agents, each in one role: what the person keeps, the conditions that must hold before the person steps back, the order in which to add agents, and the signs that the person stepped back too early; a report of many agents is input to it, and the chapter states no number of agents as a goal
-- And four drawings show what text shows poorly: the steps in order, the two sessions joined by the hand-off, approval and review around one step, and many agents around one specification; each is drawn by [`tools/diagrams.py`](../../tools/diagrams.py) with its text underneath (R-WS-004), and names nothing of this project
+- And four drawings show what text shows poorly: the steps in order, the three sessions joined by their hand-offs, approval and review around one step with QA between the build and the merge, and many agents around one specification; each is drawn by [`tools/diagrams.py`](../../tools/diagrams.py) with its text underneath (R-WS-004), and names nothing of this project
 
 Test scenarios:
 - T-WS-017a (anywhere, a fresh reviewer in a new session given only the tutorial): sets up a new project from the README's steps and the setup section alone, and lists every step that needed this project's files; the list is empty.
 - T-WS-017b (anywhere, a fresh reviewer): every sign of failure names its question and a rule in [templates/CLAUDE.md](../../tutorial/templates/CLAUDE.md) or a check that a reader can copy.
 - T-WS-017c (anywhere, automated by [tools/docs.py](../../tools/docs.py) on every pull request, which reads each drawing as strict XML): the four drawings are well-formed, and the text under each equals the drawing.
+
+### R-WS-018 QA tests every build before it merges, and the roadmap links its report
+
+Why: nothing between the implementer and the author tested a build, so the author did: of about 110 messages the author wrote in 48 hours, about 4 in 10 caught a defect, a wrong claim or a half-finished fix. A roadmap line was ticked while its own pull request listed a test as not run.
+
+Source: the author, 2026-11-30 ([round 6](../author-input/interview-round-6.md#the-author-as-the-tester-and-rules-kept-in-memory)): "I've been playing the QA person as I notice the work of The Implementer is not thorough."; DESIGN-36; DESIGN-34; CONSTRAINT-8.
+
+Milestone: M3.5.
+
+- Given a build that its implementer reports ready, with its pull request unmerged
+- When QA tests it
+- Then QA is a session that neither wrote the hand-off nor built the change, and it changes no file
+- And its report has one row for each test scenario of the hand-off's requirements, and one for each of its own checks: the result where its user meets it, the reason of each requirement, the fact the change replaces, the scope of the change, and the implementer's claims
+- And each row gives what was done, the result (pass, fail or not run) and the proof; a row not run names the rule of the [test plan](../test-plan.md) that allows it
+- And the verdict is pass, or back to the implementer: a failed row, a row not run without its rule, or a claim without proof sends the work back
+- And the report is a comment on the pull request, and the pull request merges only after a pass
+- And in [ROADMAP.md](../../ROADMAP.md), every ticked work line of a milestone that is not done holds `QA:` with a link to the report, or the words `QA: none, specification only`
+- And work that merged before QA existed is tested the same way on main, and where its user meets it, before its milestone goes to the author for review
+
+Test scenarios:
+- T-WS-018a (anywhere, automated by [tools/status_check.py](../../tools/status_check.py), to extend, with planted breaks in [tools/test_status_check.py](../../tools/test_status_check.py)): in a milestone that is not done, a ticked line with neither a QA link nor the specification-only words fails; the same line with either passes; a ticked line of a done milestone passes.
+- T-WS-018b (anywhere, manual by the architect on each QA report, because it compares two texts written by sessions): every test scenario ID of the hand-off has a row, and every row has its proof; a report with a missing row goes back to QA.
+- T-WS-018c (anywhere, manual by the architect at each milestone's review): the builds QA sent back and the defects the author found after a pass are counted from the pull requests and from the author's recorded input, and both counts are in the report to the author.
+
+### R-WS-019 Rules and facts live in the repositories, and the platform's memory holds pointers
+
+Why: by 2026-11-30 the project's memory held 21 files beside the project instructions: a second copy of the rules that the author's team cannot read and no check reads, with lines gone stale. Two copies of a fact drift apart (PRINCIPLE-5). An offer to cut the memory back was made in the chat on 2026-11-28, written nowhere, and never carried out.
+
+Source: the author, 2026-11-30 ([round 6](../author-input/interview-round-6.md#the-author-as-the-tester-and-rules-kept-in-memory)): "I notice you kept on adding 21 files in Memory. You also still keep the instruction. You told me you did not need them and would change them to point to Github. Why didn't you do it?"; DESIGN-22; PRINCIPLE-5.
+
+Milestone: M3.5.
+
+- Given the memory and the project instructions that the platform keeps for this project
+- When a session reads them at its start
+- Then they hold only a pointer to [CLAUDE.md](../../CLAUDE.md) and [CLAUDE-PROJECT.md](../../CLAUDE-PROJECT.md) of this workspace, the names of the repositories, the author's standing permission in the author's words, and where a thing is kept inside the platform, such as a message or a folder of uploaded files
+- And every rule, correction and fact a session needs is in a repository file: the specification, CLAUDE.md or a CLAUDE-PROJECT.md
+- And a session that learns a rule or a fact writes it to that file, and writes nothing but a pointer to memory
+- And a reply that tells the author something will be done is followed in the same session by the work, or by a line in [ROADMAP.md](../../ROADMAP.md) or a question in [OPEN-QUESTIONS.md](../../OPEN-QUESTIONS.md)
+
+Test scenarios:
+- T-WS-019a (anywhere, manual, once, by the architect on 2026-11-30): every line of the 21 memory files and of the project instructions is searched for in the five repositories; each rule or fact found only there is written to its file in this change, and the pull request lists them.
+- T-WS-019b (anywhere, manual by QA at the start of each run, because no script reaches the platform's memory): QA's report gives the number of memory files and quotes each line of memory or of the project instructions that states a rule or a fact; the architect moves each to its file and asks the coordinator to cut it. The row does not change the build's verdict.

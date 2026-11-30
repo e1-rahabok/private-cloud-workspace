@@ -540,6 +540,28 @@ On the map of the Book, 2026-11-29:
 
 **Result:** CONSTRAINT-11 in the [brief](../brief.md). It also answers Q-ISVARA-8, how a gap in the Book is filled ([isvara's OPEN-QUESTIONS.md](https://github.com/e1-rahabok/isvara/blob/main/OPEN-QUESTIONS.md)): only from the author's books or the source files the author names; no page is written from Agent E2's knowledge or by Claude. Which files: Q-ISVARA-9.
 
+### The author as the tester, and rules kept in memory
+
+2026-11-30, to the architect, with two screenshots: the project's memory, holding 21 files beside the project instructions, and the eleven top-level folders of isvara:
+
+> The SDD is not working well. Still way too many conversation.
+>
+> Is this one of the cause why it's not working? I notice you kept on adding 21 files in Memory. You also still keep the instruction. You told me you did not need them and would change them to point to Github. Why didn't you do it?
+>
+> I notice you did not redesign isvara top level folder structure so it's self explanatory. It does not meet your design spec where you minimize documentation. Is that because a QA role is missing? You have 2 roles: The Architect and The Implementer. Yet I've been playing the QA person as I notice the work of The Implementer is not thorough.
+
+What the project chat showed, counted on 2026-11-30: in about 48 hours the author wrote about 110 messages. About 4 in 10 caught a defect, a wrong claim or a half-finished fix, or did thinking that was the architect's. About 1 in 4 asked how the Claude product itself works. About 1 in 4 was input. The rest were go-aheads, and answers to questions that asked the author to decide Claude's own work.
+
+**Cause, the author as tester:** nothing between the implementer and the author tested the work. The architect's review was done by the session that wrote the hand-off, from the implementer's own report, and no rule asked for proof. isvara's folder change shows it: its pull request listed the fresh reader's test as "not run yet" ([isvara#29](https://github.com/e1-rahabok/isvara/pull/29)), the roadmap line was ticked, and the test never ran. The tutorial's [chapter 19](../../tutorial/19-from-two-agents-to-many.md) named an independent tester for every build as the next role; it was never switched on.
+
+**Cause, the folders:** the design met its check and missed its goal. The check compared a map of all 32 folders in the README with the folders on disk, so the map grew into documentation, while the goal was names a reader guesses without a map. The design also took the website framework's two fixed folder names at the top level as given, and never asked whether the website could sit one level down.
+
+**Cause, memory:** on 2026-11-28 the coordinator, the session that answers in the project chat, offered to "keep the memory to a few lines that point to the repo files". The offer was written nowhere, so no session carried it out. No rule said where a rule lives; the platform prompts every session to save what it learns to memory; and no check reads memory. Of what the 21 files held, almost all was already in the repositories, and several lines had gone stale.
+
+**Cause, the conversation:** the author writes to the coordinator, which the method did not name, so no rule said what it may answer. Answers in the project chat came from memory of the chat, the author was asked to choose and to merge, and each message passed on brought a notice. Threads on one subject ran side by side: on 2026-11-28 two of them started the same paid check.
+
+**Result:** DESIGN-36 in the [system design](../design/system.md) and the [test plan](../test-plan.md), section QA of each build: a third role, QA, tests every build in a session of its own before it merges, runs every test scenario itself, opens the result as its user will, and shows proof for each row; work with a failed row goes back to the implementer. DESIGN-34 names the coordinator as a relay that decides nothing. DESIGN-22: rules and facts live in the repositories, and memory and the project instructions hold pointers. DESIGN-6: the top level of a repository is its table of contents, and a map is written only for a name a framework fixes. [CLAUDE.md](../../CLAUDE.md) of all five repositories, sections Roles, QA, Where rules live and Replies to the author; the workspace's [CLAUDE-PROJECT.md](../../CLAUDE-PROJECT.md), section Sessions. R-WS-018 and R-WS-019 in [workspace.md](../requirements/workspace.md). isvara's [clean-up.md](https://github.com/e1-rahabok/isvara/blob/main/spec/requirements/clean-up.md), R-REPO-013: the website moves one level down, so the top level reads as the plan, the website and the Fleet Console.
+
 ## Answers in the question files of the other repositories
 
 - **Q-ISVARA-2**, where first visits arrive ([OPEN-QUESTIONS.md](https://github.com/e1-rahabok/isvara/blob/main/OPEN-QUESTIONS.md)):
