@@ -54,7 +54,11 @@ jobs:
       - name: Production dependencies have no high or critical advisory (R-WS-012)
         working-directory: ${{ github.event.repository.name }}
         run: |
-          if [ -f package-lock.json ]; then npm audit --omit=dev --audit-level=high; else echo "no package-lock.json: not run"; fi
+          ran=0
+          for d in . website; do
+            if [ -f "$d/package-lock.json" ]; then ran=1; (cd "$d" && npm audit --omit=dev --audit-level=high) || exit 1; fi
+          done
+          if [ "$ran" = 0 ]; then echo "no package-lock.json: not run"; fi
       - name: Contract and name checks
         run: python private-cloud-workspace/contract-checks/run_all.py --no-clone
       - name: Planted breaks of the checks
