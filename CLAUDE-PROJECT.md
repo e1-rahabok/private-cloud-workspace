@@ -53,6 +53,7 @@ Rules, tools and paths of this project: Private Cloud Manager and its repositori
 - A build thread and a QA thread report to the project chat and to each other, and never to the author.
 - QA's report on work that merged before QA tested it: a comment on its merged pull request.
 - Models, as the author approved on 2026-11-28: the default, mid-tier model for a build thread, a QA thread and routine work; the strongest model at extra-high effort only for a design thread the author allows.
+- Never use the model Fable 5.2 for any thread or session: the author is token-limited (the author, 2026-11-30). Use Sonnet 5.5 or Haiku 5.5. Use Opus 5.5 only with the author's word.
 - The platform's memory and project instructions hold only what [CLAUDE.md](CLAUDE.md), section Where rules live, allows: a pointer to these two files, the repositories' names, the author's permission to merge, the ID of the message that gave it, and the folder of the project files that holds the author's Word books.
 
 ## Spending
