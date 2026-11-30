@@ -180,7 +180,7 @@ Claude's working method, about how Claude works and never about the product, rev
 - [x] Agent E2's notes for isvara.io's Book moved to [`human-knowledge/notes`](https://github.com/e1-rahabok/agent-e2/tree/main/human-knowledge/notes), and every source isvara.io never shows sits in [`project/sources`](https://github.com/e1-rahabok/agent-e2/tree/main/project/sources), with no include or exclude folder (DESIGN-37, first step; the export that copies them is built in M4) ([agent-e2#530](https://github.com/e1-rahabok/agent-e2/pull/530), [isvara#67](https://github.com/e1-rahabok/isvara/pull/67)). No code reads the folders yet. QA: none, specification only.
 - [x] Review: the author reviewed M3.5 and closed it, 2026-11-30. Six lines were still open at that review, among them QA's test of the demo (its first run failed on a usage limit and has not run again). They moved to the end of M3.6.
 
-### M3.6 Tutorial online: waiting for the author's review
+### M3.6 Tutorial online: in review
 
 - **Outcome:** a reader opens the tutorial on spec-driven development on the parallel isvara.io, one chapter a page, in the order of its steps, with its drawings and templates, and with no sign-in and no jump to GitHub. The menu and the footer of the parallel site link to it.
 - **Needs:** nothing from M4 to M8. The tutorial is independent of the product: it teaches the method, and this project is only its example (R-WS-017). The site shows it in its current look; the new look of M4 to M7 restyles it with every other page.
