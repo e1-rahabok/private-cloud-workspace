@@ -90,7 +90,7 @@ Colour key: green = Led by the person; orange = Person and architect together; b
 
 Boxes, nested as drawn:
 - n1 **1 What a specification is** (Background): The files that say what to build and why
-- n2 **2 Set up the agent** (Led by the person): Rules file, instructions, memory, two sessions
+- n2 **2 Set up the agent** (Led by the person): Rules file, instructions, memory, three sessions
 - n3 **3 Input and decisions** (Person and architect together): The person gives input; the architect decides
 - n4 **4 Write the specification** (Person and architect together): Map, goals, requirements, design, test plan
 - n5 **5 Approve, then review** (Led by the person): Approval before a step; the architect reviews it
@@ -114,10 +114,10 @@ Arrows: `-->` solid, `..>` dashed.
 </details>
 
 1. **Know what a specification is and why it comes first.** The specification is the set of files that say what to build and why: the brief, the requirements, the design and the test plan. People maintain it, and the code is built from it ([chapters 1](01-why-small-chats-fail.md) and [2](02-the-method.md)).
-2. **Set up the agent before the first prompt.** The working rules file, the project instructions, memory, and two sessions: an architect you talk to and an implementer that builds ([chapter 13](13-working-with-the-agent.md), section Setting up the agent).
+2. **Set up the agent before the first prompt.** The working rules file, the project instructions, memory, and three sessions: an architect you talk to, an implementer that builds, and QA that tests ([chapter 13](13-working-with-the-agent.md), section Setting up the agent).
 3. **Give input; let the architect decide.** You give goals, scope, requirements, constraints, assumptions and reasons. The architect decides the design and shows its reasons ([chapter 13](13-working-with-the-agent.md), sections Division of work and The agent as co-architect; [chapter 5](05-the-interview.md)).
 4. **Write the specification in order.** The map, the goals and scope, the conditions, the requirements, the design, the seams and the test plan ([chapters 3 to 10](03-map.md)).
-5. **Approve before work starts; review when it is finished.** Approval is permission to start a step. The architect reviews each build against the requirements and the test plan, marks it done and reports; your own review of a step is optional, and of a milestone required. You talk only to the architect ([chapter 13](13-working-with-the-agent.md), section Approval and review).
+5. **Approve before work starts; review when it is finished.** Approval is permission to start a step. QA tests each build against the requirements and the test plan, the implementer merges it after QA's pass, and the architect marks it done and reports; your own review of a step is optional, and of a milestone required. You talk only to the architect ([chapter 13](13-working-with-the-agent.md), section Approval and review).
 6. **Work in order, one milestone at a time.** Only the earliest open milestone is worked on, in slices, each session starting from the files ([chapter 12](12-slices-and-sessions.md)).
 7. **Name the need before the cost.** Nothing is planned, built or run without the goal or requirement it serves; then its cost decides how it is done ([chapter 13](13-working-with-the-agent.md), section Need before cost).
 8. **Let scripts hold the rules.** A rule only the agent remembers slips; a check that fails does not ([chapter 11](11-checks.md)).

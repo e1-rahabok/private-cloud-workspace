@@ -40,8 +40,8 @@ The method slips back into prompt and fix without anyone deciding it should. Eac
 ## Work reported done that nobody saw working
 
 - **Sign:** the architect reports work done, and the person is the first to open it the way a user would.
-- **Question:** "How did you check it the way the user will see it?"
-- **Prevention:** a test at the level the user meets it, such as a page test in a real browser or a strict read of a drawing, in the checks of every change ([chapter 10](10-test-plan-and-traceability.md)).
+- **Question:** "Who tested this, in which session, and where is the proof?"
+- **Prevention:** a test at the level the user meets it, such as a page test in a real browser or a strict read of a drawing, in the checks of every change ([chapter 10](10-test-plan-and-traceability.md)), and a QA session that tests every build before it merges and shows a proof for each test ([chapter 13](13-working-with-the-agent.md), section Setting up the agent).
 - **Example:** drawings that a forgiving viewer showed failed to appear on GitHub; a check now reads every drawing the strict way.
 
 ## Replies the person cannot read

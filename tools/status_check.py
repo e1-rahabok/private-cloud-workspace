@@ -1,6 +1,7 @@
 """Check that ROADMAP.md is the one source of milestone status (R-WS-016, DESIGN-33).
 
 - A milestone whose heading ends with `: done` has no unticked work line.
+- A ticked work line of a milestone that is not done holds its QA mark: `QA:` with a link to QA's report, `QA: none, specification only`, or `QA: waived by the author` with a date (ROADMAP.md, Rules of the milestones).
 - The roadmap image and its description in ROADMAP.md equal what tools/diagrams.py draws from the headings.
 
     python tools/status_check.py        # exit 1 on any problem
@@ -35,6 +36,25 @@ def unticked_in_done(roadmap: str) -> list[str]:
     return out
 
 
+REPOS = "(?:private-cloud-workspace|agent-e2|PCM-Adapter|private-cloud-manager|isvara)"
+QA_LINK = re.compile(r"QA:\s*\[[^\]]+\]\(https://github\.com/e1-rahabok/" + REPOS + r"/(?:pull|issues)/\d+[^)\s]*\)", re.I)
+QA_NONE = re.compile(r"QA: none, specification only")
+QA_WAIVED = re.compile(r"QA: waived by the author\b.*\d{4}-\d{2}-\d{2}")
+
+
+def ticked_without_qa(roadmap: str) -> list[str]:
+    heads = list(HEADING.finditer(roadmap))
+    out = []
+    for i, m in enumerate(heads):
+        if m.group(2).endswith(": done"):
+            continue
+        end = heads[i + 1].start() if i + 1 < len(heads) else len(roadmap)
+        for line in roadmap[m.end(): end].split("\n## ", 1)[0].splitlines():
+            if line[:6].lower() == "- [x] " and not (QA_LINK.search(line) or QA_NONE.search(line) or QA_WAIVED.search(line)):
+                out.append(f"{m.group(1)} has a ticked line without a QA mark: {line[6:80]}")
+    return out
+
+
 def image_problems(roadmap: str, svg_now: str, svg_drawn: str, alt_drawn: str) -> list[str]:
     out = []
     m = ALT.search(roadmap)
@@ -54,7 +74,7 @@ def main() -> int:
         diagrams.roadmap(str(tmp))
         drawn = tmp.read_text(encoding="utf-8")
     now = (ROOT / "images" / "roadmap.svg").read_text(encoding="utf-8")
-    problems = unticked_in_done(roadmap) + image_problems(roadmap, now, drawn, diagrams.roadmap_alt())
+    problems = unticked_in_done(roadmap) + ticked_without_qa(roadmap) + image_problems(roadmap, now, drawn, diagrams.roadmap_alt())
     for p in problems:
         print(f"FAIL {p}")
     print(f"Status check: {len(problems)} problem(s)")

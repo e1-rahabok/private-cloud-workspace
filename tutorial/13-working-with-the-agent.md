@@ -12,9 +12,9 @@ Rules written in a chat are forgotten when the chat ends. Put them where every n
 
 **3. Memory, for the person's corrections.** Some tools keep a memory between sessions. Use it for what the person has corrected and why, with the date and their words. Keep rules out of it: a rule in memory has no review and no history, and two copies of a rule drift.
 
-**4. Two kinds of session.** The architect is the session you talk to. The implementer is a second session that the architect starts, and you never talk to it. Start the architect with:
+**4. Three kinds of session.** The architect is the session you talk to. The implementer is a second session that the architect starts, and QA is a third, started when the build is ready. You never talk to the implementer or to QA. Start the architect with:
 
-![Two sessions: the person gives input to the architect session, which writes and merges the specification and gives the hand-off to the implementer session, which builds the code and tests and reports to the architect](../images/tutorial-sessions.svg)
+![Three sessions: the person gives input to the architect session, which writes and merges the specification and gives the hand-off to the implementer session, which builds the code and tests and asks QA; the QA session tests the build and sends its verdict to the architect and the implementer](../images/tutorial-sessions.svg)
 
 <details>
 <summary>Text of the diagram, for readers that cannot see it</summary>
@@ -25,39 +25,49 @@ Boxes, nested as drawn:
 - n1 **The person** (The person): Domain expert and user; gives input, reviews
 - n2 **Architect session** (Architect session): The one the person talks to; writes the specification and hand-off; reviews each build
 - n3 **Implementer session** (Implementer session): Starts from the hand-off; reads the specification; changes no specification file
-- n4 **Specification** (Specification): Brief, requirements, design, test plan, roadmap; merged before the build
-- n5 **Code and tests** (Code and tests): Built only from the merged specification
+- n4 **QA session** (Specification): Tests the build from the hand-off; changes no file; never the one who built it
+- n5 **Specification** (Specification): Brief, requirements, design, test plan, roadmap; merged before the build
+- n6 **Code and tests** (Code and tests): Built only from the merged specification
 
 Arrows (from, to, label):
 - n1 The person --> n2 Architect session: input
 - n2 Architect session --> n1 The person: questions, results
 - n2 Architect session --> n3 Implementer session: hand-off
 - n3 Implementer session --> n2 Architect session: report, for review
-- n2 Architect session --> n4 Specification: writes, merges
-- n3 Implementer session --> n5 Code and tests: builds
+- n2 Architect session --> n5 Specification: writes, merges
+- n3 Implementer session --> n6 Code and tests: builds
+- n3 Implementer session --> n4 QA session: asks for QA
+- n4 QA session --> n3 Implementer session: pass or back
+- n4 QA session --> n2 Architect session: verdict
 
 Notes on the diagram:
-- The person never talks to the implementer. When the specification is wrong or silent, the implementer stops and reports.
+- The person never talks to the implementer or to QA. When the specification is wrong or silent, the implementer or QA stops and reports to the architect.
 
 Arrows: `-->` solid, `..>` dashed.
 
 </details>
 
-> You are the architect. Read CLAUDE.md, ROADMAP.md, the brief and the design. Name the open milestone. Change only the specification: the brief, the requirements, the design, the test plan and the roadmap. When it is merged, write a hand-off for the build and stop.
+> You are the architect. Read CLAUDE.md, ROADMAP.md, the brief and the design. Name the open milestone. Change only the specification: the brief, the requirements, the design, the test plan and the roadmap. When it is merged, write a hand-off for the implementer and one for QA, and stop.
 
 The hand-off is the implementer's first and only prompt:
 
-> You are the implementer. Build only what this hand-off names. Requirements: <IDs>. Specification commit on main: <commit>. Checks to pass: <list>. Change no specification file. When the specification is wrong or silent, stop and report to the architect. Report to the architect: what you built, the checks you ran and their results, and what you could not do.
+> You are the implementer. Build only what this hand-off names. Requirements: <IDs>. Specification commit on main: <commit>. Checks to pass: <list>. Change no specification file. When the specification is wrong or silent, stop and report to the architect. Report to the architect: what you built, the checks you ran and their results, and what you could not do. When the build is ready, list each test scenario with its result and proof in the pull request, leave it unmerged, and ask for QA. When QA passes it, merge it.
+
+QA's hand-off is its first and only prompt:
+
+> You are QA. You did not write the hand-off and you did not build the change. Change no file. Run every test scenario of these requirements yourself: <IDs>, from the specification commit <commit>. Never copy a result from the implementer. For each requirement, read its Why line and fail the build when it passes its check without serving that reason. Search every repository for the fact the change replaces, in any wording. Read the whole change; fail work outside the hand-off, a weakened or deleted test, a credential. Check each claim of the implementer's report against the branch. Post one comment on the pull request with a row for each test scenario and each check: what you did, the result (pass, fail or not run) and the proof. A row is not run only under a rule of the test plan, and the rule is named. End with one verdict: pass, or back to the implementer.
+
+Questions the person can ask: "Who tested this, and where is the proof?" A build merged without a QA report, or a report with a row that has no proof, has left the method.
 
 A question the person can ask at any time: "Which role are you in, and which specification commit is this built from?" An architect that is changing code, or an implementer that cannot name a commit, has left the method.
 
-### Reasons for two sessions
+### Reasons for separate sessions
 
 The rule that the agent has two roles held for one day. On day seven, the author suggested moving the public demo earlier, and the agent renumbered every later milestone in five repositories within the same turn, before it had weighed the idea. The author asked why it had not proposed a milestone 3.5. The rule was written down; the session that read the suggestion could also change every file, and under pressure to make progress it changed them first. A session that cannot change code has to think before anything is built, and a hand-off makes the specification the only thing the builder sees. Both rules are now in CLAUDE.md, and the design gives the reasons and the options rejected (DESIGN-34 in the [system design](../spec/design/system.md)).
 
 ## Division of work
 
-The person is the domain expert and the user. The agent is the architect and the implementer. Each gives what the other cannot.
+The person is the domain expert and the user. The agent has three roles: architect, implementer and QA. Each gives what the other cannot.
 
 - **The person gives input:** the goals, the scope and what success means; who the users are and what they expect; the domain knowledge, such as the KPIs, their limits and how operations teams work; the constraints and the reasons behind them; the assumptions only field experience can confirm; names that carry identity; and acceptance of each milestone on its review page.
 - **The agent decides and writes:** the survey of the code; the requirements, drafted from the input; the design, covering security, scalability, performance, reliability and maintainability; the contracts and the master copy of each shared fact; numbers derived from the input; the checks, the code and the tests.
@@ -132,23 +142,23 @@ The person is the expert in the field, and may not be a software developer. Writ
 <details>
 <summary>Text of the diagram, for readers that cannot see it</summary>
 
-Colour key: green = The person; blue = Architect session; grey = Implementer session.
+Colour key: green = The person; blue = Architect session; grey = Implementer session; orange = QA session.
 
 Boxes, nested as drawn:
 - n1 **1 Approve** (The person): The person gives the architect input or permission to start
 - n2 **2 Plan, hand off** (Architect session): The architect updates the specification and hands off the build
 - n3 **3 Build** (Implementer session): The implementer builds and reports to the architect
-- n4 **4 Architect review** (Architect session): Against the requirements and the test plan
-- n5 **5 Done, report** (Architect session): The architect marks it done and reports the result
+- n4 **4 QA tests** (QA session): QA runs every test of the hand-off and shows its proof
+- n5 **5 Merge, report** (Architect session): The implementer merges; the architect marks it done and reports
 - n6 **6 Person's review** (The person): Optional: the person reads the finished work
 
 Arrows (from, to, label):
 - n1 1 Approve --> n2 2 Plan, hand off
 - n2 2 Plan, hand off --> n3 3 Build
-- n3 3 Build --> n4 4 Architect review
-- n4 4 Architect review --> n5 5 Done, report
-- n5 5 Done, report --> n6 6 Person's review
-- n4 4 Architect review --> n3 3 Build: fails: back to build
+- n3 3 Build --> n4 4 QA tests
+- n4 4 QA tests --> n5 5 Merge, report
+- n5 5 Merge, report --> n6 6 Person's review
+- n4 4 QA tests --> n3 3 Build: back to the implementer
 
 Notes on the diagram:
 - The person talks only to the architect. Dashed: optional.
@@ -157,7 +167,7 @@ Arrows: `-->` solid, `..>` dashed.
 
 </details>
 
-Two words, two moments. **Approval** is the person's permission to start a step: a paid test, a change to a live system, a step that cannot be undone. The architect asks for it before the step and names what the step is for. Then the architect updates the specification and hands the build to the implementer, which builds and reports back to the architect. **Review** comes next, and the architect does it: the work is read against the requirements and the test plan, and sent back to the implementer when it fails. When it passes, the architect marks the step done and reports the result. The person may then review the finished work too; that review is optional for a step. A milestone is marked done only after the person has reviewed it from its review page. The person talks only to the architect throughout. Finished work is never "approved", and a review is never asked of work that has not finished. Keep the two words in the glossary and in every tool that prints them, because a word a tool prints is the word every session repeats. In this project, a milestone called "approved" after the work was done read to the author as a request for permission that had never been asked.
+Two words, two moments. **Approval** is the person's permission to start a step: a paid test, a change to a live system, a step that cannot be undone. The architect asks for it before the step and names what the step is for. Then the architect updates the specification and hands the build to the implementer, which builds and reports back to the architect. **Testing** comes next, and QA does it, in a session that neither wrote the hand-off nor built the change: QA runs every test scenario itself, posts a report with a row and a proof for each, and sends the work back to the implementer when a row fails. When QA passes it, the implementer merges. The architect then checks that every scenario has a row with its proof, marks the step done and reports the result. The person may then review the finished work too; that review is optional for a step. A milestone is marked done only after the person has reviewed it from its review page. The person talks only to the architect throughout. Finished work is never "approved", and a review is never asked of work that has not finished. Keep the words in the glossary and in every tool that prints them, because a word a tool prints is the word every session repeats. In this project, a milestone called "approved" after the work was done read to the author as a request for permission that had never been asked.
 
 ## Need before cost
 
