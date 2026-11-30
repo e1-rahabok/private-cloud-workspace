@@ -171,12 +171,12 @@ Each item of four public baselines, and where release 1.0 meets it: [OWASP ASVS]
 |---|---|
 | ASVS V2, V3; Top 10 A07: sign-in and sessions | PCM: the VPN only (ASSUMPTION-9). isvara.io's admin pages: R-PROTECT-007 |
 | Top 10 A01: access control | Admin pages (R-PROTECT-007); no stored messages from visitors (R-WRITE-001) |
-| ASVS V5; Top 10 A03: input and injection | DESIGN-10, DESIGN-12; files checked by content (R-PROTECT-004) |
+| ASVS V5; Top 10 A03: input and injection | DESIGN-10, DESIGN-12; files checked by content (R-PROTECT-004); the script policy (R-PROTECT-009) |
 | ASVS V8: personal data | DESIGN-11, DESIGN-13; question logs kept 30 days (R-ASK-009) |
 | ASVS V9: encrypted transport | TLS at nginx on the lab VM; port 8080 closed in M8 |
 | ASVS V10; Top 10 A06, A08: components and integrity | DESIGN-25; R-WS-012 |
 | ASVS V14; twelve-factor III: configuration and secrets | DESIGN-9, DESIGN-26; R-WS-010, R-WS-011 |
-| Top 10 A05: misconfiguration | isvara.io's security headers; least rights in every workflow (R-WS-012) |
+| Top 10 A05: misconfiguration; ASVS V14.4 | isvara.io's Content-Security-Policy and security headers (R-PROTECT-009); least rights in every workflow (R-WS-012) |
 | Top 10 A09: logging and monitoring | Question log, admin digest, Vercel logs; a log never holds a secret |
 | Top 10 A10: server-side request forgery | Agent E2's web lookup refuses private and non-HTTP addresses |
 | LLM01: prompt injection | DESIGN-10 |
