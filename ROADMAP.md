@@ -214,7 +214,7 @@ Claude's working method, about how Claude works and never about the product, rev
 - **Needs:** M4, for the Book's sections and anchors that the boxes link to.
 - **Runs:** in a cloud session. No paid step, no model call, no lab.
 - **In plain words:** your repository of live diagrams shows what isvara.io lacks today: pages that are plain text. M4.5 turns the best six drawings into entry doors for the Book, redrawn as text-bearing SVG so search and Agent E2 read them too.
-- **What I need from you:** your agreement to the [proposal](spec/design/interactive-diagrams-proposal.md), and your answer to Q-WS-141 (two numbers and the pillar names that differ between your drawings). No requirement is written until you agree.
+- **What I need from you:** your agreement to the [proposal](spec/design/interactive-diagrams-proposal.md). The differences between your drawings are settled from Agent E2's knowledge and the Word books, and listed in the proposal. No requirement is written until you agree.
 - **Requirements:** none yet; written after your agreement.
 
 ### M5 Ask and reader messages: not started

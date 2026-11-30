@@ -9,7 +9,7 @@ Need: SCOPE-9 in the [brief](../brief.md) makes infographics a core feature of r
 - The live cadence map (`docs/cadence-map/index.html`, one 1 MB file) and the drawings in `media/`.
 - The cadence map embeds 8 more drawings in its "Technical details" gallery and in two panels.
 - Read against the plan: [isvara-plan.md](isvara-plan.md), [book-structure.md](https://github.com/e1-rahabok/isvara/blob/main/spec/book-structure.md), [visitor-experience.md](https://github.com/e1-rahabok/isvara/blob/main/spec/visitor-experience.md) and R-CONTENT-014 in [content.md](https://github.com/e1-rahabok/isvara/blob/main/spec/requirements/content.md).
-- Not checked: the drawings against the current Word books in the project folder `book`. The facts below come from the drawings and the repository's text only.
+- Checked afterwards against Agent E2's knowledge and Parts 1 and 2 of the Word books in the project folder `book`; see the section on differences.
 
 ## The cadence map
 
@@ -44,11 +44,17 @@ Need: SCOPE-9 in the [brief](../brief.md) makes infographics a core feature of r
 - Bitmaps (PNG) are redrawn as SVG: their words cannot be searched or enlarged without blur.
 - The Book text stays unchanged (CONSTRAINT-11). Diagrams sit beside it; they replace none of it.
 
-## Differences between the drawings to settle
+## Differences between the drawings, settled from the sources
 
-- Review time: the cadence map says Daily 5 min and Weekly 1 hour. The cadence drawing says the daily health check takes 10 minutes and weekly planning 2 hours.
-- Pillars: the SP5 drawing lists Availability, Performance, Compliance, Capacity, Value. The pillar drawing shows Cost and Price, adds Sustainability and Security.
-- Both are asked in [OPEN-QUESTIONS.md](../../OPEN-QUESTIONS.md), Q-WS-141.
+Agent E2's knowledge is the master (agent-e2 CLAUDE-PROJECT.md, section Facts and sources); the Word books carry the author's text. Both were read.
+
+- Review times: [proactive-operations.md](https://github.com/e1-rahabok/agent-e2/blob/main/knowledge/sp5-framework/concepts/proactive-operations.md), lines 49 to 52, gives the daily check about 5 minutes when there is no problem, the weekly check about 1 hour and the monthly review about 1 day. It says the image shows 10 minutes and that 5 is right (also line 116).
+- The Word books state no duration in their text. Agent E2 wins.
+- So the cadence map's Daily 5 min and Weekly 1 hour hold. The cadence drawing (10 minutes, 2 hours) is corrected.
+- New difference: the cadence map says Monthly 0.5 day; Agent E2 says 1 day. Corrected to 1 day, unless the author's Word figure says otherwise.
+- Pillars: Part 1 of the Word book lists Availability, Performance, Security and Compliance, Capacity, Value. [overview.md](https://github.com/e1-rahabok/agent-e2/blob/main/knowledge/sp5-framework/concepts/overview.md), lines 29 to 34, lists availability, performance, security, capacity, value, and says the SP5 diagram labels them Compliance and Cost + Price.
+- Sustainability, Inventory and Configuration are not pillars in either source (Part 1, "What's missing in the 5 pillars?"; overview.md line 34).
+- So the pillar drawing is right to show Cost, Price, Sustainability, Inventory and Configuration as nodes under the pillars. The SP5 drawing's labels become "Security and Compliance" and "Value".
 
 ## Mini website or one site
 
@@ -74,7 +80,7 @@ Options weighed:
 - Six drawings to redraw or port: SP5 framework, pillar relations, proactive operations, finding and alert flow, consumer and provider, cadence map with its day-to-day, daily and weekly views.
 - Pull requests: about 4 in the isvara repository, plus one in this workspace for the requirements. No paid step, no model call, no lab.
 - Author: one review per drawing, to confirm each box's link and each fact. About an hour each.
-- Risk: the drawings have to agree with the current Word books (see the differences above).
+- Risk: a drawing must agree with Agent E2's knowledge and the Word books (see the differences above).
 
 ## Place in the roadmap
 
