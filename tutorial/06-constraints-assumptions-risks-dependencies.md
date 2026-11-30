@@ -68,6 +68,7 @@ A dependency is anything the work needs that someone else delivers. Writing it d
 - **Other repositories:** a contract's owner changes first and its consumers follow, so pull requests merge in order of ownership: agent-e2, PCM-Adapter, private-cloud-manager, isvara ([chapter 12](12-slices-and-sessions.md)).
 - **People:** the author's answers, the review of each milestone (DEPENDENCY-1), and a lab session with the author's laptop (DEPENDENCY-7). One answer in this project was "will supply later. remind me". The question stayed open with a trigger: it is asked again when the milestone that needs it starts.
 - **Upstream releases:** Agent E2's knowledge follows the current vSphere and VCF releases, so a new Broadcom release is a dependency with work attached.
+- **Files a person keeps:** a book, a spreadsheet or a list whose master copy is on someone's computer. The project holds a copy, and the copy ages. Before planning from it, compare the copy with the owner's file, by date or by content, and write in the plan which file it was drawn from. In this project the books' masters are on the author's laptop (DEPENDENCY-10). A structure of the Book was mapped from the site's converted copy, which was older, and it named chapters the books no longer had.
 
 ## Division of work
 

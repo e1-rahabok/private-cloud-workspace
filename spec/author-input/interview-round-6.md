@@ -540,6 +540,19 @@ On the map of the Book, 2026-11-29:
 
 **Result:** CONSTRAINT-11 in the [brief](../brief.md). It also answers Q-ISVARA-8, how a gap in the Book is filled ([isvara's OPEN-QUESTIONS.md](https://github.com/e1-rahabok/isvara/blob/main/OPEN-QUESTIONS.md)): only from the author's books or the source files the author names; no page is written from Agent E2's knowledge or by Claude. Which files: Q-ISVARA-9.
 
+### The updated books and the folder of notes
+
+On the structure of the Book, 2026-11-30:
+
+> You got the outdated copy of the books. Where did you get them?
+> The updated one is in your project files. Ignore Part 4 Automation, Super Metrics. 2 entire chapters excluded.
+>
+> As stated earlier, include files from https://github.com/e1-rahabok/agent-e2/tree/main/project/sources/include-for-isvara as you deem necessary.
+>
+> Using these as resource, plan the overall isvara content again.
+
+**Result:** the structure had been mapped from the site's own text of the books, which was converted from older files of Parts 1 to 4, and not from the five Word files the author gave on 2026-11-29. isvara's [book-structure.md](https://github.com/e1-rahabok/isvara/blob/main/spec/book-structure.md) is redrawn from those five files and names them. The ten notes of the folder join the Book as technical notes, each at the section it deepens, and its spreadsheet as a download (R-CONTENT-025 in isvara's [content.md](https://github.com/e1-rahabok/isvara/blob/main/spec/requirements/content.md)); Automation and Super Metrics have no page (R-CONTENT-002). CONSTRAINT-11 in the [brief](../brief.md) names the folder, and the notes reach isvara.io through Agent E2's export (contract C4 in the [system design](../design/system.md)). It answers Q-ISVARA-9. How the new edition reaches the parallel site without changing the live site: Q-ISVARA-10 in [isvara's OPEN-QUESTIONS.md](https://github.com/e1-rahabok/isvara/blob/main/OPEN-QUESTIONS.md).
+
 ### The author as the tester, and rules kept in memory
 
 2026-11-30, to the architect, with two screenshots: the project's memory, holding 21 files beside the project instructions, and the eleven top-level folders of isvara:
@@ -577,6 +590,7 @@ Found on 2026-11-30, when every line of the platform's memory was searched for i
 > Why didn't you consider as Milestone 3.5? I expect as The Architect, you don't take my words as the gospel or instruction. It's an input. I'm the user, you're the consultant.
 
 **Result:** a milestone added between two takes a half number ([ROADMAP.md](../../ROADMAP.md), section Rules of the milestones; DESIGN-21), and a suggestion of the author gets strengths, weaknesses, gaps and a recommendation before anything is written ([CLAUDE.md](../../CLAUDE.md), section Order of work).
+
 
 ## Answers in the question files of the other repositories
 
