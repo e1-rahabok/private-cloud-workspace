@@ -10,7 +10,7 @@ VMware administrators have the author's knowledge inside their own private cloud
 
 What release 1.0 holds and why is in the [brief](spec/brief.md): its goals and success (GOAL-4, GOAL-5), its scope (SCOPE-1 to SCOPE-11, and SCOPE-20) and what waits until after it (SCOPE-12 to SCOPE-19). How it is built is in the [system design](spec/design/system.md), and how it is proven in the [test plan](spec/test-plan.md). isvara.io's rebuild comes first and is most of the work (M4 to M7); PCM's live demo (M8) needs the lab, and the demo Your own vCenter (M9) comes last because it is not urgent.
 
-![Release 1.0 milestones and what each depends on: Claude's method done before them; M1 to M3 done; M3.5 in progress; M3.6 to M9 not started; M1 leads to M2; M2 to M3 and M4; M3 to M3.5, M5 and M8; M3.5 to M3.6; M4 to M5 and M6; M5 and M6 to M7; M7 to M9](images/roadmap.svg)
+![Release 1.0 milestones and what each depends on: Claude's method done before them; M1 to M3.5 done; M3.6 in progress; M4 to M9 not started; M1 leads to M2; M2 to M3 and M4; M3 to M3.5, M5 and M8; M3.5 to M3.6; M4 to M5 and M6; M5 and M6 to M7; M7 to M9](images/roadmap.svg)
 
 <details>
 <summary>Text of the diagram, for readers that cannot see it</summary>
@@ -23,11 +23,11 @@ Boxes, nested as drawn:
 - n3 **M2 Contracts, clean-up** (Done): Checks in every repository; names, PCM folders
 - n4 **M3 Agent E2 for both** (Done): Jobs, files, sources, grader, Day 2 only
 - n5 **M8 PCM live demo** (Not started): Adapter fixes, live L2; every lab test
-- n6 **M3.5 PCM public demo** (In progress): Synthetic demo online; Agent E2 within limits
+- n6 **M3.5 PCM public demo** (Done): Synthetic demo online; Agent E2 within limits
 - n7 **M4 isvara.io reading** (Not started): The Book, courses, search, infographics
 - n8 **M5 isvara.io Ask** (Not started): Agent E2, messages, protection
 - n9 **M7 isvara.io switch-over** (Not started): Home, What's New, manual; old links redirected
-- n10 **M3.6 Tutorial online** (Not started): The method tutorial on the parallel isvara.io
+- n10 **M3.6 Tutorial online** (In progress): The method tutorial on the parallel isvara.io
 - n11 **M6 isvara.io practice** (Not started): Quiz, exam, daily question; catalog calculators
 - n12 **M9 Your own vCenter** (Not started): Demo of a rebuilt vCenter with a Fleet level
 
@@ -156,7 +156,7 @@ Claude's working method, about how Claude works and never about the product, rev
 - [x] At the author's request, 2026-11-28: an unchanged benchmark answer is reused, a round stops at its budget, and the runner refuses to start the full round (R-E2-029 to R-E2-031) ([agent-e2#507](https://github.com/e1-rahabok/agent-e2/pull/507), [#99](https://github.com/e1-rahabok/private-cloud-workspace/pull/99)). The grade reuse is built with the grader.
 - [x] Review: the author reviewed M3, 2026-11-28.
 
-### M3.5 PCM public demo: open
+### M3.5 PCM public demo: done
 
 - **Outcome:** anyone on the internet opens PCM's synthetic ACME demo at its own address, with PCM's look, all six roles and Agent E2's panel answering live questions within spam and spending limits; the parallel isvara.io links to it. The live demo, entry 7 of the drop-down, is not in it.
 - **Needs:** M3 for the Agent E2 service. It needs no lab and none of isvara.io's rebuild.
@@ -183,6 +183,7 @@ Claude's working method, about how Claude works and never about the product, rev
 - [ ] Agent E2's knowledge says what the author said on 2026-11-30: performance has an SLA and an SLI, no SLO, and none of it is built in the adapter. Built in [agent-e2#527](https://github.com/e1-rahabok/agent-e2/pull/527); waits for QA (R-WS-018).
 - [ ] PCM-Adapter's documentation covers only the adapter, and its VMware knowledge lives in Agent E2 (the author, 2026-11-30). One of 16 pages done, the templates page ([PCM-Adapter#141](https://github.com/e1-rahabok/PCM-Adapter/pull/141), [agent-e2#528](https://github.com/e1-rahabok/agent-e2/pull/528)); the other 15 are listed in isvara's [tools review](https://github.com/e1-rahabok/isvara/blob/main/spec/tools-review.md), section Open item.
 - [x] Agent E2's notes for isvara.io's Book moved to [`human-knowledge/notes`](https://github.com/e1-rahabok/agent-e2/tree/main/human-knowledge/notes), and every source isvara.io never shows sits in [`project/sources`](https://github.com/e1-rahabok/agent-e2/tree/main/project/sources), with no include or exclude folder (DESIGN-37, first step; the export that copies them is built in M4) ([agent-e2#530](https://github.com/e1-rahabok/agent-e2/pull/530), [isvara#67](https://github.com/e1-rahabok/isvara/pull/67)). No code reads the folders yet. QA: none, specification only.
+- [x] Review: the author reviewed M3.5 and closed it, 2026-11-30. At that review the lines above that are not ticked were still open: QA's test of the demo (its first run failed on a usage limit and has not run again), the memory cut, the status check and tutorial, the website folder, the SLA and SLI knowledge, and the adapter documentation. They carry on under M4 and M4.5 until each has QA's report.
 
 ### M3.6 Tutorial online: not started
 
@@ -205,17 +206,17 @@ Claude's working method, about how Claude works and never about the product, rev
 - **What changes:** for visitors of isvara.io, nothing: the live site stays as it is, and the parallel site is live but not advertised. For you, the structure of the Book to read first, then the CPU course on the parallel site.
 - **Left out on purpose:** Ask and messages from readers (M5), practice and tools (M6), the switch-over of isvara.io (M7), PCM's live demo (M8).
 - **Also in M4:** the rest of DESIGN-37: the book conversion moves from isvara to Agent E2's `human-knowledge/books`, the Book reads `human-knowledge` with every address still opening, and `knowledge` is renamed `ai-knowledge` in the three steps of a contract change. The notes moved in M3.5.
-- **What I need from you:** read the [structure of the Book](https://github.com/e1-rahabok/isvara/blob/main/spec/book-structure.md) and tell me what to change. Nothing is built until you have read it. Keep the five new Word files out of the live site's storage until the switch-over. For the download page of the parallel site, the PDF files of the new edition, when you have them.
+- **What I need from you:** nothing on the structure: the author reviewed the [structure of the Book](https://github.com/e1-rahabok/isvara/blob/main/spec/book-structure.md) on 2026-11-30. Keep the five new Word files out of the live site's storage until the switch-over. For the download page of the parallel site, the PDF files of the new edition, when you have them.
 - **Requirements:** R-CONTENT-002 to R-CONTENT-021 and R-CONTENT-023 to R-CONTENT-025 (isvara's [content.md](https://github.com/e1-rahabok/isvara/blob/main/spec/requirements/content.md)), R-JOURNEY-001 and R-JOURNEY-002 (isvara's [journeys.md](https://github.com/e1-rahabok/isvara/blob/main/spec/requirements/journeys.md)), R-DEPLOY-005 (isvara's [deployment.md](https://github.com/e1-rahabok/isvara/blob/main/spec/requirements/deployment.md)), R-E2-027 and R-E2-028 (agent-e2's [knowledge-export.md](https://github.com/e1-rahabok/agent-e2/blob/main/project/requirements/knowledge-export.md)), R-EXPORT-001 and R-EXPORT-002 (the workspace's [knowledge-export.md](spec/requirements/knowledge-export.md), contract C4); and the move of isvara.io's plan and before and after from this repository to isvara (DESIGN-4).
 
-### M4.5 Interactive diagrams in the Book: proposed
+### M4.5 Interactive diagrams in the Book: approved
 
 - **Outcome:** the Book's doors on the parallel site are interactive drawings: the SP5 framework, the proactive operations map, the cadence map, the finding and alert flow, the pillar relations and the consumer and provider view. Each box opens a section of the Book, each drawing has its text under it, and the Book's own text is unchanged. It is one site, not a second website.
 - **Needs:** M4, for the Book's sections and anchors that the boxes link to.
 - **Runs:** in a cloud session. No paid step, no model call, no lab.
 - **In plain words:** your repository of live diagrams shows what isvara.io lacks today: pages that are plain text. M4.5 turns the best six drawings into entry doors for the Book, redrawn as text-bearing SVG so search and Agent E2 read them too.
-- **What I need from you:** your agreement to the [proposal](spec/design/interactive-diagrams-proposal.md). The differences between your drawings are settled from Agent E2's knowledge and the Word books, and listed in the proposal. No requirement is written until you agree.
-- **Requirements:** none yet; written after your agreement.
+- **What I need from you:** nothing to start. The author approved the [proposal](spec/design/interactive-diagrams-proposal.md) on 2026-11-30. The differences between your drawings are settled from Agent E2's knowledge and the Word books, and listed in the proposal.
+- **Requirements:** none yet; written when M4 is done and M4.5 opens.
 
 ### M5 Ask and reader messages: not started
 
