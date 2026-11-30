@@ -45,17 +45,14 @@ Rules, tools and paths of this project: Private Cloud Manager and its repositori
 
 ## Sessions
 
-- The author writes in the project chat, where the coordinator answers and starts each thread. The architect is the thread the coordinator opens for the author's message (DESIGN-34 in [spec/design/system.md](spec/design/system.md)).
-- As coordinator: pass each message of the author to the architect's thread, attached and unchanged. Decide nothing about design, scope, the plan or spending.
-- As coordinator: never ask the author to choose, to approve a design or to merge. Never call work done, ready or live: that report is the architect's, after QA.
-- As coordinator: answer by yourself only the state of work, read on `main` at that moment, and a question about the Claude product, read from its documentation or marked "not checked".
-- As coordinator: before opening a thread, read the list of threads. Send a message on a subject that has an open architect thread to that thread.
-- As coordinator: post to the author only an architect's report or question, or a blocker. Mark a message passed on with a reaction, and post no notice of it.
-- To start a build: merge the specification change, then ask the coordinator for a build thread, with the implementer's hand-off as the message: the requirement IDs, their test scenario IDs, the specification commit on `main`, the checks to pass, what the author will open, and "report to the architect's thread". Send QA's hand-off in the same message.
+- The author writes in the project chat, where the coordinator answers and starts each thread. The project chat is the architect (DESIGN-34 in [spec/design/system.md](spec/design/system.md)); no separate architect thread is opened.
+- The architect never asks the author to choose, to approve a design or to merge. It calls work done only after QA's pass.
+- Before opening a thread, read the list of threads. Send a message on a subject that has an open thread to that thread.
+- To start a build: merge the specification change, then ask the coordinator for a build thread, with the implementer's hand-off as the message: the requirement IDs, their test scenario IDs, the specification commit on `main`, the checks to pass, what the author will open, and "report to the project chat". Send QA's hand-off in the same message.
 - When a build is ready: the build thread asks the coordinator for a QA thread, with QA's hand-off and its pull requests.
-- A build thread and a QA thread report to the architect's thread and to each other, and never to the author.
+- A build thread and a QA thread report to the project chat and to each other, and never to the author.
 - QA's report on work that merged before QA tested it: a comment on its merged pull request.
-- Models, as the author approved on 2026-11-28: the default, mid-tier model for a build thread, a QA thread and routine work; the strongest model at extra-high effort only for the architect's thread.
+- Models, as the author approved on 2026-11-28: the default, mid-tier model for a build thread, a QA thread and routine work; the strongest model at extra-high effort only for a design thread the author allows.
 - The platform's memory and project instructions hold only what [CLAUDE.md](CLAUDE.md), section Where rules live, allows: a pointer to these two files, the repositories' names, the author's permission to merge, the ID of the message that gave it, and the folder of the project files that holds the author's Word books.
 
 ## Spending
