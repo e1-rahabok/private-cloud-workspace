@@ -36,7 +36,8 @@ def unticked_in_done(roadmap: str) -> list[str]:
     return out
 
 
-QA_LINK = re.compile(r"QA:\s*\[[^\]]+\]\(https?://[^)\s]+\)")
+REPOS = "(?:private-cloud-workspace|agent-e2|PCM-Adapter|private-cloud-manager|isvara)"
+QA_LINK = re.compile(r"QA:\s*\[[^\]]+\]\(https://github\.com/e1-rahabok/" + REPOS + r"/(?:pull|issues)/\d+[^)\s]*\)", re.I)
 QA_NONE = re.compile(r"QA: none, specification only")
 QA_WAIVED = re.compile(r"QA: waived by the author\b.*\d{4}-\d{2}-\d{2}")
 
@@ -49,7 +50,7 @@ def ticked_without_qa(roadmap: str) -> list[str]:
             continue
         end = heads[i + 1].start() if i + 1 < len(heads) else len(roadmap)
         for line in roadmap[m.end(): end].split("\n## ", 1)[0].splitlines():
-            if line.startswith("- [x] ") and not (QA_LINK.search(line) or QA_NONE.search(line) or QA_WAIVED.search(line)):
+            if line[:6].lower() == "- [x] " and not (QA_LINK.search(line) or QA_NONE.search(line) or QA_WAIVED.search(line)):
                 out.append(f"{m.group(1)} has a ticked line without a QA mark: {line[6:80]}")
     return out
 

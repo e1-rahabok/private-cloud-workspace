@@ -38,7 +38,20 @@ class StatusCheck(unittest.TestCase):
         self.assertIn("M2", problems[0])
 
     def test_ticked_line_with_qa_report_link_passes(self):
-        line = "- [x] Built. QA: [report](https://github.com/o/r/pull/1)\n"
+        line = "- [x] Built. QA: [report](https://github.com/e1-rahabok/isvara/pull/1)\n"
+        self.assertEqual(sc.ticked_without_qa(GOOD + line), [])
+
+    def test_capital_x_tick_is_checked(self):
+        self.assertEqual(len(sc.ticked_without_qa(GOOD + "- [X] Built.\n")), 1)
+
+    def test_qa_link_to_another_host_fails(self):
+        self.assertEqual(len(sc.ticked_without_qa(GOOD + "- [x] Built. QA: [report](https://example.com/pull/1)\n")), 1)
+
+    def test_qa_link_to_a_repository_outside_the_five_fails(self):
+        self.assertEqual(len(sc.ticked_without_qa(GOOD + "- [x] Built. QA: [report](https://github.com/e1-rahabok/other/pull/1)\n")), 1)
+
+    def test_qa_link_to_a_comment_passes(self):
+        line = "- [x] Built. QA: [report](https://github.com/e1-rahabok/agent-e2/pull/5#issuecomment-1)\n"
         self.assertEqual(sc.ticked_without_qa(GOOD + line), [])
 
     def test_ticked_line_with_specification_only_passes(self):

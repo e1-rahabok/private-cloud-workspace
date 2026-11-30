@@ -175,7 +175,7 @@ def tutorial_steps() -> None:
     w, h = 190, 80
     xs = [20, 230, 440, 650, 860]
     row1 = [("1 What a specification is", ["The files that say what", "to build and why"], "white"),
-            ("2 Set up the agent", ["Rules file, instructions,", "memory, two sessions"], "prod"),
+            ("2 Set up the agent", ["Rules file, instructions,", "memory, three sessions"], "prod"),
             ("3 Input and decisions", ["The person gives input;", "the architect decides"], "guest"),
             ("4 Write the specification", ["Map, goals, requirements,", "design, test plan"], "guest"),
             ("5 Approve, then review", ["Approval before a step;", "the architect reviews it"], "prod")]
@@ -252,7 +252,7 @@ def tutorial_agents() -> None:
     k.box(240, 160, w, "Architect", ["Keeps the specification,", "hands off slices,", "reviews and reports"], "method", h=h)
     k.box(460, 70, w, "Specification reviewer", ["Reads every change", "to the specification", "before a build"], "guest", h=h)
     k.box(460, 250, w, "Implementers", ["One per slice or", "repository, each on", "its own branch"], "data", h=h)
-    k.box(680, 190, w, "Tester", ["Tests from the", "test plan, never", "from the code"], "guest", h=h)
+    k.box(680, 190, w, "QA", ["Tests every build", "from the hand-off,", "never from the code"], "guest", h=h)
     k.box(680, 300, w, "Security reviewer", ["Secrets, rights,", "dependencies, what", "a visitor can reach"], "guest", h=h)
     k.box(880, 250, 160, "Release", ["Merges only when", "every check and", "review has passed"], "data", h=h)
     k.arrow([(190, 205), (240, 205)], "input", 215, 195)

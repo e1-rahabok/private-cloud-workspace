@@ -90,7 +90,7 @@ Colour key: green = Led by the person; orange = Person and architect together; b
 
 Boxes, nested as drawn:
 - n1 **1 What a specification is** (Background): The files that say what to build and why
-- n2 **2 Set up the agent** (Led by the person): Rules file, instructions, memory, two sessions
+- n2 **2 Set up the agent** (Led by the person): Rules file, instructions, memory, three sessions
 - n3 **3 Input and decisions** (Person and architect together): The person gives input; the architect decides
 - n4 **4 Write the specification** (Person and architect together): Map, goals, requirements, design, test plan
 - n5 **5 Approve, then review** (Led by the person): Approval before a step; the architect reviews it

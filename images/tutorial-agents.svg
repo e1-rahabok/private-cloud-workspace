@@ -31,10 +31,10 @@
 <text x="470" y="303" font-size="11.5" font-weight="normal" fill="#222222" text-anchor="start">repository, each on</text>
 <text x="470" y="318" font-size="11.5" font-weight="normal" fill="#222222" text-anchor="start">its own branch</text>
 <rect x="680" y="190" width="170" height="90" rx="6" fill="#fdebd3" stroke="#c25e00" stroke-width="1.4"/>
-<text x="690" y="209" font-size="13" font-weight="bold" fill="#4a2400" text-anchor="start">Tester</text>
-<text x="690" y="228" font-size="11.5" font-weight="normal" fill="#4a2400" text-anchor="start">Tests from the</text>
-<text x="690" y="243" font-size="11.5" font-weight="normal" fill="#4a2400" text-anchor="start">test plan, never</text>
-<text x="690" y="258" font-size="11.5" font-weight="normal" fill="#4a2400" text-anchor="start">from the code</text>
+<text x="690" y="209" font-size="13" font-weight="bold" fill="#4a2400" text-anchor="start">QA</text>
+<text x="690" y="228" font-size="11.5" font-weight="normal" fill="#4a2400" text-anchor="start">Tests every build</text>
+<text x="690" y="243" font-size="11.5" font-weight="normal" fill="#4a2400" text-anchor="start">from the hand-off,</text>
+<text x="690" y="258" font-size="11.5" font-weight="normal" fill="#4a2400" text-anchor="start">never from the code</text>
 <rect x="680" y="300" width="170" height="90" rx="6" fill="#fdebd3" stroke="#c25e00" stroke-width="1.4"/>
 <text x="690" y="319" font-size="13" font-weight="bold" fill="#4a2400" text-anchor="start">Security reviewer</text>
 <text x="690" y="338" font-size="11.5" font-weight="normal" fill="#4a2400" text-anchor="start">Secrets, rights,</text>
