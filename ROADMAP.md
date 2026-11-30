@@ -253,4 +253,5 @@ What each milestone needs from the author is in the [brief](spec/brief.md), sect
 
 The work after release 1.0, with its reasons, is in the [brief](spec/brief.md), section Out of release 1.0 (SCOPE-12 to SCOPE-19).
 
+- The Migration Project dashboards of the Dashboard Blueprint for public cloud to private cloud and for Nutanix to VMware. Release 1.0 covers only the migration the Book describes, old platform to new platform (the author, 2026-11-30: "only the one that we have from the book is possible for Release 1.0"): R-TOOL-005 in M6.
 - isvara.io's RVTools health check and 2am game, which stay as they are until then (the author, 2026-11-29): R-TOOL-006 and R-PRACTICE-007.
