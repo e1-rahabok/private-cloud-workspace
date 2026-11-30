@@ -180,7 +180,7 @@ Claude's working method, about how Claude works and never about the product, rev
 - [x] Agent E2's notes for isvara.io's Book moved to [`human-knowledge/notes`](https://github.com/e1-rahabok/agent-e2/tree/main/human-knowledge/notes), and every source isvara.io never shows sits in [`project/sources`](https://github.com/e1-rahabok/agent-e2/tree/main/project/sources), with no include or exclude folder (DESIGN-37, first step; the export that copies them is built in M4) ([agent-e2#530](https://github.com/e1-rahabok/agent-e2/pull/530), [isvara#67](https://github.com/e1-rahabok/isvara/pull/67)). No code reads the folders yet. QA: none, specification only.
 - [x] Review: the author reviewed M3.5 and closed it, 2026-11-30. Six lines were still open at that review, among them QA's test of the demo (its first run failed on a usage limit and has not run again). They moved to the end of M3.6.
 
-### M3.6 Tutorial online: not started
+### M3.6 Tutorial online: waiting for the author's review
 
 - **Outcome:** a reader opens the tutorial on spec-driven development on the parallel isvara.io, one chapter a page, in the order of its steps, with its drawings and templates, and with no sign-in and no jump to GitHub. The menu and the footer of the parallel site link to it.
 - **Needs:** nothing from M4 to M8. The tutorial is independent of the product: it teaches the method, and this project is only its example (R-WS-017). The site shows it in its current look; the new look of M4 to M7 restyles it with every other page.
@@ -201,8 +201,9 @@ Claude's working method, about how Claude works and never about the product, rev
 - [x] Agent E2's knowledge says what the author said on 2026-11-30: performance has an SLA and an SLI, no SLO, and none of it is built in the adapter. Built in [agent-e2#527](https://github.com/e1-rahabok/agent-e2/pull/527); waits for QA. QA: [report](https://github.com/e1-rahabok/private-cloud-workspace/pull/159)
 - [x] PCM-Adapter's documentation covers only the adapter, and its VMware knowledge lives in Agent E2 (the author, 2026-11-30). One of 16 pages done, the templates page ([PCM-Adapter#141](https://github.com/e1-rahabok/PCM-Adapter/pull/141), [agent-e2#528](https://github.com/e1-rahabok/agent-e2/pull/528)); the other 15 are listed in isvara's [tools review](https://github.com/e1-rahabok/isvara/blob/main/spec/tools-review.md), section Open item. QA: [report](https://github.com/e1-rahabok/private-cloud-workspace/pull/159)
 
-### M4 isvara.io reading: not started
+### M4 isvara.io reading: in progress
 
+- **Started:** on the author's word, 2026-11-30 ("Start M4"), while M3.6 waits for the author's review of the tutorial. M3.6 has no open line.
 - **Outcome:** on the parallel site (DESIGN-29), a visitor reads the Book, the author's Word book made for the screen with the author's technical notes, in its own order or as a course on each topic of the three learning paths, finds any section through search, and sees the first infographic. The courses come from a structure the author reviews first; the tools follow in M6.
 - **Needs:** M2 for the checks, and the author's review of the [before and after](spec/design/isvara-before-and-after.md), which the author asked for before anything is built (Q-WS-41). It does not need M3.
 - **Runs:** in a cloud session. No page is written by a model.
