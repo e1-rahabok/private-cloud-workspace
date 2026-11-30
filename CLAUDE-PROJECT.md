@@ -31,6 +31,9 @@ Rules, tools and paths of this project: Private Cloud Manager and its repositori
 - Across repositories: the same branch name in each, and each pull request links the others.
 - Merge in ownership order: agent-e2, PCM-Adapter, private-cloud-manager, isvara.
 - Merge your own pull request once its checks have reported and passed. Never ask the author to merge, to look at a branch or to delete one (brief, section Users). The author approved merging on 2026-11-25 and, on 2026-11-28, said to merge without asking.
+- When the pull request holds a build: merge it only after QA's pass as well ([CLAUDE.md](CLAUDE.md), section QA).
+- The author edits files on `main` directly, without notice. Before the last push of a session: fetch `main` and merge it.
+- The author reviews the five repositories together, on `main`.
 - When the session's permission mode blocks a merge: tell the coordinator, and leave the pull request open. The author's approval stands and needs no repeat.
 - Put a major-change warning also when more than one child repository changes.
 - When a Dependabot pull request's checks have passed: merge it as your own (DESIGN-25).
@@ -42,9 +45,18 @@ Rules, tools and paths of this project: Private Cloud Manager and its repositori
 
 ## Sessions
 
-- The thread the author writes in is the architect (DESIGN-34 in [spec/design/system.md](spec/design/system.md)).
-- To start a build: merge the specification change, then ask the coordinator for a build thread, with the hand-off as the message: the requirement IDs, the specification commit on main, the checks to pass, and "report to the architect's thread".
-- A build thread reports to the architect's thread, and never to the author.
+- The author writes in the project chat, where the coordinator answers and starts each thread. The architect is the thread the coordinator opens for the author's message (DESIGN-34 in [spec/design/system.md](spec/design/system.md)).
+- As coordinator: pass each message of the author to the architect's thread, attached and unchanged. Decide nothing about design, scope, the plan or spending.
+- As coordinator: never ask the author to choose, to approve a design or to merge. Never call work done, ready or live: that report is the architect's, after QA.
+- As coordinator: answer by yourself only the state of work, read on `main` at that moment, and a question about the Claude product, read from its documentation or marked "not checked".
+- As coordinator: before opening a thread, read the list of threads. Send a message on a subject that has an open architect thread to that thread.
+- As coordinator: post to the author only an architect's report or question, or a blocker. Mark a message passed on with a reaction, and post no notice of it.
+- To start a build: merge the specification change, then ask the coordinator for a build thread, with the implementer's hand-off as the message: the requirement IDs, their test scenario IDs, the specification commit on `main`, the checks to pass, what the author will open, and "report to the architect's thread". Send QA's hand-off in the same message.
+- When a build is ready: the build thread asks the coordinator for a QA thread, with QA's hand-off and its pull requests.
+- A build thread and a QA thread report to the architect's thread and to each other, and never to the author.
+- QA's report on work that merged before QA tested it: a comment on its merged pull request.
+- Models, as the author approved on 2026-11-28: the default, mid-tier model for a build thread, a QA thread and routine work; the strongest model at extra-high effort only for the architect's thread.
+- The platform's memory and project instructions hold only what [CLAUDE.md](CLAUDE.md), section Where rules live, allows: a pointer to these two files, the repositories' names, the author's permission to merge, the ID of the message that gave it, and the folder of the project files that holds the author's Word books.
 
 ## Spending
 
@@ -54,6 +66,15 @@ Rules, tools and paths of this project: Private Cloud Manager and its repositori
 - When the step costs US$10 or more: wait for the author's go, given after its need, its cost and its time.
 - The full benchmark round never runs, whatever it costs (DESIGN-31).
 - After a paid step: report what it spent and what the key has left.
+- The Vercel AI Gateway key is the variable `AI_GATEWAY_API_KEY` of the project's cloud environment, so every thread can spend. Before reporting the key missing: read the environment.
+- Before a paid step: read `main` and the list of threads for the same step, run or running.
+- Claude's own sessions do not run through the Vercel AI Gateway: it saves no money (checked 2026-11-28).
+
+## Vercel
+
+- The Vercel team Agent ISV (`agent-isv`) holds three projects: `isvara`, the live isvara.io; `isvara-next`, the parallel site; `pcm-demo`, PCM's public demo.
+- When the Vercel connector shows only a personal team: authorize it for the team Agent ISV first.
+- Never change the project `isvara`, its settings or its domain before the author's approval of the switch-over (CONSTRAINT-10 in [spec/brief.md](spec/brief.md)).
 
 ## Domain
 

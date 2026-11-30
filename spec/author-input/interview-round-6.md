@@ -553,6 +553,45 @@ On the structure of the Book, 2026-11-30:
 
 **Result:** the structure had been mapped from the site's own text of the books, which was converted from older files of Parts 1 to 4, and not from the five Word files the author gave on 2026-11-29. isvara's [book-structure.md](https://github.com/e1-rahabok/isvara/blob/main/spec/book-structure.md) is redrawn from those five files and names them. The ten notes of the folder join the Book as technical notes, each at the section it deepens, and its spreadsheet as a download (R-CONTENT-025 in isvara's [content.md](https://github.com/e1-rahabok/isvara/blob/main/spec/requirements/content.md)); Automation and Super Metrics have no page (R-CONTENT-002). CONSTRAINT-11 in the [brief](../brief.md) names the folder, and the notes reach isvara.io through Agent E2's export (contract C4 in the [system design](../design/system.md)). It answers Q-ISVARA-9. How the new edition reaches the parallel site without changing the live site: Q-ISVARA-10 in [isvara's OPEN-QUESTIONS.md](https://github.com/e1-rahabok/isvara/blob/main/OPEN-QUESTIONS.md).
 
+### The author as the tester, and rules kept in memory
+
+2026-11-30, to the architect, with two screenshots: the project's memory, holding 21 files beside the project instructions, and the eleven top-level folders of isvara:
+
+> The SDD is not working well. Still way too many conversation.
+>
+> Is this one of the cause why it's not working? I notice you kept on adding 21 files in Memory. You also still keep the instruction. You told me you did not need them and would change them to point to Github. Why didn't you do it?
+>
+> I notice you did not redesign isvara top level folder structure so it's self explanatory. It does not meet your design spec where you minimize documentation. Is that because a QA role is missing? You have 2 roles: The Architect and The Implementer. Yet I've been playing the QA person as I notice the work of The Implementer is not thorough.
+
+What the project chat showed, counted on 2026-11-30: in about 48 hours the author wrote about 110 messages. About 4 in 10 caught a defect, a wrong claim or a half-finished fix, or did thinking that was the architect's. About 1 in 4 asked how the Claude product itself works. About 1 in 4 was input. The rest were go-aheads, and answers to questions that asked the author to decide Claude's own work.
+
+**Cause, the author as tester:** nothing between the implementer and the author tested the work. The architect's review was done by the session that wrote the hand-off, from the implementer's own report, and no rule asked for proof. isvara's folder change shows it: its pull request listed the fresh reader's test as "not run yet" ([isvara#29](https://github.com/e1-rahabok/isvara/pull/29)), the roadmap line was ticked, and the test never ran. The tutorial's [chapter 19](../../tutorial/19-from-two-agents-to-many.md) named an independent tester for every build as the next role; it was never switched on.
+
+**Cause, the folders:** the design met its check and missed its goal. The check compared a map of all 32 folders in the README with the folders on disk, so the map grew into documentation, while the goal was names a reader guesses without a map. The design also took the website framework's two fixed folder names at the top level as given, and never asked whether the website could sit one level down.
+
+**Cause, memory:** on 2026-11-28 the coordinator, the session that answers in the project chat, offered to "keep the memory to a few lines that point to the repo files". The offer was written nowhere, so no session carried it out. No rule said where a rule lives; the platform prompts every session to save what it learns to memory; and no check reads memory. Of what the 21 files held, almost all was already in the repositories, and several lines had gone stale.
+
+**Cause, the conversation:** the author writes to the coordinator, which the method did not name, so no rule said what it may answer. Answers in the project chat came from memory of the chat, the author was asked to choose and to merge, and each message passed on brought a notice. Threads on one subject ran side by side: on 2026-11-28 two of them started the same paid check.
+
+**Result:** DESIGN-36 in the [system design](../design/system.md) and the [test plan](../test-plan.md), section QA of each build: a third role, QA, tests every build in a session of its own before it merges, runs every test scenario itself, opens the result as its user will, and shows proof for each row; work with a failed row goes back to the implementer. DESIGN-34 names the coordinator as a relay that decides nothing. DESIGN-22: rules and facts live in the repositories, and memory and the project instructions hold pointers. DESIGN-6: the top level of a repository is its table of contents, and a map is written only for a name a framework fixes. [CLAUDE.md](../../CLAUDE.md) of all five repositories, sections Roles, QA, Where rules live and Replies to the author; the workspace's [CLAUDE-PROJECT.md](../../CLAUDE-PROJECT.md), section Sessions. R-WS-018 and R-WS-019 in [workspace.md](../requirements/workspace.md). isvara's [clean-up.md](https://github.com/e1-rahabok/isvara/blob/main/spec/requirements/clean-up.md), R-REPO-013: the website moves one level down, so the top level reads as the plan, the website and the Fleet Console.
+
+### Two inputs kept only in the platform's memory
+
+Found on 2026-11-30, when every line of the platform's memory was searched for in the repositories (R-WS-019 in [workspace.md](../requirements/workspace.md)). The rule drawn from each was already in a repository or is added now; the author's words were in memory alone.
+
+2026-11-28, on the workspace's separate file of decisions, which linked to every requirement it changed:
+
+> Is that because Claude prefers that in SSD mode? As human I prefer information in one file, not linking all over the place.
+
+**Result:** the file of decisions went, and an outcome is now written once, on the item it changes ([CLAUDE.md](../../CLAUDE.md), section Requirements). The preference itself is a line of the [brief](../brief.md), section Users.
+
+2026-11-29, after Claude renumbered five milestones in all five repositories to place the public demo earlier:
+
+> Why didn't you consider as Milestone 3.5? I expect as The Architect, you don't take my words as the gospel or instruction. It's an input. I'm the user, you're the consultant.
+
+**Result:** a milestone added between two takes a half number ([ROADMAP.md](../../ROADMAP.md), section Rules of the milestones; DESIGN-21), and a suggestion of the author gets strengths, weaknesses, gaps and a recommendation before anything is written ([CLAUDE.md](../../CLAUDE.md), section Order of work).
+
+
 ## Answers in the question files of the other repositories
 
 - **Q-ISVARA-2**, where first visits arrive ([OPEN-QUESTIONS.md](https://github.com/e1-rahabok/isvara/blob/main/OPEN-QUESTIONS.md)):

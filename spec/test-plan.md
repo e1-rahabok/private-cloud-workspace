@@ -1,6 +1,6 @@
 # Test plan
 
-How release 1.0 is proven: what is tested, at which level, where each test runs, on which data, when a pull request and a milestone may pass, and how each test traces back to the author's input. Claude writes and runs the tests; the author sets the acceptance bar and reviews each milestone. The test scenarios themselves are in the [requirements](requirements), one or more under each requirement. IDs are explained in the [glossary](glossary.md).
+How release 1.0 is proven: what is tested, at which level, where each test runs, on which data, when a pull request and a milestone may pass, and how each test traces back to the author's input. Claude writes and runs the tests, and a QA session that did not build the change tests each build before it merges; the author sets the acceptance bar and reviews each milestone. The test scenarios themselves are in the [requirements](requirements), one or more under each requirement. IDs are explained in the [glossary](glossary.md).
 
 ## Approach
 
@@ -24,6 +24,7 @@ How release 1.0 is proven: what is tested, at which level, where each test runs,
 | Journey tests | A visitor's path through several pages leads where it should | isvara's journey tests on the Vercel preview, from M4; PCM's demo rehearsals, synthetic and live | Every pull request of isvara from M4; before every PCM demo |
 | Model evaluations | Answers are right, cited and safe | Agent E2's graded answer set; isvara.io's two batteries | A change that needs one by the table below; the author's go from US$10 |
 | Lab tests | The system works on real VCF Operations data; PCM's values equal VCF Operations' | The adapter's `validate.ps1`; PCM's `Test-Live.ps1` ([test plan](https://github.com/e1-rahabok/private-cloud-manager/blob/main/spec/test-plan.md)) | M8, in a session with the author |
+| QA | A build does what its requirements ask, where its user meets it | A QA session, from its hand-off and the pull request (section QA of each build) | Every build, before it merges |
 | Acceptance | A milestone's outcome holds, as the author confirms it in plain words | The milestone's [review page](review), which carries no test counts | When the milestone's work is done |
 
 - **Specification checks:** [spec_check.py](../tools/spec_check.py) (traceability, DESIGN-8), [milestone_review.py](../tools/milestone_review.py) (each requirement in one milestone), [milestone_gate.py](../tools/milestone_gate.py) (changes stay in the open milestone), [docs.py](../tools/docs.py) (links and diagram text), [style.py](../tools/style.py) (writing rules), [claude_md_copies.py](../tools/claude_md_copies.py) (one CLAUDE.md in every repository).
@@ -47,6 +48,44 @@ A test runs only for a need: a requirement it proves, or a change it verifies (P
 | A bad answer the author reports | The screen answer check, before and after the fix | Under US$1 | The author's report (agent-e2's [CLAUDE-PROJECT.md](https://github.com/e1-rahabok/agent-e2/blob/main/CLAUDE-PROJECT.md), section Working with the author) |
 | isvara.io's prompt or its guard against hidden instructions, from M5 | The citation eval and the injection battery, 40 questions | Up to about US$4 a run | With the change, under US$10 without asking |
 | Anything | Agent E2's full benchmark round | Never run | Refused by the runner (the author, 2026-11-28) |
+
+## QA of each build
+
+QA (quality assurance) is Claude's third role, in a session of its own (DESIGN-36 in the [system design](design/system.md); R-WS-018 in [workspace.md](requirements/workspace.md)). The implementer's own tests show that the build agrees with its builder. QA shows that it agrees with the requirements, and that it works where its user meets it.
+
+- **Start:** the implementer has listed each test scenario with its result and its proof in the pull request, left the pull request unmerged and asked for QA. QA gets the architect's hand-off: the requirement IDs, their test scenarios, the specification commit on main and what the author will open. It reads the pull request, and nothing else from the implementer.
+- **No change by QA:** QA changes no code, no test and no specification file. It reports.
+- **Rows:** one for each test scenario of the hand-off's requirements, then one for each check of its own:
+
+| QA's own check | What QA does |
+|---|---|
+| The result where its user meets it | Opens what the author or a visitor will open, the way they will |
+| The reason of each requirement | Reads its `Why:` line; judges whether the build serves it |
+| The fact the change replaces | Searches every repository for the old fact, in any wording |
+| The scope of the change | Reads the whole change: nothing outside the hand-off, no test weakened, no credential |
+| The implementer's claims | Checks each claim of the report against the branch |
+| The platform's memory | Counts its files; quotes each line that states a rule (R-WS-019) |
+
+- **Proof:** each row gives what was done, the result (pass, fail or not run) and its proof, by the kind of scenario:
+
+| Scenario | What QA does | Proof in the row |
+|---|---|---|
+| Automated, anywhere | Runs the named test or check itself, on the pull request's branch | The command and its last lines |
+| A page | Opens it in a real browser at the pull request's preview address | The address and a screenshot |
+| A document or a drawing | Opens it on GitHub, at the branch | The address and what it showed |
+| A public address | Requests it with no sign-in | The address, the status and the first lines of the answer |
+| A fresh reader | Starts a reader with only what the scenario names; compares its answers with the truth | The reader's answers |
+| The lab | Not run before M8, and listed for M8's lab session | The rule: section Environments |
+| A paid step | Under US$10: runs it with its limit. From US$10: not run until the author's go | What it spent, or the rule: section Tests for each kind of change |
+
+- **The memory row:** it goes to the architect and leaves the verdict as it is.
+- **Verdict:** pass, or back to the implementer. A remark is a failed row, or it is left out. A failed row, a row not run without a rule of this plan, or a claim without proof sends the work back; the implementer fixes it and asks QA again, and QA runs the failed rows and its own checks again.
+- **A fault of the specification:** a row that shows a requirement wrong, silent or untestable goes to the architect, who changes the specification before the build goes on ([CLAUDE.md](../CLAUDE.md), section Stop and ask).
+- **Report:** a comment on the pull request, and the verdict to the architect and the implementer. On a pass the implementer merges. When the result has an address that people open, QA opens it again after the merge and adds that row.
+- **After a pass:** the architect checks that every test scenario of the hand-off has a row with its proof (T-WS-018b), reads the result on main, ticks the roadmap line with a link to the report, and tells the author what QA saw.
+- **A defect the author finds after a pass:** the architect first adds or corrects the test scenario that should have caught it, then hands off the fix.
+- **Size:** QA runs once for each build hand-off, and its rows follow the hand-off: a small build has few. A change to the specification alone has no build and no QA; a Dependabot update has its checks (DESIGN-25).
+- **Work merged before QA existed:** the builds of the open milestone are tested the same way on main, and where their users meet them, before the milestone goes to the author for review.
 
 ## Environments
 
@@ -73,9 +112,10 @@ A test runs only for a need: a requirement it proves, or a change it verifies (P
 
 ## Entry and exit criteria
 
-- **A pull request may merge** when every check its repository runs has reported and passed, and its text lists any lab check it could not run. Claude merges its own pull requests, and Dependabot's (DESIGN-25), once the checks pass.
+- **A pull request may merge** when every check its repository runs has reported and passed, and its text lists any lab check it could not run. A pull request that holds a build also needs QA's pass (section QA of each build). Claude merges its own pull requests, and Dependabot's (DESIGN-25), once these hold.
 - **A build milestone may start** when the milestone before it is reviewed and done, and the repositories it changes run their own tests in CI (section Own tests in CI).
-- **A milestone is done** when every test scenario of its requirements passes, every listed lab check has run (M8), its review page is current, and the author has reviewed it (DEPENDENCY-1).
+- **A roadmap line is ticked** when QA has passed its build and the line links the report, or when the line is a change of the specification alone and says so (R-WS-018).
+- **A milestone is done** when every test scenario of its requirements has passed in a QA report, every listed lab check has run (M8), its review page is current, and the author has reviewed it (DEPENDENCY-1).
 - **Release 1.0 is done** when the author has reviewed M8 and the measures of GOAL-4 hold.
 
 ## Traceability
