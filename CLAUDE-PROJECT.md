@@ -55,7 +55,7 @@ Rules, tools and paths of this project: Private Cloud Manager and its repositori
 - When a build is ready: the build thread asks the coordinator for a QA thread, with QA's hand-off and its pull requests.
 - A build thread and a QA thread report to the architect's thread and to each other, and never to the author.
 - QA's report on work that merged before QA tested it: a comment on its merged pull request.
-- Models, as the author approved on 2026-11-28: the default, mid-tier model for a build thread, a QA thread and routine work; the strongest model at high effort only for the architect's thread.
+- Models, as the author approved on 2026-11-28: the default, mid-tier model for a build thread, a QA thread and routine work; the strongest model at extra-high effort only for the architect's thread.
 - The platform's memory and project instructions hold only what [CLAUDE.md](CLAUDE.md), section Where rules live, allows: a pointer to these two files, the repositories' names, the author's permission to merge, the ID of the message that gave it, and the folder of the project files that holds the author's Word books.
 
 ## Spending
