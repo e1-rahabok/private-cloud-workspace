@@ -58,7 +58,13 @@ class StatusCheck(unittest.TestCase):
         self.assertEqual(sc.ticked_without_qa(GOOD + "- [x] Text. QA: none, specification only\n"), [])
 
     def test_ticked_line_with_dated_waiver_passes(self):
-        self.assertEqual(sc.ticked_without_qa(GOOD + "- [x] Seen. QA: waived by the author, 2026-11-30\n"), [])
+        self.assertEqual(sc.ticked_without_qa(GOOD + "- [x] Seen. QA: waived by the author, E1 read it by hand, 2026-11-30\n"), [])
+
+    def test_waiver_without_a_reason_fails(self):
+        self.assertEqual(len(sc.ticked_without_qa(GOOD + "- [x] Seen. QA: waived by the author, 2026-11-30\n")), 1)
+
+    def test_waiver_with_a_one_word_reason_fails(self):
+        self.assertEqual(len(sc.ticked_without_qa(GOOD + "- [x] Seen. QA: waived by the author, fine, 2026-11-30\n")), 1)
 
     def test_waiver_without_date_fails(self):
         self.assertEqual(len(sc.ticked_without_qa(GOOD + "- [x] Seen. QA: waived by the author\n")), 1)
