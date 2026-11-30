@@ -352,3 +352,25 @@ Milestone: M3.5.
 Test scenarios:
 - T-WS-019a (anywhere, manual, once, by the architect on 2026-11-30): every line of the 21 memory files and of the project instructions is searched for in the five repositories; each rule or fact found only there is written to its file in this change, and the pull request lists them.
 - T-WS-019b (anywhere, manual by QA at the start of each run, because no script reaches the platform's memory): QA's report gives the number of memory files and quotes each line of memory or of the project instructions that states a rule or a fact; the architect moves each to its file and asks the coordinator to cut it. The row does not change the build's verdict.
+
+### R-WS-020 A milestone cannot go to review while a test scenario of it is still "to write"
+
+Why: on 2026-11-30, 86 of the 216 test scenarios of isvara's requirements read "to write" (107 of 236 once the scenarios of this change are counted). Each is a requirement with no test yet, so a milestone can be built, passed by QA and shown to the author with a requirement nothing checks; the traceability check (DESIGN-8) passes because a scenario exists in words.
+
+Source: the author, 2026-11-30 ("Write these into the spec. Ignore accessibility. Focus on security and performance"), on the gap list of the read-only review of isvara; DESIGN-8; R-WS-018; Claude's call on the start at M5, so that M4's step 1, now being built, is not blocked by its own lines.
+
+Milestone: M5.
+
+- Given the requirement files of the five repositories, and the milestone that [ROADMAP.md](../../ROADMAP.md) assigns to each requirement
+- When the checks run
+- Then every test scenario line that reads "to write" or "to extend" is listed, with its requirement, its milestone and its file, grouped by milestone, and the list is printed in each run
+- And a milestone from M5 on whose heading says `in review` or `done` fails the check while any scenario of its requirements is on the list
+- And the switch-over, M7, fails the same way while any scenario of M4, M5, M6 or M7 is on the list
+- And a scenario that the test plan allows to stay unrun (a lab scenario before M8, section Environments) is not on the list, because it reads "not run before M8", never "to write"
+- And the check runs in this repository's CI over the public clones, and in isvara's own CI over the four public clones, since isvara is private (R-WS-002's way)
+
+Test scenarios:
+- T-WS-020a (anywhere, automated by `tools/test_debt.py`, to write, with planted breaks in `tools/test_test_debt.py`, to write): a fixture milestone M5 `in review` with one "to write" line fails and names the line; the same line in M4 `in review` passes and is listed; the same fixture with the line rewritten to a real test path passes.
+- T-WS-020b (anywhere, same tests): a fixture with a "to extend" line in M6 `done` fails; a fixture M7 `in review` with one open line in M4 fails.
+- T-WS-020c (anywhere, automated by the same tool on the real repositories, to write): the listed count for each milestone equals the count of lines found by a plain search of the requirement files; the test names no total, because the count changes with every pull request.
+- T-WS-020d (anywhere, automated by the tool's own run in isvara's CI, to write): a pull request of isvara that adds a "to write" line to an M5 requirement while M5 is `in review` fails its check.
