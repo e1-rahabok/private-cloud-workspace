@@ -4,14 +4,14 @@ Status: proposed. Nothing is built. Written for the author's review.
 
 Need: SCOPE-9 in the [brief](../brief.md) makes infographics a core feature of release 1.0, and the goal is a first visit that impresses a CIO (Q-ISVARA-4). The author's repository [private-cloud-explained](https://github.com/e1-rahabok/private-cloud-explained) holds interactive and static diagrams that already do this. Today the Book on isvara.io is plain HTML pages.
 
-## What was reviewed
+## Material reviewed
 
 - The live cadence map (`docs/cadence-map/index.html`, one 1 MB file) and the drawings in `media/`.
 - The cadence map embeds 8 more drawings in its "Technical details" gallery and in two panels.
 - Read against the plan: [isvara-plan.md](isvara-plan.md), [book-structure.md](https://github.com/e1-rahabok/isvara/blob/main/spec/book-structure.md), [visitor-experience.md](https://github.com/e1-rahabok/isvara/blob/main/spec/visitor-experience.md) and R-CONTENT-014 in [content.md](https://github.com/e1-rahabok/isvara/blob/main/spec/requirements/content.md).
 - Not checked: the drawings against the current Word books in the project folder `book`. The facts below come from the drawings and the repository's text only.
 
-## What the cadence map shows
+## The cadence map
 
 - Rows are the surfaces a team watches: Live Screen, AI Alerts, AI Dashboard, Reports.
 - Columns are the cadences with their review time: Live 5 sec, Daily 5 min, Weekly 1 hour, Monthly 0.5 day.
@@ -26,17 +26,17 @@ Need: SCOPE-9 in the [brief](../brief.md) makes infographics a core feature of r
 |---|---|---|---|
 | Cadence map (interactive) | Who reviews what, on which surface, at which cadence | Part 2: Proactive Operations, Role-based Contents; Part 1: Process | Adapt. Best single entry door for the role journeys and for the CIO. |
 | SP5 framework (SVG) | Strategy, Policy, People, Process; five pillars; Inventory and Configuration; Platform | Part 1: SP5 Framework and its three chapters | Yes. Front door of "the SP5 framework, in order" on `/learn`: each box opens its chapter. |
-| Pillar of operations (PNG) | How Performance, Capacity, Cost, Price, Availability, Configuration, Compliance, Security, Sustainability and Inventory feed each other, from Contention, Utilization, Reservation, Commitment, Allocation and Buffer | Part 1: Value Management, Cost, Capacity | Adapt. Redraw as an SVG graph; selecting a node lights its inputs and outputs and links to its chapter. |
+| Pillar of operations (PNG) | How ten pillars feed each other, from six drivers such as Contention and Utilization | Part 1: Value Management, Cost, Capacity | Adapt. SVG graph: a node lights its links and opens its chapter. |
 | Health (PNG) | Present health: up, fast, safe. Future health: capacity, configuration, inventory | Part 1: SP5 Framework, Health and Basic Terminology | Adapt. Redraw as text on the page, searchable; tabs add little. Low priority. |
-| Proactive operations (PNG) | Reactive path (complaint or alert, four manual checks, remediation) beside four proactive streams that reach a human expert | Part 2: Proactive Operations; Executive Summary | Yes. The visual form of the CIO message. Click a stream to open its chapter. |
+| Proactive operations (PNG) | Reactive path beside four proactive streams, both ending in a human expert | Part 2: Proactive Operations; Executive Summary | Yes. The CIO message in one picture; each stream opens a chapter. |
 | Day-to-day operations (PNG) | Day-to-day routines with their timeline; week-to-year deep analysis by L2 | Part 2: Live Screen, Daily Health Check, Business Applications | Adapt. Fold into the cadence map as a view; no separate diagram. |
 | Finding flow (SVG) | Finding to insight or issue, alert, notification, daily check | Part 2: Alert and its alert close cycle note | Yes. Click a stage to open the section. |
 | Alert decision flow (PNG in map) | Urgent? Act today? Importance high, medium, low; low goes to the Daily Health Check | Part 2: Alert | Adapt. Merge with the finding flow: one drawing of how a finding becomes an alert. |
 | Private cloud, consumer and provider (PNG in map) | Tenant portal, IaaS management, private cloud operations, cloud platform management, security operations, virtualization | Part 4: SDDC vs IaaS; Part 1: Purpose-Driven Architecture | Adapt. The big picture of the architecture; redraw as SVG with boxes linking to chapters. |
-| Daily and weekly cadence (PNG in map) | Week line: daily health check (10 minutes, urgent then important) and weekly planning (2 hours, important only) | Part 2: Daily Health Check; Part 1: Process | Adapt. Fold into the cadence map's Daily and Weekly panels. |
+| Daily and weekly cadence (PNG in map) | Daily health check and weekly planning, with their time | Part 2: Daily Health Check; Part 1: Process | Adapt. Fold into the cadence map's panels. |
 | Monitoring against troubleshooting (table in map) | Ten rows: question, nature, expertise, metric, duration, frequency, timeline, logs, SLA, KPI | Part 1: Basic Terminology | Yes, as an HTML table in the Book; it is text and needs no widget. |
 
-## What to adapt in every diagram
+## Adaptations for every diagram
 
 - Hover is not enough. Phones and keyboards need tap and focus.
 - Every diagram ships with its text under it, as R-CONTENT-014 already requires, so search and Agent E2 read the same content.
@@ -50,7 +50,7 @@ Need: SCOPE-9 in the [brief](../brief.md) makes infographics a core feature of r
 - Pillars: the SP5 drawing lists Availability, Performance, Compliance, Capacity, Value. The pillar drawing shows Cost and Price, adds Sustainability and Security.
 - Both are asked in [OPEN-QUESTIONS.md](../../OPEN-QUESTIONS.md), Q-WS-141.
 
-## Should the Book become its own mini website?
+## Mini website or one site
 
 Recommendation: no separate website. Build the interactive layer inside the one isvara.io site.
 
@@ -76,7 +76,7 @@ Options weighed:
 - Author: one review per drawing, to confirm each box's link and each fact. About an hour each.
 - Risk: the drawings have to agree with the current Word books (see the differences above).
 
-## Where it sits in the roadmap
+## Place in the roadmap
 
 - Proposed as milestone M4.5, in the roadmap's half-number rule (DESIGN-21): after M4 (the Book, its sections and anchors to link to) and before M5.
 - Why M4.5 and not later: the drawings are the doors into the Book that M4 builds; the author reviews them with the Book. M5 (Ask) and M6 (practice) do not depend on them.
