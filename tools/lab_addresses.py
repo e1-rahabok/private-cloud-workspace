@@ -32,7 +32,7 @@ REPOS = ["private-cloud-workspace", "agent-e2", "PCM-Adapter", "private-cloud-ma
 EXAMPLE_NETWORK = ipaddress.ip_network("10.20.0.0/16")
 PRIVATE = [ipaddress.ip_network(n) for n in ("10.0.0.0/8", "172.16.0.0/12", "192.168.0.0/16")]
 OUTSIDE = {
-    "isvara": ["website/book/books/"],
+    "isvara": ["content/books/", "website/book/books/"],
     "private-cloud-workspace": ["tools/lab_addresses.py", "tools/test_lab_addresses.py"],
 }
 ADDRESS = re.compile(r"(?<![\d.])(\d{1,3})\.(\d{1,3})\.(\d{1,3})\.(\d{1,3})(?!\.?\d)")

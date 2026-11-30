@@ -46,7 +46,7 @@ GROUPS = {
                   "project/*-20[0-9][0-9]-[0-9][0-9]-[0-9][0-9].md"]),  # dated records
     "PCM-Adapter": (["Management Pack/content/*"], ["docs/development-guide/engineering-review/*"]),
     "private-cloud-manager": ([], ["author-papers/*"]),
-    "isvara": ([], ["website/book/*", "node_modules/*", "website/node_modules/*"]),
+    "isvara": ([], ["content/*", "website/book/*", "node_modules/*", "website/node_modules/*"]),
 }
 OPENER = re.compile(r"(How|Why|What|When|Where|Which|Who)\b")
 HEADING = re.compile(r"^(#{1,4}) (.+)$")
