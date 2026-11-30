@@ -199,7 +199,7 @@ Each tool stays only where Agent E2 holds its knowledge (Author, DESIGN-2; Q-WS-
 The plan's order, mapped to the milestones:
 
 1. M4 isvara.io reading: the Book with its courses, search, the link checks, the first infographic, redirects from old addresses.
-2. M5 isvara.io Ask and messages from readers: Ask Agent E2 with protection, the public Agent E2's host, messages by email and LinkedIn.
+2. M5 Ask and reader messages: Ask Agent E2 with protection, the public Agent E2's host, messages by email and LinkedIn.
 3. M6 isvara.io practice and tools: quiz, quiz of the week, mastery map, exam, daily question, the tools of the table above.
 4. M7 isvara.io switched over: home page, What's New, manual, header, downloads, MCP, the switch from the preview.
 
