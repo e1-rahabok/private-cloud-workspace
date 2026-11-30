@@ -131,6 +131,6 @@ The exact Vercel features and limits are checked against the current plan before
 The milestones of [ROADMAP.md](../../ROADMAP.md), detailed in the [before and after](isvara-before-and-after.md):
 
 1. M4 reading: the Book with its four ways in and courses, search, the link checks, the first infographic (the I/O path), old links redirected.
-2. M5 Ask and messages from readers: Ask Agent E2 with protection; messages by email and LinkedIn.
+2. M5 Ask and reader messages: Ask Agent E2 with protection; messages by email and LinkedIn.
 3. M6 practice and tools: quiz, quiz of the week, mastery map, exam, daily question; calculators rebuilt on the catalog.
 4. M7 switch-over: What's New, the manual, the header and home page, and the switch from the parallel site in one release (DESIGN-29).

@@ -156,7 +156,7 @@ Claude's working method, about how Claude works and never about the product, rev
 - [x] At the author's request, 2026-11-28: an unchanged benchmark answer is reused, a round stops at its budget, and the runner refuses to start the full round (R-E2-029 to R-E2-031) ([agent-e2#507](https://github.com/e1-rahabok/agent-e2/pull/507), [#99](https://github.com/e1-rahabok/private-cloud-workspace/pull/99)). The grade reuse is built with the grader.
 - [x] Review: the author reviewed M3, 2026-11-28.
 
-### M3.5 PCM public demo
+### M3.5 PCM public demo: open
 
 - **Outcome:** anyone on the internet opens PCM's synthetic ACME demo at its own address, with PCM's look, all six roles and Agent E2's panel answering live questions within spam and spending limits; the parallel isvara.io links to it. The live demo, entry 7 of the drop-down, is not in it.
 - **Needs:** M3 for the Agent E2 service. It needs no lab and none of isvara.io's rebuild.
@@ -179,8 +179,12 @@ Claude's working method, about how Claude works and never about the product, rev
 - [ ] QA tests the public demo as built: every test scenario of R-PUBLIC-001 to R-PUBLIC-004, R-E2-032 and R-SITE-011, on main and at the demo's address; each line above then links the report (R-WS-018).
 - [ ] The status check asks each ticked line of a milestone that is not done for its QA report (R-WS-018), and the tutorial teaches the three roles, with its drawings, its rules template and its signs of failure (the tutorial's own requirement in [workspace.md](spec/requirements/workspace.md), which M3.6 puts online).
 - [ ] isvara's website moves into `website/`, so its top level holds the plan, the website and the Fleet Console; the README explains only the two names Next.js fixes; the parallel site builds from the new folder (R-REPO-013).
+- [x] The review-first rule in the same CLAUDE.md of all five repositories: before changing anything, review it against the sources and wait for the author on scope ([#147](https://github.com/e1-rahabok/private-cloud-workspace/pull/147), [agent-e2#526](https://github.com/e1-rahabok/agent-e2/pull/526), [PCM-Adapter#140](https://github.com/e1-rahabok/PCM-Adapter/pull/140), [private-cloud-manager#122](https://github.com/e1-rahabok/private-cloud-manager/pull/122), [isvara#62](https://github.com/e1-rahabok/isvara/pull/62)). QA: none, specification only.
+- [ ] Agent E2's knowledge says what the author said on 2026-11-30: performance has an SLA and an SLI, no SLO, and none of it is built in the adapter. Built in [agent-e2#527](https://github.com/e1-rahabok/agent-e2/pull/527); waits for QA (R-WS-018).
+- [ ] PCM-Adapter's documentation covers only the adapter, and its VMware knowledge lives in Agent E2 (the author, 2026-11-30). One of 16 pages done, the templates page ([PCM-Adapter#141](https://github.com/e1-rahabok/PCM-Adapter/pull/141), [agent-e2#528](https://github.com/e1-rahabok/agent-e2/pull/528)); the other 15 are listed in isvara's [tools review](https://github.com/e1-rahabok/isvara/blob/main/spec/tools-review.md), section Open item.
+- [x] Agent E2's notes for isvara.io's Book moved to [`human-knowledge/notes`](https://github.com/e1-rahabok/agent-e2/tree/main/human-knowledge/notes), and every source isvara.io never shows sits in [`project/sources`](https://github.com/e1-rahabok/agent-e2/tree/main/project/sources), with no include or exclude folder (DESIGN-37, first step; the export that copies them is built in M4) ([agent-e2#530](https://github.com/e1-rahabok/agent-e2/pull/530), [isvara#67](https://github.com/e1-rahabok/isvara/pull/67)). No code reads the folders yet. QA: none, specification only.
 
-### M3.6 Tutorial online
+### M3.6 Tutorial online: not started
 
 - **Outcome:** a reader opens the tutorial on spec-driven development on the parallel isvara.io, one chapter a page, in the order of its steps, with its drawings and templates, and with no sign-in and no jump to GitHub. The menu and the footer of the parallel site link to it.
 - **Needs:** nothing from M4 to M8. The tutorial is independent of the product: it teaches the method, and this project is only its example (R-WS-017). The site shows it in its current look; the new look of M4 to M7 restyles it with every other page.
@@ -192,7 +196,7 @@ Claude's working method, about how Claude works and never about the product, rev
 - **Risks:** RISK-1 (in the [brief](spec/brief.md)).
 - **Requirements:** R-WS-017 (the workspace's [workspace.md](spec/requirements/workspace.md), the tutorial's content), R-CONTENT-022 (isvara's [content.md](https://github.com/e1-rahabok/isvara/blob/main/spec/requirements/content.md), the tutorial's pages).
 
-### M4 isvara.io reading
+### M4 isvara.io reading: not started
 
 - **Outcome:** on the parallel site (DESIGN-29), a visitor reads the Book, the author's Word book made for the screen with the author's technical notes, in its own order or as a course on each topic of the three learning paths, finds any section through search, and sees the first infographic. The courses come from a structure the author reviews first; the tools follow in M6.
 - **Needs:** M2 for the checks, and the author's review of the [before and after](spec/design/isvara-before-and-after.md), which the author asked for before anything is built (Q-WS-41). It does not need M3.
@@ -200,11 +204,11 @@ Claude's working method, about how Claude works and never about the product, rev
 - **In plain words:** isvara.io today is a reading site over the books. M4 builds the parallel site where the new edition of the books is read in its order or as courses, topic by topic, with search. The live isvara.io keeps the edition it shows today until the switch-over. Before anything is built, you review the structure of the Book and the first course, CPU; then you read the CPU course on the parallel site before the next is made.
 - **What changes:** for visitors of isvara.io, nothing: the live site stays as it is, and the parallel site is live but not advertised. For you, the structure of the Book to read first, then the CPU course on the parallel site.
 - **Left out on purpose:** Ask and messages from readers (M5), practice and tools (M6), the switch-over of isvara.io (M7), PCM's live demo (M8).
-- **Also in M4:** Agent E2's two folders, `ai-knowledge` and `human-knowledge`, and the Book read from `human-knowledge` (DESIGN-37).
+- **Also in M4:** the rest of DESIGN-37: the book conversion moves from isvara to Agent E2's `human-knowledge/books`, the Book reads `human-knowledge` with every address still opening, and `knowledge` is renamed `ai-knowledge` in the three steps of a contract change. The notes moved in M3.5.
 - **What I need from you:** read the [structure of the Book](https://github.com/e1-rahabok/isvara/blob/main/spec/book-structure.md) and tell me what to change. Nothing is built until you have read it. Keep the five new Word files out of the live site's storage until the switch-over. For the download page of the parallel site, the PDF files of the new edition, when you have them.
 - **Requirements:** R-CONTENT-002 to R-CONTENT-021 and R-CONTENT-023 to R-CONTENT-025 (isvara's [content.md](https://github.com/e1-rahabok/isvara/blob/main/spec/requirements/content.md)), R-JOURNEY-001 and R-JOURNEY-002 (isvara's [journeys.md](https://github.com/e1-rahabok/isvara/blob/main/spec/requirements/journeys.md)), R-DEPLOY-005 (isvara's [deployment.md](https://github.com/e1-rahabok/isvara/blob/main/spec/requirements/deployment.md)), R-E2-027 and R-E2-028 (agent-e2's [knowledge-export.md](https://github.com/e1-rahabok/agent-e2/blob/main/project/requirements/knowledge-export.md)), R-EXPORT-001 and R-EXPORT-002 (the workspace's [knowledge-export.md](spec/requirements/knowledge-export.md), contract C4); and the move of isvara.io's plan and before and after from this repository to isvara (DESIGN-4).
 
-### M5 isvara.io Ask and messages from readers
+### M5 Ask and reader messages: not started
 
 - **Outcome:** on the parallel site, a visitor asks Agent E2 a question, with screenshots and CSV files, follows its progress and opens its sources; writes to isvara.io by email or a LinkedIn message, with no form on the site; and the protection layers stop floods, bots, unsafe files and hidden instructions.
 - **Needs:** M3 for the Agent E2 API, and M4 for the Book that sources open. The injection guard is decided (DESIGN-10).
@@ -212,28 +216,29 @@ Claude's working method, about how Claude works and never about the product, rev
 - [ ] The public Agent E2 on a long-running host, with a secret for each caller (DESIGN-16). Set up when the first visitor question needs it: Ask here, or the demo's questions, whichever comes first.
 - **Requirements:** R-ASK-001 to R-ASK-012 ([ask.md](https://github.com/e1-rahabok/isvara/blob/main/spec/requirements/ask.md)), R-WRITE-001 to R-WRITE-005 ([write-to-us.md](https://github.com/e1-rahabok/isvara/blob/main/spec/requirements/write-to-us.md)), R-PROTECT-001 to R-PROTECT-008 ([protection.md](https://github.com/e1-rahabok/isvara/blob/main/spec/requirements/protection.md)), R-JOURNEY-003 and R-JOURNEY-006 ([journeys.md](https://github.com/e1-rahabok/isvara/blob/main/spec/requirements/journeys.md)).
 
-### M6 isvara.io practice and tools
+### M6 isvara.io practice and tools: not started
 
 - **Outcome:** the quiz with its mastery map, the exam, the daily question and the 2am game's debriefs link to the Book; the calculators and the RVTools health check take every number from Agent E2's catalog; the dropped tools are gone.
 - **Needs:** M4 for the Book.
 - **Runs:** in a cloud session. The author reviews the exam's ten questions once (Q-WS-113).
+- **Input:** isvara's [tools review](https://github.com/e1-rahabok/isvara/blob/main/spec/tools-review.md): the author's verdict on each of the ten tools and the architect's findings, checked against Agent E2, written before M6's requirements change.
 - **Requirements:** R-EXAM-001 to R-EXAM-016 (isvara's [exam.md](https://github.com/e1-rahabok/isvara/blob/main/spec/requirements/exam.md)), R-CONTENT-001 (isvara's [content.md](https://github.com/e1-rahabok/isvara/blob/main/spec/requirements/content.md)), R-PRACTICE-001 to R-PRACTICE-006 and R-PRACTICE-008 ([practice.md](https://github.com/e1-rahabok/isvara/blob/main/spec/requirements/practice.md)), R-TOOL-001 to R-TOOL-005 and R-TOOL-007 ([tools.md](https://github.com/e1-rahabok/isvara/blob/main/spec/requirements/tools.md)), R-JOURNEY-005 and R-JOURNEY-007 ([journeys.md](https://github.com/e1-rahabok/isvara/blob/main/spec/requirements/journeys.md)).
 
-### M7 isvara.io switched over
+### M7 isvara.io switched over: not started
 
 - **Outcome:** isvara.io serves the rebuilt site: the home page, What's New with its weekly summary, the manual for copying the product privately, downloads and the MCP endpoint on Agent E2; every old address redirects to the page that covers it.
 - **Needs:** M4, M5 and M6.
 - **Runs:** in a cloud session. The author approves the switch after comparing the parallel site with isvara.io side by side (CONSTRAINT-10); the fork's `main` then merges into the original's (DESIGN-29).
 - **Requirements:** R-SITE-001 to R-SITE-010 ([site.md](https://github.com/e1-rahabok/isvara/blob/main/spec/requirements/site.md)), R-DEPLOY-004 ([deployment.md](https://github.com/e1-rahabok/isvara/blob/main/spec/requirements/deployment.md)), R-JOURNEY-004 and R-JOURNEY-008 ([journeys.md](https://github.com/e1-rahabok/isvara/blob/main/spec/requirements/journeys.md)); R-REPO-009 (PCM-Adapter's [clean-up.md](https://github.com/e1-rahabok/PCM-Adapter/blob/main/spec/requirements/clean-up.md)).
 
-### M8 PCM live demo
+### M8 PCM live demo: not started
 
 - **Outcome:** PCM's live demo shows the lab's L2 workspace for performance and capacity, read from VCF Operations; the VCF vCommunity Adapter publishes no value built from a partial read; Agent E2 explains a real lab KPI correctly; and every test scenario of release 1.0 that needs the lab has run, with every lab check that an earlier pull request listed as not run. The same milestone builds PCM's public demo: the synthetic ACME demo on a site of its own that isvara.io links to, with no lab behind it and limited questions to Agent E2 (DESIGN-32).
 - **Needs:** M2 for the catalog names, M3 for Agent E2's jobs and facts.
 - **Runs:** in the lab, from the author's laptop over the VPN, with the adapter's build, install, restart and validation tools. A cloud session writes the code and the tests that run anywhere.
 - **First slice:** one lab cluster's Cluster Performance on the L2 Performance tab (R-LIVE-001, R-LIVE-024, R-LIVE-030), then the rest.
 - **Requirements:** R-ADP-018 to R-ADP-023 and R-ADP-026 ([adapter.md](https://github.com/e1-rahabok/PCM-Adapter/blob/main/spec/requirements/adapter.md)), R-LIVE-001 to R-LIVE-033, R-LIVE-035 to R-LIVE-040 and R-E2-020 (private-cloud-manager's [live-demo.md](https://github.com/e1-rahabok/private-cloud-manager/blob/main/spec/requirements/live-demo.md)), R-E2-026 (agent-e2's [answer-service.md](https://github.com/e1-rahabok/agent-e2/blob/main/project/requirements/answer-service.md)); the check of contract C2 (KPI metric keys).
-### M9 Your own vCenter
+### M9 Your own vCenter: not started
 
 - **Outcome:** the rebuilt isvara.io has a demo page, "Your own vCenter": a rebuilt vCenter screen with a Fleet level above vCenter, copied from the Fleet Console's features, with synthetic data only, which shows VMware administrators that they can rebuild the vCenter screens and bend them to their own needs.
 - **Needs:** M7, because the page is added to the rebuilt site; it needs nothing from the lab. It does not overlap PCM's demo: PCM mimics VCF Operations, this demo mimics vCenter.
