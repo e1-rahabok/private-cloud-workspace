@@ -10,4 +10,3 @@ The VCF vCommunity Adapter's dashboard "vSphere Network Configuration 2.0" and i
 - **Working assumption:** each host of the switch, one row per host; the adapter's M8 work rebuilds the columns that way.
 
 Answer:
-

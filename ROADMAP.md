@@ -208,6 +208,15 @@ Claude's working method, about how Claude works and never about the product, rev
 - **What I need from you:** read the [structure of the Book](https://github.com/e1-rahabok/isvara/blob/main/spec/book-structure.md) and tell me what to change. Nothing is built until you have read it. Keep the five new Word files out of the live site's storage until the switch-over. For the download page of the parallel site, the PDF files of the new edition, when you have them.
 - **Requirements:** R-CONTENT-002 to R-CONTENT-021 and R-CONTENT-023 to R-CONTENT-025 (isvara's [content.md](https://github.com/e1-rahabok/isvara/blob/main/spec/requirements/content.md)), R-JOURNEY-001 and R-JOURNEY-002 (isvara's [journeys.md](https://github.com/e1-rahabok/isvara/blob/main/spec/requirements/journeys.md)), R-DEPLOY-005 (isvara's [deployment.md](https://github.com/e1-rahabok/isvara/blob/main/spec/requirements/deployment.md)), R-E2-027 and R-E2-028 (agent-e2's [knowledge-export.md](https://github.com/e1-rahabok/agent-e2/blob/main/project/requirements/knowledge-export.md)), R-EXPORT-001 and R-EXPORT-002 (the workspace's [knowledge-export.md](spec/requirements/knowledge-export.md), contract C4); and the move of isvara.io's plan and before and after from this repository to isvara (DESIGN-4).
 
+### M4.5 Interactive diagrams in the Book: proposed
+
+- **Outcome:** the Book's doors on the parallel site are interactive drawings: the SP5 framework, the proactive operations map, the cadence map, the finding and alert flow, the pillar relations and the consumer and provider view. Each box opens a section of the Book, each drawing has its text under it, and the Book's own text is unchanged. It is one site, not a second website.
+- **Needs:** M4, for the Book's sections and anchors that the boxes link to.
+- **Runs:** in a cloud session. No paid step, no model call, no lab.
+- **In plain words:** your repository of live diagrams shows what isvara.io lacks today: pages that are plain text. M4.5 turns the best six drawings into entry doors for the Book, redrawn as text-bearing SVG so search and Agent E2 read them too.
+- **What I need from you:** your agreement to the [proposal](spec/design/interactive-diagrams-proposal.md). The differences between your drawings are settled from Agent E2's knowledge and the Word books, and listed in the proposal. No requirement is written until you agree.
+- **Requirements:** none yet; written after your agreement.
+
 ### M5 Ask and reader messages: not started
 
 - **Outcome:** on the parallel site, a visitor asks Agent E2 a question, with screenshots and CSV files, follows its progress and opens its sources; writes to isvara.io by email or a LinkedIn message, with no form on the site; and the protection layers stop floods, bots, unsafe files and hidden instructions.
