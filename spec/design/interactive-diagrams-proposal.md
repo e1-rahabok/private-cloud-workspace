@@ -52,9 +52,9 @@ Agent E2's knowledge is the master (agent-e2 CLAUDE-PROJECT.md, section Facts an
 - The Word books state no duration in their text. Agent E2 wins.
 - So the cadence map's Daily 5 min and Weekly 1 hour hold. The cadence drawing (10 minutes, 2 hours) is corrected.
 - New difference: the cadence map says Monthly 0.5 day; Agent E2 says 1 day. Corrected to 1 day, unless the author's Word figure says otherwise.
-- Pillars: Part 1 of the Word book lists Availability, Performance, Security and Compliance, Capacity, Value. [overview.md](https://github.com/e1-rahabok/agent-e2/blob/main/knowledge/sp5-framework/concepts/overview.md), lines 29 to 34, lists availability, performance, security, capacity, value, and says the SP5 diagram labels them Compliance and Cost + Price.
+- Pillars: the author's rule (2026-11-30) is Availability, Performance, Security, Capacity, Value. Compliance belongs to the description of Security, not to its name. Part 1 of the Word book still lists "Security and Compliance management" (line 1520 of its text); that is the author's own text, and the author decides whether to change it. [overview.md](https://github.com/e1-rahabok/agent-e2/blob/main/knowledge/sp5-framework/concepts/overview.md), lines 29 to 34, lists availability, performance, security, capacity, value, and says the SP5 diagram labels them Compliance and Cost + Price.
 - Sustainability, Inventory and Configuration are not pillars in either source (Part 1, "What's missing in the 5 pillars?"; overview.md line 34).
-- So the pillar drawing is right to show Cost, Price, Sustainability, Inventory and Configuration as nodes under the pillars. The SP5 drawing's labels become "Security and Compliance" and "Value".
+- So the pillar drawing is right to show Cost, Price, Sustainability, Inventory and Configuration as nodes under the pillars. The SP5 drawing's labels become "Security" and "Value".
 
 ## Mini website or one site
 
