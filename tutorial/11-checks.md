@@ -18,6 +18,8 @@ After writing a check, break something on purpose and run it. In this project a 
 
 Plant the break on a copy of the file and restore it from the copy. In this project the agent once planned to undo a planted break with `git checkout` on the roadmap, which would also have thrown away its own edits that were not yet committed. The session's permission check refused the command.
 
+A look by hand needs the same proof as a check. When a lookup answers "not found", ask the same place for a thing you know is there. In this project five files of the live site's storage answered "not found". The agent first reported the storage as not checked, because a refused request gives the same answer. A request for a file beside them answered, and only then was "the five files are missing" a fact to report.
+
 ## Known gaps
 
 A new check often finds real problems that cannot all be fixed at once. The first check here found 11 sub-metrics whose names differed between the two repositories, although their limits agreed. Letting the check fail every day until all 11 were fixed would have taught everyone to ignore it. Removing it would have let the gaps grow.
