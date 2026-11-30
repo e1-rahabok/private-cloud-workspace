@@ -114,16 +114,18 @@ Test scenarios:
 
 Milestone: M2.
 
-Why: an old name sends a reader or a link to a repository that no longer exists.
+Why: an old name sends a reader or a link to a repository that no longer exists. The author's books are the exception: the author's text is not edited (CONSTRAINT-11), the books link to the adapter's old address, and the lab address check already leaves the books out for the same reason.
 
-Source: Q-WS-3 (round 1: rename references, archives left as they are); CONSTRAINT-2; CONSTRAINT-3.
+Source: Q-WS-3 (round 1: rename references, archives left as they are); CONSTRAINT-2; CONSTRAINT-3; CONSTRAINT-11.
 
 - Given the repositories agent-e2, PCM-Adapter, private-cloud-manager, isvara and this workspace
-- When their files outside archives and dated records are searched, and outside the files that name the old names to forbid them (requirement files and the author's recorded input)
+- When their files outside archives and dated records are searched, outside the files that name the old names to forbid them (requirement files and the author's recorded input), and outside the author's books as isvara.io serves them (isvara's [`website/book/books/`](https://github.com/e1-rahabok/isvara/tree/main/website/book/books))
 - Then none contains "VCF-vCommunity-Adapter" or "private-cloud-management"
+- And the exemption covers only isvara's [`website/book/books/`](https://github.com/e1-rahabok/isvara/tree/main/website/book/books) and only this requirement: the same text in any other path, or in any other repository, still fails, and the books stay subject to R-REPO-007 and R-REPO-008
 
 Test scenarios:
 - T-REPO-006a (anywhere, automated by [tools/forbidden_names.py](../../tools/forbidden_names.py), run by run_all.py; planted breaks in [tools/test_forbidden_names.py](../../tools/test_forbidden_names.py)): search the clones for the two old names outside archives, dated records and the files that forbid them; expect no match.
+- T-REPO-006b (anywhere, automated by the same check; planted breaks in [tools/test_forbidden_names.py](../../tools/test_forbidden_names.py)): the old name in a file of [`website/book/books/`](https://github.com/e1-rahabok/isvara/tree/main/website/book/books) in isvara passes; the same line in another path of isvara, such as [`website/app/`](https://github.com/e1-rahabok/isvara/tree/main/website/app) or [`website/book/chapter-index.json`](https://github.com/e1-rahabok/isvara/blob/main/website/book/chapter-index.json), or in [`website/book/books/`](https://github.com/e1-rahabok/isvara/tree/main/website/book/books) of another repository, fails; an old PCM path in [`website/book/books/`](https://github.com/e1-rahabok/isvara/tree/main/website/book/books) still fails R-REPO-007.
 
 
 ### R-WS-010 No repository holds a lab address, host name or credential
