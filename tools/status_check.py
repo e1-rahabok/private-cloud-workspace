@@ -1,7 +1,7 @@
 """Check that ROADMAP.md is the one source of milestone status (R-WS-016, DESIGN-33).
 
 - A milestone whose heading ends with `: done` has no unticked work line.
-- A ticked work line of a milestone that is not done holds its QA mark: `QA:` with a link to QA's report, `QA: none, specification only`, or `QA: waived by the author` with a date (ROADMAP.md, Rules of the milestones).
+- A ticked work line of a milestone that is not done holds its QA mark: `QA:` with a link to QA's report, `QA: none, specification only`, or `QA: waived by the author` with a date and a reason (ROADMAP.md, Rules of the milestones).
 - The roadmap image and its description in ROADMAP.md equal what tools/diagrams.py draws from the headings.
 
     python tools/status_check.py        # exit 1 on any problem
@@ -39,7 +39,17 @@ def unticked_in_done(roadmap: str) -> list[str]:
 REPOS = "(?:private-cloud-workspace|agent-e2|PCM-Adapter|private-cloud-manager|isvara)"
 QA_LINK = re.compile(r"QA:\s*\[[^\]]+\]\(https://github\.com/e1-rahabok/" + REPOS + r"/(?:pull|issues)/\d+[^)\s]*\)", re.I)
 QA_NONE = re.compile(r"QA: none, specification only")
-QA_WAIVED = re.compile(r"QA: waived by the author\b.*\d{4}-\d{2}-\d{2}")
+QA_WAIVED = re.compile(r"QA: waived by the author\b(.*)")
+DATE = re.compile(r"\d{4}-\d{2}-\d{2}")
+
+
+def waiver_ok(line: str) -> bool:
+    """A waiver holds a date and a reason of at least three words (ROADMAP.md, Rules of the milestones)."""
+    m = QA_WAIVED.search(line)
+    if not m or not DATE.search(m.group(1)):
+        return False
+    reason = re.sub(r"[^\w\s]", " ", DATE.sub(" ", m.group(1)))
+    return len(reason.split()) >= 3
 
 
 def ticked_without_qa(roadmap: str) -> list[str]:
@@ -50,7 +60,7 @@ def ticked_without_qa(roadmap: str) -> list[str]:
             continue
         end = heads[i + 1].start() if i + 1 < len(heads) else len(roadmap)
         for line in roadmap[m.end(): end].split("\n## ", 1)[0].splitlines():
-            if line[:6].lower() == "- [x] " and not (QA_LINK.search(line) or QA_NONE.search(line) or QA_WAIVED.search(line)):
+            if line[:6].lower() == "- [x] " and not (QA_LINK.search(line) or QA_NONE.search(line) or waiver_ok(line)):
                 out.append(f"{m.group(1)} has a ticked line without a QA mark: {line[6:80]}")
     return out
 
