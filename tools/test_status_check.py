@@ -32,6 +32,30 @@ class StatusCheck(unittest.TestCase):
         roadmap = GOOD.replace("### M2 Second", "### M1.5 Inserted\n\n- [ ] Its work.\n\n### M2 Second")
         self.assertEqual(sc.unticked_in_done(roadmap), [])
 
+    def test_ticked_line_without_qa_mark_in_open_milestone_fails(self):
+        problems = sc.ticked_without_qa(GOOD + "- [x] Built.\n")
+        self.assertEqual(len(problems), 1)
+        self.assertIn("M2", problems[0])
+
+    def test_ticked_line_with_qa_report_link_passes(self):
+        line = "- [x] Built. QA: [report](https://github.com/o/r/pull/1)\n"
+        self.assertEqual(sc.ticked_without_qa(GOOD + line), [])
+
+    def test_ticked_line_with_specification_only_passes(self):
+        self.assertEqual(sc.ticked_without_qa(GOOD + "- [x] Text. QA: none, specification only\n"), [])
+
+    def test_ticked_line_with_dated_waiver_passes(self):
+        self.assertEqual(sc.ticked_without_qa(GOOD + "- [x] Seen. QA: waived by the author, 2026-11-30\n"), [])
+
+    def test_waiver_without_date_fails(self):
+        self.assertEqual(len(sc.ticked_without_qa(GOOD + "- [x] Seen. QA: waived by the author\n")), 1)
+
+    def test_qa_word_without_a_link_fails(self):
+        self.assertEqual(len(sc.ticked_without_qa(GOOD + "- [x] Built. QA: passed\n")), 1)
+
+    def test_done_milestone_ticked_lines_are_not_asked_for_qa(self):
+        self.assertEqual(sc.ticked_without_qa(GOOD), [])
+
     def test_matching_image_and_description_pass(self):
         self.assertEqual(sc.image_problems(PAGE, "<svg a/>", "<svg a/>", ALT), [])
 

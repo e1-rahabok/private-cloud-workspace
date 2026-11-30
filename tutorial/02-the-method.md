@@ -29,7 +29,7 @@ Each decision is written where it takes effect:
 - A behaviour goes into a requirement, with its reason beside it ([chapter 7](07-requirements-and-acceptance.md)).
 - A choice of how goes into the design, with the options it rejected ([chapter 8](08-design.md)).
 
-The agent then has a second role. As the implementer, it builds the code and the documents from the specification, and only from it. The two roles come in that order, also for a correction: a fact the person corrects goes into the specification first, and the files change from there ([chapter 13](13-working-with-the-agent.md)).
+The agent then has a second role. As the implementer, it builds the code and the documents from the specification, and only from it. The agent has a third role, QA: a separate session that tests the build against the specification and sends its verdict, with proof for each test, before the build merges. The three roles come in that order, also for a correction: a fact the person corrects goes into the specification first, and the files change from there ([chapter 13](13-working-with-the-agent.md)).
 
 ## One home for each reason
 
