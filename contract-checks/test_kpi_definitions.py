@@ -13,6 +13,7 @@ import unittest
 from pathlib import Path
 
 import kpi_definitions as c1
+from knowledge_folder import knowledge_folder
 
 REPOS = Path(__file__).resolve().parents[2]
 AGENT_E2, ADAPTER = REPOS / "agent-e2", REPOS / "PCM-Adapter"
@@ -65,8 +66,8 @@ class PlantedBreaks(unittest.TestCase):
 
     def test_a_row_without_key_and_a_key_used_twice_fail(self):
         with tempfile.TemporaryDirectory() as tmp:
-            shutil.copytree(AGENT_E2 / "knowledge" / "catalog", Path(tmp) / "knowledge" / "catalog")
-            risk = Path(tmp) / "knowledge" / "catalog" / "thresholds-risk.yaml"
+            shutil.copytree(AGENT_E2 / knowledge_folder(AGENT_E2) / "catalog", Path(tmp) / knowledge_folder(AGENT_E2) / "catalog")
+            risk = Path(tmp) / knowledge_folder(AGENT_E2) / "catalog" / "thresholds-risk.yaml"
             text = risk.read_text(encoding="utf-8")
             keys = re.findall(r', key: ("[^"]*")', text)
             text = text.replace(f", key: {keys[0]}", "", 1).replace(f", key: {keys[2]}", f", key: {keys[1]}", 1)
@@ -86,8 +87,8 @@ class PlantedBreaks(unittest.TestCase):
     def periodic_problems(self, edit):
         """compare_periodic on a copy of the catalog changed by edit(folder)."""
         with tempfile.TemporaryDirectory() as tmp:
-            shutil.copytree(AGENT_E2 / "knowledge" / "catalog", Path(tmp) / "knowledge" / "catalog")
-            edit(Path(tmp) / "knowledge" / "catalog")
+            shutil.copytree(AGENT_E2 / knowledge_folder(AGENT_E2) / "catalog", Path(tmp) / knowledge_folder(AGENT_E2) / "catalog")
+            edit(Path(tmp) / knowledge_folder(AGENT_E2) / "catalog")
             return c1.compare_periodic(Path(tmp), [])
 
     def test_the_periodic_check_agrees_on_main(self):

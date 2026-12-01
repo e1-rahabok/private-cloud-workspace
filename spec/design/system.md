@@ -51,7 +51,7 @@ C1 and C4 are files, from the agent-e2 repository: the KPI definitions check com
 
 | Thing | Source | Used by |
 |---|---|---|
-| KPI definitions: names, parts, limits, bands | Agent E2's [catalog](https://github.com/e1-rahabok/agent-e2/tree/main/knowledge/catalog) | VCF vCommunity Adapter, PCM, Agent E2 |
+| KPI definitions: names, parts, limits, bands | Agent E2's [catalog](https://github.com/e1-rahabok/agent-e2/tree/main/ai-knowledge/catalog) | VCF vCommunity Adapter, PCM, Agent E2 |
 | KPI values | VCF vCommunity Adapter, published in VCF Operations under `vCommunity\|` | PCM scenario 7, through the Suite API |
 | Synthetic values | PCM's generator, [`pcm/core/generator.py`](https://github.com/e1-rahabok/private-cloud-manager/blob/main/pcm/core/generator.py) | PCM scenarios 1 to 6 |
 | Explanations and answers | Agent E2 | PCM's Agent E2 panel; isvara.io (planned) |
@@ -102,12 +102,12 @@ Every interface between two repositories. Each has one owner, its consumers, whe
 | C1 | KPI definitions              | agent-e2; VCF vCommunity Adapter, PCM, isvara | [`contract-checks/kpi_definitions.py`](../../contract-checks/kpi_definitions.py), running |
 | C2 | KPI metric keys              | VCF vCommunity Adapter; PCM (live demo)       | Planned in ROADMAP M8, the PCM live demo                          |
 | C3 | Agent E2 API                 | agent-e2; PCM, isvara (planned)    | [`contract-checks/agent_e2_api.py`](../../contract-checks/agent_e2_api.py), running       |
-| C4 | Knowledge content for isvara | agent-e2; isvara                   | `contract-checks/knowledge_export.py`, planned in ROADMAP M4          |
+| C4 | Knowledge content for isvara | agent-e2; isvara                   | [`contract-checks/knowledge_export.py`](../../contract-checks/knowledge_export.py), planned in ROADMAP M4          |
 | C5 | Model gateway                | Vercel AI Gateway; agent-e2        | [`contract-checks/model_gateway.py`](../../contract-checks/model_gateway.py), runs with the gateway key |
 
 ### C1 KPI definitions
 
-- **Owner:** agent-e2, [`knowledge/catalog/thresholds-performance.yaml`](https://github.com/e1-rahabok/agent-e2/blob/main/knowledge/catalog/thresholds-performance.yaml) (section `kpi`), `thresholds-risk.yaml` and `thresholds-capacity.yaml` (section `model`). One row per sub-metric: name with unit, group, direction, five limits per interval, `excluded_when_green`.
+- **Owner:** agent-e2, [`ai-knowledge/catalog/thresholds-performance.yaml`](https://github.com/e1-rahabok/agent-e2/blob/main/ai-knowledge/catalog/thresholds-performance.yaml) (section `kpi`), `thresholds-risk.yaml` and `thresholds-capacity.yaml` (section `model`). One row per sub-metric: name with unit, group, direction, five limits per interval, `excluded_when_green`.
 - **Implementer:** VCF vCommunity Adapter, `Management Pack/app/metrics/`: one module per KPI, a `METRICS` table of `Metric` rows (name, unit, five limits, `skip_when_green`) and a `LABELS` table that gives a row its catalog name.
 - **Consumer:** PCM shows the parts under the catalog names (PCM's decisions D-113 and D-115 in [decisions.md](https://github.com/e1-rahabok/private-cloud-manager/blob/main/decisions.md)) in [`pcm/l2/spec/catalog.yaml`](https://github.com/e1-rahabok/private-cloud-manager/blob/main/pcm/l2/spec/catalog.yaml). PCM's live demo finds each part's catalog name by its key ([R-LIVE-018](https://github.com/e1-rahabok/private-cloud-manager/blob/main/spec/requirements/live-demo.md)), checked in ROADMAP M8; the synthetic demo's names in prose are not checked in release 1.0.
 - **The check** matches each sub-metric by key (the catalog row's `key` against the name the adapter's KPI module gives the row), then compares the name (the adapter's label against the catalog name without its unit), the five limits, excluded-when-green and the interval, for Cluster Performance, ESXi Performance, VM Performance, Guest OS Performance, Cluster Risk and Cluster Consumption. It also compares the band table and the closure levels of the adapter's Periodic Cluster Check with the catalog's score lines and Close for Business decisions. [`contract-checks/test_kpi_definitions.py`](../../contract-checks/test_kpi_definitions.py) plants a break of each kind and expects the check to fail.
@@ -131,7 +131,7 @@ Every interface between two repositories. Each has one owner, its consumers, whe
 ### C4 Knowledge content for isvara
 
 - Agent E2's export feeds isvara.io's search terms (glossary, misreadings, metric names, user terms) and the tools' numbers. It also carries the files of agent-e2's [`human-knowledge/notes`](https://github.com/e1-rahabok/agent-e2/tree/main/human-knowledge/notes) as they are: the author's notes that join the Book (CONSTRAINT-11). The Book's other pages come from the Word book (DESIGN-3). The export's structure is built for a model to read, so its shape is design work (ROADMAP M1), built in ROADMAP M4.
-- **Shape:** one schema in this workspace, `contract-checks/knowledge_export_schema.json`, that agent-e2's export and isvara.io's build both check against ([knowledge-export.md](../requirements/knowledge-export.md)).
+- **Shape:** one schema in this workspace, [`contract-checks/knowledge_export_schema.json`](../../contract-checks/knowledge_export_schema.json), that agent-e2's export and isvara.io's build both check against ([knowledge-export.md](../requirements/knowledge-export.md)).
 - **Status:** not built; planned in ROADMAP M4.
 
 ### C5 Model gateway
