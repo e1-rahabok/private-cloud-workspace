@@ -85,7 +85,7 @@ W2 shares the CodeQL scanner idea with R-WS-036 (the security thread): W2 starts
 
 - **C1** (isvara): The application Your own vCenter as a folder of static files, hosted as a copy on the parallel site.
   - Requirements: R-VCENTER-001 to R-VCENTER-014.
-  - Tests: 3 scenarios still read "to write": S3 writes them first.
+  - Tests: 2 scenarios still read "to write" (T-VCENTER-002a, T-VCENTER-011f): S3 writes them first.
   - Needs the author: The author's look at the hosted copy; the licence waits for Q-WS-147.
 
 M9 needs only M2. The gate needs the author's word to open it before M4 closes (the question below).
