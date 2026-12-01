@@ -540,7 +540,7 @@ Test scenarios:
 
 ### R-WS-029 Every spend has its own key, a monthly budget and an alert
 
-Why: on 2026-12-01 one gateway key had spent US$373.92 of US$400 with no reset and no alert, four of six budgets had no alert threshold, and the only monthly cap, US$200 on the team, is four times the US$50 a month meant for isvara.io. A leaked or looping key then spends the author's money before anyone looks.
+Why: on 2026-12-01 one gateway key had spent US$373.92 of US$400 with no reset and no alert, three of six budgets had no alert and three alerted only at 100%, and the only monthly cap, US$200 on the team, is four times the US$50 a month meant for isvara.io. A leaked or looping key then spends the author's money before anyone looks.
 
 Source: CONSTRAINT-1; Q-WS-104; DESIGN-20; the review of 2026-12-01, finding 3.
 

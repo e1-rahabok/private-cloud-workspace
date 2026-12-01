@@ -31,7 +31,7 @@ Read from the clones, GitHub's settings, Vercel's team Agent ISV and the live re
 
 - **1. High.** No ruleset on `main` in three public repositories; Dependabot security updates off in all four. R-WS-026 specifies both. Covered by: R-WS-026, applied in M4.
 - **2. Medium.** The isvara fork is private on the free plan, so rulesets and secret scanning are unavailable until it is public. Covered by: R-WS-025, R-WS-026.
-- **3. High.** One gateway key spent US$373.92 of US$400 with no reset or alert. Four of six budgets have no alert. The only monthly cap is the team's US$200, against US$50 meant for isvara.io (Q-WS-104). Covered by: R-WS-029, M4.
+- **3. High.** One gateway key spent US$373.92 of US$400 with no reset or alert. Three of six budgets have no alert and three alert only at 100%. The only monthly cap is the team's US$200, against US$50 meant for isvara.io (Q-WS-104). Covered by: R-WS-029, M4.
 - **4. High.** No uptime check or alert on isvara.io, the parallel site, the public PCM demo or the public Agent E2. Covered by: R-WS-028, M5.
 - **5. High.** No register of secrets, no rotation steps, no token expiry rule. Two-factor sign-in and the registrar lock are unrecorded. Covered by: R-WS-030, Q-WS-149, M4.
 - **6. Medium.** No static analysis. CodeQL is free on public repositories. Covered by: R-WS-031, M4.
