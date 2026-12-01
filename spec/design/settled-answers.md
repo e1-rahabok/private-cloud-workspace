@@ -104,9 +104,9 @@ The author's words of 2026-12-01: the laptop and the token step "was a complete 
 - The build log never prints the token or a figure's content; the script prints keys and sizes only (T-DEPLOY-005l).
 - The first run is a dry run that lists the keys it would write and writes none; the second run writes. The written keys are the ones R-DEPLOY-005 allows.
 - Permission the session needs: the Vercel connector's rights to create and delete a deployment in the team Agent ISV. The author grants it once, when the connector is authorized for that team ([CLAUDE-PROJECT.md](../../CLAUDE-PROJECT.md), section Vercel); it stays until the author revokes it.
-- Link the store to `isvara-next`: `isvara-next` holds no store token today (DESIGN-29). Link the live store to it once, which gives the project its own `BLOB_READ_WRITE_TOKEN`; remove the link after the last upload of the edition (step "Token on `isvara-next`").
+- The live store is linked to `isvara-next` for the run: a temporary link, which gives the project its own `BLOB_READ_WRITE_TOKEN` and which the session removes after the last upload of the edition (R-DEPLOY-005, T-DEPLOY-005m). The author's link of 2026-12-01 is that link.
 
 Not yet proven; the first dry run settles each, and a session that finds one false stops and reports it to the architect:
 - The connector can create a deployment of an existing project from a branch or a file set.
-- The connector or the API can link the live store to `isvara-next`. When it cannot, the author clicks the link once in the Vercel dashboard (Storage, the store, Connect Project), which is the only step left to the author.
+- The connector or the API can remove the link after the last upload. When it cannot, the author removes it in the Vercel dashboard (Storage, the store, Connect Project), the only step left to the author.
 - A build step can reach the store and GitHub, and its time limit holds the figure upload; the script's `--skip-existing` lets a cut run resume.
