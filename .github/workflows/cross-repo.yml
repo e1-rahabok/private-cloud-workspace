@@ -37,6 +37,7 @@ jobs:
       - name: Pick the ref of each sibling repository (R-WS-024)
         id: refs
         env:
+          GH_TOKEN: ${{ github.token }}
           BRANCH: ${{ github.head_ref || github.ref_name }}
           CALLER: ${{ github.event.repository.name }}
         run: |
