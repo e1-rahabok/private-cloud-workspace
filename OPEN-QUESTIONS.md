@@ -18,7 +18,7 @@ None of the five repositories has a licence file. Without one, others may view a
 - Options per repository: a permissive licence (MIT, Apache-2.0) lets others reuse and keep their changes private; a copyleft one (GPL-3.0) obliges them to share changes; no licence keeps all rights with you. PCM-Adapter also depends on its upstream licence, which the author settled with the upstream owner (Q-WS-135, 2026-12-01).
 - **Working assumption:** no licence file is added to any repository. It is intentionally blank for now. The audit rows stay "closed".
 
-Answer:
+Answer: The author, 2026-12-01: "close Q-WS-147 as I answered directly." Closed. No licence file is added to any repository, and PCM-Adapter's upstream terms stay as recorded in its THIRD-PARTY-NOTICES.md with the author's words (Q-WS-135 and 2026-12-01). The outcome is in R-WS-032 and the audit rows of [public-readiness.md](spec/design/public-readiness.md).
 
 ### Q-WS-150 Should the security target for the lab VM rise from ASVS level 1 to level 2?
 

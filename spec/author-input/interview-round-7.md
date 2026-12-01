@@ -22,4 +22,8 @@ The author, 2026-12-01: "The goal is to encourage VMware admin to learn vibe cod
 
 The author, 2026-12-01: "Now I'm confused. Your feed center is part of Isvara repository. It is not a separate repository. Why can't you make the Isvara repository public without license? I've made the rest public without license"
 
-**Result:** closes **Q-WS-145** (no separate repository, no mirror workflow, no mirror token): the source is isvara's [`fleet-console/`](https://github.com/e1-rahabok/isvara/tree/main/fleet-console), public with the isvara repository, and the licence waits for Q-WS-147. SCOPE-20, DESIGN-35, R-VCENTER-009 to R-VCENTER-014 and R-SITE-021 now say so. Then, on the same day: "Go ahead make it public", for the isvara repository, after the gate of R-WS-025 (isvara's row in [public-readiness.md](../design/public-readiness.md)).
+**Result:** closes **Q-WS-145** (no separate repository, no mirror workflow, no mirror token): the source is isvara's [`fleet-console/`](https://github.com/e1-rahabok/isvara/tree/main/fleet-console), public with the isvara repository, and no licence file is added (Q-WS-147, closed by the author on 2026-12-01). SCOPE-20, DESIGN-35, R-VCENTER-009 to R-VCENTER-014 and R-SITE-021 now say so. Then, on the same day: "Go ahead make it public", for the isvara repository, after the gate of R-WS-025 (isvara's row in [public-readiness.md](../design/public-readiness.md)).
+
+The author, 2026-12-01, on where the screenshots in the agent-e2 and PCM-Adapter documents came from: "My labs. Why you care? Close it."
+
+**Result:** the notices of agent-e2 and PCM-Adapter record the screenshots as the author's own lab; the question is closed.

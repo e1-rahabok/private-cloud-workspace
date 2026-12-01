@@ -498,7 +498,7 @@ Milestone: M4.
 
 - Given a public repository of the five
 - When its audit row is read
-- Then it has a README that says what it is, how to run it and where the specification is; a security policy file that says how to report a vulnerability privately; a licence file or an open question that records the author's decision still pending (a missing licence means others may read and fork the code on GitHub but have no right to reuse it elsewhere)
+- Then it has a README that says what it is, how to run it and where the specification is; a security policy file that says how to report a vulnerability privately; a licence file or the author's decision not to add one, recorded (a missing licence means others may read and fork the code on GitHub but have no right to reuse it elsewhere)
 - And, while private vulnerability reporting is off (R-WS-038), the security policy names another private way to report: an issue that says only "security contact requested", after which the maintainer replies with a private channel
 - And each workflow sets `permissions` to the least it needs, none uses `pull_request_target` or `workflow_run` with a fork's code, and a secret is used only by a workflow that a fork's pull request cannot trigger
 - And no file holds a credential, a private address outside the example network, a customer name, a person's email address other than the author's public email address (the author, 2026-12-01) and a noreply address, or a document the author does not own and may not redistribute, except a risk the author accepted in the audit's row (Broadcom's PDFs in agent-e2, 2026-12-01)
@@ -628,7 +628,7 @@ Milestone: M4.
 - When it is read
 - Then a file named [THIRD-PARTY-NOTICES.md](https://github.com/e1-rahabok/isvara/blob/main/THIRD-PARTY-NOTICES.md) at its top level, as isvara holds, lists each item with its owner, licence and where it is used
 - And PCM-Adapter's file records the upstream project, its licence and the permission the author holds, in the author's words and with its date
-- And no licence file is added until the author answers Q-WS-147
+- And no licence file is added, which the author settled on 2026-12-01 (Q-WS-147)
 
 Test scenarios:
 - T-WS-032a (anywhere, automated by [`website/tests/check-licences.mjs`](https://github.com/e1-rahabok/isvara/blob/main/website/tests/check-licences.mjs) in isvara's CI): every production dependency of [`website/package.json`](https://github.com/e1-rahabok/isvara/blob/main/website/package.json) has a licence on an allow list; one without fails.
