@@ -243,6 +243,7 @@ Claude's working method, about how Claude works and never about the product, rev
 - [ ] Gateway budgets: one key for each use, a monthly budget and alerts at 50% and 80% (R-WS-029). Need: one key stood at US$373.92 of US$400 with no alert, and the only monthly cap is US$200 against US$50 meant for isvara.io. The amounts are CONSTRAINT-1's; the author gives the go to change a budget.
 - [ ] The register of secrets, with rotation steps and expiry, and a one-time owner checklist of account settings that nothing waits for (R-WS-030). Need: no file says where each token lives or how to replace it.
 - [ ] CodeQL on every public repository (R-WS-031) and the third-party notices of each repository that ships third-party code (R-WS-032). Need: a reader who forks the code must see what is not the author's, and static analysis finds what the pattern checks do not.
+- [ ] The code security review of 2026-12-01 ([security-review.md](spec/design/security-review.md)): scanners that read the code on every pull request (R-WS-034), and each of its sixteen findings fixed, specified in its repository, or accepted in writing (R-WS-035). The author's question on the target level waits in Q-WS-150. Need: the author asked whether the code has security loopholes and would pass a compliance check.
 
 ### M4.5 Interactive diagrams in the Book: not started
 
