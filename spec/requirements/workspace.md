@@ -489,7 +489,7 @@ Milestone: M4.
 - Then it has a README that says what it is, how to run it and where the specification is; a security policy file that says how to report a vulnerability privately; a licence file or an open question that records the author's decision still pending (a missing licence means others may read and fork the code on GitHub but have no right to reuse it elsewhere)
 - And secret scanning and push protection are on, Dependabot alerts and security updates are on, and `main` is protected by a ruleset that requires the repository's checks and a pull request
 - And each workflow sets `permissions` to the least it needs, none uses `pull_request_target` or `workflow_run` with a fork's code, and a secret is used only by a workflow that a fork's pull request cannot trigger
-- And no file holds a credential, a private address outside the example network, a customer name, a person's email address other than a noreply address, or a document the author does not own and may not redistribute
+- And no file holds a credential, a private address outside the example network, a customer name, a person's email address other than the author's public email address (the author, 2026-12-01) and a noreply address, or a document the author does not own and may not redistribute, except a risk the author accepted in the audit's row (Broadcom's PDFs in agent-e2, 2026-12-01)
 
 Test scenarios:
 - T-WS-026a (anywhere, manual by QA): QA lists the files and settings above for each public repository, and writes one row per item with the file or the setting read.
