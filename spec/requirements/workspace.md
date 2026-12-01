@@ -27,14 +27,10 @@ Source: DESIGN-5; Q-WS-I1.
 - When it is opened or updated
 - Then the cross-repo checks run on it with the pull request's branch in place of that repository's main
 - And they also run daily on main, and on demand
-- And when a repository named in the checks has a branch with the same name as the pull request's branch, the checks use that branch in place of its main, and the run prints the ref it used for each repository
-- And no check is loosened, and none exits 0 for a missing part, to let a change that spans several repositories pass: such a change uses one branch name in each repository (CLAUDE-PROJECT.md, section Several repositories)
 - And isvara, the one private repository, runs them in its own CI with the four public repositories checked out, because the workspace's CI cannot read isvara without a token
 
 Test scenarios:
 - T-WS-002a (anywhere, automated by GitHub Actions): a pull request in each child repository, isvara included, shows the cross-repo checks as a status; each child calls [.github/workflows/cross-repo.yml](../../.github/workflows/cross-repo.yml).
-- T-WS-002c (anywhere, automated by `tools/test_sibling_refs.py`, to write): for a pull request branch named `x`, a sibling that has `x` gives `x`, one that lacks it gives `main`, and the output names the ref chosen for each.
-- T-WS-002d (anywhere, manual by QA on the pair agent-e2#532 and workspace#179, which change C4 together): both show the cross-repo checks green with no check changed, and each run prints the other's branch as its ref.
 - T-WS-002b (anywhere, manual once per repository): open a pull request in agent-e2 that changes one catalog limit; expect the KPI definitions check to fail on that pull request, before merge; done 2026-11-27 in [agent-e2#489](https://github.com/e1-rahabok/agent-e2/pull/489), closed unmerged.
 
 ### R-WS-003 Every requirement is tested, and every test has a requirement
@@ -444,3 +440,20 @@ Test scenarios:
 - T-WS-021a (anywhere, manual by QA at M7, once before the hand-off and once before the switch): QA lists the live sitemap, the MCP tool and resource lists, the response headers of `/`, the project's variable names and the workflows, finds each on a row of the list, and reports any with no row; the verdict is "back" while one exists.
 - T-WS-021b (anywhere, automated by [`tools/spec_check.py`](../../tools/spec_check.py), extended, to write): the list with one row whose status is partial and whose waiver is empty fails the check when M7's heading says `in review` or `done`; the same row with a waiver that holds a date and a reason passes.
 
+### R-WS-024 A change across repositories passes the checks with no check loosened
+
+Why: workspace#179 and agent-e2#532 changed contract C4 together, and each failed only because the other had not merged, since each CI substituted only its own branch. The rules forbid merging on a failing check and loosening one, so the pair could not land.
+
+Source: DESIGN-5; R-WS-002; the coordinator's report of the deadlock, 2026-12-01; the rule "the same branch name in each" of [CLAUDE-PROJECT.md](../../CLAUDE-PROJECT.md).
+
+Milestone: M4.
+
+- Given a pull request in any of the five repositories, and the other repositories it names in the checks
+- When the cross-repo checks run on it
+- Then each other repository is taken at the branch with the same name as the pull request's branch when it has one, and at its `main` when it has none, and the run prints the ref it used for each repository
+- And a pick that cannot be made fails the run and names the repository: a failed branch lookup (a network or permission error) is never read as "no such branch", and a same-named branch that does not contain its repository's current `main` fails and says to merge `main` into it
+- And no check is loosened, and none exits 0 for a missing part, to let a change that spans several repositories pass: such a change uses one branch name in each repository (CLAUDE-PROJECT.md, section Several repositories)
+
+Test scenarios:
+- T-WS-024a (anywhere, automated by `tools/test_sibling_refs.py`, to write): for a pull request branch named `x`, a sibling that has `x` gives `x`, one that lacks it gives `main`, and the output names the ref chosen for each; a lookup that errors (an exit code other than 0 or 2) fails and names the repository; a sibling branch that lacks the head of its `main` fails and names it.
+- T-WS-024b (anywhere, manual by QA on the pair agent-e2#532 and workspace#179, which change C4 together): both show the cross-repo checks green with no check changed, and each run prints the other's branch as its ref.
