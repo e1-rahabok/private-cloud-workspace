@@ -4,38 +4,74 @@ Every secret the project uses, where it is kept and how it is replaced, and the 
 
 ## Secrets
 
-The build thread of M4 completes each entry from the workflows, the deploy files and the Vercel projects, and `tools/secrets_register.py` checks it. The expiry of each token is still to fill, at most 90 days for a token that can expire.
+[`tools/secrets_register.py`](../../tools/secrets_register.py) reads the five repositories and fails on a secret's name that has no row here (T-WS-030a). Each row gives where the secret is kept, what uses it, what breaks when it is gone, how to replace it, and its expiry. A token that can expire is created with an expiry of at most 90 days, and the date is set in the platform when the token is made: no file here can hold it, so a row says which platform shows it. Rights are the least that the use needs.
 
 - **`AI_GATEWAY_API_KEY`**
-  - Kept in: Vercel project variable; lab `pcm.env`.
+  - Kept in: Vercel project variable of `isvara`; `/etc/pcm/pcm.env` on the lab VM; one key for each use (R-WS-029).
   - Used by: Agent E2, PCM, isvara.io.
   - When gone: Answers fail.
-  - Replace by: Create a gateway key, set it, revoke the old one.
+  - Replace by: Create a gateway key, set it where it is kept, revoke the old one.
+  - Expiry: none by itself; the monthly budget of the key is its limit (R-WS-029).
+- **`VERCEL_OIDC_TOKEN`**
+  - Kept in: supplied by Vercel to each deployment of `isvara-next`; never stored.
+  - Used by: the parallel site, to reach the AI Gateway in place of a key (DESIGN-29).
+  - When gone: The parallel site's answers fail; Vercel issues a new one at the next deployment.
+  - Replace by: Redeploy.
+  - Expiry: Vercel renews it; it lives for hours.
 - **`UPSTREAM_SYNC_TOKEN`**
   - Kept in: GitHub secret of the isvara fork.
   - Used by: `sync-from-original.yml`.
   - When gone: The weekly sync fails.
-  - Replace by: New fine-grained token on one repository.
+  - Replace by: New fine-grained token on the one repository, contents write.
+  - Expiry: shown in GitHub, Settings, Developer settings, Personal access tokens.
 - **`AGENT_E2_READ_TOKEN`**
-  - Kept in: GitHub secret of isvara.
+  - Kept in: GitHub secret of agent-isv/isvara.
   - Used by: `refresh-content.yml`.
   - When gone: The weekly refresh fails.
-  - Replace by: New fine-grained token, read on agent-e2.
+  - Replace by: New fine-grained token with read on agent-e2 only.
+  - Expiry: shown in GitHub, Developer settings.
 - **`BLOB_READ_WRITE_TOKEN`**
-  - Kept in: GitHub secret of isvara and a Vercel variable.
-  - Used by: Downloads and refresh.
-  - When gone: Uploads fail.
-  - Replace by: New store token.
-- **Per-caller secrets of the public Agent E2**
-  - Kept in: Vercel; each caller's variables.
-  - Used by: R-E2-024, R-E2-032.
-  - When gone: A caller gets 401.
-  - Replace by: Set a new value on both sides, then remove the old.
+  - Kept in: GitHub secret of agent-isv/isvara and a Vercel variable.
+  - Used by: Downloads, figures and the refresh.
+  - When gone: Uploads fail; reading from the public base keeps working.
+  - Replace by: New token of the store in Vercel, set in both places, then revoke the old.
+  - Expiry: none set by Vercel; rotate at most every 90 days.
+- **`UPSTASH_REDIS_REST_TOKEN`** (also read as **`KV_REST_API_TOKEN`**)
+  - Kept in: Vercel project variable of `isvara`.
+  - Used by: Visit counter, feedback, usage and the 2am board.
+  - When gone: The counters stop and the game shows its sample board; no page fails.
+  - Replace by: Reset the token in the Redis store, set it in Vercel.
+  - Expiry: none set by the store; rotate at most every 90 days.
 - **`ADMIN_KEY`**
-  - Kept in: Vercel project variable.
-  - Used by: Admin pages.
-  - When gone: Admin pages close.
+  - Kept in: Vercel project variable of `isvara`.
+  - Used by: `/admin/questions`.
+  - When gone: The admin page closes (404).
   - Replace by: Set a new value.
+  - Expiry: none; replaced by R-PROTECT-007's change when built.
+- **`AGENT_E2_SECRET`**
+  - Kept in: the public Agent E2's environment (Vercel); the caller's variable.
+  - Used by: isvara.io's calls to Agent E2 (R-E2-024, R-E2-032).
+  - When gone: isvara.io's calls get 401.
+  - Replace by: Set the new value on both sides, then remove the old.
+  - Expiry: none; rotate at most every 90 days.
+- **`AGENT_E2_SECRET_PCM_DEMO`** and **`PCM_AGENT_E2_SECRET`**
+  - Kept in: the same value in two places: the public Agent E2 holds it as `AGENT_E2_SECRET_PCM_DEMO`, the public PCM as `PCM_AGENT_E2_SECRET`.
+  - Used by: the public demo's calls to Agent E2 (R-E2-032).
+  - When gone: The demo's calls get 401.
+  - Replace by: Set the new value on both sides, then remove the old.
+  - Expiry: none; rotate at most every 90 days.
+- **`TINYFISH_API_KEY`**
+  - Kept in: not set. The tool that read it is retired (R-ASK-008); the name is still in isvara's code until that line is removed.
+  - Used by: nothing in release 1.0.
+  - When gone: Nothing.
+  - Replace by: Not needed.
+  - Expiry: not applicable.
+- **`OPS_PASSWORD`** and **`VCFOPS_PASSWORD`**
+  - Kept in: the author's laptop session only, read from the environment or a prompt; never in a file.
+  - Used by: PCM-Adapter's screenshot tool and bulk instance importer against the lab's VCF Operations.
+  - When gone: Those two tools ask again.
+  - Replace by: Change the lab account's password in VCF Operations.
+  - Expiry: the lab's own password policy.
 
 ## Owner checklist
 

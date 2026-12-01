@@ -597,7 +597,7 @@ Milestone: M4.
 - And the register lists, once, the owner's own account settings as a checklist that no check reads and no step waits for
 
 Test scenarios:
-- T-WS-030a (anywhere, automated by a script `tools/secrets_register.py`, to write): every secret name found in the workflows and the deploy files has a row in the register; a name with no row fails.
+- T-WS-030a (anywhere, automated by a script [`tools/secrets_register.py`](../../tools/secrets_register.py)): every secret name found in the workflows and the deploy files has a row in the register; a name with no row fails.
 - T-WS-030b (anywhere, manual by QA): QA follows one row's replacement steps for a throwaway token; expect the steps to work as written.
 
 ### R-WS-031 Public repositories run static analysis
@@ -631,7 +631,7 @@ Milestone: M4.
 - And no licence file is added until the author answers Q-WS-147
 
 Test scenarios:
-- T-WS-032a (anywhere, automated by a licence check in isvara's CI, to write): every production dependency of [`website/package.json`](https://github.com/e1-rahabok/isvara/blob/main/website/package.json) has a licence on an allow list; one without fails.
+- T-WS-032a (anywhere, automated by [`website/tests/check-licences.mjs`](https://github.com/e1-rahabok/isvara/blob/main/website/tests/check-licences.mjs) in isvara's CI): every production dependency of [`website/package.json`](https://github.com/e1-rahabok/isvara/blob/main/website/package.json) has a licence on an allow list; one without fails.
 - T-WS-032b (anywhere, manual by QA): QA compares each file's list with the repository's dependencies, fonts and vendored files; an item missing from the list fails.
 
 ### R-WS-033 The settings of the platforms are written down, and a restore has been tried
