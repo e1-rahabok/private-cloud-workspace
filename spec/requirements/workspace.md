@@ -413,13 +413,20 @@ Milestone: M4.
 - And when the check runs each day, in each repository's own CI over the repositories it can read, every pull request merged into a default branch more than 24 hours ago is either named in ROADMAP.md by its repository and number or its address, or carries `Roadmap: none` with its reason; the check lists the others and fails
 - And a work line that names a merged pull request and carries a QA report of that pull request is ticked, or the check fails and names the line
 - And the failing daily check keeps the workspace's `main` red until the lines are written, so the next pull request meets it
+- And a pull request that Dependabot opens is exempt from the `Roadmap:` line and from the daily list, because GitHub writes its description and it holds no milestone work (DESIGN-25)
+- And the daily list starts at 2026-11-30 23:00 UTC, the merge time of the first pull request this requirement names (isvara 81), because earlier pull requests were merged before the rule existed
+- And the start of the named line is read as a prefix of the line, 25 characters or more: a shorter start fits too many lines, so a pull request names its line by at least 25 characters of it, not by a short title
+- And the daily check cannot fail before 2026-12-01 23:00 UTC, the ledger start plus the 24-hour grace, the first moment a pull request merged under this rule can be older than the grace; a green daily run before then proves nothing
+- And each of the four other repositories calls the workspace's workflow `roadmap-ledger.yml` from a workflow file of its own, so its pull requests are checked and its merges are listed
 
 Test scenarios:
-- T-WS-023a (anywhere, automated by [`tools/roadmap_ledger.py`](../../tools/roadmap_ledger.py), to write, with planted breaks in [`tools/test_roadmap_ledger.py`](../../tools/test_roadmap_ledger.py), to write): a pull request body with no `Roadmap:` line fails; a line `Roadmap: M9, Zzz` for a milestone with no such line fails; a line naming an existing work line passes; `Roadmap: none` with no reason fails and with a reason passes.
+- T-WS-023a (anywhere, automated by [`tools/roadmap_ledger.py`](../../tools/roadmap_ledger.py), with planted breaks in [`tools/test_roadmap_ledger.py`](../../tools/test_roadmap_ledger.py)): a pull request body with no `Roadmap:` line fails; a line `Roadmap: M9, Zzz` for a milestone with no such line fails; a line naming an existing work line passes; `Roadmap: none` with no reason fails and with a reason passes.
 - T-WS-023b (anywhere, same tests): in a fixture list of merged pull requests, one merged 30 hours ago with no line in ROADMAP.md and no `Roadmap:` line is listed and fails; one merged 2 hours ago passes; one named in the fixture ROADMAP.md as `isvara#82` passes.
 - T-WS-023c (anywhere, same tests): a fixture work line that names a merged pull request and carries its QA report but is unticked fails and names the line.
-- T-WS-023d (anywhere, automated by the same tool, run on stored fixtures of 2026-12-01, to write): the merged pull requests of that day (isvara 81 to 86, workspace 171 to 173) with the roadmap as it stood at the workspace commit 05bdef2 fail and list at least six of them; with the roadmap of the pull request that adds this requirement they pass. This scenario fails when the reason on the Why line is not met.
-- T-WS-023e (anywhere, automated by the daily workflow, to write): the workflow file runs on a schedule and on every pull request of the workspace, and a run with one fixture failure exits 1.
+- T-WS-023d (anywhere, automated by the same tool, run on stored fixtures of 2026-12-01): the merged pull requests of that day (isvara 81 to 86, workspace 171 to 173) with the roadmap as it stood at the workspace commit 05bdef2 fail and list at least six of them; with the roadmap of the pull request that adds this requirement they pass. This scenario fails when the reason on the Why line is not met.
+- T-WS-023e (anywhere, automated by the daily workflow): the workflow file runs on a schedule and on every pull request of the workspace, and a run with one fixture failure exits 1.
+- T-WS-023f (anywhere, automated by the test of [`tools/roadmap_ledger.py`](../../tools/roadmap_ledger.py)): a fixture pull request by `dependabot[bot]` with no line passes; one merged before 2026-11-30 23:00 UTC with no line is not listed; a line `Roadmap: M9, Your own vCenter` (16 characters) fails and names the floor, and the same line extended to `Roadmap: M9, The application Your own vCenter` passes.
+- T-WS-023g (anywhere, automated by [`tools/test_workflows.py`](../../tools/test_workflows.py) over each repository's clone): each of agent-e2, PCM-Adapter, private-cloud-manager and isvara holds a workflow file that calls `e1-rahabok/private-cloud-workspace/.github/workflows/roadmap-ledger.yml@main` on `pull_request` and on a schedule, with `contents: read` and `pull-requests: read` only; a repository without it fails.
 
 ### R-WS-021 The switch-over waits for capability parity
 
@@ -644,7 +651,7 @@ Test scenarios:
 - T-WS-034a (anywhere, a fresh reviewer given only the tutorial and CLAUDE.md; not run yet): lists each rule of CLAUDE.md and R-WS-020 to R-WS-029 that applies to any project and the tutorial section that teaches it; a rule with no section fails.
 - T-WS-034b (anywhere, automated by [tools/docs.py](../../tools/docs.py)): the section headings of [templates/CLAUDE.md](../../tutorial/templates/CLAUDE.md) equal those of CLAUDE.md; a missing heading fails.
 - T-WS-034c (anywhere, automated): no tutorial chapter matches "two sessions" or "two kinds of session"; a match fails.
-- T-WS-034e (anywhere, automated, to write): no tutorial chapter title or README row says "two agents"; a match fails.
+- T-WS-034e (anywhere, automated by [`tools/tutorial_check.py`](../../tools/tutorial_check.py)): no tutorial chapter title or README row says "two agents"; a match fails.
 - T-WS-034d (anywhere, automated in isvara's CI): every file hash in the pin of the tutorial's copy equals the hash of that file at the pinned commit of the workspace; and the pinned commit is the newest that changed [tutorial/](../../tutorial); a copy behind `main` fails.
 
 ### R-WS-035 A VMware administrator with no software background can learn the method by doing it
