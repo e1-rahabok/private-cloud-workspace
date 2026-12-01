@@ -60,7 +60,7 @@ Each check is read on the full history as well as on `main`. Status words: pass,
 - 1 Secrets: pass
 - 2 Personal data: fail: work email addresses of upstream authors in the files (domains `broadcom.com`, 36 mentions, and `sentania.net`, 1), kept from the fork; the password strings in `importer.md` are obvious examples
 - 3 Third-party material: pass
-- 4 Licence: none, and the upstream licence is not read; pending (Q-WS-146, Q-WS-147)
+- 4 Licence: none; pending (Q-WS-147). The upstream licence is settled: the author settled it with the upstream owner (Q-WS-135 in [interview-round-5.md](../author-input/interview-round-5.md); the author again on 2026-12-01). The audit has not read the terms; isvara's dashboard code names them as CC BY-NC 4.0
 - 5 Security policy: pass
 - 6 Branch protection: pass: ruleset `protect-main` is active and requires a pull request
 - 7 Scanning: same
@@ -102,5 +102,5 @@ Not read: the repositories' Actions settings for fork pull requests and default 
 
 1. private-cloud-workspace and private-cloud-manager can be made professional first: both have no secret and no third-party file. They are public already; they lack only a security policy, branch protection and Dependabot security updates.
 2. agent-e2 keeps the Broadcom PDFs as an accepted risk, and needs only its security-hygiene fixes.
-3. PCM-Adapter needs the upstream licence read and the emails of upstream authors judged (Q-WS-146).
+3. PCM-Adapter needs the emails of upstream authors judged: they are the upstream authors' own file headers, kept from the fork.
 4. The isvara fork can go public once its rows pass and the author gives the go.
