@@ -56,7 +56,7 @@ class PickTest(unittest.TestCase):
         refs = sr.pick_all(["agent-e2", "PCM-Adapter"], "x", lookup_with({("agent-e2", "x")}), lambda r, b: True)
         self.assertEqual(refs, {"agent-e2": "x", "PCM-Adapter": "main"})
         out = io.StringIO()
-        with redirect_stdout(out), mock.patch.object(sr, "pick_all", return_value=refs), \
+        with redirect_stdout(out), mock.patch.dict(os.environ, {"GH_TOKEN": "t"}), mock.patch.object(sr, "pick_all", return_value=refs), \
                 mock.patch.object(sys, "argv", ["sibling_refs.py", "--branch", "x", "--repos", "agent-e2", "PCM-Adapter"]):
             self.assertEqual(sr.main(), 0)
         self.assertEqual(out.getvalue().splitlines(), ["agent-e2: x", "PCM-Adapter: main"])
