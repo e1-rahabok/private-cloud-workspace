@@ -16,11 +16,11 @@ A repository or a site that strangers can open needs rules that a private one do
 Strangers read a public repository to judge the work, and anyone can fork it, open a pull request or run its workflows.
 
 - **Documentation:** a README that says what the repository is, how to run it and where the specification is.
-- **A security policy file** that says how to report a vulnerability privately, and the private reporting switch turned on, so the policy has a channel.
+- **A security policy file** that says how to report a vulnerability privately, and, when the private reporting switch is on, that channel. Until then the policy names another private way to report.
 - **A licence file,** or a question that records the owner's pending decision. A repository with no licence can be read and forked on GitHub, and nobody has the right to reuse it elsewhere.
 - **A third-party notices file** that lists each item the repository ships that someone else owns, with its owner, its licence and where it is used.
-- **Scanning:** secret scanning and push protection, alerts for dependencies and automatic security updates.
-- **A protected main branch:** a rule that requires a pull request, blocks force-push and deletion, and lets the owner's admin role bypass it. Name the rule once and use the same body in every repository.
+- **Scanning (a setting the owner may defer):** secret scanning and push protection, alerts for dependencies and automatic security updates.
+- **A protected main branch (a setting the owner may defer):** a rule that requires a pull request, blocks force-push and deletion, and lets the owner's admin role bypass it. Name the rule once and use the same body in every repository.
 - **Workflows with least rights:** read-only token by default, no workflow that runs a fork's code with a secret, and approval required before a workflow runs for a pull request from an outside contributor.
 - **No credential, no private address, no customer name** in any file.
 - **Enforced by:** a QA row for each item, read from the file or the setting, and by a check that finds private addresses.
