@@ -94,6 +94,8 @@ Each check is read on the full history as well as on `main`. Status words: pass,
 - 9 Documentation: pass (re-read 2026-12-01): a contributing guide exists and `ISSUES_TO_CREATE.md` is gone
 - 10 Code quality: CI runs lint, typecheck and tests
 
+Re-read on 2026-12-01 at the author's word "public", on the fork's `main` and all 405 commits of its 41 branches at the time of the read: no token, key or credential file in files or history; the only email addresses are the author's public one, the project's two bot accounts, VMware's default `administrator@vsphere.local` and test fixtures; the only private-looking addresses are test fixtures; no tracked document except the author's own workbooks; every workflow without `pull_request_target`. Result: no finding. A session cannot change visibility (the proxy refuses settings writes), so the author makes the repository public. Open point: a fork of a private repository may be barred from going public; the parent agent-isv/isvara is outside this session's access, so the author's click shows it.
+
 Commits carrying the author's email as author, in the audit's clones: workspace 58 of 170, agent-e2 51 of 128, PCM-Adapter 51 of 106, private-cloud-manager 58 of 131, isvara 59 of 171. The address is the author's public email (the author, 2026-11-30 and 2026-12-01): it stays in history and in files, nothing is rewritten, and it is not a finding.
 
 Not read: the repositories' Actions settings for fork pull requests and default workflow permissions (the audit session's proxy refused the call), and the fork's security settings.
