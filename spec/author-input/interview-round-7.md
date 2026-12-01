@@ -36,6 +36,9 @@ The author, 2026-12-01, on which copy the conversion reads: "Use the vercel copy
 
 **Result:** the PDF conversion reads the Word files of the store and nothing else; the figures come from Agent E2 and the Word files, with no other image source (R-DEPLOY-005).
 
+The author, 2026-12-01, asked why the reviews of the tutorial, the hosted copy of Your own vCenter and the infographic cannot wait: "Why can't this wait until the website is up so I can review side by side?"
+
+**Result:** one final batch of reviews on the whole parallel site, beside the live site; no build waits for a review. R-CONTENT-018 in isvara's [content.md](https://github.com/e1-rahabok/isvara/blob/main/spec/requirements/content.md) no longer holds the next course until the CPU course is read.
 The author, 2026-12-01, on the milestones not done (M3.6, M4, M4.5, M5, M6, M8, M9): "Go get roadmap M3.6, M4, M4.5, M5, M6, M8, M9 done. Is there any information needed from me?"
 
 **Result:** the order of work of [ROADMAP.md](../../ROADMAP.md) lets those builds run beside the open milestone, on the parallel site only; the exception is in section Rules of the milestones and in [the build plan](../design/build-plan-remaining-milestones.md).
