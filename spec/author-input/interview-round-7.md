@@ -35,3 +35,7 @@ The author, 2026-12-01, once the Word and Excel files were in the store: "all yo
 The author, 2026-12-01, on which copy the conversion reads: "Use the vercel copy only." And on the figures: "All the images are in Agent E2 repository, or embedded inside the MS Word files. There is no external image source."
 
 **Result:** the PDF conversion reads the Word files of the store and nothing else; the figures come from Agent E2 and the Word files, with no other image source (R-DEPLOY-005).
+
+The author, 2026-12-01, on the milestones not done (M3.6, M4, M4.5, M5, M6, M8, M9): "Go get roadmap M3.6, M4, M4.5, M5, M6, M8, M9 done. Is there any information needed from me?"
+
+**Result:** the order of work of [ROADMAP.md](../../ROADMAP.md) lets those builds run beside the open milestone, on the parallel site only; the exception is in section Rules of the milestones and in [the build plan](../design/build-plan-remaining-milestones.md).
