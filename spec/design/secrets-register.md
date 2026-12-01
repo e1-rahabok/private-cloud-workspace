@@ -1,24 +1,46 @@
 # Secrets register and recovery record
 
-Every secret the project uses, where it is kept and how it is replaced, and the platform settings needed to rebuild a deployment. It serves [R-WS-030](../requirements/workspace.md) and [R-WS-033](../requirements/workspace.md). It holds names, never values (R-WS-011).
+Every secret the project uses, where it is kept and how it is replaced, and the platform settings needed to rebuild a deployment. It serves [R-WS-030](../requirements/workspace.md) and [R-WS-033](../requirements/workspace.md). It holds names and never values (R-WS-011).
 
 ## Secrets
 
-Filled by the build thread of M4 from the workflows, the deploy files and the Vercel projects, and checked by `tools/secrets_register.py`.
+The build thread of M4 completes each entry from the workflows, the deploy files and the Vercel projects, and `tools/secrets_register.py` checks it. The expiry of each token is still to fill, at most 90 days for a token that can expire.
 
-| Name | Kept in | Used by | When it is gone | Replace by | Expiry |
-|---|---|---|---|---|---|
-| `AI_GATEWAY_API_KEY` | Vercel project variable; lab `pcm.env` | Agent E2, PCM, isvara.io | Answers fail | Create a key in the AI Gateway, set it, revoke the old | To fill |
-| `UPSTREAM_SYNC_TOKEN` | GitHub secret of the isvara fork | `sync-from-original.yml` | The weekly sync fails | New fine-grained token, one repository | To fill |
-| `AGENT_E2_READ_TOKEN` | GitHub secret of isvara | `refresh-content.yml` | The weekly refresh fails | New fine-grained token, read on agent-e2 | To fill |
-| `BLOB_READ_WRITE_TOKEN` | GitHub secret of isvara; Vercel | Downloads and refresh | Uploads fail | New store token | To fill |
-| Per-caller secrets of the public Agent E2 | Vercel; callers' variables | R-E2-024, R-E2-032 | A caller gets 401 | Set a new value on both sides, then remove the old | To fill |
-| `ADMIN_KEY` | Vercel project variable | Admin pages | Admin pages close | Set a new value | To fill |
+- **`AI_GATEWAY_API_KEY`**
+  - Kept in: Vercel project variable; lab `pcm.env`.
+  - Used by: Agent E2, PCM, isvara.io.
+  - When gone: Answers fail.
+  - Replace by: Create a gateway key, set it, revoke the old one.
+- **`UPSTREAM_SYNC_TOKEN`**
+  - Kept in: GitHub secret of the isvara fork.
+  - Used by: `sync-from-original.yml`.
+  - When gone: The weekly sync fails.
+  - Replace by: New fine-grained token on one repository.
+- **`AGENT_E2_READ_TOKEN`**
+  - Kept in: GitHub secret of isvara.
+  - Used by: `refresh-content.yml`.
+  - When gone: The weekly refresh fails.
+  - Replace by: New fine-grained token, read on agent-e2.
+- **`BLOB_READ_WRITE_TOKEN`**
+  - Kept in: GitHub secret of isvara and a Vercel variable.
+  - Used by: Downloads and refresh.
+  - When gone: Uploads fail.
+  - Replace by: New store token.
+- **Per-caller secrets of the public Agent E2**
+  - Kept in: Vercel; each caller's variables.
+  - Used by: R-E2-024, R-E2-032.
+  - When gone: A caller gets 401.
+  - Replace by: Set a new value on both sides, then remove the old.
+- **`ADMIN_KEY`**
+  - Kept in: Vercel project variable.
+  - Used by: Admin pages.
+  - When gone: Admin pages close.
+  - Replace by: Set a new value.
 
 ## Accounts
 
-The answer to Q-WS-149 goes here: two-factor sign-in on GitHub, Vercel, the registrar of isvara.io, the mailbox of the project's bot, and the registrar lock.
+The answer to Q-WS-149 goes here: two-factor sign-in on GitHub, Vercel, the registrar of isvara.io and the project's bot mailbox, and the registrar lock.
 
 ## Recovery record
 
-To fill by the build thread of M7, per project: build settings, names of environment variables, domains, firewall rules, stores.
+The build thread of M7 fills it, for each Vercel project: build settings, names of environment variables, domains, firewall rules and stores.
