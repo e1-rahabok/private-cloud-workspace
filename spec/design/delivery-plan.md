@@ -28,15 +28,16 @@ Already given and needed no more: the go for the public Agent E2 host (2026-12-0
 
 ## Actions without payment
 
-The author will not pay GitHub (2026-12-01). The failure is "recent account payments have failed or your spending limit needs to be increased". Options:
+The author will not pay GitHub (the author, 2026-12-01: "I don't want to pay GitHub as I have no money. I already pay Vercel and you $200 a month"). The failure is "recent account payments have failed or your spending limit needs to be increased". Options:
 
 | Option | What it does | Cost and risk |
 |--------|--------------|---------------|
 | Free minutes reset | Wait for the monthly reset of free minutes | No cost; date unknown; the failed payment may keep the block |
 | Make isvara public | Public repositories run Actions free | No cost; needs the public-readiness audit first |
-| Vercel checks | Move the checks to Vercel's CI | Not chosen: a rewrite of every workflow, and Vercel may charge |
+| Vercel checks | Build and tests run on each Vercel deploy; merges rely on that | Not chosen; pros and cons below |
 | Laptop runner | Run the jobs on the author's laptop | No cost; checks stop when the laptop is off |
 
+- Vercel checks, pros: no GitHub minutes; the build already runs there. Cons: Vercel's build runs only the build, so lint, the cross-repo checks, the roadmap ledger and the page tests against the built site have no home; the Hobby and Pro limits on build minutes count against the author's Vercel bill; a merge rule that relies on a deploy changes the method (CLAUDE.md: never merge while checks are pending or failing), and needs the author's yes. Verdict: not recommended, because public isvara gives the same checks at no cost.
 - Recommendation: make isvara public after the audit. The author already asked for it (M9: the source is isvara, which the author said to make public). It removes the cost for good and needs no waiting.
 - Claude runs the audit in the first no-CI slot: secrets scan, private addresses, licence of third-party files, the best-practice list. The author's word makes it public.
 - Until then, the free-minutes reset may unblock earlier; Claude re-runs failed jobs after each date the author names.
