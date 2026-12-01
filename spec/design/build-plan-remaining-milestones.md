@@ -1,0 +1,103 @@
+# Build plan for the remaining milestones
+
+Written on 2026-12-01 by the architect. It orders the work left in [ROADMAP.md](../../ROADMAP.md) into build threads, and says which need the author. Its need: the author, 2026-12-01: "It seems like everything can be built. So long you don't replace the main website as I need to manually compare side by side."
+
+## Limits that hold for every task
+
+- isvara.io (the Vercel project `isvara`), its live store and its domain are never touched. Every build lands on the fork's `main`, the parallel site `isvara-next` (DESIGN-29).
+- The switch-over pull request from the fork into agent-isv/isvara (M7) is not opened. Everything else in M7 is built on the parallel site.
+- No upload to the live store before the author's go. On 2026-12-01 the author said "Not yet".
+- A repository's visibility never changes in a build task.
+- Builds use Sonnet 5.5 (CLAUDE-PROJECT.md, section Sessions). QA is a separate thread for each pull request.
+- The security fixes of [security-review.md](security-review.md) run in their own threads from the hand-off `2026-12-01-build-security-fixes.md`. This plan does not repeat them.
+
+## State of the milestones
+
+- M1 to M3.5 are done. M3.6 is in review.
+- M4 is open. Built: the Book's pages from the five Word files, the PDF script, the store prefix, the old-address redirects, the converter move, the `ai-knowledge` rename, the same-branch checks, the Office zip script, the roadmap's four states.
+- M4 not built: lines 233 to 237, 240 to 242 and 245 to 250 of the roadmap (courses, search, the pages around the text, the one-pull-request edition, the test-debt scenarios, the ledger check, speed, journey tests, public readiness, best-practice review, budgets, secrets register, CodeQL and notices). The two tutorial lines carried over from M3.6 are open too (R-WS-034, R-WS-035).
+- M4.5 to M9 are not started. M4.5 has no requirements yet.
+
+## What must close before M4.5 opens
+
+The rule is R-WS-022: the next milestone opens when the open one is done or in review, and the gate fails a pull request that changes a file owned only by a later milestone. M4 goes to review when every line is built and has QA's report, except lines that only the author can do. One of those exists: the upload of the new edition to `next/`. The architect moves it from the line list to the "What I need from you" paragraph of M4, so M4 can go to review with it listed on the review page.
+
+Closing steps for M4, in order:
+
+1. Build lines B1 to B5 below and the workspace lines W1 to W3, each with QA's pass.
+2. Scribe thread S1: write the scenarios that still read "to write" for M4's requirements (line 237).
+3. Scribe thread S2: write M4.5's requirements, so its build can start the day M4 is in review.
+4. The architect marks M4 `: in review` and writes its review page.
+
+Question for the author, one only: see the end of this file.
+
+## Build tasks, in order
+
+Each task is one build thread and one QA thread, started through the project chat. Tasks of one lane never run together, because they touch the same folders. Lanes A, B and C may run together.
+
+### Lane A: isvara, [`website/`](https://github.com/e1-rahabok/isvara/tree/main/website) (one at a time)
+
+| ID | Repository | Content | Requirements | Tests | Needs the author |
+|---|---|---|---|---|---|
+| B1 | isvara | The page `/learn`: the grid and the CPU course, then the redirects of the Guide and the map | R-CONTENT-009 to R-CONTENT-012, R-CONTENT-018 | T-CONTENT-015a and the course tests of those requirements | The author reads the CPU course on the parallel site before B1b makes the next course |
+| B1b | isvara | The other courses of the structure the author reviewed on 2026-11-30 | R-CONTENT-009 to R-CONTENT-012 | the same | Starts only after the author's read of the CPU course |
+| B2 | isvara | Search over the Book, its figures, the glossary, the misreadings and the metric names; the I/O path infographic | R-CONTENT-013, R-CONTENT-014 | the scenarios of both | Nothing |
+| B3 | isvara | The pages around the text: reading position, edition and download, change date, phone look, search-engine bounds, notes as pages, concept page, citations, the list of differing numbers, isvara's rules for Claude | R-CONTENT-004, R-CONTENT-006 to R-CONTENT-008, R-CONTENT-019 to R-CONTENT-021, R-CONTENT-023 to R-CONTENT-025 | the scenarios of each | Nothing |
+| B4 | isvara | A new edition in one pull request, from Agent E2's export | R-CONTENT-016, R-CONTENT-017 | the scenarios of both | Nothing |
+| B5 | isvara | Speed limits on three pages and the Playwright journey tests on each preview at two widths | R-PERF-001 to R-PERF-003, R-JOURNEY-010 | the scenarios of each | Nothing |
+
+B1 to B5 run after each other. B2 and B3 may swap. B5 runs last, because it measures the pages the others build.
+
+### Lane B: workspace, tools and text (runs with lane A)
+
+| ID | Repository | Content | Requirements | Tests | Needs the author |
+|---|---|---|---|---|---|
+| W1 | private-cloud-workspace | The daily ledger check: every merged pull request is on a roadmap line within a day | R-WS-023 | its test scenarios | Nothing |
+| W2 | all five | CodeQL workflow and third-party notices; the register of secrets with rotation steps | R-WS-031, R-WS-032, R-WS-030 | the scenarios of each | The one-time owner checklist inside R-WS-030 is the author's |
+| W3 | private-cloud-workspace | The tutorial: every rule in force, the rules template, chapter 17 that runs the whole loop with QA | R-WS-034, R-WS-035 | the scenarios of each | The author's review of the tutorial stays open in M3.6 |
+
+W2 shares the CodeQL scanner idea with R-WS-036 (the security thread): W2 starts after that thread's scanner pull request merges, and builds only what R-WS-031 adds.
+
+### Lane C: Your own vCenter (M9, a new folder, runs with lane A)
+
+| ID | Repository | Content | Requirements | Tests | Needs the author |
+|---|---|---|---|---|---|
+| C1 | isvara | The application Your own vCenter as a folder of static files, hosted as a copy on the parallel site | R-VCENTER-001 to R-VCENTER-014 | 3 scenarios still read "to write": S3 writes them first | The author's look at the hosted copy; the licence waits for Q-WS-147 |
+
+M9 needs only M2. The gate needs the author's word to open it before M4 closes (the question below).
+
+### After M4 is in review
+
+| ID | Milestone | Content | Needs the author |
+|---|---|---|---|
+| D1 | M4.5 | The six interactive diagrams, as text-bearing SVG with boxes that open Book sections (requirements from S2) | Nothing |
+| E1 to E4 | M5 | E1 the Ask screen with screenshots, CSV files, progress and sources, R-ASK-001 to R-ASK-013; E2 write to us by email or LinkedIn, no form, R-WRITE-001 to R-WRITE-005; E3 the protection layers with stubs for the bot check, R-PROTECT-001 to R-PROTECT-010 and the script policy, first report only; E4 the scripted protection tests and the test-debt check, R-WS-020 | Hosting for the public Agent E2 (DEPENDENCY-4); the bot-check service account; an uptime service for R-WS-028 |
+| F1 to F3 | M6 | F1 the exam, R-EXAM-001 to R-EXAM-016; F2 the quiz, daily question, 2am debriefs and the quote of the week, R-PRACTICE-001 to R-PRACTICE-006, R-PRACTICE-008, R-SITE-012, R-SITE-013; F3 the calculators from Agent E2's catalog, R-TOOL-001 to R-TOOL-009 | The review of the exam's ten questions and 20 quiz questions (DEPENDENCY-5) before M6 is done; the build does not wait for it |
+| G1 to G3 | M7, parallel site only | G1 the home page, What's New, the MCP server, R-MCP-001 to R-MCP-013; G2 the Applications page and header, R-SITE-021, and the old-address redirects; G3 the rest of the parity list, R-WS-021 | The switch-over pull request is never opened; the comparison and the approval are the author's (DEPENDENCY-6) |
+| H1 | M8 | The cloud part: adapter changes R-ADP-018 to R-ADP-023, R-ADP-026, and PCM's live demo code R-LIVE-001 to R-LIVE-040, tested with fakes | The lab session (DEPENDENCY-7), Q-WS-140, the two packet counters (Q-WS-85); live checks stay "not run" and are listed |
+
+## Which tasks need the author
+
+- Buildable now with no account and no spend: B1, B2, B3, B4, B5, W1, W2, W3, S1, S2, C1 and, after M4 is in review, D1, F1 to F3, G1 to G3 and the code of E1 to E4 and H1.
+- Needs the author before it can finish:
+  - The upload of the new edition to `next/` (the author's laptop, the author's write token).
+  - M5: a host account for the public Agent E2 (Vercel's container runtime in the Agent ISV team), a bot-check service, an uptime service. A cost goes to the author first, under CONSTRAINT-1.
+  - M6: the review of the exam and quiz questions.
+  - M8: a lab session, Q-WS-140 and the lab's packet counters.
+  - Budgets (R-WS-029): the author's go for each change.
+  - Repository settings of public readiness (R-WS-025, R-WS-026): the author applies the settings listed in the project files folder, report `2026-12-01-repo-settings-to-apply.md`.
+  - The licence of each repository (Q-WS-147), which the author settles later.
+- Blocked by M7: only the switch-over pull request, the redirect of the live isvara.io, the link on the live site, and R-WS-033's restore test on a scratch project, which uses the author's Vercel account.
+
+## First two build tasks
+
+1. B1: the page `/learn` with the CPU course (isvara, lane A). It needs the hand-off with R-CONTENT-009 to R-CONTENT-012 and R-CONTENT-018.
+2. W1: the daily ledger check of R-WS-023 (workspace, lane B). It has no overlap with B1 or with the security threads.
+
+## Question for the author
+
+The roadmap opens one milestone at a time. You said everything can be built. Does that mean M4.5 to M9 may start now beside M4, on the parallel site only?
+
+- Yes: the architect changes R-WS-022 so that your word lists the milestones open together; the gate then lets lane C (M9) run beside lane A. M4.5 to M6 and M8 still wait for their requirements and for lane A to finish the folders they share.
+- No: lane C waits until M4 is in review, and the plan above holds from there.
+- Recommendation: yes for M9 only, now. It touches a new folder, needs only M2, and shares no file with lane A. The rest waits for M4's review, because M4.5, M5 and M6 build on the Book's pages that lane A is still making.
