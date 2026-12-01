@@ -27,4 +27,4 @@ OWASP ASVS (Application Security Verification Standard) is a list of checks for 
 - Options: (a) stay at level 1 and fix SEC-9 only, which is a few lines; (b) level 1 for isvara.io, level 2 for PCM and the adapter on a customer site, which needs sign-in in PCM; (c) level 2 everywhere, which adds an account system isvara.io does not need.
 - **Working assumption:** (a), plus SEC-10 and SEC-12 specified as fixes that need no sign-in system (a recorded client address and a stricter default for new Adapter Instances). Sign-in for PCM stays out of release 1.0 (ASSUMPTION-9).
 
-Answer:
+Answer: The author, 2026-12-01: "No need login to PCM as it's just a demo." Level 1 stays; no sign-in for PCM. The outcome is in [security-review.md](spec/design/security-review.md), section Decision of the author.
