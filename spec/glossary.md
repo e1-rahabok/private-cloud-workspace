@@ -11,6 +11,7 @@ Every short name and ID used in this workspace, with what it means and where it 
 | <a id="c3"></a>C3 | Contract 3, **the Agent E2 API**: the HTTP calls PCM and isvara.io make to Agent E2 | [contracts](design/system.md#contracts) |
 | <a id="c4"></a>C4 | Contract 4, **knowledge content for isvara.io**: what Agent E2 gives isvara.io to build its pages from | [contracts](design/system.md#contracts) |
 | <a id="c5"></a>C5 | Contract 5, **the model gateway**: Vercel AI Gateway, through which Agent E2 calls its model | [contracts](design/system.md#contracts) |
+| CAP-nn | A capability of the live isvara.io, with its status against the specification | [capability-parity.md](design/capability-parity.md) |
 | GOAL-n | A goal of the product or of release 1.0, with its reason and source | [brief.md](brief.md) |
 | SCOPE-n | What release 1.0 holds, or what waits until after it | [brief.md](brief.md) |
 | PRINCIPLE-n | A rule that decides a conflict between two good things | [brief.md](brief.md) |

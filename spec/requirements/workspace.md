@@ -376,3 +376,22 @@ Test scenarios:
 - T-WS-020b (anywhere, same tests): a fixture with a "to extend" line in M6 `done` fails; a fixture M7 `in review` with one open line in M4 fails.
 - T-WS-020c (anywhere, automated by the same tool on the real repositories, to write): the listed count for each milestone equals the count of lines found by a plain search of the requirement files; the test names no total, because the count changes with every pull request.
 - T-WS-020d (anywhere, automated by the tool's own run in isvara's CI, to write): a pull request of isvara that adds a "to write" line to an M5 requirement while M5 is `in review` fails its check.
+
+### R-WS-021 The switch-over waits for capability parity
+
+Why: the rebuild's requirements were written from the plan, not from what isvara.io does today, so a capability that nobody listed disappears at the switch with no one having decided it (the MCP server was nearly one; the audit of 2026-12-01 found 12 more rows that are partial or missing).
+
+Source: the author, 2026-12-01 ("what other functionality did you forget? Review the existing Isvara capability and make sure there is no regressions"); CONSTRAINT-10; R-SITE-007; the list in [capability-parity.md](../design/capability-parity.md).
+
+Milestone: M7.
+
+- Given the list of capabilities in [capability-parity.md](../design/capability-parity.md)
+- When M7 is handed to QA, and again before the author approves the switch
+- Then every row is covered, or waived by the author with a date and a reason written in its row
+- And the list is made again from the live isvara.io and the fork's `main` at that time: each public address of the live sitemap, each MCP tool and resource, each response header, each setting of the Vercel project `isvara`, each workflow and each variable name has a row
+- And a row that is partial or missing blocks the switch
+
+Test scenarios:
+- T-WS-021a (anywhere, manual by QA at M7, once before the hand-off and once before the switch): QA lists the live sitemap, the MCP tool and resource lists, the response headers of `/`, the project's variable names and the workflows, finds each on a row of the list, and reports any with no row; the verdict is "back" while one exists.
+- T-WS-021b (anywhere, automated by [`tools/spec_check.py`](../../tools/spec_check.py), extended, to write): the list with one row whose status is partial and whose waiver is empty fails the check when M7's heading says `in review` or `done`; the same row with a waiver that holds a date and a reason passes.
+
