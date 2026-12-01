@@ -35,5 +35,33 @@ class Numbering(unittest.TestCase):
         self.assertTrue(gate.structure(ms("M1", "M1.7", "M1.5", "M2")))
 
 
+class InReview(unittest.TestCase):
+    """A milestone waiting for the author's review does not block the next one (R-WS-022)."""
+
+    def rows(self, *flags):
+        return [{"id": f"M{n}", "title": "x", "done": d, "review": r, "files": [], "next": None}
+                for n, (d, r) in enumerate(flags, 1)]
+
+    def test_open_milestone_skips_a_milestone_in_review(self):
+        self.assertEqual(gate.open_milestone(self.rows((True, False), (False, True), (False, False))), 2)
+
+    def test_open_milestone_is_the_one_in_review_when_nothing_follows(self):
+        self.assertIsNone(gate.open_milestone(self.rows((True, False), (False, True))))
+
+    def test_heading_with_in_review_is_read_as_review(self):
+        text = "### M1 Tutorial: in review\n- [ ] x\n### M2 Next\n- [ ] y\n"
+        old = gate.ROOT
+        import tempfile
+        with tempfile.TemporaryDirectory() as d:
+            (Path(d) / "ROADMAP.md").write_text(text, encoding="utf-8")
+            gate.ROOT = Path(d)
+            try:
+                got = gate.milestones()
+            finally:
+                gate.ROOT = old
+        self.assertEqual([m["review"] for m in got], [True, False])
+        self.assertEqual(gate.open_milestone(got), 1)
+
+
 if __name__ == "__main__":
     unittest.main()
