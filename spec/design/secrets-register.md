@@ -39,7 +39,9 @@ The build thread of M4 completes each entry from the workflows, the deploy files
 
 ## Accounts
 
-The answer to Q-WS-149 goes here: two-factor sign-in on GitHub, Vercel, the registrar of isvara.io and the project's bot mailbox, and the registrar lock.
+- Passkeys are on, since a few weeks before 2026-12-01 (E1's word, 2026-12-01). E1 did not name the accounts.
+- Not confirmed: which of GitHub, Vercel, the registrar of isvara.io and the project's bot mailbox have them.
+- Not confirmed: the registrar's name and its transfer lock. Both stay open in Q-WS-149.
 
 ## Recovery record
 

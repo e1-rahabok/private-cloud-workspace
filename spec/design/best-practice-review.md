@@ -33,7 +33,7 @@ Read from the clones, GitHub's settings, Vercel's team Agent ISV and the live re
 - **2. Medium.** The isvara fork is private on the free plan, so rulesets and secret scanning are unavailable until it is public. Covered by: R-WS-025, R-WS-026.
 - **3. High.** One gateway key spent US$373.92 of US$400 with no reset or alert. Three of six budgets have no alert and three alert only at 100%. The only monthly cap is the team's US$200, against US$50 meant for isvara.io (Q-WS-104). Covered by: R-WS-029, M4.
 - **4. High.** No uptime check or alert on isvara.io, the parallel site, the public PCM demo or the public Agent E2. Covered by: R-WS-028, M5.
-- **5. High.** No register of secrets, no rotation steps, no token expiry rule. Two-factor sign-in and the registrar lock are unrecorded. Covered by: R-WS-030, Q-WS-149, M4.
+- **5. High.** No register of secrets, no rotation steps, no token expiry rule. Passkeys are on (E1, 2026-12-01), but the accounts, the registrar and its lock are unconfirmed. Covered by: R-WS-030, Q-WS-149, M4.
 - **6. Medium.** No static analysis. CodeQL is free on public repositories. Covered by: R-WS-031, M4.
 - **7. Medium.** No third-party notices: SheetJS, IBM Plex, and the upstream adapter's terms with no record of the author's permission. Covered by: R-WS-032, M4; licence choice stays Q-WS-147.
 - **8. Medium.** Vercel settings, variable names, domains and firewall rules are in no file, and no restore has been tried. Covered by: R-WS-033, M7.

@@ -37,4 +37,4 @@ One stolen password for any of these accounts can take the site, the code or the
 - Options: (a) you tell me yes or no for each account and the registrar's name, and I write it in the register; (b) you turn on what is off first, using a passkey or an authenticator app, then tell me.
 - **Working assumption:** every account has it, and the register says "not confirmed" until you answer.
 
-Answer:
+Answer (partial, E1, 2026-12-01): "Passkeys have been turned on a few weeks ago". E1 did not say which accounts. Still open: which accounts, the registrar of isvara.io, and whether its transfer lock is on.
