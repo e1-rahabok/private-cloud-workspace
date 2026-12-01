@@ -96,7 +96,7 @@ M9 needs only M2. The author opened it beside M4 on 2026-12-01 (section Decision
 - **E1 to E4** (M5): E1 the Ask screen with screenshots, CSV files, progress and sources, R-ASK-001 to R-ASK-013; E2 write to us by email or LinkedIn, no form, R-WRITE-001 to R-WRITE-005; E3 the protection layers with stubs for the bot check, R-PROTECT-001 to R-PROTECT-010 and the script policy, first report only; E4 the scripted protection tests and the test-debt check, R-WS-020. Needs the author: hosting for the public Agent E2 (DEPENDENCY-4), the bot-check service account, an uptime service for R-WS-028.
 - **F1 to F3** (M6): F1 the exam, R-EXAM-001 to R-EXAM-016; F2 the quiz, daily question, 2am debriefs and the quote of the week, R-PRACTICE-001 to R-PRACTICE-006, R-PRACTICE-008, R-SITE-012, R-SITE-013; F3 the calculators from Agent E2's catalog, R-TOOL-001 to R-TOOL-009. Needs the author: the review of the exam's ten questions and 20 quiz questions (DEPENDENCY-5) before M6 is done; the build does not wait for it.
 - **G1 to G3** (M7, parallel site only): G1 the home page, What's New, the MCP server, R-MCP-001 to R-MCP-013; G2 the Applications page and header, R-SITE-021, and the old-address redirects; G3 the rest of the parity list, R-WS-021. Needs the author: the switch-over pull request is never opened; the comparison and the approval are the author's (DEPENDENCY-6).
-- **H1** (M8): The cloud part: adapter changes R-ADP-018 to R-ADP-023, R-ADP-026, and PCM's live demo code R-LIVE-001 to R-LIVE-040, tested with fakes. Needs the author: the lab session (DEPENDENCY-7), Q-WS-140 and the two packet counters (Q-WS-85); live checks stay "not run" and are listed.
+- **H1** (M8): The cloud part: adapter changes R-ADP-018 to R-ADP-023, R-ADP-026, and PCM's live demo code R-LIVE-001 to R-LIVE-040, tested with fakes. Needs the author: the lab session (DEPENDENCY-7), the two packet counters (Q-WS-85); Q-WS-140 is deferred by the author, 2026-12-01, as low priority; live checks stay "not run" and are listed.
 
 ## Tasks that need the author
 
@@ -105,7 +105,7 @@ M9 needs only M2. The author opened it beside M4 on 2026-12-01 (section Decision
   - The upload of the new edition, Word, PDF and archive files at their names and figures to `next/` (the author's laptop, the author's write token).
   - M5: a host account for the public Agent E2 (Vercel's container runtime in the Agent ISV team), a bot-check service, an uptime service. A cost goes to the author first, under CONSTRAINT-1.
   - M6: the review of the exam and quiz questions.
-  - M8: a lab session, Q-WS-140 and the lab's packet counters.
+  - M8: a lab session and the lab's packet counters (Q-WS-140 is deferred by the author, 2026-12-01: low priority).
   - Budgets (R-WS-029): the author's go for each change.
   - Repository settings of public readiness (R-WS-038): after release 1.0, the author applies the settings listed in the project files folder, report `2026-12-01-repo-settings-to-apply.md` (the author, 2026-12-01).
 - Blocked by M7: only the switch-over pull request, the redirect of the live isvara.io, the link on the live site, and R-WS-033's restore test on a scratch project, which uses the author's Vercel account.
