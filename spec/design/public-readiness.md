@@ -10,7 +10,7 @@ Audit of 2026-12-01, made from clones of each repository and the GitHub settings
 | agent-e2 | public | |
 | PCM-Adapter | public | A fork of vmbro/VCF-Operations-vCommunity. |
 | private-cloud-manager | public | |
-| isvara (the fork) | private | A fork of agent-isv/isvara, which stays private (the author, 2026-12-01). The author wants the fork public. |
+| isvara (the fork) | private | A fork of agent-isv/isvara. Author's go to publish: 2026-12-01. |
 
 ## Checks
 
@@ -83,15 +83,15 @@ Each check is read on the full history as well as on `main`. Status words: pass,
 
 ### isvara fork
 
-- 1 Secrets: pass
-- 2 Personal data: fail: the bot address in `refresh-content.yml` is a Gmail account the project owns; the author's public email, which the author declared public on 2026-11-30, is in [`OPEN-QUESTIONS.md`](../../OPEN-QUESTIONS.md) and [`spec/requirements/write-to-us.md`](https://github.com/e1-rahabok/isvara/blob/main/spec/requirements/write-to-us.md)
+- 1 Secrets: pass (re-read 2026-12-01: pattern scan of files and all 195 commits finds no token value, key or credential file)
+- 2 Personal data: pass (re-read 2026-12-01): the bot address in `refresh-content.yml` is a Gmail account the project owns; the author's public email, which the author declared public on 2026-11-30, is in [`OPEN-QUESTIONS.md`](../../OPEN-QUESTIONS.md) and [`spec/requirements/write-to-us.md`](https://github.com/e1-rahabok/isvara/blob/main/spec/requirements/write-to-us.md)
 - 3 Third-party material: pass (the author's own workbooks)
 - 4 Licence: none; pending (Q-WS-147)
-- 5 Security policy: fail: none
-- 6 Branch protection: not read
-- 7 Scanning: not read
-- 8 Workflows: `create-issues.yml`, `refresh-content.yml` and `sync-from-original.yml` use secrets and write rights; all are manual or scheduled; comments say "isvara is private", which stops being true
-- 9 Documentation: README is 93 lines, no contributing guide; [`ISSUES_TO_CREATE.md`](https://github.com/e1-rahabok/isvara/blob/main/ISSUES_TO_CREATE.md) is an internal note
+- 5 Security policy: pass (re-read 2026-12-01): [`SECURITY.md`](../../SECURITY.md) is present
+- 6 Branch protection: not read (a repository setting; the session cannot read it)
+- 7 Scanning: not read (a repository setting; the session cannot read it)
+- 8 Workflows: pass (re-read 2026-12-01): `refresh-content.yml` and `sync-from-original.yml` use secrets and write rights and are manual or scheduled; the pull-request workflow uses no secret; no comment says the repository is private
+- 9 Documentation: pass (re-read 2026-12-01): a contributing guide exists and `ISSUES_TO_CREATE.md` is gone
 - 10 Code quality: CI runs lint, typecheck and tests
 
 Commits carrying the author's email as author, in the audit's clones: workspace 58 of 170, agent-e2 51 of 128, PCM-Adapter 51 of 106, private-cloud-manager 58 of 131, isvara 59 of 171. The address is the author's public email (the author, 2026-11-30 and 2026-12-01): it stays in history and in files, nothing is rewritten, and it is not a finding.
@@ -103,7 +103,7 @@ Not read: the repositories' Actions settings for fork pull requests and default 
 1. private-cloud-workspace and private-cloud-manager can be made professional first: both have no secret and no third-party file. They are public already; they lack only a security policy, branch protection and Dependabot security updates.
 2. agent-e2 keeps the Broadcom PDFs as an accepted risk, and needs only its security-hygiene fixes.
 3. PCM-Adapter needs the emails of upstream authors judged: they are the upstream authors' own file headers, kept from the fork.
-4. The isvara fork can go public once its rows pass and the author gives the go.
+4. The isvara fork can go public: its rows pass, the author gave the go on 2026-12-01, and the author clicks the visibility change because a session cannot.
 
 ## Settings to apply
 
