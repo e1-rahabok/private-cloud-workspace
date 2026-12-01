@@ -42,7 +42,7 @@ The author called this the hard part: the book as HTML pages wastes the web, and
 - **After:** `/learn` opens the Book in its order, the SP5 framework in its order, and three starts: Object, Technology and Operations (Author, SCOPE-9). Each start branches to the other two, three levels deep, for example `/learn/vm/cpu/performance`, and every route ends at the same pages of the Book.
 - **Lessons:** how it works, how it is measured, how its performance is managed, how its capacity is managed, when it goes wrong, check yourself; the four lenses of the [knowledge model](knowledge-model.md), with management taken as performance and capacity, give the order (Author, 2026-11-29: "proper training material").
 - **Each lesson:** what the reader will be able to do, what to read first, and the Book's sections in order. A lesson the Book lacks says so and offers "Know this area? Write to us".
-- **Crossings:** a course narrows by the other two paths, each narrowing with its own address, for example `/learn/architecture/cpu?pillar=performance&object=cluster` (the [plan](isvara-plan.md), SCOPE-9).
+- **Crossings:** a course narrows by the other two paths, each narrowing with its own address, for example `/learn/vm/cpu/performance` (the [plan](isvara-plan.md), SCOPE-9).
 - **Review first:** each course is outlined in the structure for the author's review, then built on the parallel site for the author to read, before the next one (Author, 2026-11-29).
 - **No labels of depth and no counts** on any page (Author, 2026-11-29).
 
