@@ -20,14 +20,14 @@ The list of what isvara.io does today, set against the specification of the rebu
 
 ## Count at the audit
 
-- 31 rows: 9 covered, 13 partial, 7 missing, 2 waived.
-- Partial or missing: 20 (13 partial, 7 missing). Each has a proposed requirement, or an open question for the author.
+- 31 rows: 10 covered, 11 partial, 6 missing, 4 waived.
+- Partial or missing: 17 (11 partial, 6 missing). Each has a proposed requirement.
 
 ## Capabilities, by impact on users
 
 Impact: 1 breaks a visitor, an agent or the author's work on the first day; 2 loses a feature people use; 3 loses a detail.
 
-- **CAP-01** (impact 1, partial): Production keeps its stores and keys: the Redis store and the Blob store, and the variables `ADMIN_KEY`, `TINYFISH_API_KEY`, `NEXT_PUBLIC_BOOK_MEDIA_BASE`, `BLOB_READ_WRITE_TOKEN`, `KV_URL`, `KV_REST_API_URL`, `KV_REST_API_TOKEN`, `KV_REST_API_READ_ONLY_TOKEN`, `REDIS_URL`, and the gateway token.
+- **CAP-01** (impact 1, partial): Production keeps its stores and keys: the Redis store and the Blob store, and the variables `ADMIN_KEY`, `TINYFISH_API_KEY` (dropped: Ask looks up no Broadcom page, CAP-12), `NEXT_PUBLIC_BOOK_MEDIA_BASE`, `BLOB_READ_WRITE_TOKEN`, `KV_URL`, `KV_REST_API_URL`, `KV_REST_API_TOKEN`, `KV_REST_API_READ_ONLY_TOKEN`, `REDIS_URL`, and the gateway token.
   - Specification: R-DEPLOY-003 and R-DEPLOY-005 keep the parallel site apart; nothing says the switch keeps the production stores and sets Agent E2's secret and the other new keys first.
   - Closed by: R-DEPLOY-006.
 - **CAP-02** (impact 1, partial): MCP server at `/api/mcp`: tools `ask_isvara`, `ops_score`, `health_check`, `fleet_view`; resources `isvara://index`, `isvara://thresholds`, `isvara://book/<id>`.
@@ -55,16 +55,15 @@ Impact: 1 breaks a visitor, an agent or the author's work on the first day; 2 lo
   - Specification: R-PROTECT-007 covers the password; what the page shows was not stated.
   - Closed by: R-SITE-017.
 - **CAP-10** (impact 2, partial): The visits counter in the header.
-  - Specification: The before and after keeps it; R-SITE-002 says no page shows a count of visits (the author, 2026-11-29). The two documents disagree.
-  - Closed by: R-SITE-017 (the author confirms).
-  - Waiver: Open for the author: confirm that the counter leaves the header.
+  - Specification: The before and after keeps it; R-SITE-001 said no page shows a count of visits (2026-11-29); the author asked on 2026-12-01 to keep it and to show the countries on a click, which R-SITE-020 now states.
+  - Closed by: R-SITE-020.
+  - Waiver: Decision label, nothing waived. The author, 2026-12-01, answer 1: "Number 1, keep a counter. When it's clicked show more details like countries the visitors are coming from." R-SITE-001 and R-SITE-017 changed to say so.
 - **CAP-11** (impact 2, partial): Downloads: the books as Word and PDF, spreadsheets, diagrams, sample reports, the complete pack and the guide-only archive, each with its date, at the addresses `/api/download/<name>`, counted.
   - Specification: R-SITE-005 and R-DEPLOY-005 cover the refresh and the pack; the stability of each address and the count were not stated.
   - Closed by: R-SITE-005, extended.
-- **CAP-12** (impact 2, partial): A lookup of Broadcom's documentation inside Ask (`searchTechDocs`, key `TINYFISH_API_KEY`), which cites the exact page.
+- **CAP-12** (impact 2, waived): A lookup of Broadcom's documentation inside Ask (`searchTechDocs`, key `TINYFISH_API_KEY`), which cites the exact page.
   - Specification: R-ASK-008 gives a pointer for Day 0 and Day 1 questions; the lookup of the exact page is not carried over.
-  - Closed by: Open for the author.
-  - Waiver: Open for the author: keep the lookup, or waive it.
+  - Waiver: The author, 2026-12-01, answer 2 to the question on CAP-12 (should Ask look up the exact Broadcom page?): "Number 2, do not look up Broadcom." R-ASK-008 states it.
 - **CAP-13** (impact 2, missing): The loop guard: Ask stops an answer that repeats itself and says so.
   - Specification: No requirement.
   - Closed by: R-ASK-013.
@@ -85,10 +84,9 @@ Impact: 1 breaks a visitor, an agent or the author's work on the first day; 2 lo
 - **CAP-19** (impact 3, waived): The address `/api/search`.
   - Specification: Replaced by search in the browser (R-CONTENT-013).
   - Waiver: The author, 2026-11-26, SCOPE-9 (search in the browser bundle, no service); reason: no outside user of the address is known.
-- **CAP-20** (impact 3, missing): The local run without a gateway key (`USE_LOCAL`, `LOCAL_BASE_URL`, `LOCAL_MODEL`, `LOCAL_CONTEXT_CHARS`, Ollama).
+- **CAP-20** (impact 3, waived): The local run without a gateway key (`USE_LOCAL`, `LOCAL_BASE_URL`, `LOCAL_MODEL`, `LOCAL_CONTEXT_CHARS`, Ollama).
   - Specification: Not stated; the stub Agent E2 of the page tests serves the same need.
-  - Closed by: Open for the author.
-  - Waiver: Open for the author: waive it (proposed), or keep it.
+  - Waiver: The author, 2026-12-01, answer 3 to the question on CAP-20 and CAP-30 (waive the local-model run and the by-hand issue workflow?): "3. Yes." The pairing follows the numbered questions of the architect and the coordinator's relay of the answer; the next words of the message, "Yes no key", answer a different question and are not used here.
 - **CAP-21** (impact 3, covered): `npm run eval` and `npm run eval:injection` as gates.
   - Specification: R-ASK-004, R-ASK-006.
 - **CAP-22** (impact 3, covered): The reader: paged chapters, the outline with the reader's place, previous and next, full-size figures, tables with the Word book's alignment, continue reading, select-to-ask.
@@ -110,10 +108,9 @@ Impact: 1 breaks a visitor, an agent or the author's work on the first day; 2 lo
 - **CAP-29** (impact 2, partial): The counting addresses `/api/visits`, `/api/usage` and `/api/feedback`, and `/api/download/<name>` as a counter.
   - Specification: No requirement names the addresses or their shape.
   - Closed by: R-SITE-017.
-- **CAP-30** (impact 3, partial): The fork's workflows: `checks.yml`, `branch-cleanup.yml`, `cross-repo-checks.yml` (also nightly at 22:00 UTC), `create-issues.yml` (by hand: opens the bug issues of ISSUES_TO_CREATE.md).
-  - Specification: R-WS-002, R-WS-014 and DESIGN-28 cover the first three; `create-issues.yml` has no requirement.
-  - Closed by: Open for the author.
-  - Waiver: Open for the author: waive `create-issues.yml`, which no visitor sees.
+- **CAP-30** (impact 3, covered): The fork's workflows: `checks.yml`, `branch-cleanup.yml`, `cross-repo-checks.yml` (also nightly at 22:00 UTC), `create-issues.yml` (by hand: opens the bug issues of ISSUES_TO_CREATE.md).
+  - Specification: R-WS-002, R-WS-014 and DESIGN-28 cover the first three; `create-issues.yml` is waived.
+  - Waiver: Part waived: `create-issues.yml`, by the author, 2026-12-01, answer 3 to the same question as CAP-20: "3. Yes." Reason: no visitor sees the workflow. The other three workflows are covered.
 - **CAP-31** (impact 3, covered): The fork's variables `NEXT_PUBLIC_PCM_DEMO_URL` (the PCM demo link) and `BOOK_EDITION_PREFIX` (the store's prefix for the new edition).
   - Specification: R-SITE-011 and R-DEPLOY-005.
 
@@ -147,6 +144,7 @@ Impact: 1 breaks a visitor, an agent or the author's work on the first day; 2 lo
 - R-SITE-005 and R-SITE-006, extended: download addresses and counts; the MCP resources and the answer to a removed tool. Milestone M7.
 - R-SITE-016: every indexable page can be found. Milestone M7.
 - R-SITE-017: telemetry and the 2am board keep working and never delay a page. Milestone M7.
+- R-SITE-020: the header keeps a visits counter with the countries behind it. Milestone M7.
 - R-SITE-018: every score and health check says it is not an official assessment. Milestone M6.
 - R-SITE-019: an unknown address shows a page that leads home. Milestone M7.
 - R-TOOL-007, extended: the Fleet Console's static files answer 404. Milestone M6.
@@ -158,8 +156,5 @@ Impact: 1 breaks a visitor, an agent or the author's work on the first day; 2 lo
 
 ## Questions for the author
 
-- CAP-10: does the visits counter leave the header, as R-SITE-002 says?
-- CAP-12: should Ask look up the exact Broadcom page?
-- CAP-20: waive the local run without a gateway key? Proposed: yes.
-- CAP-30: waive `create-issues.yml`? Proposed: yes.
-- R-PROTECT-010: the framing of pages changes from `'self'` to `'none'`; confirm at M5's review.
+- Answered on 2026-12-01, in one message: answer 1 for CAP-10, answer 2 for CAP-12, answer 3 for CAP-20 and CAP-30. The pairing follows the numbered questions and the coordinator's relay.
+- Still open: R-PROTECT-010 changes the framing of pages from `'self'` to `'none'`; confirm at M5's review.
