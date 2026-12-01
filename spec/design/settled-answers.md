@@ -117,3 +117,7 @@ Where the author grants the permission, once (written 2026-12-01 at the author's
 - Step 3, unverified: whether Step 2's Allow stays for later threads. Rules in a repository's [`.claude/settings.json`](../../.claude/settings.json) under `permissions.allow` are applied by cloud threads only in a project with one repository, and this project has five, so no such rule is written.
 - Fallback when Step 3 is false: the author answers the prompt once in each thread that makes a store write; the session says so in its first line, with the tool name, and then waits.
 - The session never asks the author to type a token, to use the laptop or to run a command.
+
+## The two packet counters in the lab policy (Q-WS-85)
+
+- Decided by Claude at the author's request, 2026-11-26: the adapter first reports state 3, not collected; Claude turns the two counters on in the lab policy only after the author approves, because it changes the lab. The question and its status are in [round 2](../author-input/interview-round-2.md#q-ws-85-the-two-packet-counters-in-the-lab-policy).
