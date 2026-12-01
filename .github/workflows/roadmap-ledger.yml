@@ -1,0 +1,69 @@
+name: Roadmap ledger
+
+# Every pull request names its roadmap line, and every merged pull request is on the roadmap within a day (R-WS-023, DESIGN-33).
+# On a pull request it reads the description's `Roadmap:` line and checks it against the workspace's ROADMAP.md. Every day it
+# lists the pull requests merged more than 24 hours ago that ROADMAP.md does not name, and fails, which keeps main red until
+# the lines are written. The rules are in tools/roadmap_ledger.py; its tests plant each break (tools/test_roadmap_ledger.py).
+#
+# The workspace runs it for itself, over all five repositories on the daily run. Each child repository calls it with:
+#
+#   on: {pull_request: {types: [opened, edited, synchronize, reopened]}, schedule: [{cron: "20 22 * * *"}], workflow_dispatch: {}}
+#   permissions: {contents: read}
+#   jobs:
+#     roadmap-ledger:
+#       permissions: {contents: read, pull-requests: read}
+#       uses: e1-rahabok/private-cloud-workspace/.github/workflows/roadmap-ledger.yml@main
+#
+# It holds no secret, writes nothing and never runs a fork's code with a token: the pull request's description is read from
+# the event file, never put into a command, and the trigger is pull_request, not pull_request_target.
+
+on:
+  workflow_call:
+  pull_request:
+    types: [opened, edited, synchronize, reopened]
+  schedule:
+    - cron: "20 22 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  pull-request:
+    name: The pull request names its roadmap line
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          repository: e1-rahabok/private-cloud-workspace
+          ref: ${{ github.repository == 'e1-rahabok/private-cloud-workspace' && github.sha || 'main' }}
+          path: private-cloud-workspace
+          persist-credentials: false
+      - name: Check the description's Roadmap line
+        run: python3 private-cloud-workspace/tools/roadmap_ledger.py pr --roadmap private-cloud-workspace/ROADMAP.md --event "$GITHUB_EVENT_PATH"
+
+  daily:
+    name: Every merged pull request is on the roadmap
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      pull-requests: read
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          repository: e1-rahabok/private-cloud-workspace
+          ref: main
+          path: private-cloud-workspace
+          persist-credentials: false
+      - name: List the merged pull requests that are on no line
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPOS: ${{ github.repository == 'e1-rahabok/private-cloud-workspace' && 'e1-rahabok/private-cloud-workspace e1-rahabok/agent-e2 e1-rahabok/PCM-Adapter e1-rahabok/private-cloud-manager e1-rahabok/isvara' || github.repository }}
+        # REPOS is a fixed list of five names or this repository's own name, so the word splitting is meant.
+        run: python3 private-cloud-workspace/tools/roadmap_ledger.py daily --roadmap private-cloud-workspace/ROADMAP.md --repos $REPOS
