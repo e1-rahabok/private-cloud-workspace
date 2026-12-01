@@ -104,3 +104,15 @@ Not read: the repositories' Actions settings for fork pull requests and default 
 2. agent-e2 keeps the Broadcom PDFs as an accepted risk, and needs only its security-hygiene fixes.
 3. PCM-Adapter needs the emails of upstream authors judged: they are the upstream authors' own file headers, kept from the fork.
 4. The isvara fork can go public once its rows pass and the author gives the go.
+
+## Settings to apply
+
+The author said on 2026-12-01 to decide what makes sense. Each setting is applied to every public repository of the five, and read back with the command beside it. `OWNER/REPO` is the repository.
+
+- Ruleset `protect-main`: create it with `gh api -X POST repos/OWNER/REPO/rulesets` and a body of name `protect-main`, target `branch`, enforcement `active`, conditions `ref_name.include = ["~DEFAULT_BRANCH"]`, bypass actor `RepositoryRole` 5 (admin) with mode `always`, and rules `deletion`, `non_fast_forward` and `pull_request` (no required approvals, no required status checks). Read back: `gh api repos/OWNER/REPO/rulesets` and the ruleset's id. Why a ruleset and not classic branch protection: PCM-Adapter has one already, and one mechanism is easier to audit. Why no required check: the cross-repo checks can fail on one pull request until its sibling merges (R-WS-024), so a required check could block both.
+- Dependabot alerts: `gh api -X PUT repos/OWNER/REPO/vulnerability-alerts`; read back with `gh api repos/OWNER/REPO/vulnerability-alerts` (status 204).
+- Dependabot security updates: `gh api -X PUT repos/OWNER/REPO/automated-security-fixes`; read back with `gh api repos/OWNER/REPO/automated-security-fixes`.
+- Private vulnerability reporting: `gh api -X PUT repos/OWNER/REPO/private-vulnerability-reporting`; read back with `gh api repos/OWNER/REPO/private-vulnerability-reporting`.
+- Actions token rights: `gh api -X PUT repos/OWNER/REPO/actions/permissions/workflow -f default_workflow_permissions=read -F can_approve_pull_request_reviews=false`; read back with the same path.
+- Fork pull requests: `gh api -X PUT repos/OWNER/REPO/actions/permissions/fork-pr-contributor-approval -f approval_policy=all_external_contributors`; read back with the same path. Why: a stranger's pull request can run workflows, so the author sees it before it runs.
+- The isvara fork is set the same way when it is made public, and not before. Visibility changes only on the author's go (R-WS-025).
