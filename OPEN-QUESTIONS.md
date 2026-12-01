@@ -9,7 +9,7 @@ The VCF vCommunity Adapter's dashboard "vSphere Network Configuration 2.0" and i
 - Which environment was the host from, and what should the five columns show: each host of the switch, or the switch as a whole?
 - **Working assumption:** each host of the switch, one row per host; the adapter's M8 work rebuilds the columns that way.
 
-Answer: defer after Release 1.0
+Answer: defer after Release 1.0 The author, 2026-12-01, "answered in the file itself. Basically, defer as it's low priority". Closed as deferred: the working assumption stands (each host of the switch, one row per host), M8 builds the columns that way with fakes, and no lab check waits on it.
 
 ### Q-WS-147 Which licence does each of the five repositories carry?
 
