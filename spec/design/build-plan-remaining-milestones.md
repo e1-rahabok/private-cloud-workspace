@@ -40,11 +40,11 @@ Each task is one build thread and one QA thread, started through the project cha
 - **B1** (isvara): The page `/learn`: the grid and the CPU course, then the redirects of the Guide and the map.
   - Requirements: R-CONTENT-009 to R-CONTENT-012, R-CONTENT-018.
   - Tests: T-CONTENT-015a and the course tests of those requirements.
-  - Needs the author: The author reads the CPU course on the parallel site before B1b makes the next course.
+  - Needs the author: Nothing before it: the author reads every course once, side by side, when the parallel site is up (the author, 2026-12-01).
 - **B1b** (isvara): The other courses of the structure the author reviewed on 2026-11-30.
   - Requirements: R-CONTENT-009 to R-CONTENT-012.
   - Tests: the same.
-  - Needs the author: Starts only after the author's read of the CPU course.
+  - Needs the author: Starts at once; no read of the CPU course comes first (R-CONTENT-018, changed 2026-12-01).
 - **B2** (isvara): Search over the Book, its figures, the glossary, the misreadings and the metric names; the I/O path infographic.
   - Requirements: R-CONTENT-013, R-CONTENT-014.
   - Tests: the scenarios of both.
@@ -120,3 +120,5 @@ M9 needs only M2. The author opened it beside M4 on 2026-12-01 (section Decision
 On 2026-12-01 the author chose option 1: M9 (lane C) may start beside M4, on the parallel site only. M4.5 to M6 wait until the author reviews M4. The words are in the M9 section of [ROADMAP.md](../../ROADMAP.md). M9's files lie in isvara, which the workspace's gate does not read, so R-WS-022 and the gate stay as they are.
 
 The first task of lane C is C1: scribe S3 writes the two scenarios that read "to write" (T-VCENTER-002a, T-VCENTER-011f) in isvara's [your-own-vcenter.md](https://github.com/e1-rahabok/isvara/blob/main/spec/requirements/your-own-vcenter.md), then the build thread builds R-VCENTER-001 to R-VCENTER-014 from the Fleet Console's features.
+
+The author, 2026-12-01: "Why can't this wait until the website is up so I can review side by side?" Every review of the author (the tutorial, the courses, the infographic, Your own vCenter, the exam and quiz questions) is one final batch on the whole parallel site, beside the live site. No build waits for a review.
