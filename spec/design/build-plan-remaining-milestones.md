@@ -117,7 +117,7 @@ M9 needs only M2. The author opened it beside M4 on 2026-12-01 (section Decision
 
 ## Decision of the author
 
-On 2026-12-01 the author chose option 1: M9 (lane C) may start beside M4, on the parallel site only. M4.5 to M6 wait until the author reviews M4. The words are in the M9 section of [ROADMAP.md](../../ROADMAP.md). M9's files lie in isvara, which the workspace's gate does not read, so R-WS-022 and the gate stay as they are.
+On 2026-12-01 the author chose option 1: M9 (lane C) may start beside M4, on the parallel site only. M4.5 to M6 waited until the author reviewed M4, until the later order of the same day (below) lifted that wait. The words are in the M9 section of [ROADMAP.md](../../ROADMAP.md). M9's files lie in isvara, which the workspace's gate does not read, so R-WS-022 and the gate stay as they are.
 
 The first task of lane C is C1: scribe S3 writes the two scenarios that read "to write" (T-VCENTER-002a, T-VCENTER-011f) in isvara's [your-own-vcenter.md](https://github.com/e1-rahabok/isvara/blob/main/spec/requirements/your-own-vcenter.md), then the build thread builds R-VCENTER-001 to R-VCENTER-014 from the Fleet Console's features.
 
