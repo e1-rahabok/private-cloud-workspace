@@ -31,12 +31,14 @@ PATTERNS = [
     re.compile(r"(?:environ\.get|getenv)\(\s*['\"](" + SECRET_NAME + r")['\"]"),
     re.compile(r"environ\[\s*['\"](" + SECRET_NAME + r")['\"]"),
 ]
+# Test files plant fake names on purpose, so they are not read.
+PLANTED = re.compile(r"(^|/)(test_[^/]*\.py|[^/]*\.test\.[mc]?[jt]sx?|tests?/)")
 SCANNED = re.compile(r"(\.ya?ml|\.py|\.mjs|\.js|\.ts|\.tsx|\.sh|\.service|\.example|\.env)$")
 
 
 def tracked(clone: Path) -> list[str]:
     out = subprocess.run(["git", "-C", str(clone), "ls-files"], capture_output=True, text=True, check=True).stdout
-    return [f for f in out.split("\n") if f and SCANNED.search(f) and "node_modules/" not in f]
+    return [f for f in out.split("\n") if f and SCANNED.search(f) and "node_modules/" not in f and not PLANTED.search(f)]
 
 
 def names_in(clone: Path) -> dict[str, str]:
