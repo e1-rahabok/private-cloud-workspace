@@ -41,7 +41,7 @@ Arrows: `-->` solid, `..>` dashed.
 | [requirements/](requirements) | What each part must do, with Why, Source, acceptance criteria and test scenarios | Together |
 | [design/system.md](design/system.md) | Parts, data flow, contracts C1 to C5, quality attributes, design choices | Claude |
 | [design/](design) | Designs of one feature or model: the knowledge model, the isvara.io plan, the capability parity list | Claude |
-| [concept.md](concept.md) | The whole concept in plain words: the five parts, what each sends and reads, where each runs; isvara.io shows it at `/concept` (R-CONTENT-023 in isvara) | Claude |
+| [concept.md](concept.md) | The five parts in plain words, shown at `/concept` on isvara.io | Claude |
 | [test-plan.md](test-plan.md) | Test levels, environments, data, criteria, traceability, known gaps | Together |
 | [glossary.md](glossary.md) | Every ID, prefix and short name | Together |
 | [review/](review) | One page per milestone, for the author's review | Generated |

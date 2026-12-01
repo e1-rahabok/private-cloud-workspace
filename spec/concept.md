@@ -71,7 +71,7 @@ Each part below says what it does, what it sends to another part, and what it re
 - Sends: nothing at run time; a check fails a change that breaks agreement between two parts.
 - Reads: each repository, to compare it with what the specification says.
 
-## Where each part runs
+## The places the parts run
 
 ![The system in release 1.0: PCM, Agent E2, VCF Operations with the VCF vCommunity Adapter in the lab; isvara.io, its planned Agent E2 and the model gateway on the Internet; the contracts C1 to C5 between them](../images/system.svg)
 
@@ -110,7 +110,7 @@ Arrows: `-->` solid, `..>` dashed.
 - isvara.io runs on Vercel, on the Internet, with no live private cloud behind it.
 - The lab's Agent E2 never serves isvara.io. Two of the links are files, not calls: the measure definitions and the export.
 
-## Where to go next
+## Further reading
 
 - The tutorial on how the product is built: `/how-its-built`.
 - The manual for each part.
