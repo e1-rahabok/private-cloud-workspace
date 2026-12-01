@@ -623,3 +623,46 @@ Milestone: M7.
 
 Test scenarios:
 - T-WS-033a (anywhere, manual by QA, on a scratch Vercel project): QA follows the record; expect a working copy of the parallel site, and every step that needed knowledge outside the record listed as a failed row.
+
+### R-WS-034 The tutorial teaches every rule in force, and the parallel site shows the same text
+
+Why: the author asked on 2026-12-01 whether the tutorial is current and complete. The tutorial's last change is [25e98b0](https://github.com/e1-rahabok/private-cloud-workspace/commit/25e98b0) (2026-12-01); the copy on the parallel site is pinned to [0bf993a](https://github.com/e1-rahabok/private-cloud-workspace/commit/0bf993a) and differs in chapters 2, 13, 16, 18, 19, the README, the rules template and the four drawings. Chapter 17 and chapter 18 still say "two sessions" after the method moved to three roles. The rules template has none of the sections Need, Order of work, QA, Where rules live, Best-practice review, Replies to the author and Spending that this project's CLAUDE.md has. Rules added since 2026-11-30 are not taught: the four roadmap states and the ledger, the capability-parity gate, the same-branch check, the public-readiness audit and the repository hygiene, the best-practice review, and fork-and-deploy.
+
+Source: the author, 2026-12-01: "Have you been updating the Tutorial? Is it completely done? Does it enable VMware admin to master SDD?"; R-WS-017; R-WS-021 to R-WS-029; DESIGN-34; DESIGN-36.
+
+Milestone: M3.6.
+
+- Given the tutorial in [tutorial/](../../tutorial) and each rule of CLAUDE.md and of R-WS-020 to R-WS-029
+- When a fresh reviewer lists each rule and the chapter that teaches it
+- Then each rule that applies to any project has a chapter section that says what the rule is, why, and which check or prompt enforces it: the four roadmap states and the ledger of merged pull requests, the capability-parity gate before a switch-over, the same-branch rule across repositories, the best-practice review at a milestone's start, the audit before anything is public and the hygiene of a public repository, and fork-and-deploy of a public repository
+- And [templates/CLAUDE.md](../../tutorial/templates/CLAUDE.md) holds every section of this project's [CLAUDE.md](../../CLAUDE.md), with this project's names replaced by angle-bracket fields
+- And no chapter says "two sessions" or "two kinds of session" of the roles
+- And the copy on the parallel site is the tutorial at the commit its pin names, and the pin names the workspace's `main` after each tutorial change
+
+Test scenarios:
+- T-WS-034a (anywhere, a fresh reviewer given only the tutorial and CLAUDE.md): lists each rule of CLAUDE.md and R-WS-020 to R-WS-029 that applies to any project and the tutorial section that teaches it; a rule with no section fails.
+- T-WS-034b (anywhere, automated by [tools/docs.py](../../tools/docs.py), to write): the section headings of [templates/CLAUDE.md](../../tutorial/templates/CLAUDE.md) equal those of CLAUDE.md; a missing heading fails.
+- T-WS-034c (anywhere, automated, to write): no tutorial chapter matches "two sessions" or "two kinds of session"; a match fails.
+- T-WS-034d (anywhere, automated in isvara's CI, to write): every file hash in the pin of the tutorial's copy equals the hash of that file at the pinned commit of the workspace; and the pinned commit is the newest that changed [tutorial/](../../tutorial); a copy behind `main` fails.
+
+### R-WS-035 A VMware administrator with no software background can learn the method by doing it
+
+Why: the tutorial's reader is a VMware administrator who is not a developer (R-WS-017). Reading the tutorial gives the vocabulary; skill comes from running the loop once on a small project of one's own. The tutorial has a first-project plan (chapter 17) and prompts, but its plan has no QA step, no hand-off, no worked pair of requirement and test, no way to read an agent's pull request, and it does not send the reader to this project's public repositories as worked examples. On 2026-12-01 the answer to "does it enable an administrator to master it" was "partly".
+
+Source: the author, 2026-12-01: "Does it enable VMware admin to master SDD?"; the author, 2026-11-29: "so that other people can learn SDD"; R-WS-017; GOAL-6.
+
+Milestone: M3.6.
+
+- Given a reader who has finished the tutorial and has one private repository and one agent
+- When the reader follows chapter 17
+- Then the plan runs the whole loop once on a small project: input, the architect's specification change, both hand-offs, the build, QA's report, the merge, and the architect's report; each day names the prompt to paste and the file that changes
+- And the chapter shows one requirement with its reason, its source, its Given-When-Then and its test scenario, filled in for the invented project, beside the empty template
+- And a section teaches how a person who does not read code reviews an agent's work: read QA's rows and proofs, ask the agent to explain each changed file in the person's words, try the result where its user will, and the questions that expose a claim without proof
+- And a section lists the common mistakes of a first project in the order they appear, each with the prompt that corrects it
+- And a section points to each public repository of this project as a worked example, with the file to open for each step of the method
+- And the exercise ends with a self-check list that says when the reader has done the method: a requirement changed through the specification first, one QA report that failed a build, one rule moved from chat into a file
+
+Test scenarios:
+- T-WS-035a (anywhere, a fresh reviewer who is an administrator and not a developer, to write): follows chapter 17 for a project of the reviewer's own in one week; reports each step that needed knowledge outside the tutorial; the list is empty, or each item becomes a line of the tutorial.
+- T-WS-035b (anywhere, a fresh reviewer): the run of T-WS-035a ends with a QA report that failed one build and a requirement changed through the specification; a run without either shows the plan lacks a step.
+- T-WS-035c (anywhere, a fresh reviewer given only chapter 17 and the review section): lists what to check before accepting an agent's pull request, with the question to ask for each; every item is something the person can do without reading code.
