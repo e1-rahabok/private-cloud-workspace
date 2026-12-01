@@ -28,7 +28,7 @@ Already given and needed no more: the go for the public Agent E2 host (2026-12-0
 
 ## Actions without payment
 
-The author will not pay GitHub (the author, 2026-12-01: "I don't want to pay GitHub as I have no money. I already pay Vercel and you $200 a month"). The failure is "recent account payments have failed or your spending limit needs to be increased". Options:
+The author will not pay GitHub (the author, 2026-12-01: "I don't want to pay GitHub as I have no money."). The failure is "recent account payments have failed or your spending limit needs to be increased". Options:
 
 | Option | What it does | Cost and risk |
 |--------|--------------|---------------|
@@ -42,6 +42,28 @@ The author will not pay GitHub (the author, 2026-12-01: "I don't want to pay Git
 - Claude runs the audit in the first no-CI slot: secrets scan, private addresses, licence of third-party files, the best-practice list. The author's word makes it public.
 - Until then, the free-minutes reset may unblock earlier; Claude re-runs failed jobs after each date the author names.
 - The other repositories' checks ran on 2026-12-01 (workspace pull request 245). If one stops, the same options apply.
+
+## If GitHub refuses to make isvara public
+
+GitHub normally keeps a fork of a private repository private. isvara is a private fork of agent-isv/isvara. Two ways out, both free:
+
+| Way | What the author does | Gain | Loss |
+|-----|----------------------|------|------|
+| A: GitHub Support detaches the fork | Sends one prepared request, then clicks Public | Keeps pull request numbers, issues, secrets, Actions history; every roadmap link stays true | Waits days for Support; pull requests between isvara and agent-isv/isvara end |
+| B: new public repository with the full history | Clicks Public on a new repository, and reconnects Vercel | Public the same day | Pull request numbers and comments stay in the old repository, so the roadmap's links to isvara pull requests lead to a private page |
+
+- Recommendation: A, with B as the fallback if Support has not answered in three days.
+- Claude sends nothing to GitHub Support: the request is the author's, as the owner. The text is ready in the project files, `reports/2026-12-01-fork-detach-support-request.md` (the isvara line is sent now).
+- With A, the switch-over of DESIGN-29 changes: no pull request from the fork into agent-isv/isvara. Instead the Vercel project `isvara` reconnects its Git source to the detached repository, after the author's approval of the switch-over (CONSTRAINT-10). Claude writes that change into DESIGN-29, M7 and R-DEPLOY-004 when Support confirms the detach, and not before.
+- With B, Claude creates the new repository private (a session can create only a private one), pushes the full history and every branch, and the author clicks Public. The old repository stays as an archive. The links of the roadmap to it are rewritten to the new repository's numbers by a script, which Claude writes.
+- Meanwhile Claude works under section Work that needs no CI.
+
+Steps for the author if GitHub refuses (one list):
+
+1. Open https://support.github.com/contact, category Repositories, "Detach fork", signed in as e1-rahabok.
+2. Paste the text of the prepared request, with the isvara line (and PCM-Adapter's, which is public and also a fork).
+3. After Support answers, open e1-rahabok/isvara, Settings, General, Danger Zone, Change visibility, Public.
+4. If three days pass with no answer, tell Claude "use B".
 
 ## Blockers by line
 
