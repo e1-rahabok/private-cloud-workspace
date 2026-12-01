@@ -19,7 +19,7 @@ Each check is read on the full history as well as on `main`. Status words: pass,
 1. Secrets: a token, key or password in a file or in history.
 2. Personal data: email addresses, names, private addresses.
 3. Third-party material: a document in the repository that the author does not own and may not redistribute.
-4. Licence: a licence file, or the author's pending decision recorded.
+4. Licence: a licence file, or the author's decision recorded.
 5. Security policy: a security policy file that says how to report.
 6. Branch protection: a ruleset on `main`.
 7. Scanning: secret scanning, push protection, Dependabot alerts and security updates.
