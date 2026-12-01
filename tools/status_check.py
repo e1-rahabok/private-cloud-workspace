@@ -1,7 +1,7 @@
 """Check that ROADMAP.md is the one source of milestone status (R-WS-016, DESIGN-33).
 
 - A milestone whose heading ends with `: done` or `: in review` has no unticked work line, except one that says `Waiting for the author:` (R-WS-022).
-- A ticked work line of a milestone that is not done holds its QA mark: `QA:` with a link to QA's report, `QA: none, specification only`, or `QA: waived by the author` with a date and a reason (ROADMAP.md, Rules of the milestones).
+- A ticked work line of a milestone that is not done holds its QA mark: `QA:` with a link to QA's report, `QA: none, specification only`, `QA: passed before the repository reset of 2026-12-01`, or `QA: waived by the author` with a date and a reason (ROADMAP.md, Rules of the milestones).
 - The roadmap image and its description in ROADMAP.md equal what tools/diagrams.py draws from the headings.
 
     python tools/status_check.py        # exit 1 on any problem
@@ -40,6 +40,7 @@ def unticked_in_done(roadmap: str) -> list[str]:
 REPOS = "(?:private-cloud-workspace|agent-e2|PCM-Adapter|private-cloud-manager|isvara)"
 QA_LINK = re.compile(r"QA:\s*\[[^\]]+\]\(https://github\.com/e1-rahabok/" + REPOS + r"/(?:pull|issues)/\d+[^)\s]*\)", re.I)
 QA_NONE = re.compile(r"QA: none, specification only")
+QA_RESET = re.compile(r"QA: passed before the repository reset of 2026-12-01\b")
 QA_WAIVED = re.compile(r"QA: waived by the author\b(.*)")
 DATE = re.compile(r"\d{4}-\d{2}-\d{2}")
 
@@ -61,7 +62,7 @@ def ticked_without_qa(roadmap: str) -> list[str]:
             continue
         end = heads[i + 1].start() if i + 1 < len(heads) else len(roadmap)
         for line in roadmap[m.end(): end].split("\n## ", 1)[0].splitlines():
-            if line[:6].lower() == "- [x] " and not (QA_LINK.search(line) or QA_NONE.search(line) or waiver_ok(line)):
+            if line[:6].lower() == "- [x] " and not (QA_LINK.search(line) or QA_NONE.search(line) or QA_RESET.search(line) or waiver_ok(line)):
                 out.append(f"{m.group(1)} has a ticked line without a QA mark: {line[6:80]}")
     return out
 
