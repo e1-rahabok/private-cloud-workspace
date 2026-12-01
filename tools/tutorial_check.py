@@ -2,6 +2,7 @@
 
 - The section headings of tutorial/templates/CLAUDE.md equal those of CLAUDE.md, in the same order.
 - No tutorial chapter says "two sessions" or "two kinds of session", which the three roles replaced.
+- No chapter title and no chapter row of the README says "two agents" (T-WS-034e).
 
     python tools/tutorial_check.py     # exit 1 on any problem; docs.py runs the same checks
 """
@@ -36,11 +37,26 @@ def stale_problems(name: str, text: str) -> list[str]:
             for m in STALE.finditer(line)]
 
 
+TITLE_STALE = re.compile(r"\btwo agents\b", re.I)
+
+
+def title_problems(name: str, text: str) -> list[str]:
+    """The first heading of a chapter, and each chapter row of the README (a table row that starts with a link)."""
+    out = []
+    for n, line in enumerate(text.splitlines(), 1):
+        title = line.startswith("# ") and n == 1
+        row = line.startswith("| [")
+        if (title or row) and TITLE_STALE.search(re.sub(r"\]\([^)]*\)", "]", line)):
+            out.append(f"{name}:{n}: a title says 'two agents'; the method has three roles")
+    return out
+
+
 def problems(root: Path = ROOT) -> list[str]:
     out = template_problems((root / "CLAUDE.md").read_text(encoding="utf-8"),
                             (root / "tutorial" / "templates" / "CLAUDE.md").read_text(encoding="utf-8"))
     for chapter in sorted((root / "tutorial").glob("*.md")):
-        out += stale_problems(f"tutorial/{chapter.name}", chapter.read_text(encoding="utf-8"))
+        text = chapter.read_text(encoding="utf-8")
+        out += stale_problems(f"tutorial/{chapter.name}", text) + title_problems(f"tutorial/{chapter.name}", text)
     return out
 
 
