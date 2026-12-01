@@ -88,7 +88,7 @@ W2 shares the CodeQL scanner idea with R-WS-036 (the security thread): W2 starts
   - Tests: 2 scenarios still read "to write" (T-VCENTER-002a, T-VCENTER-011f): S3 writes them first.
   - Needs the author: The author's look at the hosted copy; the licence waits for Q-WS-147.
 
-M9 needs only M2. The gate needs the author's word to open it before M4 closes (the question below).
+M9 needs only M2. The author opened it beside M4 on 2026-12-01 (section Decision of the author).
 
 ### After M4 is in review
 
@@ -116,10 +116,8 @@ M9 needs only M2. The gate needs the author's word to open it before M4 closes (
 1. B1: the page `/learn` with the CPU course (isvara, lane A). It needs the hand-off with R-CONTENT-009 to R-CONTENT-012 and R-CONTENT-018.
 2. W1: the daily ledger check of R-WS-023 (workspace, lane B). It has no overlap with B1 or with the security threads.
 
-## Question for the author
+## Decision of the author
 
-The roadmap opens one milestone at a time. You said everything can be built. Does that mean M4.5 to M9 may start now beside M4, on the parallel site only?
+On 2026-12-01 the author chose option 1: M9 (lane C) may start beside M4, on the parallel site only. M4.5 to M6 wait until the author reviews M4. The words are in the M9 section of [ROADMAP.md](../../ROADMAP.md). M9's files lie in isvara, which the workspace's gate does not read, so R-WS-022 and the gate stay as they are.
 
-- Yes: the architect changes R-WS-022 so that your word lists the milestones open together; the gate then lets lane C (M9) run beside lane A. M4.5 to M6 and M8 still wait for their requirements and for lane A to finish the folders they share.
-- No: lane C waits until M4 is in review, and the plan above holds from there.
-- Recommendation: yes for M9 only, now. It touches a new folder, needs only M2, and shares no file with lane A. The rest waits for M4's review, because M4.5, M5 and M6 build on the Book's pages that lane A is still making.
+The first task of lane C is C1: scribe S3 writes the two scenarios that read "to write" (T-VCENTER-002a, T-VCENTER-011f) in isvara's [your-own-vcenter.md](https://github.com/e1-rahabok/isvara/blob/main/spec/requirements/your-own-vcenter.md), then the build thread builds R-VCENTER-001 to R-VCENTER-014 from the Fleet Console's features.
