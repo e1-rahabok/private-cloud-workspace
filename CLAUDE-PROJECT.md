@@ -28,7 +28,9 @@ Rules, tools and paths of this project: Private Cloud Manager and its repositori
 
 - This workspace holds requirements only for contracts between repositories, their checks and its own tools (DESIGN-4). Everything else goes in the repository that implements it.
 - A question or outcome that binds several repositories goes in this workspace; one inside a repository goes in that repository.
-- Across repositories: the same branch name in each, and each pull request links the others.
+- Across repositories: the same branch name in each, and each pull request links the others. The cross-repo checks of each pull request use the same-named branch of a sibling in place of its main (R-WS-002), so no pull request waits for another to merge before it can pass.
+- When a change spans several repositories and a check cannot pass until a sibling changes: put the same branch name in the sibling. Never loosen the check, and never add a clause that exits 0 for a missing part.
+- A change to a workflow that every repository calls, such as [cross-repo.yml](.github/workflows/cross-repo.yml): merge it first, in a pull request of its own, because the callers read it at `main`.
 - Merge in ownership order: agent-e2, PCM-Adapter, private-cloud-manager, isvara.
 - Merge your own pull request once its checks have reported and passed. Never ask the author to merge, to look at a branch or to delete one (brief, section Users). The author approved merging on 2026-11-25 and, on 2026-11-28, said to merge without asking.
 - When the pull request holds a build: merge it only after QA's pass as well ([CLAUDE.md](CLAUDE.md), section QA).
