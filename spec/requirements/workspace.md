@@ -465,9 +465,9 @@ Milestone: M4.
 
 Test scenarios:
 - T-WS-024a (anywhere, automated by [`tools/test_sibling_refs.py`](../../tools/test_sibling_refs.py)): for a pull request branch named `x`, a sibling that has `x` gives `x`, one that lacks it gives `main`, and the output names the ref chosen for each; a lookup that errors (an exit code other than 0 or 2) fails and names the repository; a sibling branch that lacks the head of its `main` fails and names it.
-- T-WS-024c (anywhere, automated by [`tools/test_sibling_refs.py`](../../tools/test_sibling_refs.py), to write): with a fake GitHub that records the headers it receives, every lookup carries `Authorization: Bearer <token>` taken from `GH_TOKEN`; with no token set, the run fails and names the missing token, and the fake receives no anonymous request.
-- T-WS-024d (anywhere, same test file, to write): a fake answer of HTTP 403 with a rate-limit header fails the run and names the repository; it is not read as a branch that does not exist.
-- T-WS-024e (anywhere, automated by [`tools/test_workflows.py`](../../tools/test_workflows.py), to write): the job that runs `sibling_refs.py` in `cross-repo.yml` sets `GH_TOKEN` from the job's token and holds no permission beyond `contents: read`; a workflow that grants more fails.
+- T-WS-024c (anywhere, automated by [`tools/test_sibling_refs.py`](../../tools/test_sibling_refs.py)): with a fake GitHub that records the headers it receives, every lookup carries `Authorization: Bearer <token>` taken from `GH_TOKEN`; with no token set, the run fails and names the missing token, and the fake receives no anonymous request.
+- T-WS-024d (anywhere, same test file): a fake answer of HTTP 403 with a rate-limit header fails the run and names the repository; it is not read as a branch that does not exist.
+- T-WS-024e (anywhere, automated by [`tools/test_workflows.py`](../../tools/test_workflows.py)): the job that runs `sibling_refs.py` in `cross-repo.yml` sets `GH_TOKEN` from the job's token and holds no permission beyond `contents: read`; a workflow that grants more fails.
 - T-WS-024b (anywhere, manual by QA on the pair agent-e2#532 and workspace#179, which change C4 together): both show the cross-repo checks green with no check changed, and each run prints the other's branch as its ref.
 
 ### R-WS-025 No repository is public until its audit row passes

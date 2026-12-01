@@ -66,6 +66,25 @@ def ledger_caller(data: dict) -> bool:
     return all(isinstance(g, dict) and set(g) <= LEDGER_RIGHTS and set(g.values()) <= {"read"} for g in granted)
 
 
+def sibling_token_problems(clone: Path) -> list[str]:
+    """Each job that runs sibling_refs.py sets GH_TOKEN from the job's token and holds no right beyond contents: read (R-WS-024, T-WS-024e)."""
+    problems = []
+    for f in sorted((clone / ".github" / "workflows").glob("*.y*ml")):
+        data = yaml.safe_load(f.read_text(encoding="utf-8")) or {}
+        for name, job in (data.get("jobs") or {}).items():
+            steps = [st for st in (job.get("steps") or []) if "sibling_refs.py" in str(st.get("run", ""))]
+            if not steps:
+                continue
+            where = f"{f.name}, job {name}"
+            for st in steps:
+                if str((st.get("env") or {}).get("GH_TOKEN", "")).replace(" ", "") != "${{github.token}}":
+                    problems.append(f"{where}: the step that runs sibling_refs.py does not set GH_TOKEN from the job's token (R-WS-024)")
+            for rights in (data.get("permissions"), job.get("permissions")):
+                if rights is not None and rights != {"contents": "read"}:
+                    problems.append(f"{where}: grants {rights}, more than contents: read (R-WS-024)")
+    return problems
+
+
 def problems_in(repo: str, clone: Path) -> list[str]:
     problems = []
     files = tracked(clone)
@@ -124,6 +143,8 @@ def main() -> int:
             continue
         read += 1
         problems += problems_in(repo, clone)
+        if repo == "private-cloud-workspace":
+            problems += [f"{repo}: {p}" for p in sibling_token_problems(clone)]
     for repo in not_run:
         print(f"NOT RUN {repo}: no clone")
     for p in problems:
