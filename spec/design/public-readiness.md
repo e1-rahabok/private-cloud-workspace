@@ -60,7 +60,7 @@ Each check is read on the full history as well as on `main`. Status words: pass,
 - 1 Secrets: pass
 - 2 Personal data: fail: work email addresses of upstream authors in the files (domains `broadcom.com`, 36 mentions, and `sentania.net`, 1), kept from the fork; the password strings in `importer.md` are obvious examples
 - 3 Third-party material: pass
-- 4 Licence: none, and the upstream licence is not read; pending (Q-WS-146, Q-WS-147)
+- 4 Licence: none; pending (Q-WS-147). The upstream licence is settled: the author answered "settled already. Close this" (Q-WS-135 in [interview-round-5.md](../author-input/interview-round-5.md)) and on 2026-12-01 said it is "settled with the owner". No file shows how it was settled. The audit has not read the terms; isvara's dashboard code names them as CC BY-NC 4.0
 - 5 Security policy: pass
 - 6 Branch protection: pass: ruleset `protect-main` is active and requires a pull request
 - 7 Scanning: same
@@ -102,5 +102,44 @@ Not read: the repositories' Actions settings for fork pull requests and default 
 
 1. private-cloud-workspace and private-cloud-manager can be made professional first: both have no secret and no third-party file. They are public already; they lack only a security policy, branch protection and Dependabot security updates.
 2. agent-e2 keeps the Broadcom PDFs as an accepted risk, and needs only its security-hygiene fixes.
-3. PCM-Adapter needs the upstream licence read and the emails of upstream authors judged (Q-WS-146).
+3. PCM-Adapter needs the emails of upstream authors judged: they are the upstream authors' own file headers, kept from the fork.
 4. The isvara fork can go public once its rows pass and the author gives the go.
+
+## Settings to apply
+
+The author said on 2026-12-01 to decide what makes sense. Each setting is applied to every public repository of the five, and read back with the command beside it. `OWNER/REPO` is the repository.
+
+- Ruleset `protect-main`: create it with `gh api -X POST repos/OWNER/REPO/rulesets --input protect-main.json`, where the file holds exactly:
+
+```json
+{
+  "name": "protect-main",
+  "target": "branch",
+  "enforcement": "active",
+  "conditions": {"ref_name": {"include": ["~DEFAULT_BRANCH"], "exclude": []}},
+  "bypass_actors": [{"actor_id": 5, "actor_type": "RepositoryRole", "bypass_mode": "always"}],
+  "rules": [
+    {"type": "deletion"},
+    {"type": "non_fast_forward"},
+    {"type": "pull_request", "parameters": {
+      "required_approving_review_count": 0,
+      "dismiss_stale_reviews_on_push": false,
+      "require_code_owner_review": false,
+      "require_last_push_approval": false,
+      "required_review_thread_resolution": false,
+      "allowed_merge_methods": ["merge", "squash", "rebase"]
+    }}
+  ]
+}
+```
+
+  The body is PCM-Adapter's existing ruleset, read on 2026-12-01 (the extra field `require_extra_approval_for_unattributed_changes` is left out; it is not needed). Read back: `gh api repos/OWNER/REPO/rulesets`, then the ruleset by its id. Why a ruleset and not classic branch protection: PCM-Adapter has one already, and one mechanism is easier to audit. Why no required check: the cross-repo checks can fail on one pull request until its sibling merges (R-WS-024), so a required check could block both.
+- The weekly sync of the isvara fork pushes straight to `main` (`sync-from-original.yml`, with the secret `UPSTREAM_SYNC_TOKEN`). Decision: keep the direct push. The token belongs to the repository's owner, whose admin role bypasses the ruleset, so the sync keeps working, and the run already fails when the two branches conflict, so a person sees a conflict. A pull request instead would need a person to merge it every week and would stop the sync when nobody does. After the ruleset is applied to the fork, the build thread runs the workflow once with `gh workflow run` and reads that it passes; if the ruleset refuses the push, the build thread reports it to the architect, and the fallback is a sync that opens a pull request. No other workflow of the five repositories pushes to a default branch: the others push their own branches or open pull requests.
+- Dependabot alerts: `gh api -X PUT repos/OWNER/REPO/vulnerability-alerts`; read back with `gh api repos/OWNER/REPO/vulnerability-alerts` (status 204).
+- Dependabot security updates: `gh api -X PUT repos/OWNER/REPO/automated-security-fixes`; read back with `gh api repos/OWNER/REPO/automated-security-fixes`.
+- Private vulnerability reporting: `gh api -X PUT repos/OWNER/REPO/private-vulnerability-reporting`; read back with `gh api repos/OWNER/REPO/private-vulnerability-reporting`.
+- Actions token rights: `gh api -X PUT repos/OWNER/REPO/actions/permissions/workflow -f default_workflow_permissions=read -F can_approve_pull_request_reviews=false`; read back with the same path.
+- Fork pull requests: `gh api -X PUT repos/OWNER/REPO/actions/permissions/fork-pr-contributor-approval -f approval_policy=all_external_contributors`; read back with the same path. Why: a stranger's pull request can run workflows, so the author sees it before it runs.
+- The isvara fork is set the same way when it is made public, and not before. Visibility changes only on the author's go (R-WS-025).
+
+Not run by the audit: the audit's session had no non-admin account and its proxy refused the Actions settings calls, so the refusal of a direct push by a non-admin, and the Actions token rights and fork-approval settings, were never exercised or read. Each is written as a requirement and a scenario for QA's session to run, with the commands above. The ruleset body is taken from PCM-Adapter's live ruleset; none was applied by the audit.
