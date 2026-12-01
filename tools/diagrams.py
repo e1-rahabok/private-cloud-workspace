@@ -79,11 +79,12 @@ def parts() -> None:
 
 
 def milestone_states() -> dict[str, str]:
-    """State of each milestone, from the headings of ROADMAP.md alone (DESIGN-33): done, in progress, not started."""
+    """State of each milestone, from the headings of ROADMAP.md alone (DESIGN-33): done, in review, in progress, not started."""
     import milestone_gate
     ms = milestone_gate.milestones()
     i = milestone_gate.open_milestone(ms)
-    return {m["id"]: "done" if m["done"] else "in progress" if n == i else "not started" for n, m in enumerate(ms)}
+    return {m["id"]: "done" if m["done"] else "in review" if m.get("review") else "in progress" if n == i else "not started"
+            for n, m in enumerate(ms)}
 
 
 def roadmap_alt() -> str:
@@ -98,10 +99,10 @@ def roadmap_alt() -> str:
             runs.append((states[mid], [mid]))
     parts = [f"{r[1][0]} to {r[1][-1]} {r[0]}" if len(r[1]) > 2 else " and ".join(r[1]) + f" {r[0]}" if len(r[1]) == 2 else f"{r[1][0]} {r[0]}" for r in runs]
     return ("Release 1.0 milestones and what each depends on: Claude's method done before them; " + "; ".join(parts)
-            + "; M1 leads to M2; M2 to M3 and M4; M3 to M3.5, M5 and M8; M3.5 to M3.6; M4 to M5 and M6; M5 and M6 to M7; M9 needs only M2 and has no arrow")
+            + "; M1 leads to M2; M2 to M3 and M4; M3 to M3.5, M5 and M8; M3.5 to M3.6; M4 to M4.5, M5 and M6; M5 and M6 to M7; M9 needs only M2 and has no arrow")
 
 
-KIND = {"done": "prod", "in progress": "guest", "not started": "white"}
+KIND = {"done": "prod", "in review": "method", "in progress": "guest", "not started": "white"}
 
 
 def roadmap(out: str | None = None) -> None:
@@ -109,10 +110,13 @@ def roadmap(out: str | None = None) -> None:
     st = {m: KIND[s] for m, s in milestone_states().items()}
     k.begin(1060, 510)
     k.t(20, 26, "Release 1.0: milestones and what each depends on", 16, "bold")
-    k.legend(20, 40, [("Done", "prod"), ("In progress", "guest"), ("Not started", "white")])
+    k.legend(20, 40, [("Done", "prod"), ("In review", "method"), ("In progress", "guest"), ("Not started", "white")])
     w, h = 190, 70
 
+    boxed: list[str] = []
+
     def b(x, y, title, lines, kind):
+        boxed.append(title.split()[0])
         k.box(x, y, w, title, lines, kind, h=h)
 
     b(20, 80, "Claude's method", ["Rules, gate, hook;", "done before the milestones"], "prod")
@@ -126,6 +130,7 @@ def roadmap(out: str | None = None) -> None:
     b(650, 200, "M5 isvara.io Ask", ["Agent E2, messages,", "protection"], st["M5"])
     b(860, 200, "M7 isvara.io switch-over", ["Home, What's New, manual;", "old links redirected"], st["M7"])
     b(650, 320, "M6 isvara.io practice", ["Quiz, exam, daily question;", "catalog calculators"], st["M6"])
+    b(440, 420, "M4.5 Interactive diagrams", ["The Book's doors as", "text-bearing drawings"], st["M4.5"])
     b(860, 420, "M9 Your own vCenter", ["Standalone app, hosted on", "isvara.io; needs only M2"], st["M9"])
 
     k.arrow([(210, 115), (230, 115)])
@@ -140,6 +145,10 @@ def roadmap(out: str | None = None) -> None:
     k.arrow([(535, 270), (535, 355), (650, 355)])
     k.arrow([(840, 355), (955, 355), (955, 270)])
     k.arrow([(325, 270), (325, 320)])
+    k.arrow([(480, 270), (480, 420)])
+    missing = [m for m in st if m not in boxed]
+    if missing:  # R-WS-022: every milestone of ROADMAP.md has its own box
+        raise ValueError(f"the roadmap image has no box for {', '.join(missing)}: add one to roadmap() in tools/diagrams.py")
     k.finish(out or str(ROOT / "images" / "roadmap.svg"))
 
 
