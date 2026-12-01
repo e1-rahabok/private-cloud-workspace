@@ -559,6 +559,7 @@ Milestone: M5.
 - Then the author gets an email within 10 minutes that names the service and the reason
 - And a recovery sends one more email
 - And the checks run from outside Vercel and the lab, every 5 minutes, and read an address that makes no model call
+- And the author's alert address is the variable `ALERT_EMAIL` of the checking service, set there by the author's session and written in no repository
 
 Test scenarios:
 - T-WS-028a (anywhere, manual by QA): QA stops the stub health address of a preview for 6 minutes; expect one email within 10 minutes naming the service, and one on recovery.
