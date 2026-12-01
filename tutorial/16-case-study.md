@@ -1,6 +1,6 @@
 # 16. Case study log
 
-What happened while this workspace was set up, in order, mistakes included. It covers six days in November 2026.
+What happened while this workspace was set up, in order, mistakes included. It covers seven days from 2026-11-24 to 2026-12-01.
 
 ## The system
 
@@ -209,6 +209,18 @@ The author's reason fits on one line: "The best documentation is No Documentatio
 
 **Done in one place, not started in another.** The author opened the roadmap and saw M3 done, then looked at the roadmap image and saw M3 not started and M2 in progress. M3 was marked done after the author's review, and its seven work lines were still unticked. The image, its description and the work lines were each written by hand at other times, and no check compared them. As architect, the agent wrote one rule: the milestone headings of the roadmap are the only record of status. The image and its description are now drawn from them, and a check fails when they differ or when a done milestone has an unticked line. The check failed on its first run, on the M3 lines and on the image.
 
+## Day seven: the roadmap that lagged the work
+
+**The question.** On 2026-12-01 the author asked: "Did you forget to update the roadmap? If yes, what else do you forget to update in terms of the spec? We are still doing SDD, right?" The previous day M4 had opened on the author's word while M3.6 waited for the author's review, and nine pull requests had merged for M4, M3.6 and the specification.
+
+**What the audit found.** The roadmap image and its description showed M3.6 in progress and M4 not started, and M4's review page said it had not opened. M4 had two work lines when its first build began, so none of the nine pull requests had a line to tick. Two test scenarios whose tests had merged still read "to write". A rule on what to do with the files of the new edition (keep them out of the live site's store) had been replaced by the one-store plan and was still in the roadmap. The case study had not been written for the day.
+
+**Why.** The method knew one open milestone, the first that is not done, so the author's go to start M4 had no state in the headings, and the tools contradicted the author. "Update the roadmap after each merge" was a rule with no trigger: each step ran in its own thread, and no thread owned the roadmap after a merge. The same failure had been named on day six, for the status of M3, and fixed for status only.
+
+**The fix.** A fourth state, in review, that does not hold up the next milestone; a line of the roadmap before a build starts; a line in each pull request's description that names it; and a daily check that lists any merged pull request on no line. The check's own test replays the merged pull requests of the day of the audit against the roadmap of that morning, and must fail.
+
+**Not found by the checks.** Every check passed on the stale roadmap: each tool read the same single-open-milestone rule, so their agreement proved only that they agreed.
+
 ## Lessons
 
 - The agent's first survey was useful precisely because it was wrong in places. Each error pointed to a missing document.
@@ -348,3 +360,5 @@ The author's reason fits on one line: "The best documentation is No Documentatio
 - Keep rules in the repository and pointers in the tool's memory. A memory the tool fills by itself grew to 21 files, a second copy of the rules that no check read, stale in places.
 - Do what a reply promises in the same session, or write it into the plan first. An offer made in the chat and written nowhere was forgotten by every later session.
 - Name every session that speaks to the person, the one that relays too. A session the method did not name answered from memory and asked the person to choose.
+- A state the person can create by saying go must exist in the document that holds the status. Otherwise the tools and the person disagree, and every check agrees with the tools.
+- A rule that says "update X after each step" needs a trigger and an owner, and a check that lists what was missed. Without them, it fails the next day.
