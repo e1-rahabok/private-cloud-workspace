@@ -597,7 +597,7 @@ Milestone: M4.
 - And the register lists, once, the owner's own account settings as a checklist that no check reads and no step waits for
 
 Test scenarios:
-- T-WS-030a (anywhere, automated by a script [`tools/secrets_register.py`](../../tools/secrets_register.py)): every secret name found in the workflows and the deploy files has a row in the register; a name with no row fails.
+- T-WS-030a (anywhere, automated by a script `tools/secrets_register.py`, to write): every secret name found in the workflows and the deploy files has a row in the register; a name with no row fails.
 - T-WS-030b (anywhere, manual by QA): QA follows one row's replacement steps for a throwaway token; expect the steps to work as written.
 
 ### R-WS-031 Public repositories run static analysis
@@ -626,12 +626,12 @@ Milestone: M4.
 
 - Given a repository that holds or ships third-party code, fonts, documents or data
 - When it is read
-- Then a file at the top of the repository, named [`THIRD-PARTY-NOTICES.md`](https://github.com/e1-rahabok/isvara/blob/main/THIRD-PARTY-NOTICES.md) (isvara's is the example), lists each item with its owner, licence and where it is used
+- Then a file named [THIRD-PARTY-NOTICES.md](https://github.com/e1-rahabok/isvara/blob/main/THIRD-PARTY-NOTICES.md) at its top level, as isvara holds, lists each item with its owner, licence and where it is used
 - And PCM-Adapter's file records the upstream project, its licence and the permission the author holds, in the author's words and with its date
 - And no licence file is added until the author answers Q-WS-147
 
 Test scenarios:
-- T-WS-032a (anywhere, automated by [`website/tests/check-licences.mjs`](https://github.com/e1-rahabok/isvara/blob/main/website/tests/check-licences.mjs) in isvara's CI): every production dependency of [`website/package.json`](https://github.com/e1-rahabok/isvara/blob/main/website/package.json) has a licence on an allow list; one without fails.
+- T-WS-032a (anywhere, automated by a licence check in isvara's CI, to write): every production dependency of [`website/package.json`](https://github.com/e1-rahabok/isvara/blob/main/website/package.json) has a licence on an allow list; one without fails.
 - T-WS-032b (anywhere, manual by QA): QA compares each file's list with the repository's dependencies, fonts and vendored files; an item missing from the list fails.
 
 ### R-WS-033 The settings of the platforms are written down, and a restore has been tried
