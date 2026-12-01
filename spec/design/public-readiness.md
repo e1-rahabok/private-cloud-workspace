@@ -84,7 +84,7 @@ Each check is read on the full history as well as on `main`. Status words: pass,
 ### isvara fork
 
 - 1 Secrets: pass
-- 2 Personal data: fail: the bot address `agent.isvara@gmail.com` in `refresh-content.yml` is a Gmail account that the project owns; the author's public email, which the author declared public on 2026-11-30, is in [`OPEN-QUESTIONS.md`](../../OPEN-QUESTIONS.md) and [`spec/requirements/write-to-us.md`](https://github.com/e1-rahabok/isvara/blob/main/spec/requirements/write-to-us.md)
+- 2 Personal data: fail: the bot address in `refresh-content.yml` is a Gmail account the project owns; the author's public email, which the author declared public on 2026-11-30, is in [`OPEN-QUESTIONS.md`](../../OPEN-QUESTIONS.md) and [`spec/requirements/write-to-us.md`](https://github.com/e1-rahabok/isvara/blob/main/spec/requirements/write-to-us.md)
 - 3 Third-party material: pass (the author's own workbooks)
 - 4 Licence: none; pending
 - 5 Security policy: fail: none
