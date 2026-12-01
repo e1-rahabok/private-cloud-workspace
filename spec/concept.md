@@ -1,6 +1,6 @@
 # The whole concept
 
-What Private Cloud Manager is, in plain words: five parts that are built as one design, so that people who run a VMware private cloud can learn it, measure it and ask about it from one body of knowledge. This page is the overview that isvara.io shows at `/concept`. It names no code and needs no programming knowledge.
+What Private Cloud Manager is, in plain words: five parts that are built as one design, beside the Book and the workshop that people write, so that people who run a VMware private cloud can learn it, measure it and ask about it from one body of knowledge. This page is the overview that isvara.io shows at `/concept`. It names no code and needs no programming knowledge.
 
 ## The idea
 
@@ -39,25 +39,25 @@ Arrows: `-->` solid, `..>` dashed.
 
 </details>
 
-Each part below says what it does, what it sends to another part, and what it reads from one.
+The drawing shows six parts: the Book and the workshop, which people write and teach, and four that are built as software. The Private Cloud Workspace, the fifth part of this page, holds the plan of all of them and is not in the drawing. Each of the five parts below says what it does, what it sends to another part, and what it reads from one.
 
 ### Agent E2
 
 - Does: answers questions about operating a VMware private cloud, like an expert would, and holds the definition of every measure: its name, its parts, its limits and its bands.
-- Sends: answers and explanations to PCM and to isvara.io; the measure definitions to the VCF vCommunity Adapter; the articles' knowledge to isvara.io as an export.
+- Sends: answers and explanations to PCM and to isvara.io; the measure definitions, as a file that the adapter's check compares; the articles' knowledge to isvara.io as an export.
 - Reads: the knowledge base, which comes from the Book, and a cloud language model through the Vercel AI Gateway, for the wording of an answer.
 
 ### The VCF vCommunity Adapter
 
 - Does: runs inside VCF Operations and works out the measures that Agent E2 defines, such as the contention of a cluster, for the objects VCF Operations already shows.
 - Sends: the values to VCF Operations, under the key prefix `vCommunity|`.
-- Reads: vCenter and VCF Operations for the raw numbers, and the measure definitions that Agent E2 holds.
+- Reads: vCenter and VCF Operations for the raw numbers. It does not call Agent E2: its measures are kept equal to Agent E2's definitions by a check that compares the two on every change.
 
 ### Private Cloud Manager (PCM)
 
 - Does: a web app for operations roles, from the CIO to the platform engineer, that shows the measures and lets Agent E2 explain them. In release 1.0 it is a demo.
 - Sends: questions and the facts on the screen to Agent E2.
-- Reads: synthetic data of a bank called ACME for six roles, and live values from VCF Operations for one role, the platform engineer on the lab.
+- Reads: synthetic data of a bank called ACME for the demo's roles, and live values from VCF Operations for one role, the platform engineer on the lab.
 
 ### isvara.io
 
