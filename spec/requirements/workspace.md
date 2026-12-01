@@ -420,3 +420,23 @@ Test scenarios:
 - T-WS-023c (anywhere, same tests): a fixture work line that names a merged pull request and carries its QA report but is unticked fails and names the line.
 - T-WS-023d (anywhere, automated by the same tool, run on stored fixtures of 2026-12-01, to write): the merged pull requests of that day (isvara 81 to 86, workspace 171 to 173) with the roadmap as it stood at the workspace commit 05bdef2 fail and list at least six of them; with the roadmap of the pull request that adds this requirement they pass. This scenario fails when the reason on the Why line is not met.
 - T-WS-023e (anywhere, automated by the daily workflow, to write): the workflow file runs on a schedule and on every pull request of the workspace, and a run with one fixture failure exits 1.
+
+### R-WS-021 The switch-over waits for capability parity
+
+Why: the rebuild's requirements were written from the plan, not from what isvara.io does today, so a capability that nobody listed disappears at the switch with no one having decided it (the MCP server was nearly one; the audit of 2026-12-01 found 20 of 31 rows partial or missing).
+
+Source: the author, 2026-12-01, project chat message cmsg_01X3UxyLa4XBDY98p6LoBNC4Kj1sL1NNtEWidgKyibagqk ("what other functionality did you forget? Review the existing Isvara capability and make sure there is no regressions"); CONSTRAINT-10; R-SITE-007; the list in [capability-parity.md](../design/capability-parity.md).
+
+Milestone: M7.
+
+- Given the list of capabilities in [capability-parity.md](../design/capability-parity.md)
+- When M7 is handed to QA, and again before the author approves the switch
+- Then every row is covered, or waived by the author with a date and a reason written in its row (the file's section Status words says what each word means)
+- And the list is made again from the live isvara.io and the fork's `main` at that time: each public address of the live sitemap, each MCP tool and resource, each response header, each setting of the Vercel project `isvara`, each workflow and each variable name has a row
+- And a row that is partial or missing blocks the switch, and so does a row whose waiver covers only a named part while the rest is not covered; a line that reads "proposed" or "open for the author" is no waiver
+- And a row that Waived or Part waived names the author's date and reason, and the live sitemap's every address has a row
+
+Test scenarios:
+- T-WS-021a (anywhere, manual by QA at M7, once before the hand-off and once before the switch): QA lists the live sitemap, the MCP tool and resource lists, the response headers of `/`, the project's variable names and the workflows, finds each on a row of the list, and reports any with no row; the verdict is "back" while one exists.
+- T-WS-021b (anywhere, automated by [`tools/spec_check.py`](../../tools/spec_check.py), extended, to write): the list with one row whose status is partial and whose waiver is empty fails the check when M7's heading says `in review` or `done`; the same row with a waiver that holds a date and a reason passes.
+
