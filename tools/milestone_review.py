@@ -142,7 +142,7 @@ def roadmap_sections(text: str) -> dict[str, dict]:
         end = heads[i + 1].start() if i + 1 < len(heads) else len(text)
         body = text[m.end(): end].split("\n## ", 1)[0]
         raw = m.group(2).strip()
-        state = re.search(r": (done|in progress)$", raw)
+        state = re.search(r": (done|in progress|in review)$", raw)
         fields = {}
         for name, key in {**FIELDS, **OPTIONAL_FIELDS}.items():
             f = re.search(rf"^- \*\*{re.escape(name)}:\*\* (.+)$", body, re.M)
@@ -150,7 +150,7 @@ def roadmap_sections(text: str) -> dict[str, dict]:
                 fields[key] = f.group(1).strip()
         work = re.findall(r"^- \[( |x)\] (.+)$", body, re.M)
         out[m.group(1)] = {
-            "title": raw[: state.start()] if state else raw, "done": bool(state and state.group(1) == "done"),
+            "title": raw[: state.start()] if state else raw, "done": bool(state and state.group(1) == "done"), "review": bool(state and state.group(1) == "in review"),
             "fields": fields, "body": body,
             "open_work": [w for done, w in work if done == " " and not w.startswith("Review:")],
             "planned": any(not w.startswith("Review:") for _, w in work),
@@ -160,7 +160,7 @@ def roadmap_sections(text: str) -> dict[str, dict]:
 
 def open_milestone(sections: dict[str, dict]) -> str | None:
     for mid, s in sections.items():
-        if not s["done"]:
+        if not s["done"] and not s["review"]:
             return mid
     return None
 
@@ -464,7 +464,7 @@ def main() -> int:
     current = open_milestone(sections)
     unread_links = tuple(f"github.com/{OWNER}/{r}/" for r in unread)
     def state_of(mid: str) -> str:
-        return "done" if sections[mid]["done"] else "open" if mid == current else "later"
+        return "done" if sections[mid]["done"] else "open" if mid == current or sections[mid]["review"] else "later"
 
     pages = {f"{mid}.md": page(mid, sections[mid]["title"] if mid in sections else t, ids, reqs, sections[mid], brief,
                                state_of(mid), current)

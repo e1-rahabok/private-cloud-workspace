@@ -1,6 +1,6 @@
 """Check that ROADMAP.md is the one source of milestone status (R-WS-016, DESIGN-33).
 
-- A milestone whose heading ends with `: done` has no unticked work line.
+- A milestone whose heading ends with `: done` or `: in review` has no unticked work line, except one that says `Waiting for the author:` (R-WS-022).
 - A ticked work line of a milestone that is not done holds its QA mark: `QA:` with a link to QA's report, `QA: none, specification only`, or `QA: waived by the author` with a date and a reason (ROADMAP.md, Rules of the milestones).
 - The roadmap image and its description in ROADMAP.md equal what tools/diagrams.py draws from the headings.
 
@@ -27,12 +27,13 @@ def unticked_in_done(roadmap: str) -> list[str]:
     heads = list(HEADING.finditer(roadmap))
     out = []
     for i, m in enumerate(heads):
-        if not m.group(2).endswith(": done"):
+        state = "done" if m.group(2).endswith(": done") else "in review" if m.group(2).endswith(": in review") else None
+        if not state:
             continue
         end = heads[i + 1].start() if i + 1 < len(heads) else len(roadmap)
         for line in roadmap[m.end(): end].split("\n## ", 1)[0].splitlines():
-            if line.startswith("- [ ] "):
-                out.append(f"{m.group(1)} is done but has an unticked line: {line[6:80]}")
+            if line.startswith("- [ ] ") and "Waiting for the author:" not in line:
+                out.append(f"{m.group(1)} is {state} but has an unticked line: {line[6:80]}")
     return out
 
 
@@ -81,7 +82,11 @@ def main() -> int:
     roadmap = (ROOT / "ROADMAP.md").read_text(encoding="utf-8")
     with tempfile.TemporaryDirectory() as d:
         tmp = Path(d) / "roadmap.svg"
-        diagrams.roadmap(str(tmp))
+        try:
+            diagrams.roadmap(str(tmp))
+        except ValueError as e:
+            print(f"FAIL {e}")
+            return 1
         drawn = tmp.read_text(encoding="utf-8")
     now = (ROOT / "images" / "roadmap.svg").read_text(encoding="utf-8")
     problems = unticked_in_done(roadmap) + ticked_without_qa(roadmap) + image_problems(roadmap, now, drawn, diagrams.roadmap_alt())

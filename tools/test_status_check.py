@@ -16,6 +16,56 @@ ALT = "Release 1.0 milestones and what each depends on: M1 done; M2 in progress"
 PAGE = f"![{ALT}](images/roadmap.svg)\n"
 
 
+class InReview(unittest.TestCase):
+    """T-WS-022b: a milestone in review is checked like a done one, and drawn as its own state."""
+
+    ROADMAP = "### M1 First: done\n\n- [x] Work.\n\n### M2 Second: in review\n\n- [x] Work.\n\n### M3 Third\n\n- [ ] Work.\n"
+
+    def test_milestone_in_review_with_an_unticked_line_fails(self):
+        problems = sc.unticked_in_done(self.ROADMAP.replace("### M2 Second: in review\n\n- [x]", "### M2 Second: in review\n\n- [ ]"))
+        self.assertEqual(len(problems), 1)
+        self.assertIn("M2 is in review", problems[0])
+
+    def test_a_line_that_waits_for_the_author_passes_in_review(self):
+        text = self.ROADMAP.replace("### M2 Second: in review\n\n- [x] Work.", "### M2 Second: in review\n\n- [ ] Waiting for the author: the upload.")
+        self.assertEqual(sc.unticked_in_done(text), [])
+
+    def test_states_are_drawn_from_the_headings(self):
+        import tempfile
+        from pathlib import Path
+        import milestone_gate
+        old = milestone_gate.ROOT
+        with tempfile.TemporaryDirectory() as d:
+            (Path(d) / "ROADMAP.md").write_text(self.ROADMAP, encoding="utf-8")
+            milestone_gate.ROOT = Path(d)
+            try:
+                states = sc.diagrams.milestone_states()
+            finally:
+                milestone_gate.ROOT = old
+        self.assertEqual(states, {"M1": "done", "M2": "in review", "M3": "in progress"})
+
+
+class EveryMilestoneHasABox(unittest.TestCase):
+    """T-WS-022c: a heading of ROADMAP.md with no box in the image fails the check."""
+
+    def test_a_milestone_without_a_box_is_named(self):
+        import tempfile
+        from pathlib import Path
+        import milestone_gate
+        text = (milestone_gate.ROOT / "ROADMAP.md").read_text(encoding="utf-8").replace(
+            "### M9 Your own vCenter", "### M9.5 Extra\n\n### M9 Your own vCenter", 1)
+        old = milestone_gate.ROOT
+        with tempfile.TemporaryDirectory() as d:
+            (Path(d) / "ROADMAP.md").write_text(text, encoding="utf-8")
+            milestone_gate.ROOT = Path(d)
+            try:
+                with self.assertRaises(ValueError) as e:
+                    sc.diagrams.roadmap(str(Path(d) / "out.svg"))
+            finally:
+                milestone_gate.ROOT = old
+        self.assertIn("M9.5", str(e.exception))
+
+
 class StatusCheck(unittest.TestCase):
     def test_done_milestone_with_every_line_ticked_passes(self):
         self.assertEqual(sc.unticked_in_done(GOOD), [])
