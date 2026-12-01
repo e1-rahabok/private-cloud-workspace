@@ -49,8 +49,8 @@ GitHub normally keeps a fork of a private repository private. isvara is a privat
 
 | Way | What the author does | Gain | Loss |
 |-----|----------------------|------|------|
-| A: GitHub Support detaches the fork | Sends one prepared request, then clicks Public | Keeps pull request numbers, issues, secrets, Actions history; every roadmap link stays true | Waits days for Support; pull requests between isvara and agent-isv/isvara end |
-| B: new public repository with the full history | Clicks Public on a new repository, and reconnects Vercel | Public the same day | Pull request numbers and comments stay in the old repository, so the roadmap's links to isvara pull requests lead to a private page |
+| A: GitHub Support detaches the fork | Sends one prepared request, then clicks Public | Keeps pull request numbers, issues, secrets; roadmap links stay true | Waits days for Support; pull requests to agent-isv/isvara end |
+| B: new public repository with the full history | Clicks Public on a new repository, and reconnects Vercel | Public the same day | Old pull requests stay in the old repository; roadmap links to them break |
 
 - Recommendation: A, with B as the fallback if Support has not answered in three days.
 - Claude sends nothing to GitHub Support: the request is the author's, as the owner. The text is ready in the project files, `reports/2026-12-01-fork-detach-support-request.md` (the isvara line is sent now).
