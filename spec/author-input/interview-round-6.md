@@ -465,7 +465,7 @@ In a new thread, with four screenshots of isvara.io/fleet and isvara.io/estate:
 >
 > Is it clear? If yes, update the spec. This can be the last milestone as it's not urgent.
 
-**Result:** the [brief](../brief.md), SCOPE-20, and DESIGN-35 in the [system design](../design/system.md): a new demo page, "Your own vCenter", that copies the Fleet Console's features as its starting point. It is M9, the last milestone of [ROADMAP.md](../../ROADMAP.md). isvara's [your-own-vcenter.md](https://github.com/e1-rahabok/isvara/blob/main/spec/requirements/your-own-vcenter.md) holds R-VCENTER-001 to R-VCENTER-008. The health check stays as it is (R-VCENTER-007). The screenshots still show the retired "Ask iO" button: the copy leaves it out (R-VCENTER-005).
+**Result:** the [brief](../brief.md), SCOPE-20, and DESIGN-35 in the [system design](../design/system.md): a new demo page, "Your own vCenter", that copies the Fleet Console's features as its starting point. It is M9, the last milestone of [ROADMAP.md](../../ROADMAP.md). isvara's [your-own-vcenter.md](https://github.com/e1-rahabok/isvara/blob/main/spec/requirements/your-own-vcenter.md) holds R-VCENTER-001 to R-VCENTER-013 (009 to 013 added on 2026-12-01, when the demo became a standalone application). The health check stays as it is (R-VCENTER-007). The screenshots still show the retired "Ask iO" button: the copy leaves it out (R-VCENTER-005).
 
 ### Engagement by email and LinkedIn
 
