@@ -44,6 +44,7 @@ The owner's own account settings are outside the project's scope: the project ne
 - Two-factor sign-in or a passkey on GitHub, Vercel, the registrar of isvara.io and the project's bot mailbox. E1 said on 2026-12-01 that passkeys have been on for a few weeks.
 - The registrar's transfer lock on isvara.io.
 - A recovery method for each account that does not depend on the same device.
+- One project setting, not an account setting: `NEXT_PUBLIC_WRITE_TO_EMAIL` on the Vercel project `isvara-next`, the address that the "Write to us" email button uses (R-WRITE-001 in isvara). It is a public address, not a secret. Until it is set, the email button has no address to write to.
 
 ## Recovery record
 
