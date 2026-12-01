@@ -56,7 +56,7 @@ Every short name and ID used in this workspace, with what it means and where it 
 | Suite API | VCF Operations' REST API, which PCM and the VCF vCommunity Adapter tools read |
 | PCM-Adapter | The repository of the VCF vCommunity Adapter |
 | VCF vCommunity Adapter | The management pack in VCF Operations that computes the KPIs of PCM's scenario 7 ([system design](design/system.md)) |
-| Your own vCenter | isvara.io's demo of a rebuilt vCenter with a Fleet level; M9 (DESIGN-35) |
+| Your own vCenter | Standalone vCenter rebuild with a Fleet level; M9 (DESIGN-35) |
 | Fleet Console | isvara's browser-only copy of the vSphere Client; hidden (R-TOOL-007); the base of Your own vCenter |
 | Review page | One page per milestone, [spec/review](review), in plain words, for the author's review (R-WS-015) |
 | Slice | A thin piece of a milestone, end to end, for one narrow case |

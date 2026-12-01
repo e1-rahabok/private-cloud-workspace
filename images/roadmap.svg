@@ -54,8 +54,8 @@
 <text x="660" y="373" font-size="11.5" font-weight="normal" fill="#333333" text-anchor="start">catalog calculators</text>
 <rect x="860" y="420" width="190" height="70" rx="6" fill="#ffffff" stroke="#888888" stroke-width="1.4"/>
 <text x="870" y="439" font-size="13" font-weight="bold" fill="#333333" text-anchor="start">M9 Your own vCenter</text>
-<text x="870" y="458" font-size="11.5" font-weight="normal" fill="#333333" text-anchor="start">Demo of a rebuilt vCenter</text>
-<text x="870" y="473" font-size="11.5" font-weight="normal" fill="#333333" text-anchor="start">with a Fleet level</text>
+<text x="870" y="458" font-size="11.5" font-weight="normal" fill="#333333" text-anchor="start">Standalone app, hosted on</text>
+<text x="870" y="473" font-size="11.5" font-weight="normal" fill="#333333" text-anchor="start">isvara.io; needs only M2</text>
 <path d="M 210 115 L 230 115" fill="none" stroke="#555555" stroke-width="1.5" marker-end="url(#ah)"/>
 <path d="M 420 115 L 440 115" fill="none" stroke="#555555" stroke-width="1.5" marker-end="url(#ah)"/>
 <path d="M 630 115 L 650 115" fill="none" stroke="#555555" stroke-width="1.5" marker-end="url(#ah)"/>
@@ -68,5 +68,4 @@
 <path d="M 535 270 L 535 355 L 650 355" fill="none" stroke="#555555" stroke-width="1.5" marker-end="url(#ah)"/>
 <path d="M 840 355 L 955 355 L 955 270" fill="none" stroke="#555555" stroke-width="1.5" marker-end="url(#ah)"/>
 <path d="M 325 270 L 325 320" fill="none" stroke="#555555" stroke-width="1.5" marker-end="url(#ah)"/>
-<path d="M 1000 270 L 1000 420" fill="none" stroke="#555555" stroke-width="1.5" marker-end="url(#ah)"/>
 </svg>
