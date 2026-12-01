@@ -37,11 +37,13 @@ The build thread of M4 completes each entry from the workflows, the deploy files
   - When gone: Admin pages close.
   - Replace by: Set a new value.
 
-## Accounts
+## Owner checklist
 
-- Passkeys are on, since a few weeks before 2026-12-01 (E1's word, 2026-12-01). E1 did not name the accounts.
-- Not confirmed: which of GitHub, Vercel, the registrar of isvara.io and the project's bot mailbox have them.
-- Not confirmed: the registrar's name and its transfer lock. Both stay open in Q-WS-149.
+The owner's own account settings are outside the project's scope: the project neither controls nor checks them. They are listed once for the owner (E1), asked for no answer, and block nothing.
+
+- Two-factor sign-in or a passkey on GitHub, Vercel, the registrar of isvara.io and the project's bot mailbox. E1 said on 2026-12-01 that passkeys have been on for a few weeks.
+- The registrar's transfer lock on isvara.io.
+- A recovery method for each account that does not depend on the same device.
 
 ## Recovery record
 

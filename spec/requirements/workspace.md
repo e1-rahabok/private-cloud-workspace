@@ -556,11 +556,11 @@ Milestone: M4.
 Test scenarios:
 - T-WS-029a (anywhere, manual by QA, with the Vercel connector's budget listing): one row per key with its use, budget, period and alert thresholds; a key with no period, no alert or a shared use fails.
 
-### R-WS-030 Every secret has a register entry, a rotation step and an owner; every account has two-factor sign-in
+### R-WS-030 Every secret the project controls has a register entry and a rotation step
 
-Why: a leaked token is stopped only as fast as the author finds where it is used, and an account without two-factor sign-in, or a domain without a registrar lock, loses the whole site to one stolen password.
+Why: a leaked token is stopped only as fast as the author finds where it is used; a register with replacement steps turns a search into a checklist.
 
-Source: DESIGN-9; DESIGN-26; the review of 2026-12-01, finding 5; Q-WS-149.
+Source: DESIGN-9; DESIGN-26; the review of 2026-12-01, finding 5; the author, 2026-12-01 (account security is outside the project's scope).
 
 Milestone: M4.
 
@@ -568,7 +568,7 @@ Milestone: M4.
 - When the register in [secrets-register.md](../design/secrets-register.md) is read
 - Then each row has the secret's name (never its value), where it is kept, what uses it, what breaks when it is gone, the steps to replace it, and an expiry no later than 90 days for a token that can expire
 - And a token is limited to the repositories and rights it needs
-- And the author's answer on two-factor sign-in and on the registrar lock is recorded in the register (Q-WS-149)
+- And the register lists, once, the owner's own account settings as a checklist that no check reads and no step waits for
 
 Test scenarios:
 - T-WS-030a (anywhere, automated by a script `tools/secrets_register.py`, to write): every secret name found in the workflows and the deploy files has a row in the register; a name with no row fails.
