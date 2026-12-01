@@ -50,3 +50,7 @@ The author, 2026-12-01, gave the alert address for R-WS-028 in the project chat.
 The author, 2026-12-01, on the budgets and token expiry dates that the session had listed as still needed: "Don't worry about it. Go get your job done."
 
 **Result:** the session sets the budgets of R-WS-029 and the expiry dates of R-WS-030 from their defaults and asks nothing; CONSTRAINT-1 still holds for a paid step of US$10 or more.
+
+The author, 2026-12-01, on the laptop and token steps of a store write: "That token step was a complete waste of my time", and he asked how the runbook keeps a session from asking again.
+
+**Result:** a store write runs in the cloud: a deployment of `isvara-next` whose build step uses the project's own token through a temporary link of the store, removed after the last upload; the author types no token and uses no laptop (R-DEPLOY-005, T-DEPLOY-005m; [the runbook](../design/settled-answers.md)). The author's own link of 2026-12-01 is that temporary link.

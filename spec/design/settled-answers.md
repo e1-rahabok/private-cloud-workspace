@@ -82,7 +82,7 @@ Who does each step of getting a new edition's files into the one live Blob store
   - What: Run the upload script with `--figures-only --skip-existing` to `next/book-media/`; never overwrite a figure key
 - **Store write**
   - Who: Session
-  - What: Through the Vercel connector and API; when a script needs the token, it is one environment variable of that process, unset after the run
+  - What: In the cloud, with no laptop and no token typed by the author: the session creates a temporary deployment of `isvara-next` through the Vercel connector, whose build step runs the upload script with the project's own `BLOB_READ_WRITE_TOKEN`; the source files come from GitHub and the store; the session deletes the deployment after the run (cloud run, below)
 - **Check**
   - Who: Session
   - What: T-DEPLOY-005a compares the old keys before and after
@@ -94,3 +94,19 @@ Who does each step of getting a new edition's files into the one live Blob store
   - What: Approves it after the side-by-side review (CONSTRAINT-10); only the author can
 
 The author's go for an upload is the order of 2026-12-01 to build the milestones; a session does not ask again for each upload of the same edition. A new edition, or a file the author changes, needs a new word in the project chat.
+
+## Cloud run of a store write
+
+The author's words of 2026-12-01: the laptop and the token step "was a complete waste of my time"; a store write runs in the cloud, with the permission in writing here.
+
+- A Vercel variable marked Sensitive is read by the build of a deployment and never by a session, so the token stays in Vercel and no session or file holds it (R-WS-011).
+- The session creates a deployment of `isvara-next` that is not production and not aliased, with the upload script run by its build step, then reads the build log and deletes the deployment.
+- The build log never prints the token or a figure's content; the script prints keys and sizes only (T-DEPLOY-005l).
+- The first run is a dry run that lists the keys it would write and writes none; the second run writes. The written keys are the ones R-DEPLOY-005 allows.
+- Permission the session needs: the Vercel connector's rights to create and delete a deployment in the team Agent ISV. The author grants it once, when the connector is authorized for that team ([CLAUDE-PROJECT.md](../../CLAUDE-PROJECT.md), section Vercel); it stays until the author revokes it.
+- The live store is linked to `isvara-next` for the run: a temporary link, which gives the project its own `BLOB_READ_WRITE_TOKEN` and which the session removes after the last upload of the edition (R-DEPLOY-005, T-DEPLOY-005m). The author's link of 2026-12-01 is that link.
+
+Not yet proven; the first dry run settles each, and a session that finds one false stops and reports it to the architect:
+- The connector can create a deployment of an existing project from a branch or a file set.
+- The connector or the API can remove the link after the last upload. When it cannot, the author removes it in the Vercel dashboard (Storage, the store, Connect Project), the only step left to the author.
+- A build step can reach the store and GitHub, and its time limit holds the figure upload; the script's `--skip-existing` lets a cut run resume.
