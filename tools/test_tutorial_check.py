@@ -41,5 +41,19 @@ class StaleRoles(unittest.TestCase):
         self.assertEqual(tc.stale_problems("c.md", "Two kinds of requirement. Two roles held for one day."), [])
 
 
+class StaleTitles(unittest.TestCase):
+    def test_a_title_with_two_agents_fails(self):
+        self.assertEqual(len(tc.title_problems("c.md", "# 19. From two agents to many\n\ntext\n")), 1)
+
+    def test_a_readme_row_with_two_agents_fails_but_its_file_name_does_not(self):
+        row = "| [19. From two agents to many](19-from-two-agents-to-many.md) | x | 15 min |"
+        self.assertEqual(len(tc.title_problems("README.md", row)), 1)
+        ok = "| [19. From three roles to many agents](19-from-two-agents-to-many.md) | x | 15 min |"
+        self.assertEqual(tc.title_problems("README.md", ok), [])
+
+    def test_body_text_is_not_a_title(self):
+        self.assertEqual(tc.title_problems("c.md", "# T\n\n- Two agents change the same file.\n"), [])
+
+
 if __name__ == "__main__":
     unittest.main()
