@@ -36,11 +36,18 @@ from pathlib import Path
 
 import yaml
 
-# Catalog files and sections that hold KPI sub-metrics, in the Agent E2 repository.
+
+
+def knowledge_folder(agent_e2: Path) -> str:
+    """The folder of Agent E2's knowledge files: ai-knowledge, or knowledge until the rename of DESIGN-37 reaches the clone."""
+    return "ai-knowledge" if (agent_e2 / "ai-knowledge").is_dir() else "knowledge"
+
+
+# Catalog files and sections that hold KPI sub-metrics, in the Agent E2 repository, under its knowledge folder.
 CATALOG_SECTIONS = [
-    ("knowledge/catalog/thresholds-performance.yaml", "kpi"),
-    ("knowledge/catalog/thresholds-risk.yaml", "model"),
-    ("knowledge/catalog/thresholds-capacity.yaml", "model"),
+    ("catalog/thresholds-performance.yaml", "kpi"),
+    ("catalog/thresholds-risk.yaml", "model"),
+    ("catalog/thresholds-capacity.yaml", "model"),
 ]
 
 # The KPI a catalog row belongs to, from the last part of its kb path.
@@ -82,8 +89,7 @@ CLOSURE_GAPS: dict[str, str] = {}
 
 # The score row of each KPI the Periodic Cluster Check colours, by the last part of its kb path.
 SCORE_ROWS = {"Performance": "cluster-performance", "Risk": "cluster-risk", "Consumption": "cluster-consumption"}
-SCORE_FILES = ["knowledge/catalog/thresholds-performance.yaml", "knowledge/catalog/thresholds-risk.yaml",
-               "knowledge/catalog/thresholds-capacity.yaml"]
+SCORE_FILES = ["catalog/thresholds-performance.yaml", "catalog/thresholds-risk.yaml", "catalog/thresholds-capacity.yaml"]
 PERCENTILE = re.compile(r"(\d+)(?:st|nd|rd|th) percentile of the last (\d+) hours")
 
 UNIT_SUFFIX = re.compile(r"\s*\([^()]*\)\s*$")
@@ -98,7 +104,7 @@ def load_catalog(agent_e2: Path, problems: list[str]) -> dict[str, dict[str, dic
     """{KPI: {key: row}} from the Agent E2 catalog. A row without a key or limits, or a key used twice, is a problem."""
     kpis: dict[str, dict[str, dict]] = {}
     for rel, section in CATALOG_SECTIONS:
-        data = yaml.safe_load((agent_e2 / rel).read_text(encoding="utf-8"))
+        data = yaml.safe_load((agent_e2 / knowledge_folder(agent_e2) / rel).read_text(encoding="utf-8"))
         for row in data.get(section) or []:
             kpi = KPI_BY_KB.get(str(row.get("kb", "")).rsplit("/", 1)[-1])
             if kpi is None:
@@ -187,7 +193,7 @@ def compare_periodic(agent_e2: Path, known: list[str]) -> list[str]:
     problems: list[str] = []
     scores = {}
     for rel in SCORE_FILES:
-        for row in yaml.safe_load((agent_e2 / rel).read_text(encoding="utf-8")).get("score") or []:
+        for row in yaml.safe_load((agent_e2 / knowledge_folder(agent_e2) / rel).read_text(encoding="utf-8")).get("score") or []:
             scores[str(row.get("kb", "")).rsplit("/", 1)[-1]] = row
     bands = [pcc.YELLOW_BELOW, pcc.ORANGE_BELOW, pcc.RED_BELOW]
     for kpi, kb in SCORE_ROWS.items():
@@ -198,7 +204,7 @@ def compare_periodic(agent_e2: Path, known: list[str]) -> list[str]:
             problems.append(f"Cluster {kpi} score bands: catalog {row['5m']} ({row['direction']}), "
                             f"adapter yellow/orange/red below {bands} on the health scale")
     decisions = {d["id"]: d for d in yaml.safe_load(
-        (agent_e2 / "knowledge/catalog/thresholds-capacity.yaml").read_text(encoding="utf-8")).get("decisions") or []}
+        (agent_e2 / knowledge_folder(agent_e2) / "catalog/thresholds-capacity.yaml").read_text(encoding="utf-8")).get("decisions") or []}
     levels = {"red": pcc.CLOSE_RED_BELOW, "orange": pcc.CLOSE_ORANGE_BELOW}
     for did, (kpi, band) in CLOSURE_DECISIONS.items():
         d = decisions.get(did)
