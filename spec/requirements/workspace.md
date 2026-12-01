@@ -666,3 +666,39 @@ Test scenarios:
 - T-WS-035a (anywhere, a fresh reviewer who is an administrator and not a developer, to write): follows chapter 17 for a project of the reviewer's own in one week; reports each step that needed knowledge outside the tutorial; the list is empty, or each item becomes a line of the tutorial.
 - T-WS-035b (anywhere, a fresh reviewer): the run of T-WS-035a ends with a QA report that failed one build and a requirement changed through the specification; a run without either shows the plan lacks a step.
 - T-WS-035c (anywhere, a fresh reviewer given only chapter 17 and the review section): lists what to check before accepting an agent's pull request, with the question to ask for each; every item is something the person can do without reading code.
+
+### R-WS-036 Scanners that read the code run on every pull request
+
+Why: a review by reading finds what the reader thinks of; on 2026-12-01 the first scan found a dependency gate that DESIGN-25 describes and the CI lacks (SEC-6), and an unpinned dependency set in Agent E2 (SEC-16). A scanner repeats the same check on every change.
+
+Source: the author, 2026-12-01 ("Does it have security loop holes?"); DESIGN-24, DESIGN-25; [security-review.md](../design/security-review.md), SEC-6, SEC-7, SEC-16.
+
+Milestone: M4.
+
+- Given a pull request in any of the five repositories
+- When its checks run
+- Then every Python dependency of the repository is declared in a file with exact versions, and `pip-audit` reads it and fails on any advisory
+- And isvara runs `npm audit --omit=dev --audit-level=high` and fails on a high or critical advisory, as DESIGN-25 says
+- And `bandit` at medium severity and above runs on every repository's Python code, and a report that stays is listed with its reason in a file the repository holds, never by weakening the check
+- And a scanner that cannot run fails the check, never passes it
+
+Test scenarios:
+- T-WS-036a (anywhere, automated in each repository's CI, to write): plant a dependency version with a known advisory in a scratch branch; expect the check to fail, and to pass on removing it.
+- T-WS-036b (anywhere, manual by QA): QA reads each repository's CI run and finds each scanner's output; a repository with no declared Python dependencies, or a scanner missing from the run, fails.
+
+### R-WS-037 Every confirmed finding of the security review is fixed or accepted in writing
+
+Why: a finding listed and not followed is a gap an auditor finds later, with the date it was first known.
+
+Source: the author, 2026-12-01; DESIGN-24; [security-review.md](../design/security-review.md).
+
+Milestone: M4.
+
+- Given a finding SEC-n of the security review that no earlier requirement covers
+- When the milestone goes to review
+- Then the finding has a requirement in the repository that owns the code, its fix with a test, or a line in the review that says why it stays, with the author's word when the reason is a scope choice
+- And a finding whose fix is a requirement of a later milestone names that requirement
+
+Test scenarios:
+- T-WS-037a (anywhere, manual by QA): QA reads each SEC row of the review; a row with no requirement, no fix and no written reason fails.
+- T-WS-037b (anywhere, manual by QA): for each fix, QA plants the break the finding describes (a redirect to a private address for SEC-8, a cross-site POST of `text/plain` for SEC-9) and expects it refused.

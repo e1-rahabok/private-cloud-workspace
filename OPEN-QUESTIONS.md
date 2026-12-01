@@ -19,3 +19,12 @@ None of the five repositories has a licence file. Without one, others may view a
 - **Working assumption:** no licence file is added to any repository until you answer. The audit rows stay "pending".
 
 Answer:
+
+### Q-WS-150 Should the security target for the lab VM rise from ASVS level 1 to level 2?
+
+OWASP ASVS (Application Security Verification Standard) is a list of checks for a web application, in three levels. Level 1 is the baseline for any public site; level 2 adds sign-in, session, logging with identity and verified outbound TLS, and suits applications that hold accounts or sensitive data. DESIGN-24 chose level 1 on 2026-11-28 because isvara.io and PCM's demo hold no accounts. Customers who run PCM on their own lab VM may ask for level 2, and the security review of 2026-12-01 found three gaps that a level 2 review would call failures: PCM accepts a cross-site write (SEC-9), its audit record cannot name who acted (SEC-10), and the adapter's default trusts a vCenter certificate on first sight (SEC-12).
+
+- Options: (a) stay at level 1 and fix SEC-9 only, which is a few lines; (b) level 1 for isvara.io, level 2 for PCM and the adapter on a customer site, which needs sign-in in PCM; (c) level 2 everywhere, which adds an account system isvara.io does not need.
+- **Working assumption:** (a), plus SEC-10 and SEC-12 specified as fixes that need no sign-in system (a recorded client address and a stricter default for new Adapter Instances). Sign-in for PCM stays out of release 1.0 (ASSUMPTION-9).
+
+Answer: The author, 2026-12-01: "No need login to PCM as it's just a demo." Level 1 stays; no sign-in for PCM. The outcome is in [security-review.md](spec/design/security-review.md), section Decision of the author.
