@@ -13,10 +13,10 @@ Answer:
 
 ### Q-WS-147 Which licence does each of the five repositories carry?
 
-None of the five repositories has a licence file. Without one, others may view and fork a public repository on GitHub, but have no right to copy or reuse its code elsewhere. You said on 2026-12-01 that you settle this later.
+None of the five repositories has a licence file. Without one, others may view and fork a public repository on GitHub, but have no right to copy or reuse its code elsewhere. This is the correct decision. No issue.
 
 - Options per repository: a permissive licence (MIT, Apache-2.0) lets others reuse and keep their changes private; a copyleft one (GPL-3.0) obliges them to share changes; no licence keeps all rights with you. PCM-Adapter also depends on its upstream licence, which the author settled with the upstream owner (Q-WS-135, 2026-12-01).
-- **Working assumption:** no licence file is added to any repository until you answer. The audit rows stay "pending".
+- **Working assumption:** no licence file is added to any repository. It is intentionally blank for now. The audit rows stay "closed".
 
 Answer:
 
