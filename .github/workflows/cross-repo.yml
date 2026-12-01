@@ -70,7 +70,7 @@ jobs:
         if: github.repository == 'e1-rahabok/isvara'
         with:
           path: isvara
-      - run: pip install pyyaml==6.0.2 requests==2.32.3
+      - run: pip install pyyaml==6.0.2 requests==2.32.3 pip-audit bandit
       - name: Production dependencies have no high or critical advisory (R-WS-012)
         working-directory: ${{ github.event.repository.name }}
         run: |

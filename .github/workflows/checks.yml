@@ -45,7 +45,7 @@ jobs:
           repository: e1-rahabok/private-cloud-manager
           ref: ${{ steps.refs.outputs.ref_private_cloud_manager }}
           path: private-cloud-manager
-      - run: pip install pyyaml==6.0.2 requests==2.32.3
+      - run: pip install pyyaml==6.0.2 requests==2.32.3 pip-audit bandit
       - run: python private-cloud-workspace/contract-checks/run_all.py --no-clone
       - name: Planted breaks of the contract checks
         run: |

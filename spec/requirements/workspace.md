@@ -711,7 +711,7 @@ Milestone: M4.
 - And a scanner that cannot run fails the check, never passes it
 
 Test scenarios:
-- T-WS-036a (anywhere, automated in each repository's CI, to write): plant a dependency version with a known advisory in a scratch branch; expect the check to fail, and to pass on removing it.
+- T-WS-036a (anywhere, automated by [`tools/test_scanners.py`](../../tools/test_scanners.py), run in each repository's CI through cross-repo.yml): plant a dependency version with a known advisory in a scratch branch; expect the check to fail, and to pass on removing it.
 - T-WS-036b (anywhere, manual by QA): QA reads each repository's CI run and finds each scanner's output; a repository with no declared Python dependencies, or a scanner missing from the run, fails.
 
 ### R-WS-037 Every confirmed finding of the security review is fixed or accepted in writing
