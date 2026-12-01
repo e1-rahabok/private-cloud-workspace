@@ -416,7 +416,7 @@ Milestone: M4.
 - And a pull request that Dependabot opens is exempt from the `Roadmap:` line and from the daily list, because GitHub writes its description and it holds no milestone work (DESIGN-25)
 - And the daily list starts at 2026-11-30 23:00 UTC, the merge time of the first pull request this requirement names (isvara 81), because earlier pull requests were merged before the rule existed
 - And the start of the named line is read as a prefix of the line, 25 characters or more: a shorter start fits too many lines, so a pull request names its line by at least 25 characters of it, not by a short title
-- And the daily check cannot fail before 2026-12-02 04:45 UTC, the first moment a pull request merged under this rule can be older than its 24-hour grace; a green daily run before then proves nothing
+- And the daily check cannot fail before 2026-12-01 23:00 UTC, the ledger start plus the 24-hour grace, the first moment a pull request merged under this rule can be older than the grace; a green daily run before then proves nothing
 - And each of the four other repositories calls the workspace's workflow `roadmap-ledger.yml` from a workflow file of its own, so its pull requests are checked and its merges are listed
 
 Test scenarios:
