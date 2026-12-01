@@ -27,3 +27,11 @@ The author, 2026-12-01: "Now I'm confused. Your feed center is part of Isvara re
 The author, 2026-12-01, on where the screenshots in the agent-e2 and PCM-Adapter documents came from: "My labs. Why you care? Close it."
 
 **Result:** the notices of agent-e2 and PCM-Adapter record the screenshots as the author's own lab; the question is closed.
+
+The author, 2026-12-01, once the Word and Excel files were in the store: "all you have to do is convert to PDF, using the copy already in vercel, via the vercel API".
+
+**Result:** a session may write the store through the Vercel access the author gave, in memory only, never printed, logged or committed; R-DEPLOY-005 in isvara's [deployment.md](https://github.com/e1-rahabok/isvara/blob/main/spec/requirements/deployment.md) allows it beside the laptop run. R-WS-011 still holds: no repository holds a token. The author still gives the go for each upload.
+
+The author, 2026-12-01, on which copy the conversion reads: "Use the vercel copy only." And on the figures: "All the images are in Agent E2 repository, or embedded inside the MS Word files. There is no external image source."
+
+**Result:** the PDF conversion reads the Word files of the store and nothing else; the figures come from Agent E2 and the Word files, with no other image source (R-DEPLOY-005).
