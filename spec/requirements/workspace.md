@@ -630,10 +630,12 @@ Milestone: M4.
 - Then a file named [THIRD-PARTY-NOTICES.md](https://github.com/e1-rahabok/isvara/blob/main/THIRD-PARTY-NOTICES.md) at its top level, as isvara holds, lists each item with its owner, licence and where it is used
 - And PCM-Adapter's file records the upstream project, its licence and the permission the author holds, in the author's words and with its date
 - And no licence file is added, which the author settled on 2026-12-01 (Q-WS-147)
+- And the allow list holds two named exceptions, each for one package and one reason: the LGPL libraries of `sharp`, and `botid`, whose licence reads "SEE LICENSE IN LICENSE.md": Vercel's terms permit using it, bundled, in an application that uses Vercel BotID, and forbid any other use or redistribution on its own; `botid` is the only way to use BotID (R-PROTECT-002). The notices file records both with their terms
 
 Test scenarios:
 - T-WS-032a (anywhere, automated by [`website/tests/check-licences.mjs`](https://github.com/e1-rahabok/isvara/blob/main/website/tests/check-licences.mjs) in isvara's CI): every production dependency of [`website/package.json`](https://github.com/e1-rahabok/isvara/blob/main/website/package.json) has a licence on an allow list; one without fails.
 - T-WS-032b (anywhere, manual by QA): QA compares each file's list with the repository's dependencies, fonts and vendored files; an item missing from the list fails.
+- T-WS-032c (anywhere, automated by the selftest of `check-licences.mjs`): a package named `botid` with the licence "SEE LICENSE IN LICENSE.md" passes; the same licence on any other package fails; a package named `botid` with a GPL licence fails.
 
 ### R-WS-033 The settings of the platforms are written down, and a restore has been tried
 
