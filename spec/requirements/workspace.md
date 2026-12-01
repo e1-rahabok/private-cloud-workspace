@@ -626,7 +626,7 @@ Milestone: M4.
 
 - Given a repository that holds or ships third-party code, fonts, documents or data
 - When it is read
-- Then a file `THIRD-PARTY-NOTICES.md` lists each item with its owner, licence and where it is used
+- Then a file named [THIRD-PARTY-NOTICES.md](https://github.com/e1-rahabok/isvara/blob/main/THIRD-PARTY-NOTICES.md) at its top level, as isvara holds, lists each item with its owner, licence and where it is used
 - And PCM-Adapter's file records the upstream project, its licence and the permission the author holds, in the author's words and with its date
 - And no licence file is added until the author answers Q-WS-147
 
