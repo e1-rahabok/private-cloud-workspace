@@ -6,13 +6,19 @@ The architect's list of what a professional application needs, read against the 
 
 On 2026-12-01 the author found that branch protection, security policies and Dependabot security updates were missing, and that no architect had named them. Every earlier check answered a request. Nobody owned the question of what a professional team already has. This page is that owner: a fixed list of areas, read at the start of each milestone and before anything goes public (R-WS-027).
 
+## Scope of the review
+
+- The architect specifies and checks what the project controls: the repositories, the workflows, the Vercel projects, the lab VM and the secrets they hold.
+- What sits outside the project, such as the owner's account settings and the registrar, goes once on an owner checklist, as in [secrets-register.md](secrets-register.md). It is never a question to the author and never blocks work.
+- Decided by the author on 2026-12-01: "You need to secure what you can control and check."
+
 ## Areas
 
 Each area is read at every review. Accessibility is out, by the author's decision of 2026-12-01.
 
 - **Source control:** protected default branch, pull requests, code owners, no secrets in history.
 - **Supply chain:** locked dependencies, update bot, advisories fail the build, static analysis, licence check, third-party notices.
-- **Secrets and accounts:** a register with rotation steps, scoped tokens with expiry, two-factor sign-in, a locked domain.
+- **Secrets:** a register with rotation steps, scoped tokens with expiry, no secret in git. The owner's own account settings go on an owner checklist.
 - **Web security:** transport security, headers, a script policy, limits on public routes, safe files, security.txt.
 - **AI features:** injection defence, abuse limits, spending ceiling, kill switch, graded answers, no visitor text becoming knowledge.
 - **On-premises applications:** least privilege, TLS, safe defaults, a written access decision, an upgrade path.
@@ -33,7 +39,7 @@ Read from the clones, GitHub's settings, Vercel's team Agent ISV and the live re
 - **2. Medium.** The isvara fork is private on the free plan, so rulesets and secret scanning are unavailable until it is public. Covered by: R-WS-025, R-WS-026.
 - **3. High.** One gateway key spent US$373.92 of US$400 with no reset or alert. Three of six budgets have no alert and three alert only at 100%. The only monthly cap is the team's US$200, against US$50 meant for isvara.io (Q-WS-104). Covered by: R-WS-029, M4.
 - **4. High.** No uptime check or alert on isvara.io, the parallel site, the public PCM demo or the public Agent E2. Covered by: R-WS-028, M5.
-- **5. High.** No register of secrets, no rotation steps, no token expiry rule. Two-factor sign-in and the registrar lock are unrecorded. Covered by: R-WS-030, Q-WS-149, M4.
+- **5. High.** No register of secrets, no rotation steps, no token expiry rule. Covered by: R-WS-030, M4.
 - **6. Medium.** No static analysis. CodeQL is free on public repositories. Covered by: R-WS-031, M4.
 - **7. Medium.** No third-party notices: SheetJS, IBM Plex, and the upstream adapter's terms with no record of the author's permission. Covered by: R-WS-032, M4; licence choice stays Q-WS-147.
 - **8. Medium.** Vercel settings, variable names, domains and firewall rules are in no file, and no restore has been tried. Covered by: R-WS-033, M7.
