@@ -60,7 +60,7 @@ Each check is read on the full history as well as on `main`. Status words: pass,
 - 1 Secrets: pass
 - 2 Personal data: fail: work email addresses of upstream authors in the files (domains `broadcom.com`, 36 mentions, and `sentania.net`, 1), kept from the fork; the password strings in `importer.md` are obvious examples
 - 3 Third-party material: pass
-- 4 Licence: none; pending (Q-WS-147). The upstream licence is settled: the author settled it with the upstream owner (Q-WS-135 in [interview-round-5.md](../author-input/interview-round-5.md); the author again on 2026-12-01). The audit has not read the terms; isvara's dashboard code names them as CC BY-NC 4.0
+- 4 Licence: none; pending (Q-WS-147). The upstream licence is settled: the author answered "settled already. Close this" (Q-WS-135 in [interview-round-5.md](../author-input/interview-round-5.md)) and on 2026-12-01 said it is "settled with the owner". No file shows how it was settled. The audit has not read the terms; isvara's dashboard code names them as CC BY-NC 4.0
 - 5 Security policy: pass
 - 6 Branch protection: pass: ruleset `protect-main` is active and requires a pull request
 - 7 Scanning: same
