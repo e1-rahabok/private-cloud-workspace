@@ -1,8 +1,8 @@
 # Security and compliance review of the code
 
-The architect's review of the code of the five repositories, written on 2026-12-01 at the author's question: does the code have security loopholes, will it pass a compliance check, and will it pass a certification such as ISO/IEC 27001 or PCI DSS. It serves [R-WS-034](../requirements/workspace.md) and [R-WS-035](../requirements/workspace.md), and extends the [best-practice review](best-practice-review.md) and the [security baseline](system.md#security-baseline).
+The architect's review of the code of the five repositories, written on 2026-12-01 at the author's question: does the code have security loopholes, will it pass a compliance check, and will it pass a certification such as ISO/IEC 27001 or PCI DSS. It serves [R-WS-036](../requirements/workspace.md) and [R-WS-037](../requirements/workspace.md), and extends the [best-practice review](best-practice-review.md) and the [security baseline](system.md#security-baseline).
 
-## What a certification covers
+## Scope of a certification
 
 - ISO/IEC 27001 and PCI DSS certify an organisation, its processes and a defined scope of systems. No code base is certified.
 - Code can meet the controls an auditor tests: ISO/IEC 27002 secure development (8.25 to 8.29), access control (5.15 to 5.18, 8.2 to 8.5), logging (8.15), cryptography (8.24), configuration (8.9), vulnerabilities (8.8); OWASP ASVS; PCI DSS v4.0 requirements 6 and 8; NIST SSDF.
@@ -68,7 +68,7 @@ Bullets, one per standard. "Met", "partly" or "gap" is what the code does today,
   - Requirement 8 (identification and authentication): gap for PCM by design; N/A for isvara.io, which has no accounts.
 - **NIST SSDF (SP 800-218):** PW.7 code review and analysis partly; PW.8 testing met (a test for every requirement); RV.1 vulnerability identification partly (SEC-6); PS.1 protect code partly (SEC-14 until R-WS-026 is applied).
 
-## What no code can supply
+## Needs outside the code
 
 An organisation that seeks ISO/IEC 27001 needs these outside the repositories, and no pull request supplies them.
 
