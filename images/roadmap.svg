@@ -54,10 +54,10 @@
 <text x="660" y="339" font-size="13" font-weight="bold" fill="#333333" text-anchor="start">M6 isvara.io practice</text>
 <text x="660" y="358" font-size="11.5" font-weight="normal" fill="#333333" text-anchor="start">Quiz, exam, daily question;</text>
 <text x="660" y="373" font-size="11.5" font-weight="normal" fill="#333333" text-anchor="start">catalog calculators</text>
-<rect x="440" y="420" width="190" height="70" rx="6" fill="#ffffff" stroke="#888888" stroke-width="1.4"/>
-<text x="450" y="439" font-size="13" font-weight="bold" fill="#333333" text-anchor="start">M4.5 Interactive diagrams</text>
-<text x="450" y="458" font-size="11.5" font-weight="normal" fill="#333333" text-anchor="start">The Book's doors as</text>
-<text x="450" y="473" font-size="11.5" font-weight="normal" fill="#333333" text-anchor="start">text-bearing drawings</text>
+<rect x="440" y="420" width="190" height="70" rx="6" fill="#e4edfa" stroke="#1f5fae" stroke-width="1.4"/>
+<text x="450" y="439" font-size="13" font-weight="bold" fill="#0d2a4d" text-anchor="start">M4.5 Interactive diagrams</text>
+<text x="450" y="458" font-size="11.5" font-weight="normal" fill="#0d2a4d" text-anchor="start">The Book's doors as</text>
+<text x="450" y="473" font-size="11.5" font-weight="normal" fill="#0d2a4d" text-anchor="start">text-bearing drawings</text>
 <rect x="860" y="420" width="190" height="70" rx="6" fill="#ffffff" stroke="#888888" stroke-width="1.4"/>
 <text x="870" y="439" font-size="13" font-weight="bold" fill="#333333" text-anchor="start">M9 Your own vCenter</text>
 <text x="870" y="458" font-size="11.5" font-weight="normal" fill="#333333" text-anchor="start">Standalone app, hosted on</text>
