@@ -29,18 +29,70 @@ Each check is read on the full history as well as on `main`. Status words: pass,
 
 ## Rows
 
-| Check | workspace | agent-e2 | PCM-Adapter | private-cloud-manager | isvara fork |
-|---|---|---|---|---|---|
-| 1 Secrets | pass (no hit in files or history) | pass | pass | pass | pass |
-| 2 Personal data | pass; one private-address checker keeps it so | fail: the author's full name and the nickname in README and knowledge files (intended as the author's byline; the author decides) | fail: upstream authors' Broadcom work emails in the files, kept from the fork; a test password string in `importer.md` is an obvious example | pass (addresses on the example network and `acme.internal` are fictitious) | fail: the author's personal email in a workflow, an example address in a doc, and a bot email in `refresh-content.yml` |
-| 3 Third-party material | pass | **fail: tracks Broadcom's vSphere 9.1 documentation PDF (37 MB) and two Performance Best Practices PDFs; also the author's Word and Excel sources** | pass | pass (the author's own papers) | pass (the author's own workbooks) |
-| 4 Licence | none; pending (Q-WS-146) | none; pending | none, and the upstream licence is not read; pending | none; pending | none; pending |
-| 5 Security policy | fail: none | pass | pass | fail: none | fail: none |
-| 6 Branch protection | fail: `main` unprotected | fail | fail (one ruleset exists, not read) | fail | not read |
-| 7 Scanning | secret scanning and push protection on; Dependabot security updates off | same | same | same | not read |
-| 8 Workflows | pass: read-only permissions, no `pull_request_target` | pass; `refresh-books.yml` writes with `contents: write` and is scheduled, not triggered by forks | pass; `badges.yml` writes to its own branch | pass | `create-issues.yml`, `refresh-content.yml` and `sync-from-original.yml` use secrets and write rights; all are manual or scheduled; comments say "isvara is private", which stops being true |
-| 9 Documentation | pass | pass; README opens with a long badge block | pass | README is 32 lines and has no contributing guide | README is 93 lines, no contributing guide; [`ISSUES_TO_CREATE.md`](https://github.com/e1-rahabok/isvara/blob/main/ISSUES_TO_CREATE.md) is an internal note |
-| 10 Code quality | CI runs the checks | CI runs the checks | CI runs the checks | CI runs the checks | CI runs lint, typecheck and tests |
+### private-cloud-workspace
+
+- 1 Secrets: pass (no hit in files or history)
+- 2 Personal data: pass; one private-address checker keeps it so
+- 3 Third-party material: pass
+- 4 Licence: none; pending (Q-WS-146)
+- 5 Security policy: fail: none
+- 6 Branch protection: fail: `main` unprotected
+- 7 Scanning: secret scanning and push protection on; Dependabot security updates off
+- 8 Workflows: pass: read-only permissions, no `pull_request_target`
+- 9 Documentation: pass
+- 10 Code quality: CI runs the checks
+
+### agent-e2
+
+- 1 Secrets: pass
+- 2 Personal data: fail: the author's full name and the nickname in README and knowledge files (intended as the author's byline; the author decides)
+- 3 Third-party material: **fail: tracks Broadcom's vSphere 9.1 documentation PDF (37 MB) and two Performance Best Practices PDFs; also the author's Word and Excel sources**
+- 4 Licence: none; pending
+- 5 Security policy: pass
+- 6 Branch protection: fail
+- 7 Scanning: same
+- 8 Workflows: pass; `refresh-books.yml` writes with `contents: write` and is scheduled, not triggered by forks
+- 9 Documentation: pass; README opens with a long badge block
+- 10 Code quality: CI runs the checks
+
+### PCM-Adapter
+
+- 1 Secrets: pass
+- 2 Personal data: fail: upstream authors' Broadcom work emails in the files, kept from the fork; a test password string in `importer.md` is an obvious example
+- 3 Third-party material: pass
+- 4 Licence: none, and the upstream licence is not read; pending
+- 5 Security policy: pass
+- 6 Branch protection: fail (one ruleset exists, not read)
+- 7 Scanning: same
+- 8 Workflows: pass; `badges.yml` writes to its own branch
+- 9 Documentation: pass
+- 10 Code quality: CI runs the checks
+
+### private-cloud-manager
+
+- 1 Secrets: pass
+- 2 Personal data: pass (addresses on the example network and `acme.internal` are fictitious)
+- 3 Third-party material: pass (the author's own papers)
+- 4 Licence: none; pending
+- 5 Security policy: fail: none
+- 6 Branch protection: fail
+- 7 Scanning: same
+- 8 Workflows: pass
+- 9 Documentation: README is 32 lines and has no contributing guide
+- 10 Code quality: CI runs the checks
+
+### isvara fork
+
+- 1 Secrets: pass
+- 2 Personal data: fail: the author's personal email in a workflow, an example address in a doc, and a bot email in `refresh-content.yml`
+- 3 Third-party material: pass (the author's own workbooks)
+- 4 Licence: none; pending
+- 5 Security policy: fail: none
+- 6 Branch protection: not read
+- 7 Scanning: not read
+- 8 Workflows: `create-issues.yml`, `refresh-content.yml` and `sync-from-original.yml` use secrets and write rights; all are manual or scheduled; comments say "isvara is private", which stops being true
+- 9 Documentation: README is 93 lines, no contributing guide; [`ISSUES_TO_CREATE.md`](https://github.com/e1-rahabok/isvara/blob/main/ISSUES_TO_CREATE.md) is an internal note
+- 10 Code quality: CI runs lint, typecheck and tests
 
 Not read: the repositories' Actions settings for fork pull requests and default workflow permissions (the audit session's proxy refused the call), and the fork's security settings.
 
