@@ -21,14 +21,13 @@ VMware administrators are to fork the application's source and run it in their o
 
 Answer:
 
-### Q-WS-146 Public repositories: Broadcom PDFs, history and upstream licence
+### Q-WS-146 Public repositories: PCM-Adapter's upstream licence
 
-The audit of 2026-12-01 ([public-readiness.md](spec/design/public-readiness.md)) found four of the five repositories public already. Three things need your input:
+The audit of 2026-12-01 ([public-readiness.md](spec/design/public-readiness.md)) found four of the five repositories public already. Two things need your input:
 
-- agent-e2 tracks Broadcom's vSphere 9.1 documentation (a 37 MB PDF) and two Performance Best Practices PDFs in [`project/sources/`](https://github.com/e1-rahabok/agent-e2/tree/main/project/sources). Broadcom owns them, and the repository is public. Removing them from the tree is harmless; removing them from history needs a rewrite of agent-e2's history, which breaks every clone and open branch. Which do you want? A. Remove from the tree only, and link Broadcom's pages. B. Also rewrite history. C. Keep them.
 - PCM-Adapter is a fork of vmbro/VCF-Operations-vCommunity. The audit could not read the upstream licence. May I ask you for it, or do you want the fork detached and relicensed by you?
 - Q-WS-145 stays open: licence for each repository.
-- **Working assumption:** A for the PDFs, nothing is rewritten, and no repository becomes public that is not public today, until you answer.
+- **Working assumption:** nothing is rewritten, and no repository becomes public that is not public today, until you answer.
 
 Answer:
 

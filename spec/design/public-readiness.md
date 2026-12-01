@@ -46,7 +46,7 @@ Each check is read on the full history as well as on `main`. Status words: pass,
 
 - 1 Secrets: pass
 - 2 Personal data: fail: the author's full name and the nickname in README and knowledge files (intended as the author's byline; the author decides)
-- 3 Third-party material: **fail: tracks Broadcom's vSphere 9.1 documentation PDF (37 MB) and two Performance Best Practices PDFs; also the author's Word and Excel sources**
+- 3 Third-party material: accepted risk. The repository tracks Broadcom's vSphere 9.1 documentation PDF (37 MB) and two Performance Best Practices PDFs, which Broadcom owns. The author decided to keep them (the author, 2026-12-01: "Keep"). The risk is a takedown request from Broadcom; the answer then is to remove them from the tree and ask the author about history.
 - 4 Licence: none; pending
 - 5 Security policy: pass
 - 6 Branch protection: fail
@@ -101,6 +101,6 @@ Not read: the repositories' Actions settings for fork pull requests and default 
 ## Order
 
 1. private-cloud-workspace and private-cloud-manager can be made professional first: both have no secret and no third-party file. They are public already; they lack only a security policy, branch protection and Dependabot security updates.
-2. agent-e2 first needs the Broadcom PDFs out of the tree and out of history (Q-WS-146), because they are public now.
+2. agent-e2 keeps the Broadcom PDFs as an accepted risk, and needs only its security-hygiene fixes.
 3. PCM-Adapter needs the upstream licence read and the emails of upstream authors judged (Q-WS-146).
 4. The isvara fork can go public once its rows pass and the author gives the go.
