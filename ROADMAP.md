@@ -249,10 +249,10 @@ Claude's working method, about how Claude works and never about the product, rev
 
 ### M7 isvara.io switched over: not started
 
-- **Outcome:** isvara.io serves the rebuilt site: the home page, What's New with its weekly summary, the manual for copying the product privately, downloads and the MCP endpoint on Agent E2; every old address redirects to the page that covers it.
+- **Outcome:** isvara.io serves the rebuilt site: the home page, What's New with its weekly summary, the manual for copying the product privately, downloads and the MCP endpoint, which lets an agent search and read the Book, its notes and Agent E2's terms with citations, and ask Agent E2 under Ask's guard and limits (isvara's [mcp.md](https://github.com/e1-rahabok/isvara/blob/main/spec/requirements/mcp.md)); every old address redirects to the page that covers it.
 - **Needs:** M4, M5 and M6.
 - **Runs:** in a cloud session. The author approves the switch after comparing the parallel site with isvara.io side by side (CONSTRAINT-10); the fork's `main` then merges into the original's (DESIGN-29).
-- **Requirements:** R-SITE-001 to R-SITE-010 ([site.md](https://github.com/e1-rahabok/isvara/blob/main/spec/requirements/site.md)), R-DEPLOY-004 ([deployment.md](https://github.com/e1-rahabok/isvara/blob/main/spec/requirements/deployment.md)), R-JOURNEY-004 and R-JOURNEY-008 ([journeys.md](https://github.com/e1-rahabok/isvara/blob/main/spec/requirements/journeys.md)); R-REPO-009 (PCM-Adapter's [clean-up.md](https://github.com/e1-rahabok/PCM-Adapter/blob/main/spec/requirements/clean-up.md)).
+- **Requirements:** R-MCP-001 to R-MCP-013 ([mcp.md](https://github.com/e1-rahabok/isvara/blob/main/spec/requirements/mcp.md)), R-SITE-001 to R-SITE-010 ([site.md](https://github.com/e1-rahabok/isvara/blob/main/spec/requirements/site.md)), R-DEPLOY-004 ([deployment.md](https://github.com/e1-rahabok/isvara/blob/main/spec/requirements/deployment.md)), R-JOURNEY-004 and R-JOURNEY-008 ([journeys.md](https://github.com/e1-rahabok/isvara/blob/main/spec/requirements/journeys.md)); R-REPO-009 (PCM-Adapter's [clean-up.md](https://github.com/e1-rahabok/PCM-Adapter/blob/main/spec/requirements/clean-up.md)).
 
 ### M8 PCM live demo: not started
 
