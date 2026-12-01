@@ -5,7 +5,7 @@ ROADMAP.md format the gate reads:
   M0; a milestone inserted later between two takes a number between them, such as M3.5 (DESIGN-21). It is done when the heading ends with `: done`. Claude writes `: done` only after the author
   has reviewed the milestone.
 - No file or folder is owned by two milestones (DESIGN-21).
-- The open milestone is the first one, in file order, that is not done.
+- The open milestone is the first one, in file order, that is not done and whose heading does not end with `: in review` (R-WS-021).
 - Its next item is the first `- [ ]` line in its section.
 - A `- Files in this repository:` line lists the files the milestone owns, in backticks. A path that ends
   with `/` is a folder and owns everything under it. A file listed under no milestone is owned by none.
@@ -40,6 +40,7 @@ def milestones() -> list[dict]:
         files = [p for line in FILES.findall(section) for p in re.findall(r"`([^`]+)`", line)]
         items = ITEM.findall(section)
         out.append({"id": m.group(1), "title": title, "done": title.endswith(": done"),
+                    "review": title.endswith(": in review"),
                     "files": files, "next": items[0] if items else None})
     return out
 
@@ -73,7 +74,8 @@ def structure(ms: list[dict]) -> list[str]:
 
 
 def open_milestone(ms: list[dict]) -> int | None:
-    return next((i for i, m in enumerate(ms) if not m["done"]), None)
+    """The first milestone that is neither done nor waiting for the author's review (R-WS-021)."""
+    return next((i for i, m in enumerate(ms) if not m["done"] and not m.get("review")), None)
 
 
 def status(hook: bool) -> int:

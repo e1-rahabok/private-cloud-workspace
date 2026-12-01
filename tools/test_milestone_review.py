@@ -128,6 +128,16 @@ class PlantedPages(unittest.TestCase):
         self.assertIn("I write this when the milestone opens.", text)
         self.assertIn("In the plan, the author gives the gateway key at the start.", text)
 
+    def test_a_milestone_in_review_is_open_to_the_next_one_and_ready_for_review(self):
+        """T-WS-021d: M2 in review does not make M3 "later", and M2's own page asks for the review."""
+        text = "### M2 Second: in review\n\n- [x] Work.\n\n### M3 Third\n\n- [ ] Work.\n"
+        sections = review.roadmap_sections(text)
+        self.assertTrue(sections["M2"]["review"])
+        self.assertEqual(sections["M2"]["title"], "Second")
+        self.assertEqual(review.open_milestone(sections), "M3")
+        self.assertEqual(review.status_line(sections["M2"], "open", "M3"), "Ready for your review.")
+        self.assertNotIn("Not started", review.status_line(sections["M3"], "open", "M3"))
+
     def test_a_test_count_an_id_or_a_file_name_makes_the_check_fail(self):
         for planted, what in (("Tests: 2 anywhere, 0 lab.", "a test count"), ("See R-WS-001 for it.", "an ID"),
                               ("Read CLAUDE-PROJECT.md first.", "a file name"), ("It follows DESIGN-7.", "an ID")):
