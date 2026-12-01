@@ -41,7 +41,7 @@ Read from the clones, GitHub's settings, Vercel's team Agent ISV and the live re
 - **4. High.** No uptime check or alert on isvara.io, the parallel site, the public PCM demo or the public Agent E2. Covered by: R-WS-028, M5.
 - **5. High.** No register of secrets, no rotation steps, no token expiry rule. Covered by: R-WS-030, M4.
 - **6. Medium.** No static analysis. CodeQL is free on public repositories. Covered by: R-WS-031, M4.
-- **7. Medium.** No third-party notices: SheetJS, IBM Plex, and the upstream adapter's terms with no record of the author's permission. Covered by: R-WS-032, M4; licence choice stays Q-WS-147.
+- **7. Medium.** No third-party notices: SheetJS, IBM Plex, and the upstream adapter's terms with no record of the author's permission. Covered by: R-WS-032, M4; no licence file, by the author's decision (Q-WS-147).
 - **8. Medium.** Vercel settings, variable names, domains and firewall rules are in no file, and no restore has been tried. Covered by: R-WS-033, M7.
 - **9. Medium.** The security baseline lacked rows for Top 10 A02 and A04, ASVS V4, V7, V12, V13, and LLM03, LLM04, LLM08, LLM09. Covered by: R-WS-027; rows added to [system.md](system.md).
 - **10. Low.** `security.txt` answers 404, and no sentence says what the visitor counter keeps. Covered by: R-PROTECT-011 in isvara, M7.

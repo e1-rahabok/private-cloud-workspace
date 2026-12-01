@@ -628,7 +628,7 @@ Milestone: M4.
 - When it is read
 - Then a file named [THIRD-PARTY-NOTICES.md](https://github.com/e1-rahabok/isvara/blob/main/THIRD-PARTY-NOTICES.md) at its top level, as isvara holds, lists each item with its owner, licence and where it is used
 - And PCM-Adapter's file records the upstream project, its licence and the permission the author holds, in the author's words and with its date
-- And no licence file is added until the author answers Q-WS-147
+- And no licence file is added, which the author settled on 2026-12-01 (Q-WS-147)
 
 Test scenarios:
 - T-WS-032a (anywhere, automated by [`website/tests/check-licences.mjs`](https://github.com/e1-rahabok/isvara/blob/main/website/tests/check-licences.mjs) in isvara's CI): every production dependency of [`website/package.json`](https://github.com/e1-rahabok/isvara/blob/main/website/package.json) has a licence on an allow list; one without fails.

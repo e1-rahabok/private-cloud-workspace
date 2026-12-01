@@ -86,7 +86,7 @@ W2 shares the CodeQL scanner idea with R-WS-036 (the security thread): W2 starts
 - **C1** (isvara): The application Your own vCenter as a folder of static files, hosted as a copy on the parallel site.
   - Requirements: R-VCENTER-001 to R-VCENTER-014.
   - Tests: 2 scenarios still read "to write" (T-VCENTER-002a, T-VCENTER-011f): S3 writes them first.
-  - Needs the author: The author's look at the hosted copy; the licence waits for Q-WS-147.
+  - Needs the author: The author's look at the hosted copy.
 
 M9 needs only M2. The author opened it beside M4 on 2026-12-01 (section Decision of the author).
 
@@ -108,7 +108,6 @@ M9 needs only M2. The author opened it beside M4 on 2026-12-01 (section Decision
   - M8: a lab session, Q-WS-140 and the lab's packet counters.
   - Budgets (R-WS-029): the author's go for each change.
   - Repository settings of public readiness (R-WS-038): after release 1.0, the author applies the settings listed in the project files folder, report `2026-12-01-repo-settings-to-apply.md` (the author, 2026-12-01).
-  - The licence of each repository (Q-WS-147), which the author settles later.
 - Blocked by M7: only the switch-over pull request, the redirect of the live isvara.io, the link on the live site, and R-WS-033's restore test on a scratch project, which uses the author's Vercel account.
 
 ## First two build tasks

@@ -34,7 +34,7 @@ Each check is read on the full history as well as on `main`. Status words: pass,
 - 1 Secrets: pass (no hit in files or history)
 - 2 Personal data: pass; one private-address checker keeps it so. The author's email is on 58 of 170 commits as author
 - 3 Third-party material: pass
-- 4 Licence: none; pending (Q-WS-147)
+- 4 Licence: none, by the author's decision (Q-WS-147)
 - 5 Security policy: fail: none
 - 6 Branch protection: fail: `main` unprotected
 - 7 Scanning: secret scanning and push protection on; Dependabot security updates off
@@ -47,7 +47,7 @@ Each check is read on the full history as well as on `main`. Status words: pass,
 - 1 Secrets: pass
 - 2 Personal data: fail: the author's full name and the nickname in README and knowledge files (intended as the author's byline; the author decides)
 - 3 Third-party material: accepted risk. The repository tracks Broadcom's vSphere 9.1 documentation PDF (37 MB) and two Performance Best Practices PDFs, which Broadcom owns. The author decided to keep them (the author, 2026-12-01: "Keep"). The risk is a takedown request from Broadcom; the answer then is to remove them from the tree and ask the author about history.
-- 4 Licence: none; pending (Q-WS-147)
+- 4 Licence: none, by the author's decision (Q-WS-147)
 - 5 Security policy: pass
 - 6 Branch protection: fail
 - 7 Scanning: same
@@ -60,7 +60,7 @@ Each check is read on the full history as well as on `main`. Status words: pass,
 - 1 Secrets: pass
 - 2 Personal data: fail: work email addresses of upstream authors in the files (domains `broadcom.com`, 36 mentions, and `sentania.net`, 1), kept from the fork; the password strings in `importer.md` are obvious examples
 - 3 Third-party material: pass
-- 4 Licence: none; pending (Q-WS-147). The upstream licence is settled: the author answered "settled already. Close this" (Q-WS-135 in [interview-round-5.md](../author-input/interview-round-5.md)) and on 2026-12-01 said it is "settled with the owner". No file shows how it was settled. The audit has not read the terms; isvara's dashboard code names them as CC BY-NC 4.0
+- 4 Licence: none, by the author's decision (Q-WS-147). The upstream licence is settled: the author answered "settled already. Close this" (Q-WS-135 in [interview-round-5.md](../author-input/interview-round-5.md)) and on 2026-12-01 said it is "settled with the owner". No file shows how it was settled. The audit has not read the terms; isvara's dashboard code names them as CC BY-NC 4.0
 - 5 Security policy: pass
 - 6 Branch protection: pass: ruleset `protect-main` is active and requires a pull request
 - 7 Scanning: same
@@ -73,7 +73,7 @@ Each check is read on the full history as well as on `main`. Status words: pass,
 - 1 Secrets: pass
 - 2 Personal data: pass (addresses on the example network and `acme.internal` are fictitious)
 - 3 Third-party material: pass (the author's own papers)
-- 4 Licence: none; pending (Q-WS-147)
+- 4 Licence: none, by the author's decision (Q-WS-147)
 - 5 Security policy: fail: none
 - 6 Branch protection: fail
 - 7 Scanning: same
@@ -86,7 +86,7 @@ Each check is read on the full history as well as on `main`. Status words: pass,
 - 1 Secrets: pass (re-read 2026-12-01: pattern scan of files and all 195 commits finds no token value, key or credential file)
 - 2 Personal data: pass (re-read 2026-12-01): the bot address in `refresh-content.yml` is a Gmail account the project owns; the author's public email, which the author declared public on 2026-11-30, is in [`OPEN-QUESTIONS.md`](../../OPEN-QUESTIONS.md) and [`spec/requirements/write-to-us.md`](https://github.com/e1-rahabok/isvara/blob/main/spec/requirements/write-to-us.md)
 - 3 Third-party material: pass (the author's own workbooks)
-- 4 Licence: none; pending (Q-WS-147)
+- 4 Licence: none, by the author's decision (Q-WS-147)
 - 5 Security policy: pass (re-read 2026-12-01): [`SECURITY.md`](../../SECURITY.md) is present
 - 6 Branch protection: not read (a repository setting; the session cannot read it)
 - 7 Scanning: not read (a repository setting; the session cannot read it)
