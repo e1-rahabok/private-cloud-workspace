@@ -118,12 +118,12 @@ Arrows: `-->` solid, `..>` dashed.
 3. **Give input; let the architect decide.** You give goals, scope, requirements, constraints, assumptions and reasons. The architect decides the design and shows its reasons ([chapter 13](13-working-with-the-agent.md), sections Division of work and The agent as co-architect; [chapter 5](05-the-interview.md)).
 4. **Write the specification in order.** The map, the goals and scope, the conditions, the requirements, the design, the seams and the test plan ([chapters 3 to 10](03-map.md)).
 5. **Approve before work starts; review when it is finished.** Approval is permission to start a step. QA tests each build against the requirements and the test plan, the implementer merges it after QA's pass, and the architect marks it done and reports; your own review of a step is optional, and of a milestone required. You talk only to the architect ([chapter 13](13-working-with-the-agent.md), section Approval and review).
-6. **Work in order, one milestone at a time.** Only the earliest open milestone is worked on, in slices, each session starting from the files ([chapter 12](12-slices-and-sessions.md)).
-7. **Name the need before the cost.** Nothing is planned, built or run without the goal or requirement it serves; then its cost decides how it is done ([chapter 13](13-working-with-the-agent.md), section Need before cost).
-8. **Let scripts hold the rules.** A rule only the agent remembers slips; a check that fails does not ([chapter 11](11-checks.md)).
+6. **Work in order, one milestone at a time.** Only the earliest open milestone is worked on, in slices, each session starting from the files. The roadmap has four states and names each merged pull request, and the architect reviews best practice at each milestone's start ([chapter 12](12-slices-and-sessions.md)).
+7. **Name the need before the cost.** Nothing is planned, built or run without the goal or requirement it serves; then its cost decides how it is done, inside the budget the person sets ([chapter 13](13-working-with-the-agent.md), sections Need before cost and Spending).
+8. **Let scripts hold the rules.** A rule only the agent remembers slips; a check that fails does not, also across repositories ([chapter 11](11-checks.md)).
 9. **Watch for the signs that the method is failing,** and ask the question that brings it back ([chapter 18](18-signs-of-failure.md)).
 
-Then try it on your own work ([chapter 17](17-your-first-project.md)). The case log ([chapter 16](16-case-study.md)) shows each step in one real project. Once the steps hold, add agents one role at a time ([chapter 19](19-from-two-agents-to-many.md)).
+Then try it on your own work ([chapter 17](17-your-first-project.md)). The case log ([chapter 16](16-case-study.md)) shows each step in one real project. Once the steps hold, add agents one role at a time ([chapter 19](19-from-two-agents-to-many.md)). Before a repository or a site goes public, read [chapter 20](20-making-it-public.md).
 
 ## Chapters
 
@@ -145,9 +145,10 @@ Then try it on your own work ([chapter 17](17-your-first-project.md)). The case 
 | [14. Names and vocabulary](14-names-and-vocabulary.md) | Names, IDs and folders the agent can guess | 15 min |
 | [15. Trust in AI-written content](15-trust-in-ai-written-content.md) | Keeping published material credible when an AI writes it | 15 min |
 | [16. Case study log](16-case-study.md) | What actually happened in this project, mistakes included | 30 min |
-| [17. Your first project](17-your-first-project.md) | A week-long plan to try the method on your own work | 10 min |
+| [17. Your first project](17-your-first-project.md) | A week-long plan that runs the whole loop once, with QA, review and common mistakes | 20 min |
 | [18. Signs of failure](18-signs-of-failure.md) | How to tell the method is slipping, and what to do | 10 min |
 | [19. From two agents to many](19-from-two-agents-to-many.md) | Growing to many agents, each in one role | 15 min |
+| [20. Making it public](20-making-it-public.md) | The audit, the hygiene, the parity list, fork and deploy, alerts and spend | 15 min |
 
 The [templates](templates) folder has empty versions of each file, to start your own project.
 
@@ -165,6 +166,7 @@ Each is a working example of what the method produces:
 | [spec/test-plan.md](../spec/test-plan.md) | The test plan and the traceability chain | 10 |
 | [contract-checks](../contract-checks) and [tools](../tools) | The scripts that check contracts, requirements and documents | 11 |
 | [ROADMAP.md](../ROADMAP.md) | The milestones and their order | 12 |
-| [CLAUDE.md](../CLAUDE.md) | How the agent is told to work | 13 |
+| [CLAUDE.md](../CLAUDE.md) and [CLAUDE-PROJECT.md](../CLAUDE-PROJECT.md) | How the agent is told to work, and this project's own rules | 13 |
+| [spec/design/public-readiness.md](../spec/design/public-readiness.md), [capability-parity.md](../spec/design/capability-parity.md) and [best-practice-review.md](../spec/design/best-practice-review.md) | The audit, the parity list and the best-practice list | 12, 20 |
 | [spec/glossary.md](../spec/glossary.md) | Every ID and term, with its meaning | 14 |
 | [DECISIONS.md](https://github.com/e1-rahabok/private-cloud-workspace/blob/8677e71/DECISIONS.md), as it was | The decision log the specification replaced | 2 |

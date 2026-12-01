@@ -34,6 +34,16 @@ The plan itself is checked too. When the roadmap was rebuilt, a count showed tha
 
 A check covers only what it reads. The link check opens relative links; a link to another repository by its full GitHub address is never followed. During the restructure, bulk rewrites of paths broke links twice with every check green: once because a group in a regular expression had been renumbered, once because a pattern missed a "/". After the move, one requirement in PCM-Adapter still pointed at the workspace's deleted SYSTEM.md by its full address, until a later commit repointed it. After a bulk rewrite, search every clone for the old path.
 
+## Checks across repositories
+
+A change that spans repositories can deadlock its own checks. In this project one change to a contract touched two repositories. Each pull request failed only because the other had not merged, since each repository's checks used only its own branch. The rules forbid merging on a failing check and loosening a check, so the pair could not land.
+
+- **The rule:** a repository's checks take each other repository at the branch with the same name as the pull request's branch, and at its main when there is none. The run prints the ref it used for each repository.
+- **A pick that cannot be made fails the run.** A branch lookup that fails for a network or permission reason is never read as "no such branch". A same-named branch that does not contain its repository's current main fails, and says to merge main into it.
+- **No check is loosened** and none exits 0 for a missing part, to let a change that spans repositories pass. The way through is one branch name in each repository.
+- **A shared workflow merges first,** in a pull request of its own, because every repository reads it at main.
+- **Prompt:** "Which repositories does this change touch? Use one branch name in each and link the pull requests."
+
 ## Folders of the checks
 
 Name the folder for what only it holds. This workspace first kept its checks in `checks/` and its other scripts in [`tools/`](../tools), and [`tools/`](../tools) soon held checks too. A fresh reader, given only the folder names, could not tell the two apart. The checks of contracts between repositories now live in [contract-checks](../contract-checks), with their planted breaks, and every other check, of names, lab addresses, secrets, workflows, words, links or the specification, lives in [tools](../tools).
