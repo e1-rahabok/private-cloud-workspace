@@ -10,3 +10,13 @@ The VCF vCommunity Adapter's dashboard "vSphere Network Configuration 2.0" and i
 - **Working assumption:** each host of the switch, one row per host; the adapter's M8 work rebuilds the columns that way.
 
 Answer:
+
+### Q-WS-145 Which licence does the public source of Your own vCenter carry, and may it be published?
+
+VMware administrators are to fork the application's source and run it in their own private cloud (the author, 2026-12-01). Without a licence file, GitHub's terms let others view and fork a public repository on GitHub, but give no permission to run or copy it elsewhere, which is what deploying a fork in a private cloud is (RISK-2, CONSTRAINT-4). The source lives in isvara; a workflow would copy only its [`fleet-console/`](https://github.com/e1-rahabok/isvara/tree/main/fleet-console) folder to a public repository named `your-own-vcenter` (DESIGN-35). Creating a public repository is outward-facing, so it waits for you.
+
+- Which licence do you want on the public source? A permissive one (MIT, Apache-2.0) lets administrators change and keep their forks private; a copyleft one (GPL-3.0) obliges them to share changes.
+- May I create the public repository `your-own-vcenter` once the licence file is in place?
+- **Working assumption:** none of it is published until you answer; R-VCENTER-014 keeps the repository private, and the build and tests go on. My recommendation: Apache-2.0, because it lets a bank's platform team change the source and keep its own copy private, and it says plainly that the source carries no warranty.
+
+Answer:

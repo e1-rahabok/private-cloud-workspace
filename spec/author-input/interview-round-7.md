@@ -7,3 +7,16 @@ The author's input from 2026-12-01, word for word, with what Claude made of it. 
 The author, 2026-12-01, in the project chat: "Did you forget the MCP functionality? Looking at the new capabilities and functionalities of the new Isvara, redesign the MCP so that it is richer and providing greater functionality. Does it make sense?"
 
 **Result:** yes, with limits. The redesign is the requirements of isvara's [mcp.md](https://github.com/e1-rahabok/isvara/blob/main/spec/requirements/mcp.md), in milestone M7, where the MCP endpoint already is. The one choice that is the author's, whether the tool that asks Agent E2 stays open to anyone, is Q-ISVARA-13 in isvara's OPEN-QUESTIONS.md.
+
+## Your own vCenter: a standalone application that administrators fork
+
+The author, 2026-12-01, in the project chat: "Why does milestone 9 needs milestone 7? Your own vCenter should open a website by itself because it is a standalone application. It is a website to be deployed on-premise. Isvara.io has two web applications. The first one is your vCenter. The second one is PCM. Is it clear? Does it make sense? Anything else I miss?"
+
+**Result:** yes. Your own vCenter runs by itself, so M9 needs M2 and not M7: SCOPE-20, DESIGN-35 and R-VCENTER-001, R-VCENTER-009 to R-VCENTER-013, with the roadmap arrow from M7 to M9 removed. Only the site's Demos menu entry waits for M7.
+
+The author, 2026-12-01, on whether the application's zip reaches customers: "Zip of the MS Word files? Sure" (not taken as an answer to Q-WS-143 or Q-WS-144: it quoted no question, and its subject is the Word books).
+
+The author, 2026-12-01: "The goal is to encourage VMware admin to learn vibe coding. So they should not be downloading an installer of any application. Instead, they should fork the repository source code and download to their private cloud."
+
+**Result:** answers **Q-WS-143** (does the zip reach customers in release 1.0: no zip and no installer exists at all) and **Q-WS-144** (is the zip public or private: there is no zip; the source is what is shared). SCOPE-20, DESIGN-35 and R-VCENTER-010, R-VCENTER-011 and R-VCENTER-014 now say that an administrator forks the source, builds a folder of static files, deploys it in their private cloud and merges upstream changes into the fork. Nothing installable is published. What stays true from the earlier design: a folder of static files, no server code, works with the network cut, no third-party script or font, a sample nginx configuration, settings kept in the browser, and the hosted copy on isvara.io as the demo. What goes: the release zip, its checksum, the version file that served the zip, and "an update replaces the folder". The one input still needed is the licence of the source to be made public and the go to publish it: Q-WS-145.
+
