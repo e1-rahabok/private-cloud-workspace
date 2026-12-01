@@ -459,10 +459,15 @@ Milestone: M4.
 - When the cross-repo checks run on it
 - Then each other repository is taken at the branch with the same name as the pull request's branch when it has one, and at its `main` when it has none, and the run prints the ref it used for each repository
 - And a pick that cannot be made fails the run and names the repository: a failed branch lookup (a network or permission error) is never read as "no such branch", and a same-named branch that does not contain its repository's current `main` fails and says to merge `main` into it
+- And each lookup of a sibling's branches carries the job's own read-only token (`contents: read`, public repositories only, passed through `GH_TOKEN` and never printed), so pull requests that run together do not meet the 60 requests an hour that an anonymous caller gets (the run of 2026-12-01 failed three pull requests with HTTP 403 for that reason)
+- And a token that is missing or refused fails the run and says so; the lookup never falls back to an anonymous call, and a rate-limit answer is never read as "no such branch"
 - And no check is loosened, and none exits 0 for a missing part, to let a change that spans several repositories pass: such a change uses one branch name in each repository (CLAUDE-PROJECT.md, section Several repositories)
 
 Test scenarios:
 - T-WS-024a (anywhere, automated by [`tools/test_sibling_refs.py`](../../tools/test_sibling_refs.py)): for a pull request branch named `x`, a sibling that has `x` gives `x`, one that lacks it gives `main`, and the output names the ref chosen for each; a lookup that errors (an exit code other than 0 or 2) fails and names the repository; a sibling branch that lacks the head of its `main` fails and names it.
+- T-WS-024c (anywhere, automated by [`tools/test_sibling_refs.py`](../../tools/test_sibling_refs.py), to write): with a fake GitHub that records the headers it receives, every lookup carries `Authorization: Bearer <token>` taken from `GH_TOKEN`; with no token set, the run fails and names the missing token, and the fake receives no anonymous request.
+- T-WS-024d (anywhere, same test file, to write): a fake answer of HTTP 403 with a rate-limit header fails the run and names the repository; it is not read as a branch that does not exist.
+- T-WS-024e (anywhere, automated by [`tools/test_workflows.py`](../../tools/test_workflows.py), to write): the job that runs `sibling_refs.py` in `cross-repo.yml` sets `GH_TOKEN` from the job's token and holds no permission beyond `contents: read`; a workflow that grants more fails.
 - T-WS-024b (anywhere, manual by QA on the pair agent-e2#532 and workspace#179, which change C4 together): both show the cross-repo checks green with no check changed, and each run prints the other's branch as its ref.
 
 ### R-WS-025 No repository is public until its audit row passes
