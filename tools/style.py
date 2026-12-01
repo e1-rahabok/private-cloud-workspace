@@ -41,7 +41,7 @@ COMMON_MACHINE = ["CLAUDE.md", "*/CLAUDE.md", "CLAUDE-PROJECT.md", "spec/require
 # Per repository: (documents for machines, records kept verbatim), as fnmatch patterns on the repository path.
 GROUPS = {
     WORKSPACE: (["tutorial/templates/*"], ["spec/author-input/*"]),
-    "agent-e2": (["knowledge/*", "benchmark/questions/*", "benchmark/_templates/*", "project/templates/*"],
+    "agent-e2": (["ai-knowledge/*", "knowledge/*", "benchmark/questions/*", "benchmark/_templates/*", "project/templates/*"],
                  ["project/author-questions-resolved.md", "benchmark/results/*", "project/sources/*", "human-knowledge/*",
                   "project/*-20[0-9][0-9]-[0-9][0-9]-[0-9][0-9].md"]),  # dated records
     "PCM-Adapter": (["Management Pack/content/*"], ["docs/development-guide/engineering-review/*"]),
