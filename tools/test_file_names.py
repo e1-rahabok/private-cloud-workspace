@@ -23,6 +23,9 @@ class PlantedNames(unittest.TestCase):
         self.assertEqual(names.problems_in("agent-e2", ["ai-knowledge/old-notes.md"]), [])
         self.assertEqual(len(names.problems_in("isvara", ["ai-knowledge/old-notes.md"])), 1)
 
+    def test_the_old_folder_name_is_no_longer_exempt(self):
+        self.assertEqual(len(names.problems_in("agent-e2", ["knowledge/old-notes.md"])), 1)
+
 
 if __name__ == "__main__":
     unittest.main()
