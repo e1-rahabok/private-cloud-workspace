@@ -148,7 +148,7 @@ def roadmap(out: str | None = None) -> None:
     k.arrow([(1000, 270), (1000, 420)])
     k.arrow([(480, 270), (480, 420)])
     missing = [m for m in st if m not in boxed]
-    if missing:  # R-WS-021: every milestone of ROADMAP.md has its own box
+    if missing:  # R-WS-022: every milestone of ROADMAP.md has its own box
         raise ValueError(f"the roadmap image has no box for {', '.join(missing)}: add one to roadmap() in tools/diagrams.py")
     k.finish(out or str(ROOT / "images" / "roadmap.svg"))
 

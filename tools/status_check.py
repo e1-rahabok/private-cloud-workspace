@@ -1,6 +1,6 @@
 """Check that ROADMAP.md is the one source of milestone status (R-WS-016, DESIGN-33).
 
-- A milestone whose heading ends with `: done` or `: in review` has no unticked work line, except one that says `Waiting for the author:` (R-WS-021).
+- A milestone whose heading ends with `: done` or `: in review` has no unticked work line, except one that says `Waiting for the author:` (R-WS-022).
 - A ticked work line of a milestone that is not done holds its QA mark: `QA:` with a link to QA's report, `QA: none, specification only`, or `QA: waived by the author` with a date and a reason (ROADMAP.md, Rules of the milestones).
 - The roadmap image and its description in ROADMAP.md equal what tools/diagrams.py draws from the headings.
 

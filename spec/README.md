@@ -79,7 +79,7 @@ Arrows: `-->` solid, `..>` dashed.
 
 | File | Milestone |
 |---|---|
-| [workspace.md](requirements/workspace.md) | M2; R-WS-008 in M3; R-WS-020 in M5; R-WS-021 and R-WS-022 in M4 |
+| [workspace.md](requirements/workspace.md) | M2; R-WS-008 in M3; R-WS-020 in M5; R-WS-022 and R-WS-023 in M4 |
 | [kpi-definitions.md](requirements/kpi-definitions.md) | M2 (001 to 006; 004 dropped) |
 | [agent-e2-api.md](requirements/agent-e2-api.md) | M3 |
 | [lab-build.md](requirements/lab-build.md) | After release 1.0 (SCOPE-17) |

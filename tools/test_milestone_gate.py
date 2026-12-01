@@ -36,7 +36,7 @@ class Numbering(unittest.TestCase):
 
 
 class InReview(unittest.TestCase):
-    """A milestone waiting for the author's review does not block the next one (R-WS-021)."""
+    """A milestone waiting for the author's review does not block the next one (R-WS-022)."""
 
     def rows(self, *flags):
         return [{"id": f"M{n}", "title": "x", "done": d, "review": r, "files": [], "next": None}

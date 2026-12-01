@@ -47,8 +47,8 @@ Rules, tools and paths of this project: Private Cloud Manager and its repositori
 
 - The author writes in the project chat, where the coordinator answers and starts each thread. The project chat is the architect (DESIGN-34 in [spec/design/system.md](spec/design/system.md)); no separate architect thread is opened.
 - The architect never asks the author to choose, to approve a design or to merge. It calls work done only after QA's pass.
-- The open milestone is the first whose heading ends with neither `: done` nor `: in review` (R-WS-021). A milestone in review waits for the author, and the author's word opens the next one; the "earliest milestone not done" of [CLAUDE.md](CLAUDE.md) reads that way.
-- Before a build starts, its line is in ROADMAP.md. Every pull request description in every repository holds `Roadmap: M<n>, <the start of its line>` or `Roadmap: none, <reason>` (R-WS-022).
+- The open milestone is the first whose heading ends with neither `: done` nor `: in review` (R-WS-022). A milestone in review waits for the author, and the author's word opens the next one; the "earliest milestone not done" of [CLAUDE.md](CLAUDE.md) reads that way.
+- Before a build starts, its line is in ROADMAP.md. Every pull request description in every repository holds `Roadmap: M<n>, <the start of its line>` or `Roadmap: none, <reason>` (R-WS-023).
 - When QA passes a pull request: tick its roadmap line with QA's report in the same session, and before reporting the session as finished, read the pull requests merged that day against ROADMAP.md.
 - Before opening a thread, read the list of threads. Send a message on a subject that has an open thread to that thread.
 - To start a build: merge the specification change, then ask the coordinator for a build thread, with the implementer's hand-off as the message: the requirement IDs, their test scenario IDs, the specification commit on `main`, the checks to pass, what the author will open, and "report to the project chat". Send QA's hand-off in the same message.

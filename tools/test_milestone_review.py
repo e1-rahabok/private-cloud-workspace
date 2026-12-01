@@ -129,7 +129,7 @@ class PlantedPages(unittest.TestCase):
         self.assertIn("In the plan, the author gives the gateway key at the start.", text)
 
     def test_a_milestone_in_review_is_open_to_the_next_one_and_ready_for_review(self):
-        """T-WS-021d: M2 in review does not make M3 "later", and M2's own page asks for the review."""
+        """T-WS-022d: M2 in review does not make M3 "later", and M2's own page asks for the review."""
         text = "### M2 Second: in review\n\n- [x] Work.\n\n### M3 Third\n\n- [ ] Work.\n"
         sections = review.roadmap_sections(text)
         self.assertTrue(sections["M2"]["review"])

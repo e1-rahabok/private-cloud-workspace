@@ -17,7 +17,7 @@ PAGE = f"![{ALT}](images/roadmap.svg)\n"
 
 
 class InReview(unittest.TestCase):
-    """T-WS-021b: a milestone in review is checked like a done one, and drawn as its own state."""
+    """T-WS-022b: a milestone in review is checked like a done one, and drawn as its own state."""
 
     ROADMAP = "### M1 First: done\n\n- [x] Work.\n\n### M2 Second: in review\n\n- [x] Work.\n\n### M3 Third\n\n- [ ] Work.\n"
 
@@ -46,7 +46,7 @@ class InReview(unittest.TestCase):
 
 
 class EveryMilestoneHasABox(unittest.TestCase):
-    """T-WS-021c: a heading of ROADMAP.md with no box in the image fails the check."""
+    """T-WS-022c: a heading of ROADMAP.md with no box in the image fails the check."""
 
     def test_a_milestone_without_a_box_is_named(self):
         import tempfile

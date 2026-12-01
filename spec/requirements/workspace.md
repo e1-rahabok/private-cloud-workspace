@@ -377,7 +377,7 @@ Test scenarios:
 - T-WS-020c (anywhere, automated by the same tool on the real repositories, to write): the listed count for each milestone equals the count of lines found by a plain search of the requirement files; the test names no total, because the count changes with every pull request.
 - T-WS-020d (anywhere, automated by the tool's own run in isvara's CI, to write): a pull request of isvara that adds a "to write" line to an M5 requirement while M5 is `in review` fails its check.
 
-### R-WS-021 A milestone that waits for the author's review does not hold up the next one, and every place shows it
+### R-WS-022 A milestone that waits for the author's review does not hold up the next one, and every place shows it
 
 Why: on 2026-12-01 the author asked, on seeing the roadmap, "Did you forget to update the roadmap?" M4 had been started on the author's word while M3.6 waited for the author's review. The gate, the image, its description and M4's review page all read the first milestone that is not done as the only open one, so the image showed M3.6 as in progress and M4 as not started, and M4's page said it had not opened, while the roadmap and nine merged pull requests said the reverse. The method had no state for "finished, waiting for the author", so the author's go and the tools disagreed.
 
@@ -394,12 +394,12 @@ Milestone: M4.
 - And the check fails when any of these differ from the headings, and runs on every pull request
 
 Test scenarios:
-- T-WS-021a (anywhere, automated by [tools/test_milestone_gate.py](../../tools/test_milestone_gate.py)): a roadmap whose M1 is done, M2 is in review and M3 is not done has M3 as its open milestone; a roadmap whose last milestone is in review has none open.
-- T-WS-021b (anywhere, automated by [tools/test_status_check.py](../../tools/test_status_check.py)): a roadmap with M1 done, M2 in review and M3 not done draws M2 as in review, M3 as in progress, and a description that says so; an image that shows M2 as in progress fails.
-- T-WS-021c (anywhere, automated by [tools/status_check.py](../../tools/status_check.py) on the real roadmap): every `### M` heading of ROADMAP.md has a box in the image, so M4.5 is drawn; one heading without a box fails.
-- T-WS-021d (anywhere, automated by [tools/test_milestone_review.py](../../tools/test_milestone_review.py)): with M3.6 in review and M4 not done, M4's page does not say "Not started" and M3.6's page does not say "opens after".
+- T-WS-022a (anywhere, automated by [tools/test_milestone_gate.py](../../tools/test_milestone_gate.py)): a roadmap whose M1 is done, M2 is in review and M3 is not done has M3 as its open milestone; a roadmap whose last milestone is in review has none open.
+- T-WS-022b (anywhere, automated by [tools/test_status_check.py](../../tools/test_status_check.py)): a roadmap with M1 done, M2 in review and M3 not done draws M2 as in review, M3 as in progress, and a description that says so; an image that shows M2 as in progress fails.
+- T-WS-022c (anywhere, automated by [tools/status_check.py](../../tools/status_check.py) on the real roadmap): every `### M` heading of ROADMAP.md has a box in the image, so M4.5 is drawn; one heading without a box fails.
+- T-WS-022d (anywhere, automated by [tools/test_milestone_review.py](../../tools/test_milestone_review.py)): with M3.6 in review and M4 not done, M4's page does not say "Not started" and M3.6's page does not say "opens after".
 
-### R-WS-022 Every merged pull request is on the roadmap, and work starts only on a line that exists
+### R-WS-023 Every merged pull request is on the roadmap, and work starts only on a line that exists
 
 Why: on 2026-11-30 and 2026-12-01 nine pull requests merged for M4, M3.6 and the specification (isvara 81 to 86, workspace 171 to 173), and none of them was ticked or written as a line of ROADMAP.md. M4 had two work lines when its first build began, so no pull request of M4's step 1 had a line to tick (Rules of the milestones: the first pull request of a milestone writes its lines). The roadmap lagged the work by about a day, and the author found it from the image. The rule "the architect updates the roadmap after each merge" has no trigger in a project that runs one thread for each step, so it failed (R-WS-016 failed the same way for the status).
 
@@ -415,8 +415,8 @@ Milestone: M4.
 - And the failing daily check keeps the workspace's `main` red until the lines are written, so the next pull request meets it
 
 Test scenarios:
-- T-WS-022a (anywhere, automated by `tools/roadmap_ledger.py`, to write, with planted breaks in `tools/test_roadmap_ledger.py`, to write): a pull request body with no `Roadmap:` line fails; a line `Roadmap: M9, Zzz` for a milestone with no such line fails; a line naming an existing work line passes; `Roadmap: none` with no reason fails and with a reason passes.
-- T-WS-022b (anywhere, same tests): in a fixture list of merged pull requests, one merged 30 hours ago with no line in ROADMAP.md and no `Roadmap:` line is listed and fails; one merged 2 hours ago passes; one named in the fixture ROADMAP.md as `isvara#82` passes.
-- T-WS-022c (anywhere, same tests): a fixture work line that names a merged pull request and carries its QA report but is unticked fails and names the line.
-- T-WS-022d (anywhere, automated by the same tool, run on stored fixtures of 2026-12-01, to write): the merged pull requests of that day (isvara 81 to 86, workspace 171 to 173) with the roadmap as it stood at the workspace commit 05bdef2 fail and list at least six of them; with the roadmap of the pull request that adds this requirement they pass. This scenario fails when the reason on the Why line is not met.
-- T-WS-022e (anywhere, automated by the daily workflow, to write): the workflow file runs on a schedule and on every pull request of the workspace, and a run with one fixture failure exits 1.
+- T-WS-023a (anywhere, automated by `tools/roadmap_ledger.py`, to write, with planted breaks in `tools/test_roadmap_ledger.py`, to write): a pull request body with no `Roadmap:` line fails; a line `Roadmap: M9, Zzz` for a milestone with no such line fails; a line naming an existing work line passes; `Roadmap: none` with no reason fails and with a reason passes.
+- T-WS-023b (anywhere, same tests): in a fixture list of merged pull requests, one merged 30 hours ago with no line in ROADMAP.md and no `Roadmap:` line is listed and fails; one merged 2 hours ago passes; one named in the fixture ROADMAP.md as `isvara#82` passes.
+- T-WS-023c (anywhere, same tests): a fixture work line that names a merged pull request and carries its QA report but is unticked fails and names the line.
+- T-WS-023d (anywhere, automated by the same tool, run on stored fixtures of 2026-12-01, to write): the merged pull requests of that day (isvara 81 to 86, workspace 171 to 173) with the roadmap as it stood at the workspace commit 05bdef2 fail and list at least six of them; with the roadmap of the pull request that adds this requirement they pass. This scenario fails when the reason on the Why line is not met.
+- T-WS-023e (anywhere, automated by the daily workflow, to write): the workflow file runs on a schedule and on every pull request of the workspace, and a run with one fixture failure exits 1.
