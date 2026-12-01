@@ -9,7 +9,7 @@ name: Cross-repo checks for a child repository
 #     cross-repo:
 #       uses: e1-rahabok/private-cloud-workspace/.github/workflows/cross-repo.yml@main
 #
-# isvara is private: only isvara's own run can read it, with its own token. The review pages are not checked here:
+# isvara is not checked out here: its own run checks it, with its own token. The review pages are not checked here:
 # a child's new requirement changes a workspace page, which the workspace's own CI checks once the child has merged.
 
 on:
