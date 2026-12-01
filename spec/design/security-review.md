@@ -66,7 +66,7 @@ Bullets, one per standard. "Met", "partly" or "gap" is what the code does today,
   - Applicability: no cardholder data is processed, so the standard does not apply to this code. If a card number were ever in scope, requirements 3, 4, 6, 7, 8 and 10 would apply and SEC-9, SEC-10 and SEC-12 would block.
   - Requirement 6 (secure development, 6.2 coding, 6.3 vulnerabilities, 6.4 public web applications): partly. Same gaps as ISO 8.25 to 8.29, and no web application firewall or equivalent check for isvara.io beyond the platform's (R-PROTECT-001).
   - Requirement 8 (identification and authentication): gap for PCM by design; N/A for isvara.io, which has no accounts.
-- **NIST SSDF (SP 800-218):** PW.7 code review and analysis partly; PW.8 testing met (a test for every requirement); RV.1 vulnerability identification partly (SEC-6); PS.1 protect code partly (SEC-14 until R-WS-026 is applied).
+- **NIST SSDF (SP 800-218):** PW.7 code review and analysis partly; PW.8 testing met (a test for every requirement); RV.1 vulnerability identification partly (SEC-6); PS.1 protect code partly (SEC-14 until R-WS-038 is applied).
 
 ## Needs outside the code
 

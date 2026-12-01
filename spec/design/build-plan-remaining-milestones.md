@@ -107,7 +107,7 @@ M9 needs only M2. The author opened it beside M4 on 2026-12-01 (section Decision
   - M6: the review of the exam and quiz questions.
   - M8: a lab session, Q-WS-140 and the lab's packet counters.
   - Budgets (R-WS-029): the author's go for each change.
-  - Repository settings of public readiness (R-WS-025, R-WS-026): the author applies the settings listed in the project files folder, report `2026-12-01-repo-settings-to-apply.md`.
+  - Repository settings of public readiness (R-WS-038): after release 1.0, the author applies the settings listed in the project files folder, report `2026-12-01-repo-settings-to-apply.md` (the author, 2026-12-01).
   - The licence of each repository (Q-WS-147), which the author settles later.
 - Blocked by M7: only the switch-over pull request, the redirect of the live isvara.io, the link on the live site, and R-WS-033's restore test on a scratch project, which uses the author's Vercel account.
 

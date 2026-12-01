@@ -499,20 +499,34 @@ Milestone: M4.
 - Given a public repository of the five
 - When its audit row is read
 - Then it has a README that says what it is, how to run it and where the specification is; a security policy file that says how to report a vulnerability privately; a licence file or an open question that records the author's decision still pending (a missing licence means others may read and fork the code on GitHub but have no right to reuse it elsewhere)
-- And secret scanning and push protection are on, Dependabot alerts and security updates are on, and private vulnerability reporting is on, so the security policy has a private channel
-- And `main` is protected by a ruleset named `protect-main`, as in PCM-Adapter: active, on the default branch, requiring a pull request with no required approvals, blocking force-push and deletion, with the repository's admin role allowed to bypass, whose literal body is in [public-readiness.md](../design/public-readiness.md), section Settings to apply
-- And the isvara fork's weekly sync keeps pushing to `main` under the owner's admin bypass, and runs once after the ruleset is applied and passes; a refused push is reported to the architect and the sync then opens a pull request instead
-- And no status check is required by the ruleset until the cross-repo checks no longer deadlock a change that spans repositories (R-WS-024); a required check that a sibling's merge can break would block both pull requests
-- And the repository's Actions settings give workflows read-only token rights by default, forbid a workflow to approve pull requests, and require approval before a workflow runs for every pull request from an outside contributor
+- And, while private vulnerability reporting is off (R-WS-038), the security policy names another private way to report: the author's public email address
 - And each workflow sets `permissions` to the least it needs, none uses `pull_request_target` or `workflow_run` with a fork's code, and a secret is used only by a workflow that a fork's pull request cannot trigger
 - And no file holds a credential, a private address outside the example network, a customer name, a person's email address other than the author's public email address (the author, 2026-12-01) and a noreply address, or a document the author does not own and may not redistribute, except a risk the author accepted in the audit's row (Broadcom's PDFs in agent-e2, 2026-12-01)
 
 Test scenarios:
 - T-WS-026a (anywhere, manual by QA): QA lists the files and settings above for each public repository, and writes one row per item with the file or the setting read.
-- T-WS-026c (anywhere, manual by QA, with the commands of [public-readiness.md](../design/public-readiness.md), section Settings to apply): on each public repository the ruleset read gives the rules `deletion`, `non_fast_forward` and `pull_request`, no `required_status_checks`, enforcement active; the Actions workflow settings read `read` and `false`; the alerts, security-fix and private-reporting reads answer enabled. A repository missing one fails the row. For the isvara fork, QA also runs `gh workflow run sync-from-original.yml` after the ruleset is applied and reads the run as passing.
-- T-WS-026d (anywhere, manual by QA): QA opens a pull request that changes a file in a public repository, and confirms that a direct push to `main` by a non-admin is refused while a pull request merges; the check proves the ruleset blocks what it names.
 - T-WS-026b (anywhere, automated by [`tools/lab_addresses.py`](../../tools/lab_addresses.py), existing): a private address outside the example network fails the check, which shows the "private address" item is enforced on every pull request.
 
+
+### R-WS-038 The owner applies the GitHub settings of the public repositories after release 1.0
+
+Why: the author set the order on 2026-12-01: the settings wait until release 1.0 is out. Until then a stranger can read and fork the five repositories, and nobody has switched on the protections that make `main`, the alerts and the workflows safe against a mistake or an attack, so the gap stays on the list instead of being forgotten.
+
+Source: the author, 2026-12-01 ("GitHub settings can wait after release 1.0"); DESIGN-24; R-WS-026, which keeps the files; [public-readiness.md](../design/public-readiness.md); finding 1 of [best-practice-review.md](../design/best-practice-review.md).
+
+Milestone: after release 1.0 (the author, 2026-12-01).
+
+- Given a public repository of the five
+- When the author applies its GitHub settings
+- Then secret scanning and push protection are on, Dependabot alerts and security updates are on, and private vulnerability reporting is on, so the security policy has a private channel
+- And `main` is protected by a ruleset named `protect-main`, as in PCM-Adapter: active, on the default branch, requiring a pull request with no required approvals, blocking force-push and deletion, with the repository's admin role allowed to bypass, whose literal body is in [public-readiness.md](../design/public-readiness.md), section Settings to apply
+- And the isvara fork's weekly sync keeps pushing to `main` under the owner's admin bypass, and runs once after the ruleset is applied and passes; a refused push is reported to the architect and the sync then opens a pull request instead
+- And no status check is required by the ruleset until the cross-repo checks no longer deadlock a change that spans repositories (R-WS-024); a required check that a sibling's merge can break would block both pull requests
+- And the repository's Actions settings give workflows read-only token rights by default, forbid a workflow to approve pull requests, and require approval before a workflow runs for every pull request from an outside contributor
+
+Test scenarios:
+- T-WS-038a (anywhere, manual by QA, with the commands of [public-readiness.md](../design/public-readiness.md), section Settings to apply): on each public repository the ruleset read gives the rules `deletion`, `non_fast_forward` and `pull_request`, no `required_status_checks`, enforcement active; the Actions workflow settings read `read` and `false`; the alerts, security-fix and private-reporting reads answer enabled. A repository missing one fails the row. For the isvara fork, QA also runs `gh workflow run sync-from-original.yml` after the ruleset is applied and reads the run as passing.
+- T-WS-038b (anywhere, manual by QA): QA opens a pull request that changes a file in a public repository, and confirms that a direct push to `main` by a non-admin is refused while a pull request merges; the check proves the ruleset blocks what it names.
 
 ### R-WS-027 The architect reviews best practice at each milestone's start and before anything goes public
 

@@ -1,6 +1,6 @@
 # Public readiness of the five repositories
 
-Audit of 2026-12-01, made from clones of each repository and the GitHub settings that were readable. It serves [R-WS-025](../requirements/workspace.md) and [R-WS-026](../requirements/workspace.md).
+Audit of 2026-12-01, made from clones of each repository and the GitHub settings that were readable. It serves [R-WS-025](../requirements/workspace.md) and [R-WS-026](../requirements/workspace.md). The GitHub settings of checks 6 and 7 wait until after release 1.0 (the author, 2026-12-01; [R-WS-038](../requirements/workspace.md)).
 
 ## Visibility
 
@@ -106,6 +106,8 @@ Not read: the repositories' Actions settings for fork pull requests and default 
 4. The isvara fork can go public: its rows pass, the author gave the go on 2026-12-01, and the author clicks the visibility change because a session cannot.
 
 ## Settings to apply
+
+Deferred by the author on 2026-12-01 until after release 1.0 (R-WS-038). The commands stay here for then.
 
 The author said on 2026-12-01 to decide what makes sense. Each setting is applied to every public repository of the five, and read back with the command beside it. `OWNER/REPO` is the repository.
 
