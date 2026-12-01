@@ -455,5 +455,5 @@ Milestone: M4.
 - And no check is loosened, and none exits 0 for a missing part, to let a change that spans several repositories pass: such a change uses one branch name in each repository (CLAUDE-PROJECT.md, section Several repositories)
 
 Test scenarios:
-- T-WS-024a (anywhere, automated by [`tools/test_sibling_refs.py`](../../tools/test_sibling_refs.py), to write): for a pull request branch named `x`, a sibling that has `x` gives `x`, one that lacks it gives `main`, and the output names the ref chosen for each; a lookup that errors (an exit code other than 0 or 2) fails and names the repository; a sibling branch that lacks the head of its `main` fails and names it.
+- T-WS-024a (anywhere, automated by [`tools/test_sibling_refs.py`](../../tools/test_sibling_refs.py)): for a pull request branch named `x`, a sibling that has `x` gives `x`, one that lacks it gives `main`, and the output names the ref chosen for each; a lookup that errors (an exit code other than 0 or 2) fails and names the repository; a sibling branch that lacks the head of its `main` fails and names it.
 - T-WS-024b (anywhere, manual by QA on the pair agent-e2#532 and workspace#179, which change C4 together): both show the cross-repo checks green with no check changed, and each run prints the other's branch as its ref.
