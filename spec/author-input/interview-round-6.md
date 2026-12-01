@@ -559,6 +559,12 @@ Asked "Decide whether the live isvara.io takes the new books before the switch-o
 
 **Result:** the new edition is shown on the parallel site alone until the switch-over. Its Word files are converted in the fork, its figures sit in a store of the parallel site's own, and the live store is not written (R-DEPLOY-005 in isvara's [deployment.md](https://github.com/e1-rahabok/isvara/blob/main/spec/requirements/deployment.md); DESIGN-29 in the [system design](../design/system.md); DEPENDENCY-10 in the [brief](../brief.md)). It answers Q-ISVARA-10 in [isvara's OPEN-QUESTIONS.md](https://github.com/e1-rahabok/isvara/blob/main/OPEN-QUESTIONS.md). Checked the same day: the five Word file addresses the live site's Monday conversion reads all answered "not found", while the PDF files beside them answered, so that conversion cannot take a new edition today; why the Word files are missing is not known.
 
+2026-12-01, on a plan to give the parallel site a store of its own for the new edition's Word and PDF files, the author wrote:
+
+> The updated books can serve the present isvara.io only. It makes no sense to have 2 copies for the PDF and Word files
+
+**Result:** one store, the live one. The new edition's files sit beside the old under the prefix `next/`, and no existing file is overwritten (R-DEPLOY-005 in isvara's [deployment.md](https://github.com/e1-rahabok/isvara/blob/main/spec/requirements/deployment.md); DESIGN-29 in the [system design](../design/system.md); DEPENDENCY-10 in the [brief](../brief.md)).
+
 ### The author as the tester, and rules kept in memory
 
 2026-11-30, to the architect, with two screenshots: the project's memory, holding 21 files beside the project instructions, and the eleven top-level folders of isvara:
