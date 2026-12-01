@@ -32,7 +32,7 @@ Each check is read on the full history as well as on `main`. Status words: pass,
 ### private-cloud-workspace
 
 - 1 Secrets: pass (no hit in files or history)
-- 2 Personal data: pass; one private-address checker keeps it so
+- 2 Personal data: pass; one private-address checker keeps it so. The author's email is on 58 of 170 commits as author
 - 3 Third-party material: pass
 - 4 Licence: none; pending (Q-WS-146)
 - 5 Security policy: fail: none
@@ -58,11 +58,11 @@ Each check is read on the full history as well as on `main`. Status words: pass,
 ### PCM-Adapter
 
 - 1 Secrets: pass
-- 2 Personal data: fail: upstream authors' Broadcom work emails in the files, kept from the fork; a test password string in `importer.md` is an obvious example
+- 2 Personal data: fail: work email addresses of upstream authors in the files (domains `broadcom.com`, 36 mentions, and `sentania.net`, 1), kept from the fork; the password strings in `importer.md` are obvious examples
 - 3 Third-party material: pass
 - 4 Licence: none, and the upstream licence is not read; pending
 - 5 Security policy: pass
-- 6 Branch protection: fail (one ruleset exists, not read)
+- 6 Branch protection: pass: ruleset `protect-main` is active and requires a pull request
 - 7 Scanning: same
 - 8 Workflows: pass; `badges.yml` writes to its own branch
 - 9 Documentation: pass
@@ -84,7 +84,7 @@ Each check is read on the full history as well as on `main`. Status words: pass,
 ### isvara fork
 
 - 1 Secrets: pass
-- 2 Personal data: fail: the author's personal email in a workflow, an example address in a doc, and a bot email in `refresh-content.yml`
+- 2 Personal data: fail: the bot address `agent.isvara@gmail.com` in `refresh-content.yml` is a Gmail account that the project owns; the author's public email, which the author declared public on 2026-11-30, is in [`OPEN-QUESTIONS.md`](../../OPEN-QUESTIONS.md) and [`spec/requirements/write-to-us.md`](https://github.com/e1-rahabok/isvara/blob/main/spec/requirements/write-to-us.md)
 - 3 Third-party material: pass (the author's own workbooks)
 - 4 Licence: none; pending
 - 5 Security policy: fail: none
@@ -93,6 +93,8 @@ Each check is read on the full history as well as on `main`. Status words: pass,
 - 8 Workflows: `create-issues.yml`, `refresh-content.yml` and `sync-from-original.yml` use secrets and write rights; all are manual or scheduled; comments say "isvara is private", which stops being true
 - 9 Documentation: README is 93 lines, no contributing guide; [`ISSUES_TO_CREATE.md`](https://github.com/e1-rahabok/isvara/blob/main/ISSUES_TO_CREATE.md) is an internal note
 - 10 Code quality: CI runs lint, typecheck and tests
+
+Commits carrying the author's email as author, in the audit's clones: workspace 58 of 170, agent-e2 51 of 128, PCM-Adapter 51 of 106, private-cloud-manager 58 of 131, isvara 59 of 171. The author declared that address public on 2026-11-30 (isvara's OPEN-QUESTIONS.md), so it is a decision for the author and not a leak.
 
 Not read: the repositories' Actions settings for fork pull requests and default workflow permissions (the audit session's proxy refused the call), and the fork's security settings.
 
