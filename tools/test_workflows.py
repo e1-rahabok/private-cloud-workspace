@@ -84,7 +84,8 @@ class PlantedWorkflows(unittest.TestCase):
     def test_a_missing_dependabot_or_ecosystem_fails(self):
         with clone_with({".github/workflows/ci.yml": GOOD_WORKFLOW}) as tmp:
             self.assertIn("dependabot.yml is missing", wf.problems_in("agent-e2", Path(tmp))[0])
-        with clone_with({".github/workflows/ci.yml": GOOD_WORKFLOW, ".github/dependabot.yml": DEPENDABOT,
+        scans = "  scan:\n    runs-on: x\n    steps:\n      - run: pip-audit -r app/requirements.txt && bandit -r . -ll && npm audit\n"
+        with clone_with({".github/workflows/ci.yml": GOOD_WORKFLOW + scans, ".github/dependabot.yml": DEPENDABOT,
                          "package-lock.json": "{}", "app/requirements.txt": "requests==2.32.3\n"}) as tmp:
             problems = wf.problems_in("isvara", Path(tmp))
         self.assertEqual(sorted(p.split(" has no ")[1].split(" entry")[0] for p in problems), ["npm", "pip"])
@@ -187,6 +188,34 @@ class PlantedSiblingToken(unittest.TestCase):
 
     def test_the_real_workflows_pass(self):
         self.assertEqual(wf.sibling_token_problems(Path(__file__).resolve().parents[1]), [])
+
+
+class PlantedScanners(unittest.TestCase):
+    """T-WS-036b: a repository with Python dependencies runs pip-audit and bandit; one with an npm lock runs npm audit."""
+
+    def problems(self, extra, workflow):
+        files = {".github/workflows/ci.yml": GOOD_WORKFLOW + workflow, ".github/dependabot.yml": DEPENDABOT + extra[1], **extra[0]}
+        with clone_with(files) as tmp:
+            return [p for p in wf.problems_in("agent-e2", Path(tmp)) if "R-WS-036" in p]
+
+    PIP = ({"requirements.txt": "pyyaml==6.0.4\n"}, "  - package-ecosystem: pip\n    directory: /\n    schedule: {interval: weekly}\n")
+    NPM = ({"website/package-lock.json": "{}"}, "  - package-ecosystem: npm\n    directory: /website\n    schedule: {interval: weekly}\n")
+
+    def test_python_with_both_scanners_passes(self):
+        run = "  scan:\n    runs-on: x\n    steps:\n      - run: pip-audit -r requirements.txt && bandit -r . -ll\n"
+        self.assertEqual(self.problems(self.PIP, run), [])
+
+    def test_python_without_scanners_fails_for_each_scanner(self):
+        self.assertEqual(len(self.problems(self.PIP, "")), 2)
+
+    def test_a_scanner_named_only_in_a_comment_fails(self):
+        run = "  scan:\n    runs-on: x\n    steps:\n      # pip-audit and bandit\n      - run: echo hi\n"
+        self.assertEqual(len(self.problems(self.PIP, run)), 2)
+
+    def test_npm_without_audit_fails_and_with_it_passes(self):
+        self.assertEqual(len(self.problems(self.NPM, "")), 1)
+        run = "  scan:\n    runs-on: x\n    steps:\n      - run: npm audit --omit=dev --audit-level=high\n"
+        self.assertEqual(self.problems(self.NPM, run), [])
 
 
 if __name__ == "__main__":

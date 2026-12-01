@@ -85,6 +85,23 @@ def sibling_token_problems(clone: Path) -> list[str]:
     return problems
 
 
+def scanner_problems(repo: str, clone: Path, files: list[str]) -> list[str]:
+    """A repository with Python dependencies runs pip-audit and bandit in a workflow; one with an npm lock file runs npm audit (R-WS-036, T-WS-036b)."""
+    text = "\n".join((clone / f).read_text(encoding="utf-8") for f in files
+                     if re.match(r"^\.github/workflows/[^/]+\.ya?ml$", f))
+    code = [l for l in text.split("\n") if not l.lstrip().startswith("#")]
+    code = "\n".join(code)
+    problems = []
+    names = [f.rsplit("/", 1)[-1] for f in files]
+    if any(re.match(r"^requirements.*\.txt$", n) for n in names):
+        for tool in ("pip-audit", "bandit"):
+            if tool not in code:
+                problems.append(f"{repo}: no workflow runs {tool}, though the repository declares Python dependencies (R-WS-036)")
+    if "package-lock.json" in names and "npm audit" not in code:
+        problems.append(f"{repo}: no workflow runs npm audit, though the repository holds a package-lock.json (R-WS-036)")
+    return problems
+
+
 def problems_in(repo: str, clone: Path) -> list[str]:
     problems = []
     files = tracked(clone)
@@ -113,6 +130,7 @@ def problems_in(repo: str, clone: Path) -> list[str]:
         problems.append(f"{repo}: no workflow calls the branch cleanup, {CLEANUP} (R-WS-014)")
     if not ledger:
         problems.append(f"{repo}: no workflow calls the roadmap ledger on pull_request and on a schedule with contents and pull-requests read only, {LEDGER} (R-WS-023)")
+    problems += scanner_problems(repo, clone, files)
     found = ecosystems(clone)
     if not (clone / ".github" / "dependabot.yml").exists():
         problems.append(f"{repo}: .github/dependabot.yml is missing (R-WS-012)")
