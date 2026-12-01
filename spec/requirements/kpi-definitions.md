@@ -1,10 +1,10 @@
 # Requirements: KPI definitions
 
-Contract [C1, KPI definitions](../glossary.md#c1): the KPI tables in the VCF vCommunity Adapter's code equal the rows of Agent E2's catalog, and a workspace check compares them. The catalog holds data: for each part of a KPI, its name, key, unit, interval, five limits and whether it is excluded while green, plus the score bands and the close-for-business levels. How a score is computed is domain knowledge, explained in Agent E2's [performance-kpi-design.md](https://github.com/e1-rahabok/agent-e2/blob/main/knowledge/sp5-framework/performance/performance-kpi-design.md) and implemented and tested in the adapter's [kpi_score.py](https://github.com/e1-rahabok/PCM-Adapter/blob/main/Management%20Pack/app/metrics/kpi_score.py); neither is specified here (DESIGN-4). Question IDs (Q-) point at the interview: [round 1](../author-input/interview-round-1.md), [round 2](../author-input/interview-round-2.md), [round 3](../author-input/interview-round-3.md). R-KPI-001 to R-KPI-006 belong to milestone M2. Other IDs are explained in the [glossary](../glossary.md).
+Contract [C1, KPI definitions](../glossary.md#c1): the KPI tables in the VCF vCommunity Adapter's code equal the rows of Agent E2's catalog, and a workspace check compares them. The catalog holds data: for each part of a KPI, its name, key, unit, interval, five limits and whether it is excluded while green, plus the score bands and the close-for-business levels. How a score is computed is domain knowledge, explained in Agent E2's [performance-kpi-design.md](https://github.com/e1-rahabok/agent-e2/blob/main/ai-knowledge/sp5-framework/performance/performance-kpi-design.md) and implemented and tested in the adapter's [kpi_score.py](https://github.com/e1-rahabok/PCM-Adapter/blob/main/Management%20Pack/app/metrics/kpi_score.py); neither is specified here (DESIGN-4). Question IDs (Q-) point at the interview: [round 1](../author-input/interview-round-1.md), [round 2](../author-input/interview-round-2.md), [round 3](../author-input/interview-round-3.md). R-KPI-001 to R-KPI-006 belong to milestone M2. Other IDs are explained in the [glossary](../glossary.md).
 
 Files involved:
 
-- The master: [knowledge/catalog/thresholds-performance.yaml](https://github.com/e1-rahabok/agent-e2/blob/main/knowledge/catalog/thresholds-performance.yaml), [thresholds-risk.yaml](https://github.com/e1-rahabok/agent-e2/blob/main/knowledge/catalog/thresholds-risk.yaml), [thresholds-capacity.yaml](https://github.com/e1-rahabok/agent-e2/blob/main/knowledge/catalog/thresholds-capacity.yaml).
+- The master: [ai-knowledge/catalog/thresholds-performance.yaml](https://github.com/e1-rahabok/agent-e2/blob/main/ai-knowledge/catalog/thresholds-performance.yaml), [thresholds-risk.yaml](https://github.com/e1-rahabok/agent-e2/blob/main/ai-knowledge/catalog/thresholds-risk.yaml), [thresholds-capacity.yaml](https://github.com/e1-rahabok/agent-e2/blob/main/ai-knowledge/catalog/thresholds-capacity.yaml).
 - The implementation: [Management Pack/app/metrics](https://github.com/e1-rahabok/PCM-Adapter/tree/main/Management%20Pack/app/metrics) in PCM-Adapter.
 - The check: [contract-checks/kpi_definitions.py](../../contract-checks/kpi_definitions.py).
 
@@ -95,7 +95,7 @@ Test scenarios:
 
 Source: DESIGN-4.
 
-Dropped by DESIGN-4. The formula is domain knowledge in Agent E2's [cluster-consumption.md](https://github.com/e1-rahabok/agent-e2/blob/main/knowledge/vsphere/object-types/cluster/models/cluster-consumption.md), implemented and tested in the adapter (`test_consumption_is_against_usable_capacity`).
+Dropped by DESIGN-4. The formula is domain knowledge in Agent E2's [cluster-consumption.md](https://github.com/e1-rahabok/agent-e2/blob/main/ai-knowledge/vsphere/object-types/cluster/models/cluster-consumption.md), implemented and tested in the adapter (`test_consumption_is_against_usable_capacity`).
 
 ### R-KPI-008 Dropped: isvara.io holds no KPI numbers of its own
 

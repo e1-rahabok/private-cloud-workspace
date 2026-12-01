@@ -27,7 +27,7 @@ REPOS = ["private-cloud-workspace", "agent-e2", "PCM-Adapter", "private-cloud-ma
 WORD = re.compile(r"(?:^|[-_ .])(v\d+|m\d+|proto|new|old|final|copy)(?=$|[-_ .])", re.IGNORECASE)
 # Folders whose names are titles for readers or for the model (R-WS-007), and review pages named for a milestone.
 EXEMPT = {
-    "agent-e2": ["knowledge/", "benchmark/questions/"],
+    "agent-e2": ["ai-knowledge/", "benchmark/questions/"],
     "PCM-Adapter": ["Management Pack/content/"],
 }
 REVIEW_PAGE = re.compile(r"^spec/review/M\d+(?:\.\d+)?\.md$")
