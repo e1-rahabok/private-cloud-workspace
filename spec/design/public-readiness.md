@@ -34,7 +34,7 @@ Each check is read on the full history as well as on `main`. Status words: pass,
 - 1 Secrets: pass (no hit in files or history)
 - 2 Personal data: pass; one private-address checker keeps it so. The author's email is on 58 of 170 commits as author
 - 3 Third-party material: pass
-- 4 Licence: none; pending (Q-WS-146)
+- 4 Licence: none; pending (Q-WS-147)
 - 5 Security policy: fail: none
 - 6 Branch protection: fail: `main` unprotected
 - 7 Scanning: secret scanning and push protection on; Dependabot security updates off
@@ -46,8 +46,8 @@ Each check is read on the full history as well as on `main`. Status words: pass,
 
 - 1 Secrets: pass
 - 2 Personal data: fail: the author's full name and the nickname in README and knowledge files (intended as the author's byline; the author decides)
-- 3 Third-party material: **fail: tracks Broadcom's vSphere 9.1 documentation PDF (37 MB) and two Performance Best Practices PDFs; also the author's Word and Excel sources**
-- 4 Licence: none; pending
+- 3 Third-party material: accepted risk. The repository tracks Broadcom's vSphere 9.1 documentation PDF (37 MB) and two Performance Best Practices PDFs, which Broadcom owns. The author decided to keep them (the author, 2026-12-01: "Keep"). The risk is a takedown request from Broadcom; the answer then is to remove them from the tree and ask the author about history.
+- 4 Licence: none; pending (Q-WS-147)
 - 5 Security policy: pass
 - 6 Branch protection: fail
 - 7 Scanning: same
@@ -60,7 +60,7 @@ Each check is read on the full history as well as on `main`. Status words: pass,
 - 1 Secrets: pass
 - 2 Personal data: fail: work email addresses of upstream authors in the files (domains `broadcom.com`, 36 mentions, and `sentania.net`, 1), kept from the fork; the password strings in `importer.md` are obvious examples
 - 3 Third-party material: pass
-- 4 Licence: none, and the upstream licence is not read; pending
+- 4 Licence: none, and the upstream licence is not read; pending (Q-WS-146, Q-WS-147)
 - 5 Security policy: pass
 - 6 Branch protection: pass: ruleset `protect-main` is active and requires a pull request
 - 7 Scanning: same
@@ -73,7 +73,7 @@ Each check is read on the full history as well as on `main`. Status words: pass,
 - 1 Secrets: pass
 - 2 Personal data: pass (addresses on the example network and `acme.internal` are fictitious)
 - 3 Third-party material: pass (the author's own papers)
-- 4 Licence: none; pending
+- 4 Licence: none; pending (Q-WS-147)
 - 5 Security policy: fail: none
 - 6 Branch protection: fail
 - 7 Scanning: same
@@ -86,7 +86,7 @@ Each check is read on the full history as well as on `main`. Status words: pass,
 - 1 Secrets: pass
 - 2 Personal data: fail: the bot address in `refresh-content.yml` is a Gmail account the project owns; the author's public email, which the author declared public on 2026-11-30, is in [`OPEN-QUESTIONS.md`](../../OPEN-QUESTIONS.md) and [`spec/requirements/write-to-us.md`](https://github.com/e1-rahabok/isvara/blob/main/spec/requirements/write-to-us.md)
 - 3 Third-party material: pass (the author's own workbooks)
-- 4 Licence: none; pending
+- 4 Licence: none; pending (Q-WS-147)
 - 5 Security policy: fail: none
 - 6 Branch protection: not read
 - 7 Scanning: not read
@@ -94,13 +94,13 @@ Each check is read on the full history as well as on `main`. Status words: pass,
 - 9 Documentation: README is 93 lines, no contributing guide; [`ISSUES_TO_CREATE.md`](https://github.com/e1-rahabok/isvara/blob/main/ISSUES_TO_CREATE.md) is an internal note
 - 10 Code quality: CI runs lint, typecheck and tests
 
-Commits carrying the author's email as author, in the audit's clones: workspace 58 of 170, agent-e2 51 of 128, PCM-Adapter 51 of 106, private-cloud-manager 58 of 131, isvara 59 of 171. The author declared that address public on 2026-11-30 (isvara's OPEN-QUESTIONS.md), so it is a decision for the author and not a leak.
+Commits carrying the author's email as author, in the audit's clones: workspace 58 of 170, agent-e2 51 of 128, PCM-Adapter 51 of 106, private-cloud-manager 58 of 131, isvara 59 of 171. The address is the author's public email (the author, 2026-11-30 and 2026-12-01): it stays in history and in files, nothing is rewritten, and it is not a finding.
 
 Not read: the repositories' Actions settings for fork pull requests and default workflow permissions (the audit session's proxy refused the call), and the fork's security settings.
 
 ## Order
 
 1. private-cloud-workspace and private-cloud-manager can be made professional first: both have no secret and no third-party file. They are public already; they lack only a security policy, branch protection and Dependabot security updates.
-2. agent-e2 first needs the Broadcom PDFs out of the tree and out of history (Q-WS-146), because they are public now.
+2. agent-e2 keeps the Broadcom PDFs as an accepted risk, and needs only its security-hygiene fixes.
 3. PCM-Adapter needs the upstream licence read and the emails of upstream authors judged (Q-WS-146).
 4. The isvara fork can go public once its rows pass and the author gives the go.

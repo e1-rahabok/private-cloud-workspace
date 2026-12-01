@@ -21,15 +21,20 @@ VMware administrators are to fork the application's source and run it in their o
 
 Answer:
 
-### Q-WS-146 Public repositories: Broadcom PDFs, history, upstream licence and the author's email
+### Q-WS-146 Public repositories: PCM-Adapter's upstream licence
 
-The audit of 2026-12-01 ([public-readiness.md](spec/design/public-readiness.md)) found four of the five repositories public already. Four things need your input:
+The audit of 2026-12-01 ([public-readiness.md](spec/design/public-readiness.md)) found four of the five repositories public already. One thing needs your input:
 
-- agent-e2 tracks Broadcom's vSphere 9.1 documentation (a 37 MB PDF) and two Performance Best Practices PDFs in [`project/sources/`](https://github.com/e1-rahabok/agent-e2/tree/main/project/sources). Broadcom owns them, and the repository is public. Removing them from the tree is harmless; removing them from history needs a rewrite of agent-e2's history, which breaks every clone and open branch. Which do you want? A. Remove from the tree only, and link Broadcom's pages. B. Also rewrite history. C. Keep them.
-- Your public email address is the author of 51 to 59 commits in each repository (34 to 48 per cent), and each repository is public. The audit read your answer of 2026-11-30 that this address is public. Changing it in history means a rewrite. Do you accept it staying, with new commits made under your GitHub noreply address?
 - PCM-Adapter is a fork of vmbro/VCF-Operations-vCommunity. The audit could not read the upstream licence. May I ask you for it, or do you want the fork detached and relicensed by you?
-- Q-WS-145 stays open: licence for each repository.
-- **Working assumption:** A for the PDFs, the email stays with noreply for new commits, nothing is rewritten, and no repository becomes public that is not public today, until you answer.
+- **Working assumption:** nothing is rewritten, and no repository becomes public that is not public today, until you answer.
 
 Answer:
 
+### Q-WS-147 Which licence does each of the five repositories carry?
+
+None of the five repositories has a licence file. Without one, others may view and fork a public repository on GitHub, but have no right to copy or reuse its code elsewhere. You said on 2026-12-01 that you settle this later.
+
+- Options per repository: a permissive licence (MIT, Apache-2.0) lets others reuse and keep their changes private; a copyleft one (GPL-3.0) obliges them to share changes; no licence keeps all rights with you. PCM-Adapter also depends on its upstream licence (Q-WS-146).
+- **Working assumption:** no licence file is added to any repository until you answer. The audit rows stay "pending".
+
+Answer:
