@@ -457,3 +457,41 @@ Milestone: M4.
 Test scenarios:
 - T-WS-024a (anywhere, automated by [`tools/test_sibling_refs.py`](../../tools/test_sibling_refs.py)): for a pull request branch named `x`, a sibling that has `x` gives `x`, one that lacks it gives `main`, and the output names the ref chosen for each; a lookup that errors (an exit code other than 0 or 2) fails and names the repository; a sibling branch that lacks the head of its `main` fails and names it.
 - T-WS-024b (anywhere, manual by QA on the pair agent-e2#532 and workspace#179, which change C4 together): both show the cross-repo checks green with no check changed, and each run prints the other's branch as its ref.
+
+### R-WS-025 No repository is public until its audit row passes
+
+Why: on 2026-12-01 four of the five repositories were found public with no audit on record, one of them holding Broadcom's vendor PDFs, and the author said that every repository we work on is public and must look professional. A repository made public cannot be made private again without its copies, forks and caches staying out there; a secret or a copyrighted file in its history stays readable.
+
+Source: the author, 2026-12-01 ("The new Isvara-next repository should be public. [...] all these repositories you are working on, they are public"); DESIGN-24; the audit in [public-readiness.md](../design/public-readiness.md).
+
+Milestone: M4.
+
+- Given a repository of the five, and the audit rows of [public-readiness.md](../design/public-readiness.md)
+- When it is to be made public, or is public already
+- Then its row of every check in that file's section Checks is pass, or waived by the author with a date and a reason written in the row
+- And a repository whose row has a fail is not made public, and one that is public already has the fail listed in ROADMAP.md with its fix
+- And the visibility of a repository changes only on the author's explicit go, given after the audit
+
+Test scenarios:
+- T-WS-025a (anywhere, manual by QA): QA reads the visibility of the five repositories from GitHub, finds each on a row of the audit, and reports any whose visibility differs from its row.
+- T-WS-025b (anywhere, manual by QA): QA runs the secret and personal-data searches of the file's section Checks on the full history of each repository, and a hit that the row does not list fails the audit.
+
+### R-WS-026 A public repository carries the hygiene of a professional open-source project
+
+Why: strangers read a public repository to judge the author's work, and anyone can fork it, open a pull request or run its workflows. A repository with no security policy, no licence decision, unprotected `main` or a workflow that gives write rights to a fork's code makes that judgement worse and opens a way in.
+
+Source: the author, 2026-12-01 (code, documentation, security and design must be professional); GitHub's community-standards checklist; DESIGN-24 (security baseline).
+
+Milestone: M4.
+
+- Given a public repository of the five
+- When its audit row is read
+- Then it has a README that says what it is, how to run it and where the specification is; a security policy file that says how to report a vulnerability privately; a licence file or an open question that records the author's decision still pending (a missing licence means others may read and fork the code on GitHub but have no right to reuse it elsewhere)
+- And secret scanning and push protection are on, Dependabot alerts and security updates are on, and `main` is protected by a ruleset that requires the repository's checks and a pull request
+- And each workflow sets `permissions` to the least it needs, none uses `pull_request_target` or `workflow_run` with a fork's code, and a secret is used only by a workflow that a fork's pull request cannot trigger
+- And no file holds a credential, a private address outside the example network, a customer name, a person's email address other than a noreply address, or a document the author does not own and may not redistribute
+
+Test scenarios:
+- T-WS-026a (anywhere, manual by QA): QA lists the files and settings above for each public repository, and writes one row per item with the file or the setting read.
+- T-WS-026b (anywhere, automated by [`tools/lab_addresses.py`](../../tools/lab_addresses.py), existing): a private address outside the example network fails the check, which shows the "private address" item is enforced on every pull request.
+
