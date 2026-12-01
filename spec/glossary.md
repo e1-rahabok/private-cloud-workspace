@@ -36,7 +36,7 @@ Every short name and ID used in this workspace, with what it means and where it 
 | Word | Meaning |
 |---|---|
 | PCM | Private Cloud Manager, the web app (CONSTRAINT-3) |
-| SP5 | The author's operations framework: availability, performance, security, capacity, value ([Agent E2's files](https://github.com/e1-rahabok/agent-e2/tree/main/knowledge/sp5-framework)) |
+| SP5 | The author's operations framework: availability, performance, security, capacity, value ([Agent E2's files](https://github.com/e1-rahabok/agent-e2/tree/main/ai-knowledge/sp5-framework)) |
 | E1, E2 | E1: the author, Iwan Rahabok. E2: version 2.0 of him, available 24/7 |
 | Release 1.0 | The goal: PCM as a lab demo, a cloud model, isvara.io public on Vercel |
 | Release | A scope of work for all repositories at once, set only in the roadmap (DESIGN-21) |
@@ -63,7 +63,7 @@ Every short name and ID used in this workspace, with what it means and where it 
 | Lens | One of four ways to know a topic ([knowledge model](design/knowledge-model.md)) |
 | Demo scenario | One entry of PCM's demo control; 7 is live, 1 to 6 synthetic |
 | PCM scenario story | A condition planted in PCM's synthetic data, with the result each workspace must show (PCM D-132) |
-| Catalog | Agent E2's [knowledge/catalog](https://github.com/e1-rahabok/agent-e2/tree/main/knowledge/catalog) YAML files, master of every KPI definition |
+| Catalog | Agent E2's [ai-knowledge/catalog](https://github.com/e1-rahabok/agent-e2/tree/main/ai-knowledge/catalog) YAML files, master of every KPI definition |
 | KPI | A 0 to 100% score built from several sub-metrics (parts), for example Cluster Performance |
 | Part, sub-metric | One input of a KPI, with five limits that set its score |
 | Metric key | A metric's identifier in VCF Operations, as the Suite API returns it |
