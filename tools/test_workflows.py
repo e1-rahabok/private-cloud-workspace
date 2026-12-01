@@ -31,7 +31,27 @@ updates:
 """
 
 
-def clone_with(files: dict[str, str]) -> tempfile.TemporaryDirectory:
+LEDGER = """name: Roadmap ledger
+on:
+  pull_request:
+    types: [opened, edited, synchronize, reopened]
+  schedule:
+    - cron: "20 22 * * *"
+permissions:
+  contents: read
+jobs:
+  roadmap-ledger:
+    permissions:
+      contents: read
+      pull-requests: read
+    uses: e1-rahabok/private-cloud-workspace/.github/workflows/roadmap-ledger.yml@main
+"""
+
+
+def clone_with(files: dict[str, str], ledger: str | None = LEDGER) -> tempfile.TemporaryDirectory:
+    """A clone with the given files, and by default a good roadmap ledger caller (R-WS-023)."""
+    if ledger is not None:
+        files = {".github/workflows/roadmap-ledger.yml": ledger, **files}
     tmp = tempfile.TemporaryDirectory()
     root = Path(tmp.name)
     for path, text in files.items():
@@ -95,6 +115,39 @@ class PlantedWorkflows(unittest.TestCase):
         with clone_with(files) as tmp:
             self.assertEqual(wf.problems_in("private-cloud-workspace", Path(tmp)), [])
             self.assertEqual(len(wf.problems_in("agent-e2", Path(tmp))), 1)
+
+
+class PlantedLedgerCallers(unittest.TestCase):
+    """T-WS-023g"""
+
+    def problems(self, ledger):
+        with clone_with({".github/workflows/ci.yml": GOOD_WORKFLOW, ".github/dependabot.yml": DEPENDABOT}, ledger=ledger) as tmp:
+            return wf.problems_in("agent-e2", Path(tmp))
+
+    def test_a_good_caller_passes(self):
+        self.assertEqual(self.problems(LEDGER), [])
+
+    def test_a_repository_without_the_ledger_caller_fails(self):
+        problems = self.problems(None)
+        self.assertEqual(len(problems), 1)
+        self.assertIn("no workflow calls the roadmap ledger", problems[0])
+
+    def test_a_caller_without_a_schedule_or_a_pull_request_trigger_fails(self):
+        self.assertEqual(len(self.problems(LEDGER.replace("  schedule:\n    - cron: \"20 22 * * *\"\n", ""))), 1)
+        self.assertEqual(len(self.problems(LEDGER.replace("  pull_request:\n    types: [opened, edited, synchronize, reopened]\n", "  push:\n"))), 1)
+
+    def test_a_caller_with_more_rights_fails(self):
+        self.assertEqual(len(self.problems(LEDGER.replace("      pull-requests: read\n", "      pull-requests: write\n"))), 1)
+        self.assertEqual(len(self.problems(LEDGER.replace("      pull-requests: read\n", "      pull-requests: read\n      contents: write\n"))), 1)
+        self.assertEqual(len(self.problems(LEDGER.replace("permissions:\n  contents: read\njobs", "permissions:\n  contents: read\n  id-token: write\njobs"))), 1)
+
+    def test_a_caller_of_another_workflow_fails(self):
+        self.assertEqual(len(self.problems(LEDGER.replace("roadmap-ledger.yml@main", "branch-cleanup.yml@main"))), 1)
+
+    def test_the_workspace_needs_no_caller(self):
+        text = GOOD_WORKFLOW.split("  branch-cleanup:\n")[0]
+        with clone_with({".github/workflows/ci.yml": text, ".github/workflows/branch-cleanup.yml": text, ".github/dependabot.yml": DEPENDABOT}, ledger=None) as tmp:
+            self.assertEqual(wf.problems_in("private-cloud-workspace", Path(tmp)), [])
 
 
 if __name__ == "__main__":
