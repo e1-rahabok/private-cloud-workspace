@@ -50,9 +50,9 @@ The author rejected GitHub Support's detach (2026-12-01: "It will takes days as 
 Plan, in order:
 
 1. The author renames the old repository to `isvara-archive`. It stays private and unchanged as the archive, until the new repository is verified. It is never made public.
-2. Claude creates `e1-rahabok/isvara` as an empty private repository (a session can create only a private one), attaches it, and pushes the files of `main` as one commit. No other branch and no history go in.
-3. Claude runs the secrets and personal-data scan on the snapshot's files and on its one commit, and stops if anything is found.
-4. The author clicks Public on the new repository. It is not a fork, so GitHub allows it.
+2. The author creates `e1-rahabok/isvara` as an empty public repository at github.com/new, with no README, no `.gitignore` and no licence, because a session cannot create a repository. Claude attaches it and pushes the files of `main` as one commit. No other branch and no history go in.
+3. Before the first push, Claude runs the secrets and personal-data scan on the snapshot's files and on its one commit, and does not push if anything is found.
+4. The new repository is not a fork, so GitHub allows it public. No second click is needed.
 5. Claude reconnects the Vercel project `isvara-next` to the new repository and checks that the preview builds. If the connector cannot, the author does it in Vercel, Settings, Git.
 6. Claude opens the pull requests still open (the Ask protections, Write to us and the requirement split) again in the new repository from their branches' diffs against the snapshot, with their bodies. QA tests each new pull request on its diff.
 7. Claude removes the links to old isvara pull requests from the five repositories, in one specification pull request with a check that none remains. A ticked roadmap line that carried such a QA link gets `QA: passed before the repository reset of 2026-12-01`, which says QA passed and the link went with the old repository; it claims no waiver, and the status check accepts this exact note. Mentions such as "specified in isvara#91" lose the link and keep the sentence. Links to files on `main` stay valid.
@@ -68,8 +68,8 @@ What changes after the move:
 
 Steps for the author, in one list:
 
-1. GitHub, e1-rahabok/isvara, Settings, General, Repository name: `isvara-archive`, Rename. Tell Claude "renamed".
-2. After Claude says the new repository is ready: e1-rahabok/isvara, Settings, General, Danger Zone, Change visibility, Public.
+1. Done: GitHub, e1-rahabok/isvara, Settings, General, Repository name: `isvara-archive`, Rename.
+2. Github.com/new: name `isvara`, Public, no README, no `.gitignore`, no licence, Create repository. Tell Claude "created".
 3. Only if Claude reports the Vercel reconnect failed: Vercel, project isvara-next, Settings, Git, Disconnect, then Connect e1-rahabok/isvara.
 4. Only if Claude reports the Vercel GitHub App cannot see the new repository: GitHub, Settings, Applications, Vercel, Configure, add e1-rahabok/isvara.
 5. After the checks: delete `isvara-archive` when no longer wanted.
