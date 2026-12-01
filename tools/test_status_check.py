@@ -107,6 +107,12 @@ class StatusCheck(unittest.TestCase):
     def test_ticked_line_with_specification_only_passes(self):
         self.assertEqual(sc.ticked_without_qa(GOOD + "- [x] Text. QA: none, specification only\n"), [])
 
+    def test_ticked_line_passed_before_the_repository_reset_passes(self):
+        self.assertEqual(sc.ticked_without_qa(GOOD + "- [x] Built. QA: passed before the repository reset of 2026-12-01\n"), [])
+
+    def test_reset_note_with_another_date_fails(self):
+        self.assertEqual(len(sc.ticked_without_qa(GOOD + "- [x] Built. QA: passed before the repository reset of 2026-12-02\n")), 1)
+
     def test_ticked_line_with_dated_waiver_passes(self):
         self.assertEqual(sc.ticked_without_qa(GOOD + "- [x] Seen. QA: waived by the author, E1 read it by hand, 2026-11-30\n"), [])
 

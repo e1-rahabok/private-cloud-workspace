@@ -328,7 +328,7 @@ Milestone: M3.5.
 - And each row gives what was done, the result (pass, fail or not run) and the proof; a row not run names the rule of the [test plan](../test-plan.md) that allows it
 - And the verdict is pass, or back to the implementer: a failed row, a row not run without its rule, or a claim without proof sends the work back
 - And the report is a comment on the pull request, and the pull request merges only after a pass
-- And in [ROADMAP.md](../../ROADMAP.md), every ticked work line of a milestone that is not done holds `QA:` with a link to the report, or the words `QA: none, specification only`
+- And in [ROADMAP.md](../../ROADMAP.md), every ticked work line of a milestone that is not done holds `QA:` with a link to the report, or the words `QA: none, specification only`, or, for a line whose report lay in the old isvara repository, `QA: passed before the repository reset of 2026-12-01`
 - And work that merged before QA existed is tested the same way on main, and where its user meets it, before its milestone goes to the author for review
 
 Test scenarios:

@@ -38,32 +38,41 @@ The author will not pay GitHub (the author, 2026-12-01: "I don't want to pay Git
 | Laptop runner | Run the jobs on the author's laptop | No cost; checks stop when the laptop is off |
 
 - Vercel checks, pros: no GitHub minutes; the build already runs there. Cons: Vercel's build runs only the build, so lint, the cross-repo checks, the roadmap ledger and the page tests against the built site have no home; the Hobby and Pro limits on build minutes count against the author's Vercel bill; a merge rule that relies on a deploy changes the method (CLAUDE.md: never merge while checks are pending or failing), and needs the author's yes. Verdict: not recommended, because public isvara gives the same checks at no cost.
-- Recommendation: make isvara public after the audit. The author already asked for it (M9: the source is isvara, which the author said to make public). It removes the cost for good and needs no waiting.
+- Recommendation: make isvara public, by the move below, after the audit. The author already asked for it (M9: the source is isvara, which the author said to make public). It removes the cost for good and needs no waiting.
 - Claude runs the audit in the first no-CI slot: secrets scan, private addresses, licence of third-party files, the best-practice list. The author's word makes it public.
 - Until then, the free-minutes reset may unblock earlier; Claude re-runs failed jobs after each date the author names.
 - The other repositories' checks ran on 2026-12-01 (workspace pull request 245). If one stops, the same options apply.
 
-## If GitHub refuses to make isvara public
+## Moving isvara to a new public repository
 
-GitHub normally keeps a fork of a private repository private. isvara is a private fork of agent-isv/isvara. Two ways out, both free:
+The author rejected GitHub Support's detach (2026-12-01: "It will takes days as human needs to review") and then said the history is not needed (2026-12-01: "Why not just delete the old PR links? No need to keep history"). So the new public repository starts from a clean snapshot of `main`: one commit, no history, no old pull requests.
 
-| Way | What the author does | Gain | Loss |
-|-----|----------------------|------|------|
-| A: GitHub Support detaches the fork | Sends one prepared request, then clicks Public | Keeps pull request numbers, issues, secrets; roadmap links stay true | Waits days for Support; pull requests to agent-isv/isvara end |
-| B: new public repository with the full history | Clicks Public on a new repository, and reconnects Vercel | Public the same day | Old pull requests stay in the old repository; roadmap links to them break |
+Plan, in order:
 
-- Recommendation: A, with B as the fallback if Support has not answered in three days.
-- Claude sends nothing to GitHub Support: the request is the author's, as the owner. The text is ready in the project files, `reports/2026-12-01-fork-detach-support-request.md` (the isvara line is sent now).
-- With A, the switch-over of DESIGN-29 changes: no pull request from the fork into agent-isv/isvara. Instead the Vercel project `isvara` reconnects its Git source to the detached repository, after the author's approval of the switch-over (CONSTRAINT-10). Claude writes that change into DESIGN-29, M7 and R-DEPLOY-004 when Support confirms the detach, and not before.
-- With B, Claude creates the new repository private (a session can create only a private one), pushes the full history and every branch, and the author clicks Public. The old repository stays as an archive. The links of the roadmap to it are rewritten to the new repository's numbers by a script, which Claude writes.
-- Meanwhile Claude works under section Work that needs no CI.
+1. The author renames the old repository to `isvara-archive`. It stays private and unchanged as the archive, until the new repository is verified. It is never made public.
+2. The author creates `e1-rahabok/isvara` as an empty public repository at github.com/new, with no README, no `.gitignore` and no licence, because a session cannot create a repository. Claude attaches it and pushes the files of `main` as one commit. No other branch and no history go in.
+3. Before the first push, Claude runs the secrets and personal-data scan on the snapshot's files and on its one commit, and does not push if anything is found.
+4. The new repository is not a fork, so GitHub allows it public. No second click is needed.
+5. Claude reconnects the Vercel project `isvara-next` to the new repository and checks that the preview builds. If the connector cannot, the author does it in Vercel, Settings, Git.
+6. Claude opens the pull requests still open (the Ask protections, Write to us and the requirement split) again in the new repository from their branches' diffs against the snapshot, with their bodies. QA tests each new pull request on its diff.
+7. Claude removes the links to old isvara pull requests from the five repositories, in one specification pull request with a check that none remains. A ticked roadmap line that carried such a QA link gets `QA: passed before the repository reset of 2026-12-01`, which says QA passed and the link went with the old repository; it claims no waiver, and the status check accepts this exact note. Mentions such as "specified in isvara#91" lose the link and keep the sentence. Links to files on `main` stay valid.
+8. When the author has seen the new repository and the preview, Claude tells the author the archive can be deleted. Claude never deletes it.
+9. After the repository is public, CI runs free. Claude re-runs the checks, and branch protection and scanning follow R-WS-038 after release 1.0.
 
-Steps for the author if GitHub refuses (one list):
+What changes after the move:
 
-1. Open https://support.github.com/contact, category Repositories, "Detach fork", signed in as e1-rahabok.
-2. Paste the text of the prepared request, with the isvara line (and PCM-Adapter's, which is public and also a fork).
-3. After Support answers, open e1-rahabok/isvara, Settings, General, Danger Zone, Change visibility, Public.
-4. If three days pass with no answer, tell Claude "use B".
+- The weekly sync with agent-isv/isvara (`sync-from-original.yml`) cannot merge a history that shares nothing with the parent. It stays off until M7, when the author's approval of the switch-over decides how the two repositories join.
+- Actions secrets are not copied. The pull-request checks use none. `refresh-content.yml` runs only in agent-isv/isvara.
+- The M7 switch-over of DESIGN-29 was a pull request from the fork into agent-isv/isvara. A repository that is not a fork cannot open one, so the switch-over becomes a reconnection of the Vercel project `isvara` to the new repository, on the author's approval (CONSTRAINT-10). Claude writes that change into DESIGN-29, M7 and R-DEPLOY-004 in the pull request of step 7.
+- Pull request numbers restart in the new repository.
+
+Steps for the author, in one list:
+
+1. Done: GitHub, e1-rahabok/isvara, Settings, General, Repository name: `isvara-archive`, Rename.
+2. Github.com/new: name `isvara`, Public, no README, no `.gitignore`, no licence, Create repository. Tell Claude "created".
+3. Only if Claude reports the Vercel reconnect failed: Vercel, project isvara-next, Settings, Git, Disconnect, then Connect e1-rahabok/isvara.
+4. Only if Claude reports the Vercel GitHub App cannot see the new repository: GitHub, Settings, Applications, Vercel, Configure, add e1-rahabok/isvara.
+5. After the checks: delete `isvara-archive` when no longer wanted.
 
 ## Blockers by line
 
