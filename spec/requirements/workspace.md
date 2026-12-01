@@ -101,13 +101,13 @@ Why: a version or status word in a name stops being true and misleads the next r
 Source: DESIGN-6; CONSTRAINT-2 (the shipped content keeps its names).
 
 - Given the tracked folders and files of agent-e2, PCM-Adapter, private-cloud-manager, isvara and this workspace, outside archives and dated records
-- And outside names that are titles written for readers or for the model, which describe their content and keep it true: agent-e2's [`knowledge/`](https://github.com/e1-rahabok/agent-e2/tree/main/knowledge) and [`benchmark/questions/`](https://github.com/e1-rahabok/agent-e2/tree/main/benchmark/questions), the adapter's shipped `Management Pack/content/` (CONSTRAINT-2), and the review pages `spec/review/M<n>.md`, each named for the milestone it reviews
+- And outside names that are titles written for readers or for the model, which describe their content and keep it true: agent-e2's [`ai-knowledge/`](https://github.com/e1-rahabok/agent-e2/tree/main/ai-knowledge) and [`benchmark/questions/`](https://github.com/e1-rahabok/agent-e2/tree/main/benchmark/questions), the adapter's shipped `Management Pack/content/` (CONSTRAINT-2), and the review pages `spec/review/M<n>.md`, each named for the milestone it reviews
 - When the name check runs
 - Then no folder or file name contains, as a whole word between separators, a version (v2, v5), a milestone (m5) or a status word (proto, new, old, final, copy); `thresholds-performance.yaml` does not match "old"
 - And each problem the first run finds is renamed in M2, or listed in a baseline that may only shrink, with one question per repository that names its list, in that repository's question file; a repository without one starts it, with IDs of the form Q-ADP-n, Q-PCM-n or Q-ISVARA-n
 
 Test scenarios:
-- T-WS-007a (anywhere, automated by [tools/file_names.py](../../tools/file_names.py), run by run_all.py and in each repository's CI; planted breaks in [tools/test_file_names.py](../../tools/test_file_names.py)): a pull request that adds `report_v2.md` or `story_m5.py` fails; one that adds `knowledge/…/why-a-new-framework.md` or [`spec/review/M9.md`](../review/M9.md) passes; one that renames a known problem passes and lowers the baseline.
+- T-WS-007a (anywhere, automated by [tools/file_names.py](../../tools/file_names.py), run by run_all.py and in each repository's CI; planted breaks in [tools/test_file_names.py](../../tools/test_file_names.py)): a pull request that adds `report_v2.md` or `story_m5.py` fails; one that adds `ai-knowledge/…/why-a-new-framework.md` or [`spec/review/M9.md`](../review/M9.md) passes; one that renames a known problem passes and lowers the baseline.
 - T-WS-007b (anywhere, manual by a fresh session, once per repository): the session is told it knows the field but not the repository's framework, as the author reads it (DESIGN-6). Given only the repository's folder tree, it writes what it expects in each top-level folder and in each folder one level down, then opens them. Each wrong guess becomes a rename in the same milestone, or a row in the README's folder map where a framework fixes the name.
 
 ### R-REPO-006 No repository uses an old repository name
@@ -440,3 +440,20 @@ Test scenarios:
 - T-WS-021a (anywhere, manual by QA at M7, once before the hand-off and once before the switch): QA lists the live sitemap, the MCP tool and resource lists, the response headers of `/`, the project's variable names and the workflows, finds each on a row of the list, and reports any with no row; the verdict is "back" while one exists.
 - T-WS-021b (anywhere, automated by [`tools/spec_check.py`](../../tools/spec_check.py), extended, to write): the list with one row whose status is partial and whose waiver is empty fails the check when M7's heading says `in review` or `done`; the same row with a waiver that holds a date and a reason passes.
 
+### R-WS-024 A change across repositories passes the checks with no check loosened
+
+Why: workspace#179 and agent-e2#532 changed contract C4 together, and each failed only because the other had not merged, since each CI substituted only its own branch. The rules forbid merging on a failing check and loosening one, so the pair could not land.
+
+Source: DESIGN-5; R-WS-002; the coordinator's report of the deadlock, 2026-12-01; the rule "the same branch name in each" of [CLAUDE-PROJECT.md](../../CLAUDE-PROJECT.md).
+
+Milestone: M4.
+
+- Given a pull request in any of the five repositories, and the other repositories it names in the checks
+- When the cross-repo checks run on it
+- Then each other repository is taken at the branch with the same name as the pull request's branch when it has one, and at its `main` when it has none, and the run prints the ref it used for each repository
+- And a pick that cannot be made fails the run and names the repository: a failed branch lookup (a network or permission error) is never read as "no such branch", and a same-named branch that does not contain its repository's current `main` fails and says to merge `main` into it
+- And no check is loosened, and none exits 0 for a missing part, to let a change that spans several repositories pass: such a change uses one branch name in each repository (CLAUDE-PROJECT.md, section Several repositories)
+
+Test scenarios:
+- T-WS-024a (anywhere, automated by `tools/test_sibling_refs.py`, to write): for a pull request branch named `x`, a sibling that has `x` gives `x`, one that lacks it gives `main`, and the output names the ref chosen for each; a lookup that errors (an exit code other than 0 or 2) fails and names the repository; a sibling branch that lacks the head of its `main` fails and names it.
+- T-WS-024b (anywhere, manual by QA on the pair agent-e2#532 and workspace#179, which change C4 together): both show the cross-repo checks green with no check changed, and each run prints the other's branch as its ref.
