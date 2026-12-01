@@ -204,6 +204,10 @@ Claude's working method, about how Claude works and never about the product, rev
 
 ### M4 isvara.io reading: in progress
 
+- Carried over from M3.6 at the author's question of 2026-12-01 (M3.6 stays in review and needs no new line to close; each line stays open until it has QA's report):
+- [ ] The tutorial teaches every rule in force and its copy on the parallel site matches (R-WS-034): the roadmap states and the ledger, the capability-parity gate, the same-branch rule, the best-practice review, the public-readiness audit and hygiene, fork-and-deploy; the rules template gains the missing sections; "two sessions" becomes three roles; the pin follows `main`.
+- [ ] The tutorial lets an administrator learn the method by doing it (R-WS-035): chapter 17 runs the whole loop with QA, a worked requirement and test, a section on reviewing an agent's work, common first mistakes, and this project's public repositories as worked examples.
+
 - **Started:** on the author's word, 2026-11-30 ("Start M4", [workspace#170](https://github.com/e1-rahabok/private-cloud-workspace/pull/170)), while M3.6 waits for the author's review of the tutorial. M3.6 has no open line.
 - **Outcome:** on the parallel site (DESIGN-29), a visitor reads the Book, the author's Word book made for the screen with the author's technical notes, in its own order or as a course on each topic of the three learning paths, finds any section through search, and sees the first infographic. The courses come from a structure the author reviews first; the tools follow in M6.
 - **Needs:** M2 for the checks, and the author's review of the [before and after](spec/design/isvara-before-and-after.md), which the author asked for before anything is built (Q-WS-41). It does not need M3.
