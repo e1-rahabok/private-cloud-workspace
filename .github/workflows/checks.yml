@@ -27,6 +27,7 @@ jobs:
       - name: Pick the ref of each sibling repository (R-WS-024)
         id: refs
         env:
+          GH_TOKEN: ${{ github.token }}
           BRANCH: ${{ github.head_ref || github.ref_name }}
         run: python private-cloud-workspace/tools/sibling_refs.py --branch "$BRANCH" --repos agent-e2 PCM-Adapter private-cloud-manager --github-output "$GITHUB_OUTPUT"
       - uses: actions/checkout@v7

@@ -150,5 +150,44 @@ class PlantedLedgerCallers(unittest.TestCase):
             self.assertEqual(wf.problems_in("private-cloud-workspace", Path(tmp)), [])
 
 
+PICKER = """name: x
+on: [pull_request]
+permissions:
+  contents: read
+jobs:
+  checks:
+    permissions:
+      contents: read
+    steps:
+      - name: Pick
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python picker/tools/sibling_refs.py --branch b --repos a
+"""
+
+
+class PlantedSiblingToken(unittest.TestCase):
+    """T-WS-024e: the job that runs sibling_refs.py carries the job's token and no more than contents: read."""
+
+    def problems(self, text):
+        with clone_with({".github/workflows/cross-repo.yml": text}) as tmp:
+            return wf.sibling_token_problems(Path(tmp))
+
+    def test_a_good_job_passes(self):
+        self.assertEqual(self.problems(PICKER), [])
+
+    def test_a_job_with_no_token_fails(self):
+        self.assertTrue(self.problems(PICKER.replace("GH_TOKEN: ${{ github.token }}", "OTHER: x")))
+
+    def test_a_job_with_a_secret_in_place_of_the_job_token_fails(self):
+        self.assertTrue(self.problems(PICKER.replace("github.token", "secrets.PAT")))
+
+    def test_a_job_with_more_rights_fails(self):
+        self.assertTrue(self.problems(PICKER.replace("    permissions:\n      contents: read", "    permissions:\n      contents: write")))
+
+    def test_the_real_workflows_pass(self):
+        self.assertEqual(wf.sibling_token_problems(Path(__file__).resolve().parents[1]), [])
+
+
 if __name__ == "__main__":
     unittest.main()
