@@ -423,7 +423,7 @@ Test scenarios:
 
 ### R-WS-021 The switch-over waits for capability parity
 
-Why: the rebuild's requirements were written from the plan, not from what isvara.io does today, so a capability that nobody listed disappears at the switch with no one having decided it (the MCP server was nearly one; the audit of 2026-12-01 found 20 of 31 rows partial or missing).
+Why: the rebuild's requirements were written from the plan, not from what isvara.io does today, so a capability that nobody listed disappears at the switch with no one having decided it (the MCP server was nearly one; the audit of 2026-12-01 found 17 of 31 rows partial or missing: 11 partial and 6 missing).
 
 Source: the author, 2026-12-01, project chat message cmsg_01X3UxyLa4XBDY98p6LoBNC4Kj1sL1NNtEWidgKyibagqk ("what other functionality did you forget? Review the existing Isvara capability and make sure there is no regressions"); CONSTRAINT-10; R-SITE-007; the list in [capability-parity.md](../design/capability-parity.md).
 
@@ -638,12 +638,14 @@ Milestone: M4.
 - And [templates/CLAUDE.md](../../tutorial/templates/CLAUDE.md) holds every section of this project's [CLAUDE.md](../../CLAUDE.md), with this project's names replaced by angle-bracket fields
 - And no chapter says "two sessions" or "two kinds of session" of the roles
 - And the copy on the parallel site is the tutorial at the commit its pin names, and the pin names the workspace's `main` after each tutorial change
+- And chapter 19 keeps its address `19-from-two-agents-to-many`, because readers and the pin already hold it and a rename would need a redirect for no gain, and its title and the README row read "From three roles to many agents"
 
 Test scenarios:
-- T-WS-034a (anywhere, a fresh reviewer given only the tutorial and CLAUDE.md): lists each rule of CLAUDE.md and R-WS-020 to R-WS-029 that applies to any project and the tutorial section that teaches it; a rule with no section fails.
-- T-WS-034b (anywhere, automated by [tools/docs.py](../../tools/docs.py), to write): the section headings of [templates/CLAUDE.md](../../tutorial/templates/CLAUDE.md) equal those of CLAUDE.md; a missing heading fails.
-- T-WS-034c (anywhere, automated, to write): no tutorial chapter matches "two sessions" or "two kinds of session"; a match fails.
-- T-WS-034d (anywhere, automated in isvara's CI, to write): every file hash in the pin of the tutorial's copy equals the hash of that file at the pinned commit of the workspace; and the pinned commit is the newest that changed [tutorial/](../../tutorial); a copy behind `main` fails.
+- T-WS-034a (anywhere, a fresh reviewer given only the tutorial and CLAUDE.md; not run yet): lists each rule of CLAUDE.md and R-WS-020 to R-WS-029 that applies to any project and the tutorial section that teaches it; a rule with no section fails.
+- T-WS-034b (anywhere, automated by [tools/docs.py](../../tools/docs.py)): the section headings of [templates/CLAUDE.md](../../tutorial/templates/CLAUDE.md) equal those of CLAUDE.md; a missing heading fails.
+- T-WS-034c (anywhere, automated): no tutorial chapter matches "two sessions" or "two kinds of session"; a match fails.
+- T-WS-034e (anywhere, automated, to write): no tutorial chapter title or README row says "two agents"; a match fails.
+- T-WS-034d (anywhere, automated in isvara's CI): every file hash in the pin of the tutorial's copy equals the hash of that file at the pinned commit of the workspace; and the pinned commit is the newest that changed [tutorial/](../../tutorial); a copy behind `main` fails.
 
 ### R-WS-035 A VMware administrator with no software background can learn the method by doing it
 

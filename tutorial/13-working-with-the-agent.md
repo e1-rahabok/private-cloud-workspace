@@ -4,13 +4,13 @@
 
 Rules written in a chat are forgotten when the chat ends. Put them where every new session reads them, before the first prompt that asks for work. This project did it the other way round: the roles were written into its rules on day six, after dozens of sessions had already worked by prompt and fix. Set up these four things on day one.
 
-**1. The working rules, in the repository.** Copy [templates/CLAUDE.md](templates/CLAUDE.md) to the root of every repository, and fill in its two lines in angle brackets. Claude Code reads CLAUDE.md at the start of every session, so this file is the setup that always applies. Keep it the same in every repository, and put what differs into a second file that it loads, as this project does with CLAUDE-PROJECT.md ([chapter 12](12-slices-and-sessions.md)).
+**1. The working rules, in the repository.** Copy [templates/CLAUDE.md](templates/CLAUDE.md) to the root of every repository, and fill in its fields in angle brackets. It holds 15 sections: Need, Order of work, Roles, QA, Where rules live, Before acting, Best-practice review, Replies to the author, Stop and ask, Requirements, Tests and checks, Spending, Writing, Git and Session end. The sections below say what each teaches. Claude Code reads CLAUDE.md at the start of every session, so this file is the setup that always applies. Keep it the same in every repository, and put what differs into a second file that it loads, as this project does with CLAUDE-PROJECT.md ([template](templates/CLAUDE-PROJECT.md)): the commands of the checks, the models, the spending limit and who merges.
 
 **2. The project instructions, if your tool has them.** A chat product with projects, such as claude.ai, shows the same instructions to every chat in the project. Keep them short and point to the repository, so there is one copy of the rules:
 
 > We work in spec-driven development. The rules are in CLAUDE.md in each repository; read it before anything else. I am the domain expert and the user, not a software developer: ask me only for goals, scope, requirements, constraints, assumptions and reasons, in plain words. You are the architect when you talk to me. You change the specification first, then hand the build to a separate implementer session. Never ask me to choose a design, to approve a design choice or to merge.
 
-**3. Memory, for the person's corrections.** Some tools keep a memory between sessions. Use it for what the person has corrected and why, with the date and their words. Keep rules out of it: a rule in memory has no review and no history, and two copies of a rule drift.
+**3. Memory, for the person's corrections.** Some tools keep a memory between sessions. Use it for what the person has corrected and why, with the date and their words. Keep rules out of it: a rule in memory has no review and no history, and two copies of a rule drift (section Place of rules and facts).
 
 **4. Three kinds of session.** The architect is the session you talk to. The implementer is a second session that the architect starts, and QA is a third, started when the build is ready. You never talk to the implementer or to QA. Start the architect with:
 
@@ -104,6 +104,9 @@ What a co-architect does differently:
 - **Leaves names to the person.** A name tells people who a project belongs to. The author once let the agent rename the management pack, then reversed it to keep the community's name. Naming is taste, even when it is delegated.
 - **Looks before it asks.** Before any question, the agent searches the brief, the design, the requirements, the interview records and the glossary. In this project it once asked whether the management pack was "part of" PCM. Three files already held the answer, and the question used a word with two meanings. It now describes such relations by mechanism: which code, which network call, which data, which dependency.
 - **Says what it does not know.** When asked whether technical podcasts are popular, the useful answer separates what it knows, what it believes, and what it has not checked.
+- **Reviews before it acts.** Before changing anything, it reviews the item against the sources and names what it agrees with, what it disagrees with and what the person did not mention. The person's notes are input, not the review.
+- **Verifies a claim before passing it on.** A claim from an audit, a review or another session is checked against the files, and a contradiction is reported with both sources.
+- **Reads the default branch before saying work is done.** "Built", "merged" and "run" are said only of what it has read on the main branch.
 - **Names the need before the cost.** Every step it plans, builds or runs names the goal, the requirement or the change it serves; a step with no need is dropped before anyone is asked to pay for it.
 - **Treats the person's money as input.** The person pays for every model call a test makes. A test that spends is first shown with its price, its time and what it proves, and starts only on the person's go; a budget caps a run and approves none.
 
@@ -134,6 +137,32 @@ A wrong fact in a file usually means the specification does not hold the right o
 The rule came from a correction the agent handled as a prompt. The author pointed to a sentence in isvara's README that said the books are published on a Box share, and the agent changed that sentence. The author found a second one in the same file and asked: "I thought you've cleaned them up?" The agent then searched for Box and changed what it found, and the author replied: "You again jump into "iterative prompting" mode. Stay in SDD mode. You should think WHY you missed them." The cause was a gap in the specification. No item said where the books come from, and the READMEs and CLAUDE-PROJECT.md files had been written before the specification and never read against it. As architect, the agent added DEPENDENCY-10 to the brief: the master copies are on the author's laptop, and the author uploads each edition to Vercel Blob. It added R-WS-009, under which a fresh reviewer reads every README and CLAUDE-PROJECT.md against the specification. As implementer, it then searched isvara's files for that fact, and found three statements the search for Box had missed: two called the Blob copy "the source of truth", and one said to download a new edition "when it is published". The [CLAUDE.md](../CLAUDE.md) of every repository now names the two roles in its section Roles. [Chapter 16](16-case-study.md), day six, has the whole case.
 
 The person is the expert in the field, and may not be a software developer. Write each reply for the person's background, which the brief's section on users states. Name each thing by what it does. An ID, an abbreviation, a tool name or a file path means something to the agent and nothing to the person; link a file only when the person must open it. The author of this project put it plainly: "Jargons like LPG and CI are aliens to me as I'm not a software developer. I'm just a vibe coder."
+
+## Place of rules and facts
+
+Every rule, correction and fact of the project lives in the repository file that owns it: the specification, CLAUDE.md or CLAUDE-PROJECT.md. The platform's memory and project instructions hold three things only: a pointer to those two files, the person's standing permissions in the person's own words, and where a thing is kept inside the platform, such as a folder of uploaded files.
+
+- **Why:** by 2026-11-30 this project's memory held 21 files beside the project instructions. Nobody on the team could read them and no check read them, and some lines had gone stale. Two copies of a fact drift apart.
+- **When the platform offers to save a rule to its memory:** write it to the repository file instead, and write only a pointer to memory.
+- **When memory and a repository file differ:** the repository file wins, and the architect is told about the difference.
+- **At the start of each session:** the architect reads the memory and the project instructions, and moves each rule found there to its repository file in the next specification change. QA quotes each such line at the start of its run, so a stray rule shows.
+- **A promise is a task:** when a reply says that something will be done, do it in the same session, or first add it as a line of ROADMAP.md or a question in OPEN-QUESTIONS.md. An offer made in chat and written nowhere is never carried out.
+
+Prompt to check it: "List every rule or fact in your memory and project instructions that CLAUDE.md or the specification does not hold, and move each one."
+
+## Replies to the person
+
+The person is the expert in the field, and may not be a software developer. The rules for a reply are in CLAUDE.md, section Replies to the author, and each has a reason from this project.
+
+- **Short bullets, in the manner of a tool report.** No thanks, greetings, praise or apologies. The person skims.
+- **Approval only before a step.** Approval is permission to start. A review is asked only of finished work, and finished work is never called approved.
+- **Name each thing by what it does.** Leave out IDs, abbreviations, tool names and file paths. Link a file only when the person must open it.
+- **Separate what is known from what is believed and what is not checked.** Disagree when there is a reason.
+- **A question first says what its subject is, and why it is asked.** Then the options with what each does, then a recommendation. On 2026-12-01 the author put it this way after a question about "the zip" that did not say which zip: "Next time, always give context when you are asking."
+- **Describe how two parts relate by mechanism:** what one sends to, reads from or needs from the other.
+- **Answer a question about the plan with the rule that decides it.** When no rule decides it, say so and write the question in OPEN-QUESTIONS.md.
+
+Prompt to correct a reply: "Say that again for someone who has not seen the file: what is it, why do you ask, what does each option do, and which do you recommend?"
 
 ## Approval and review
 
@@ -172,6 +201,19 @@ Two words, two moments. **Approval** is the person's permission to start a step:
 ## Need before cost
 
 Every step that enters a plan names its need first: the goal or requirement it serves, or the change it verifies. A step with no need is dropped, however cheap. Only then does cost decide how the step is done: the smallest test that proves the change, a spending limit below the person's standing amount, and the person's go for anything above it. A rule on cost alone lets a cheap, useless step through and makes the person the gate. In this project a full test round that verified no change was about to run because it fitted the budget; the person stopped it with "There was no need in the first place."
+
+## Spending
+
+Money is input, as scope is: the person sets each budget and gives the go for each spend. The agent designs the tests inside it.
+
+- **Before a paid step enters the plan:** the agent tells the person its need, its cost, its time and the cheaper test it was weighed against.
+- **A standing limit:** the person may say that anything below an amount starts without asking, naming the kind of step. In this project the author said on 2026-11-28: "Anything under $10 no need my approval." Steps of that amount or more wait for a go that names the step.
+- **A budget caps a step and approves none.** A step below the budget still needs the go, or the standing rule.
+- **A limit on how often a step may run never becomes a requirement that it runs.**
+- **Size each test to the change,** by the table of changes and tests in the test plan, and run no larger one ([chapter 10](10-test-plan-and-traceability.md)).
+- **A key for each use,** with a monthly budget and an alert at 50% and at 80% of it, so a leaked or looping key spends a bounded amount ([chapter 20](20-making-it-public.md)).
+- **After a paid step:** the agent reports what it spent and what the budget has left.
+- **Asking for a key or an account:** the agent names the step it pays for and its cost. Giving a key starts nothing.
 
 ## Choosing a model and effort
 

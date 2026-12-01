@@ -11,6 +11,7 @@ Empty versions of the files the method produces. Copy them into the root of your
 | [TEST-PLAN.md](TEST-PLAN.md) | [10. Test plan](../10-test-plan-and-traceability.md) | [spec/test-plan.md](../../spec/test-plan.md) |
 | [ROADMAP.md](ROADMAP.md) | [12. Slices and sessions](../12-slices-and-sessions.md) | [ROADMAP.md](../../ROADMAP.md) |
 | [CLAUDE.md](CLAUDE.md) | [12](../12-slices-and-sessions.md), [13](../13-working-with-the-agent.md) | [CLAUDE.md](../../CLAUDE.md) |
+| [CLAUDE-PROJECT.md](CLAUDE-PROJECT.md) | [12](../12-slices-and-sessions.md), [13](../13-working-with-the-agent.md) | [CLAUDE-PROJECT.md](../../CLAUDE-PROJECT.md) |
 | [GLOSSARY.md](GLOSSARY.md) | [14. Names](../14-names-and-vocabulary.md) | [spec/glossary.md](../../spec/glossary.md) |
 
 A prompt to start with:
