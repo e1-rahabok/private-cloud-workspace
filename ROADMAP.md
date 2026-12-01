@@ -262,14 +262,14 @@ Claude's working method, about how Claude works and never about the product, rev
 - [x] Scanners that read the code on every pull request (R-WS-036): the dependency audit and bandit run in every repository, and a planted break fails them. QA: [report](https://github.com/e1-rahabok/agent-e2/pull/544#issuecomment-7308669262), [report](https://github.com/e1-rahabok/private-cloud-manager/pull/138#issuecomment-7308889810) and [report](https://github.com/e1-rahabok/private-cloud-workspace/pull/217#issuecomment-7308669996). Need: the author asked whether the code has security loopholes and would pass a compliance check.
 - [x] The code security review of 2026-12-01 ([security-review.md](spec/design/security-review.md)): each of its sixteen findings fixed, specified in its repository, or accepted in writing (R-WS-037); SEC-11 and SEC-13 point to their requirements ([workspace#216](https://github.com/e1-rahabok/private-cloud-workspace/pull/216), QA: [report](https://github.com/e1-rahabok/private-cloud-workspace/pull/216#issuecomment-7308565797)). Need: the author asked whether the code has security loopholes and would pass a compliance check. QA: [report](https://github.com/e1-rahabok/private-cloud-workspace/pull/223#issuecomment-7309786478)
 
-### M4.5 Interactive diagrams in the Book: not started
+### M4.5 Interactive diagrams: not started
 
 - **Approved:** by the author on 2026-11-30.
 - **Outcome:** the Book's doors on the parallel site are interactive drawings: the SP5 framework, the proactive operations map, the cadence map, the finding and alert flow, the pillar relations and the consumer and provider view. Each box opens a section of the Book, each drawing has its text under it, and the Book's own text is unchanged. It is one site, not a second website.
 - **Needs:** M4, for the Book's sections and anchors that the boxes link to.
 - **Runs:** in a cloud session. No paid step, no model call, no lab.
 - **In plain words:** your repository of live diagrams shows what isvara.io lacks today: pages that are plain text. M4.5 turns the best six drawings into entry doors for the Book, redrawn as text-bearing SVG so search and Agent E2 read them too.
-- **What I need from you:** nothing to start. The author approved the [proposal](spec/design/interactive-diagrams-proposal.md) on 2026-11-30. The differences between your drawings are settled from Agent E2's knowledge and the Word books, and listed in the proposal.
+- **What I need from you:** nothing to start. The author agreed to the [proposal](spec/design/interactive-diagrams-proposal.md) on 2026-11-30. The differences between your drawings are settled from Agent E2's knowledge and the Word books, and listed in the proposal.
 - **Requirements:** R-DIAGRAM-001 to R-DIAGRAM-004 in isvara's [diagrams.md](https://github.com/e1-rahabok/isvara/blob/main/spec/requirements/diagrams.md).
 - [ ] The diagram component and its checks: one SVG component with the text under it, `diagram-map.json` and the check that every box opens a section (R-DIAGRAM-001, R-DIAGRAM-002).
 - [ ] The six diagrams as drafts on the parallel site: the SP5 framework, the proactive operations map, the cadence map, the finding and alert flow, the pillar relations and the consumer and provider view, each read by the author once in the final batch (R-DIAGRAM-003, R-DIAGRAM-004).
