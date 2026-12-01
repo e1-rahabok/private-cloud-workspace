@@ -20,21 +20,30 @@ jobs:
         with:
           path: private-cloud-workspace
           fetch-depth: 0
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      # R-WS-024: each sibling is taken at the branch named like this pull request's branch, else at main.
+      - name: Pick the ref of each sibling repository (R-WS-024)
+        id: refs
+        env:
+          BRANCH: ${{ github.head_ref || github.ref_name }}
+        run: python private-cloud-workspace/tools/sibling_refs.py --branch "$BRANCH" --repos agent-e2 PCM-Adapter private-cloud-manager --github-output "$GITHUB_OUTPUT"
       - uses: actions/checkout@v7
         with:
           repository: e1-rahabok/agent-e2
+          ref: ${{ steps.refs.outputs.ref_agent_e2 }}
           path: agent-e2
       - uses: actions/checkout@v7
         with:
           repository: e1-rahabok/PCM-Adapter
+          ref: ${{ steps.refs.outputs.ref_PCM_Adapter }}
           path: PCM-Adapter
       - uses: actions/checkout@v7
         with:
           repository: e1-rahabok/private-cloud-manager
+          ref: ${{ steps.refs.outputs.ref_private_cloud_manager }}
           path: private-cloud-manager
-      - uses: actions/setup-python@v7
-        with:
-          python-version: "3.12"
       - run: pip install pyyaml==6.0.2 requests==2.32.3
       - run: python private-cloud-workspace/contract-checks/run_all.py --no-clone
       - name: Planted breaks of the contract checks
