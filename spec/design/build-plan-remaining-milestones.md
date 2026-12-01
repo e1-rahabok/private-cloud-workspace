@@ -106,7 +106,7 @@ M9 needs only M2. The author opened it beside M4 on 2026-12-01 (section Decision
   - M5: a host account for the public Agent E2 (Vercel's container runtime in the Agent ISV team), a bot-check service, an uptime service. A cost goes to the author first, under CONSTRAINT-1.
   - M6: the review of the exam and quiz questions.
   - M8: a lab session and the lab's packet counters (Q-WS-140 is deferred by the author, 2026-12-01: low priority).
-  - Budgets (R-WS-029): the author's go for each change.
+  - Budgets and token expiry dates (R-WS-029, R-WS-030): the author left the values to the session (2026-12-01: "Don't worry about it. Go get your job done."); the session sets them from the defaults of the requirements. A paid step of US$10 or more still waits for the author's go (CONSTRAINT-1).
   - Repository settings of public readiness (R-WS-038): after release 1.0, the author applies the settings listed in the project files folder, report `2026-12-01-repo-settings-to-apply.md` (the author, 2026-12-01).
 - Blocked by M7: only the switch-over pull request, the redirect of the live isvara.io, the link on the live site, and R-WS-033's restore test on a scratch project, which uses the author's Vercel account.
 

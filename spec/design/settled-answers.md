@@ -40,7 +40,7 @@ Every answer the author gave on 2026-11-28 to 2026-12-01, and the file that hold
   - Answer: Given on 2026-12-01; kept as the variable `ALERT_EMAIL` of the checking service and in no repository file
   - Kept in: R-WS-028
 - **Budgets and token expiry dates**
-  - Answer: The author does not need to be asked: the session sets them from the specification's defaults
+  - Answer: The author, 2026-12-01, on budgets and token expiry dates: "Don't worry about it. Go get your job done." The session sets the values from the defaults of the requirements. A paid step of US$10 or more still waits for the author's go (CONSTRAINT-1)
   - Kept in: R-WS-029, R-WS-030
 - **Per-host network columns**
   - Answer: Deferred as low priority

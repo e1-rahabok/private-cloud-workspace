@@ -46,3 +46,7 @@ The author, 2026-12-01, on the milestones not done (M3.6, M4, M4.5, M5, M6, M8, 
 The author, 2026-12-01, gave the alert address for R-WS-028 in the project chat. It is kept as the variable `ALERT_EMAIL` of the checking service and in no repository file.
 
 **Result:** the alert address is given; R-WS-028 names the variable.
+
+The author, 2026-12-01, on the budgets and token expiry dates that the session had listed as still needed: "Don't worry about it. Go get your job done."
+
+**Result:** the session sets the budgets of R-WS-029 and the expiry dates of R-WS-030 from their defaults and asks nothing; CONSTRAINT-1 still holds for a paid step of US$10 or more.
