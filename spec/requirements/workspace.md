@@ -501,3 +501,125 @@ Test scenarios:
 - T-WS-026d (anywhere, manual by QA): QA opens a pull request that changes a file in a public repository, and confirms that a direct push to `main` by a non-admin is refused while a pull request merges; the check proves the ruleset blocks what it names.
 - T-WS-026b (anywhere, automated by [`tools/lab_addresses.py`](../../tools/lab_addresses.py), existing): a private address outside the example network fails the check, which shows the "private address" item is enforced on every pull request.
 
+
+### R-WS-027 The architect reviews best practice at each milestone's start and before anything goes public
+
+Why: on 2026-12-01 the author had to spot missing branch protection, security policies and update settings, because every check answered a request and nobody owned the question of what a professional team already has.
+
+Source: the author, 2026-12-01 ("each time I found you overlooked something, I always ask: What else do you miss?"); DESIGN-24.
+
+Milestone: M4.
+
+- Given the list of areas in [best-practice-review.md](../design/best-practice-review.md)
+- When a milestone opens, and before a repository or a site is made public or switched over
+- Then the architect reads every area against the repositories, the platforms and the lab, writes each gap into that file with its severity, and names the requirement or roadmap line that covers it
+- And a gap that costs money or opens access is raised to the author in the same session, with its context, options and a recommendation
+- And the security baseline in [system.md](../design/system.md) has a row for each item of the four baselines, met or pointing at the requirement that will meet it
+
+Test scenarios:
+- T-WS-027a (anywhere, manual by QA): QA opens the file; expect a dated review for the open milestone, one line per area, and every gap naming a requirement or a roadmap line that exists.
+- T-WS-027b (anywhere, manual by QA): QA picks three items of the OWASP Top 10, the LLM Top 10 and ASVS level 1 that the author has not named; expect each in the baseline table. A table that omits one fails.
+
+### R-WS-028 Someone is told when a public service stops or spends
+
+Why: a stopped site, a closed Ask or a spent ceiling is invisible to the author until a visitor reports it, and the author is the only operator.
+
+Source: DESIGN-24 (Top 10 A09, logging and monitoring); the review of 2026-12-01, finding 4; R-PROTECT-005 and R-PROTECT-006.
+
+Milestone: M5.
+
+- Given isvara.io, the parallel site, PCM's public demo and the public Agent E2
+- When one of them fails its health address for 5 minutes, or Ask closes at its daily ceiling, or the kill switch is turned on
+- Then the author gets an email within 10 minutes that names the service and the reason
+- And a recovery sends one more email
+- And the checks run from outside Vercel and the lab, every 5 minutes, and read an address that makes no model call
+
+Test scenarios:
+- T-WS-028a (anywhere, manual by QA): QA stops the stub health address of a preview for 6 minutes; expect one email within 10 minutes naming the service, and one on recovery.
+- T-WS-028b (anywhere, automated in isvara by a unit test with a stub notifier, to write): the daily ceiling closing Ask calls the notifier once, with the day's spend.
+
+### R-WS-029 Every spend has its own key, a monthly budget and an alert
+
+Why: on 2026-12-01 one gateway key had spent US$373.92 of US$400 with no reset and no alert, four of six budgets had no alert threshold, and the only monthly cap, US$200 on the team, is four times the US$50 a month meant for isvara.io. A leaked or looping key then spends the author's money before anyone looks.
+
+Source: CONSTRAINT-1; Q-WS-104; DESIGN-20; the review of 2026-12-01, finding 3.
+
+Milestone: M4.
+
+- Given the Vercel AI Gateway budgets of the team Agent ISV
+- When they are read
+- Then isvara.io's public Agent E2, PCM's public demo, the lab VM and test runs each have their own key
+- And each key of a deployment has a monthly budget, and the sum of the monthly budgets of the deployed keys is at most the monthly figure of CONSTRAINT-1 for that use
+- And each key has an alert at 50% and at 80% of its budget
+- And a test-run key has the budget of one run and no reset
+
+Test scenarios:
+- T-WS-029a (anywhere, manual by QA, with the Vercel connector's budget listing): one row per key with its use, budget, period and alert thresholds; a key with no period, no alert or a shared use fails.
+
+### R-WS-030 Every secret has a register entry, a rotation step and an owner; every account has two-factor sign-in
+
+Why: a leaked token is stopped only as fast as the author finds where it is used, and an account without two-factor sign-in, or a domain without a registrar lock, loses the whole site to one stolen password.
+
+Source: DESIGN-9; DESIGN-26; the review of 2026-12-01, finding 5; Q-WS-149.
+
+Milestone: M4.
+
+- Given every secret named in a workflow, a Vercel project or the lab's `pcm.env`
+- When the register in [secrets-register.md](../design/secrets-register.md) is read
+- Then each row has the secret's name (never its value), where it is kept, what uses it, what breaks when it is gone, the steps to replace it, and an expiry no later than 90 days for a token that can expire
+- And a token is limited to the repositories and rights it needs
+- And the author's answer on two-factor sign-in and on the registrar lock is recorded in the register (Q-WS-149)
+
+Test scenarios:
+- T-WS-030a (anywhere, automated by a script `tools/secrets_register.py`, to write): every secret name found in the workflows and the deploy files has a row in the register; a name with no row fails.
+- T-WS-030b (anywhere, manual by QA): QA follows one row's replacement steps for a throwaway token; expect the steps to work as written.
+
+### R-WS-031 Public repositories run static analysis
+
+Why: pattern checks find only what they were written for; static analysis finds injection, unsafe deserialisation and unsafe workflow expressions, and it is free on public repositories.
+
+Source: DESIGN-24 (Top 10 A03, A08); the review of 2026-12-01, finding 6.
+
+Milestone: M4.
+
+- Given a public repository
+- When a pull request changes code or a workflow
+- Then CodeQL runs for the languages it holds (Python, JavaScript and TypeScript, GitHub Actions) and reports to the Security tab
+- And an open high or critical alert is fixed or dismissed with a reason before the milestone's review
+
+Test scenarios:
+- T-WS-031a (anywhere, manual by QA): QA reads the code scanning setting of each public repository and the open alerts; a repository with no analysis, or an undismissed high alert, fails.
+
+### R-WS-032 Third-party terms are recorded in the repository that ships them
+
+Why: a reader who forks a repository must be able to see what is not the author's and under which terms; a record kept only in the author's memory does not survive.
+
+Source: DESIGN-24; the review of 2026-12-01, finding 7; Q-WS-147; Q-WS-135.
+
+Milestone: M4.
+
+- Given a repository that holds or ships third-party code, fonts, documents or data
+- When it is read
+- Then a file `THIRD-PARTY-NOTICES.md` lists each item with its owner, licence and where it is used
+- And PCM-Adapter's file records the upstream project, its licence and the permission the author holds, in the author's words and with its date
+- And no licence file is added until the author answers Q-WS-147
+
+Test scenarios:
+- T-WS-032a (anywhere, automated by a licence check in isvara's CI, to write): every production dependency of [`website/package.json`](https://github.com/e1-rahabok/isvara/blob/main/website/package.json) has a licence on an allow list; one without fails.
+- T-WS-032b (anywhere, manual by QA): QA compares each file's list with the repository's dependencies, fonts and vendored files; an item missing from the list fails.
+
+### R-WS-033 The settings of the platforms are written down, and a restore has been tried
+
+Why: DESIGN-27 says isvara.io redeploys from GitHub, but GitHub holds the code and not the Vercel project's settings, variables, domains and firewall rules; after a loss the site would be rebuilt from memory.
+
+Source: DESIGN-27; the review of 2026-12-01, finding 8.
+
+Milestone: M7.
+
+- Given the Vercel projects `isvara`, `isvara-next` and `pcm-demo`
+- When the recovery record in [secrets-register.md](../design/secrets-register.md) is read
+- Then it lists, per project, the build settings, the names of the environment variables, the domains, the firewall rules and the stores it uses
+- And a scratch project made from that record and the repository serves the site, with its gaps written back into the record
+
+Test scenarios:
+- T-WS-033a (anywhere, manual by QA, on a scratch Vercel project): QA follows the record; expect a working copy of the parallel site, and every step that needed knowledge outside the record listed as a failed row.

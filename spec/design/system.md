@@ -185,7 +185,16 @@ Each item of four public baselines, and where release 1.0 meets it: [OWASP ASVS]
 | LLM06: excessive agency | Read-only tools only; no tool writes or sends |
 | LLM07: system prompt leakage | Rule 4 of the prompt; the injection battery (DESIGN-10) |
 | LLM10: unbounded consumption | DESIGN-20; limits per address (R-PROTECT-003) |
-| Backup and recovery | DESIGN-27 |
+| Backup and recovery | DESIGN-27; the settings record of R-WS-033 |
+| Top 10 A02: cryptographic failures | TLS only; secret files readable by root and group `pcm` (DESIGN-9); no cryptography of our own |
+| Top 10 A04: insecure design | DESIGN-10 to DESIGN-13, DESIGN-20; the best-practice review (R-WS-027) |
+| Top 10 A09, ASVS V7: alerting | R-WS-028 |
+| ASVS V4: access control on the lab VM | The VPN and the lab firewall (ASSUMPTION-9, confirmed by the author) |
+| ASVS V12, V13: files and public interfaces | R-PROTECT-001 to R-PROTECT-004; R-E2-014, R-E2-024 |
+| LLM03: supply chain | DESIGN-25; R-WS-031; the weekly refresh opens a pull request and never merges itself |
+| LLM04: data poisoning | A visitor's text never becomes knowledge (R-WRITE-005); knowledge comes from the author's sources |
+| LLM08: vector and embedding weaknesses | Embeddings are built from the knowledge files only; no visitor input is embedded |
+| LLM09: misinformation | The answer grader (R-E2-005, R-E2-006); a missing fact is said (R-E2-018) |
 
 ## Design choices
 
