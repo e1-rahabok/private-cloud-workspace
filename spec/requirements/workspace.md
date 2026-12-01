@@ -630,7 +630,7 @@ Why: the author asked on 2026-12-01 whether the tutorial is current and complete
 
 Source: the author, 2026-12-01: "Have you been updating the Tutorial? Is it completely done? Does it enable VMware admin to master SDD?"; R-WS-017; R-WS-021 to R-WS-029; DESIGN-34; DESIGN-36.
 
-Milestone: M3.6.
+Milestone: M4.
 
 - Given the tutorial in [tutorial/](../../tutorial) and each rule of CLAUDE.md and of R-WS-020 to R-WS-029
 - When a fresh reviewer lists each rule and the chapter that teaches it
@@ -651,7 +651,7 @@ Why: the tutorial's reader is a VMware administrator who is not a developer (R-W
 
 Source: the author, 2026-12-01: "Does it enable VMware admin to master SDD?"; the author, 2026-11-29: "so that other people can learn SDD"; R-WS-017; GOAL-6.
 
-Milestone: M3.6.
+Milestone: M4.
 
 - Given a reader who has finished the tutorial and has one private repository and one agent
 - When the reader follows chapter 17
