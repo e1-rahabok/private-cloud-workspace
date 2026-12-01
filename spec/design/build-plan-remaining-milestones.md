@@ -18,7 +18,7 @@ Written on 2026-12-01 by the architect. It orders the work left in [ROADMAP.md](
 - M4 not built: lines 233 to 237, 240 to 242 and 245 to 250 of the roadmap (courses, search, the pages around the text, the one-pull-request edition, the test-debt scenarios, the ledger check, speed, journey tests, public readiness, best-practice review, budgets, secrets register, CodeQL and notices). The two tutorial lines carried over from M3.6 are open too (R-WS-034, R-WS-035).
 - M4.5 to M9 are not started. M4.5 has no requirements yet.
 
-## What must close before M4.5 opens
+## Closing M4 before M4.5
 
 The rule is R-WS-022: the next milestone opens when the open one is done or in review, and the gate fails a pull request that changes a file owned only by a later milestone. M4 goes to review when every line is built and has QA's report, except lines that only the author can do. One of those exists: the upload of the new edition to `next/`. The architect moves it from the line list to the "What I need from you" paragraph of M4, so M4 can go to review with it listed on the review page.
 
@@ -37,46 +37,68 @@ Each task is one build thread and one QA thread, started through the project cha
 
 ### Lane A: isvara, [`website/`](https://github.com/e1-rahabok/isvara/tree/main/website) (one at a time)
 
-| ID | Repository | Content | Requirements | Tests | Needs the author |
-|---|---|---|---|---|---|
-| B1 | isvara | The page `/learn`: the grid and the CPU course, then the redirects of the Guide and the map | R-CONTENT-009 to R-CONTENT-012, R-CONTENT-018 | T-CONTENT-015a and the course tests of those requirements | The author reads the CPU course on the parallel site before B1b makes the next course |
-| B1b | isvara | The other courses of the structure the author reviewed on 2026-11-30 | R-CONTENT-009 to R-CONTENT-012 | the same | Starts only after the author's read of the CPU course |
-| B2 | isvara | Search over the Book, its figures, the glossary, the misreadings and the metric names; the I/O path infographic | R-CONTENT-013, R-CONTENT-014 | the scenarios of both | Nothing |
-| B3 | isvara | The pages around the text: reading position, edition and download, change date, phone look, search-engine bounds, notes as pages, concept page, citations, the list of differing numbers, isvara's rules for Claude | R-CONTENT-004, R-CONTENT-006 to R-CONTENT-008, R-CONTENT-019 to R-CONTENT-021, R-CONTENT-023 to R-CONTENT-025 | the scenarios of each | Nothing |
-| B4 | isvara | A new edition in one pull request, from Agent E2's export | R-CONTENT-016, R-CONTENT-017 | the scenarios of both | Nothing |
-| B5 | isvara | Speed limits on three pages and the Playwright journey tests on each preview at two widths | R-PERF-001 to R-PERF-003, R-JOURNEY-010 | the scenarios of each | Nothing |
+- **B1** (isvara): The page `/learn`: the grid and the CPU course, then the redirects of the Guide and the map.
+  - Requirements: R-CONTENT-009 to R-CONTENT-012, R-CONTENT-018.
+  - Tests: T-CONTENT-015a and the course tests of those requirements.
+  - Needs the author: The author reads the CPU course on the parallel site before B1b makes the next course.
+- **B1b** (isvara): The other courses of the structure the author reviewed on 2026-11-30.
+  - Requirements: R-CONTENT-009 to R-CONTENT-012.
+  - Tests: the same.
+  - Needs the author: Starts only after the author's read of the CPU course.
+- **B2** (isvara): Search over the Book, its figures, the glossary, the misreadings and the metric names; the I/O path infographic.
+  - Requirements: R-CONTENT-013, R-CONTENT-014.
+  - Tests: the scenarios of both.
+  - Needs the author: Nothing.
+- **B3** (isvara): The pages around the text: reading position, edition and download, change date, phone look, search-engine bounds, notes as pages, concept page, citations, the list of differing numbers, isvara's rules for Claude.
+  - Requirements: R-CONTENT-004, R-CONTENT-006 to R-CONTENT-008, R-CONTENT-019 to R-CONTENT-021, R-CONTENT-023 to R-CONTENT-025.
+  - Tests: the scenarios of each.
+  - Needs the author: Nothing.
+- **B4** (isvara): A new edition in one pull request, from Agent E2's export.
+  - Requirements: R-CONTENT-016, R-CONTENT-017.
+  - Tests: the scenarios of both.
+  - Needs the author: Nothing.
+- **B5** (isvara): Speed limits on three pages and the Playwright journey tests on each preview at two widths.
+  - Requirements: R-PERF-001 to R-PERF-003, R-JOURNEY-010.
+  - Tests: the scenarios of each.
+  - Needs the author: Nothing.
 
 B1 to B5 run after each other. B2 and B3 may swap. B5 runs last, because it measures the pages the others build.
 
 ### Lane B: workspace, tools and text (runs with lane A)
 
-| ID | Repository | Content | Requirements | Tests | Needs the author |
-|---|---|---|---|---|---|
-| W1 | private-cloud-workspace | The daily ledger check: every merged pull request is on a roadmap line within a day | R-WS-023 | its test scenarios | Nothing |
-| W2 | all five | CodeQL workflow and third-party notices; the register of secrets with rotation steps | R-WS-031, R-WS-032, R-WS-030 | the scenarios of each | The one-time owner checklist inside R-WS-030 is the author's |
-| W3 | private-cloud-workspace | The tutorial: every rule in force, the rules template, chapter 17 that runs the whole loop with QA | R-WS-034, R-WS-035 | the scenarios of each | The author's review of the tutorial stays open in M3.6 |
+- **W1** (private-cloud-workspace): The daily ledger check: every merged pull request is on a roadmap line within a day.
+  - Requirements: R-WS-023.
+  - Tests: its test scenarios.
+  - Needs the author: Nothing.
+- **W2** (all five): CodeQL workflow and third-party notices; the register of secrets with rotation steps.
+  - Requirements: R-WS-031, R-WS-032, R-WS-030.
+  - Tests: the scenarios of each.
+  - Needs the author: The one-time owner checklist inside R-WS-030 is the author's.
+- **W3** (private-cloud-workspace): The tutorial: every rule in force, the rules template, chapter 17 that runs the whole loop with QA.
+  - Requirements: R-WS-034, R-WS-035.
+  - Tests: the scenarios of each.
+  - Needs the author: The author's review of the tutorial stays open in M3.6.
 
 W2 shares the CodeQL scanner idea with R-WS-036 (the security thread): W2 starts after that thread's scanner pull request merges, and builds only what R-WS-031 adds.
 
 ### Lane C: Your own vCenter (M9, a new folder, runs with lane A)
 
-| ID | Repository | Content | Requirements | Tests | Needs the author |
-|---|---|---|---|---|---|
-| C1 | isvara | The application Your own vCenter as a folder of static files, hosted as a copy on the parallel site | R-VCENTER-001 to R-VCENTER-014 | 3 scenarios still read "to write": S3 writes them first | The author's look at the hosted copy; the licence waits for Q-WS-147 |
+- **C1** (isvara): The application Your own vCenter as a folder of static files, hosted as a copy on the parallel site.
+  - Requirements: R-VCENTER-001 to R-VCENTER-014.
+  - Tests: 3 scenarios still read "to write": S3 writes them first.
+  - Needs the author: The author's look at the hosted copy; the licence waits for Q-WS-147.
 
 M9 needs only M2. The gate needs the author's word to open it before M4 closes (the question below).
 
 ### After M4 is in review
 
-| ID | Milestone | Content | Needs the author |
-|---|---|---|---|
-| D1 | M4.5 | The six interactive diagrams, as text-bearing SVG with boxes that open Book sections (requirements from S2) | Nothing |
-| E1 to E4 | M5 | E1 the Ask screen with screenshots, CSV files, progress and sources, R-ASK-001 to R-ASK-013; E2 write to us by email or LinkedIn, no form, R-WRITE-001 to R-WRITE-005; E3 the protection layers with stubs for the bot check, R-PROTECT-001 to R-PROTECT-010 and the script policy, first report only; E4 the scripted protection tests and the test-debt check, R-WS-020 | Hosting for the public Agent E2 (DEPENDENCY-4); the bot-check service account; an uptime service for R-WS-028 |
-| F1 to F3 | M6 | F1 the exam, R-EXAM-001 to R-EXAM-016; F2 the quiz, daily question, 2am debriefs and the quote of the week, R-PRACTICE-001 to R-PRACTICE-006, R-PRACTICE-008, R-SITE-012, R-SITE-013; F3 the calculators from Agent E2's catalog, R-TOOL-001 to R-TOOL-009 | The review of the exam's ten questions and 20 quiz questions (DEPENDENCY-5) before M6 is done; the build does not wait for it |
-| G1 to G3 | M7, parallel site only | G1 the home page, What's New, the MCP server, R-MCP-001 to R-MCP-013; G2 the Applications page and header, R-SITE-021, and the old-address redirects; G3 the rest of the parity list, R-WS-021 | The switch-over pull request is never opened; the comparison and the approval are the author's (DEPENDENCY-6) |
-| H1 | M8 | The cloud part: adapter changes R-ADP-018 to R-ADP-023, R-ADP-026, and PCM's live demo code R-LIVE-001 to R-LIVE-040, tested with fakes | The lab session (DEPENDENCY-7), Q-WS-140, the two packet counters (Q-WS-85); live checks stay "not run" and are listed |
+- **D1** (M4.5): The six interactive diagrams, as text-bearing SVG with boxes that open Book sections (requirements from S2). Needs the author: nothing.
+- **E1 to E4** (M5): E1 the Ask screen with screenshots, CSV files, progress and sources, R-ASK-001 to R-ASK-013; E2 write to us by email or LinkedIn, no form, R-WRITE-001 to R-WRITE-005; E3 the protection layers with stubs for the bot check, R-PROTECT-001 to R-PROTECT-010 and the script policy, first report only; E4 the scripted protection tests and the test-debt check, R-WS-020. Needs the author: hosting for the public Agent E2 (DEPENDENCY-4), the bot-check service account, an uptime service for R-WS-028.
+- **F1 to F3** (M6): F1 the exam, R-EXAM-001 to R-EXAM-016; F2 the quiz, daily question, 2am debriefs and the quote of the week, R-PRACTICE-001 to R-PRACTICE-006, R-PRACTICE-008, R-SITE-012, R-SITE-013; F3 the calculators from Agent E2's catalog, R-TOOL-001 to R-TOOL-009. Needs the author: the review of the exam's ten questions and 20 quiz questions (DEPENDENCY-5) before M6 is done; the build does not wait for it.
+- **G1 to G3** (M7, parallel site only): G1 the home page, What's New, the MCP server, R-MCP-001 to R-MCP-013; G2 the Applications page and header, R-SITE-021, and the old-address redirects; G3 the rest of the parity list, R-WS-021. Needs the author: the switch-over pull request is never opened; the comparison and the approval are the author's (DEPENDENCY-6).
+- **H1** (M8): The cloud part: adapter changes R-ADP-018 to R-ADP-023, R-ADP-026, and PCM's live demo code R-LIVE-001 to R-LIVE-040, tested with fakes. Needs the author: the lab session (DEPENDENCY-7), Q-WS-140 and the two packet counters (Q-WS-85); live checks stay "not run" and are listed.
 
-## Which tasks need the author
+## Tasks that need the author
 
 - Buildable now with no account and no spend: B1, B2, B3, B4, B5, W1, W2, W3, S1, S2, C1 and, after M4 is in review, D1, F1 to F3, G1 to G3 and the code of E1 to E4 and H1.
 - Needs the author before it can finish:
