@@ -16,7 +16,8 @@ For anyone using this tutorial in a workshop or a course.
 10. Write a test plan with levels, environments and data, and trace one requirement from its goal to its test.
 11. Write a check for one seam and show that it fails when something breaks.
 12. Name files, folders, IDs and terms so a new session can guess what they hold.
-13. Start a first project of their own with one seam.
+13. Start a first project of their own with one seam, and run its whole loop once, with QA.
+14. Review an agent's pull request without reading code, and audit a repository before it is public.
 
 ## Format: two days, or six sessions of 90 minutes
 
@@ -26,6 +27,7 @@ For anyone using this tutorial in a workshop or a course.
 4. **Test plan and checks** (chapters 10 and 11). Write a test plan for the sample, trace one requirement from goal to test, write a small check, and break something on purpose.
 5. **Running the work** (chapters 12 to 14). Run one slice with an agent, following the session shape. Give the agent a suggestion and see whether it argues or obeys. Show the agent only a folder tree and count its wrong guesses. Review the result in a fresh session.
 6. **Trust, the case study and a first project** (chapters 15 to 17). Walk through one day of the case log. Each participant picks a first project with one seam and writes its brief before the session ends.
+7. **Review, public release and the first loop** (chapters 17, 18 and 20), an optional seventh session. Participants review a sample pull request with the review table of chapter 17, then audit a sample repository against the list of chapter 20.
 
 ## Video calls
 

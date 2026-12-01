@@ -221,6 +221,21 @@ The author's reason fits on one line: "The best documentation is No Documentatio
 
 **Not found by the checks.** Every check passed on the stale roadmap: each tool read the same single-open-milestone rule, so their agreement proved only that they agreed.
 
+## Day eight: the tutorial audited
+
+**The question.** On 2026-12-01 the author asked: "Have you been updating the Tutorial? Is it completely done? Does it enable VMware admin to master SDD?"
+
+**What the audit found.**
+- The copy on the parallel site was pinned to an older commit of the workspace, and differed in five chapters, the README, the rules template and the four drawings.
+- Three chapters still counted the sessions as a pair after the method moved to three roles.
+- The rules template held none of seven sections that this project's CLAUDE.md has: Need, Order of work, QA, Where rules live, Best-practice review, Replies to the author and Spending.
+- Rules added since 2026-11-30 were not taught: the four roadmap states and the ledger, the capability-parity list, the same-branch check, the best-practice review, the audit and hygiene of a public repository, and fork-and-deploy.
+- The answer to the third question was "partly": the first-project plan had no QA step, no hand-off, no worked pair of requirement and test, and no way to read an agent's pull request.
+
+**Why.** The tutorial's requirement named the three roles, but no check compared the tutorial with the rules in force. Each new rule was written into CLAUDE.md and the specification, and nothing asked what the tutorial taught. The copy on the site had a pin and a check that the copy matched the pin, and none that the pin followed main.
+
+**The fix.** A check that the template's headings equal CLAUDE.md's, a check that no chapter counts the sessions as a pair, a check that the site's pin names the newest commit that changed the tutorial, and a first-project plan that runs the loop once with QA.
+
 ## Lessons
 
 - The agent's first survey was useful precisely because it was wrong in places. Each error pointed to a missing document.
@@ -340,7 +355,7 @@ The author's reason fits on one line: "The best documentation is No Documentatio
 - Put the roles where a session cannot skip them. Two roles written into one session's rules held for a day; a session that talks to the person and has no code to change cannot build before it thinks.
 - Write the setup into the tutorial before the method. A reader who copies the method without the setup prompts repeats the first days of this project.
 - Write the tutorial from the best practice, step by step, and use the project as its example. A tutorial grown from one project's events tells what happened there and leaves out what a beginner must do first.
-- Name the role in every drawing of who acts. A drawing that says "the agent" or "Claude" between approval and review told the person they talk to whoever builds, which the two sessions forbid.
+- Name the role in every drawing of who acts. A drawing that says "the agent" or "Claude" between approval and review told the person they talk to whoever builds, which the three separate roles forbid.
 - Treat a report of many agents as a direction. The person asked to work like a team of a thousand agents; the tutorial gained the conditions and the order that make each added agent safe, and no number to aim at.
 - Place an independent part where it can ship first. The tutorial needed nothing of the new site, yet sat in a later milestone with it; it moved to its own milestone, on the parallel site, in the current look.
 - Before reusing a feature the plan hides, read the requirement that hides it. The author asked to copy the Fleet Console, which the rebuilt site keeps hidden because its checks hold numbers of their own; the new demo became a separate page that leaves those checks out, so the hiding rule stayed true.
@@ -362,3 +377,6 @@ The author's reason fits on one line: "The best documentation is No Documentatio
 - Name every session that speaks to the person, the one that relays too. A session the method did not name answered from memory and asked the person to choose.
 - A state the person can create by saying go must exist in the document that holds the status. Otherwise the tools and the person disagree, and every check agrees with the tools.
 - A rule that says "update X after each step" needs a trigger and an owner, and a check that lists what was missed. Without them, it fails the next day.
+- Teach each rule of the rules file in a chapter. A tutorial and a rules file written by the same agent drift apart, and a check that compares their headings finds the drift on the first run.
+- Keep every copy of the tutorial pinned to the newest commit that changed it. A copy that is merely equal to its own pin can be months behind.
+- A learner's plan has to run the whole loop once, including the step where QA fails a build. A plan that stops at the specification teaches half of the method.

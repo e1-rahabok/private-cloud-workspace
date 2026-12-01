@@ -8,6 +8,8 @@ Three rules, the same as in agent-e2:
 2. A diagram is an SVG drawn by tools/diagrams.py, with its text under the image in a
    <details> block, generated from the SVG by agent-e2's diagram_text.py. Never edit that block.
 3. Every relative link resolves.
+4. The tutorial matches the rules in force: its CLAUDE.md template has the sections of CLAUDE.md, and no
+   chapter says "two sessions" of the roles (tools/tutorial_check.py, R-WS-034).
 
     python tools/docs.py           # add missing links and refresh the diagram text
     python tools/docs.py --check   # report instead of writing; exit 1 on any problem (CI)
@@ -26,7 +28,9 @@ PARENT = ROOT.parent
 OWNER = "e1-rahabok"
 CHILDREN = ["agent-e2", "PCM-Adapter", "private-cloud-manager", "isvara"]
 sys.path.insert(0, str(PARENT / "agent-e2" / "project" / "tools"))
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 from diagram_text import svg_to_text  # noqa: E402
+import tutorial_check  # noqa: E402
 
 SUMMARY = "Text of the diagram, for readers that cannot see it"
 IMAGE = re.compile(r"(!\[[^\]]*\]\(([^)\s]+\.svg)\)\n)(?:\n?<details>\n<summary>Text of the diagram.*?</details>\n)?", re.S)
@@ -118,6 +122,7 @@ def main() -> int:
                 print(f"updated {doc.relative_to(ROOT)}")
             else:
                 problems.append(f"{doc.relative_to(ROOT)}: unlinked file reference or stale diagram text (run python tools/docs.py)")
+    problems += tutorial_check.problems(ROOT)
     for p in problems:
         print(f"FAIL {p}")
     print(f"docs: {len(markdown_files())} Markdown files, {len(problems)} problem(s)")
