@@ -1,4 +1,4 @@
-# 19. From two agents to many
+# 19. From three roles to many agents
 
 People who build with AI agents describe teams of many agents: some plan, some build, some review, some test. The person behind them sets the direction and rarely touches the work. This chapter shows how to grow towards that from the three sessions of [chapter 13](13-working-with-the-agent.md), and what has to be true first. Take any report of "a thousand agents" as a direction, not a recipe: what makes it work is the same specification, checks and limits this tutorial has built step by step.
 
