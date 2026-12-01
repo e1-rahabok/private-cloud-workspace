@@ -270,7 +270,7 @@ Claude's working method, about how Claude works and never about the product, rev
 - **Runs:** in a cloud session. No paid step, no model call, no lab.
 - **In plain words:** your repository of live diagrams shows what isvara.io lacks today: pages that are plain text. M4.5 turns the best six drawings into entry doors for the Book, redrawn as text-bearing SVG so search and Agent E2 read them too.
 - **What I need from you:** nothing to start. The author approved the [proposal](spec/design/interactive-diagrams-proposal.md) on 2026-11-30. The differences between your drawings are settled from Agent E2's knowledge and the Word books, and listed in the proposal.
-- **Requirements:** none yet; written when M4 is done and M4.5 opens.
+- **Requirements:** R-DIAGRAM-001 to R-DIAGRAM-004 in isvara's [diagrams.md](https://github.com/e1-rahabok/isvara/blob/main/spec/requirements/diagrams.md).
 
 ### M5 Ask and reader messages: not started
 
