@@ -20,3 +20,16 @@ VMware administrators are to fork the application's source and run it in their o
 - **Working assumption:** none of it is published until you answer; R-VCENTER-014 keeps the repository private, and the build and tests go on. My recommendation: Apache-2.0, because it lets a bank's platform team change the source and keep its own copy private, and it says plainly that the source carries no warranty.
 
 Answer:
+
+### Q-WS-146 Public repositories: Broadcom PDFs, history, upstream licence and the author's email
+
+The audit of 2026-12-01 ([public-readiness.md](spec/design/public-readiness.md)) found four of the five repositories public already. Four things need your input:
+
+- agent-e2 tracks Broadcom's vSphere 9.1 documentation (a 37 MB PDF) and two Performance Best Practices PDFs in [`project/sources/`](https://github.com/e1-rahabok/agent-e2/tree/main/project/sources). Broadcom owns them, and the repository is public. Removing them from the tree is harmless; removing them from history needs a rewrite of agent-e2's history, which breaks every clone and open branch. Which do you want? A. Remove from the tree only, and link Broadcom's pages. B. Also rewrite history. C. Keep them.
+- Every commit carries your personal email address, and the repositories are public. Changing it in history means a rewrite. Do you accept it staying, with new commits made under your GitHub noreply address?
+- PCM-Adapter is a fork of vmbro/VCF-Operations-vCommunity. The audit could not read the upstream licence. May I ask you for it, or do you want the fork detached and relicensed by you?
+- Q-WS-145 stays open: licence for each repository.
+- **Working assumption:** A for the PDFs, the email stays with noreply for new commits, nothing is rewritten, and no repository becomes public that is not public today, until you answer.
+
+Answer:
+
