@@ -14,6 +14,8 @@ R-WS-012 (DESIGN-25, DESIGN-26), in the tracked files of every clone:
   `package-lock.json` is tracked, and one for `pip` when a `requirements.txt` is tracked, in that file's folder.
 R-WS-014 (DESIGN-28): every repository has a workflow that calls the workspace's branch cleanup; the workspace
 runs its own `.github/workflows/branch-cleanup.yml`.
+R-WS-023 (T-WS-023g): each child repository has a workflow that calls the workspace's roadmap ledger on `pull_request`
+and on a schedule, with `contents: read` and `pull-requests: read` only.
 
 A repository with no clone is reported as not run. tools/test_workflows.py plants a break of each kind.
 Exit 0: no problem. Exit 1: a problem. Exit 2: no repository could be read.
@@ -32,6 +34,8 @@ REPOS = ["private-cloud-workspace", "agent-e2", "PCM-Adapter", "private-cloud-ma
 OWN = re.compile(r"^(?:actions/[\w.-]+@v\d+|\./.+|e1-rahabok/private-cloud-workspace/\.github/workflows/[\w.-]+@main)$")
 PINNED = re.compile(r"^[\w.-]+/[\w./-]+@[0-9a-f]{40}$")
 CLEANUP = "e1-rahabok/private-cloud-workspace/.github/workflows/branch-cleanup.yml@main"
+LEDGER = "e1-rahabok/private-cloud-workspace/.github/workflows/roadmap-ledger.yml@main"
+LEDGER_RIGHTS = {"contents", "pull-requests"}
 USES = re.compile(r"^\s*-?\s*uses:\s*['\"]?([^'\"\s#]+)")
 GATEWAY_KEY = re.compile(r"\b(AI_GATEWAY_API_KEY|VERCEL_OIDC_TOKEN)\b")
 
@@ -52,9 +56,20 @@ def ecosystems(clone: Path) -> dict[tuple[str, str], bool]:
     return found
 
 
+def ledger_caller(data: dict) -> bool:
+    """The workflow calls the roadmap ledger on pull_request and on a schedule, with read rights on contents and pull requests only."""
+    on = data.get("on") or data.get(True) or {}
+    jobs = [j for j in (data.get("jobs") or {}).values() if isinstance(j, dict) and j.get("uses") == LEDGER]
+    if not jobs or not {"pull_request", "schedule"} <= set(on if isinstance(on, (dict, list)) else [on]):
+        return False
+    granted = [data.get("permissions")] + [j.get("permissions") for j in jobs]
+    return all(isinstance(g, dict) and set(g) <= LEDGER_RIGHTS and set(g.values()) <= {"read"} for g in granted)
+
+
 def problems_in(repo: str, clone: Path) -> list[str]:
     problems = []
     files = tracked(clone)
+    ledger = repo == "private-cloud-workspace"
     cleanup = repo == "private-cloud-workspace" and ".github/workflows/branch-cleanup.yml" in files
     for f in files:
         if not re.match(r"^\.github/workflows/[^/]+\.ya?ml$", f):
@@ -63,6 +78,7 @@ def problems_in(repo: str, clone: Path) -> list[str]:
         data = yaml.safe_load(text) or {}
         if "permissions" not in data:
             problems.append(f"{repo}: {f} declares no top-level permissions (R-WS-012)")
+        ledger = ledger or ledger_caller(data)
         for number, line in enumerate(text.split("\n"), 1):
             if line.lstrip().startswith("#"):
                 continue
@@ -76,6 +92,8 @@ def problems_in(repo: str, clone: Path) -> list[str]:
                 problems.append(f"{repo}: {f}:{number} names {key.group(1)}: a workflow never calls a model (R-WS-012, DESIGN-31)")
     if not cleanup:
         problems.append(f"{repo}: no workflow calls the branch cleanup, {CLEANUP} (R-WS-014)")
+    if not ledger:
+        problems.append(f"{repo}: no workflow calls the roadmap ledger on pull_request and on a schedule with contents and pull-requests read only, {LEDGER} (R-WS-023)")
     found = ecosystems(clone)
     if not (clone / ".github" / "dependabot.yml").exists():
         problems.append(f"{repo}: .github/dependabot.yml is missing (R-WS-012)")
