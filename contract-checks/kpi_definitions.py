@@ -36,11 +36,8 @@ from pathlib import Path
 
 import yaml
 
+from knowledge_folder import knowledge_folder
 
-
-def knowledge_folder(agent_e2: Path) -> str:
-    """The folder of Agent E2's knowledge files: ai-knowledge, or knowledge until the rename of DESIGN-37 reaches the clone."""
-    return "ai-knowledge" if (agent_e2 / "ai-knowledge").is_dir() else "knowledge"
 
 
 # Catalog files and sections that hold KPI sub-metrics, in the Agent E2 repository, under its knowledge folder.

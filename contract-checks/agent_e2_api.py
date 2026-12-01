@@ -30,6 +30,8 @@ import urllib.error
 import urllib.request
 from pathlib import Path
 
+from knowledge_folder import knowledge_folder
+
 # What PCM reads from each response, and the type each field must have. None allowed where PCM handles it.
 ANSWER_FIELDS = {"type": (str,), "content": (str,), "lead": (str,), "questions": (list,), "files_read": (list,),
                  "computed": (list,), "topic": (dict, type(None)), "model": (str,), "knowledge_commit": (str, type(None))}
@@ -139,7 +141,7 @@ def check_m3(url: str, agent_e2: Path, problems: list[str]) -> None:
         problems.append("/v1/answer (isvara.io shape): 'lead' is not empty")
     check_fields("/v1/answer topic", out.get("topic") or {}, TOPIC_FIELDS, problems)
     for src in out.get("sources") or []:
-        path = agent_e2 / "knowledge" / f"{src.get('id')}.md"
+        path = agent_e2 / knowledge_folder(agent_e2) / f"{src.get('id')}.md"
         if not path.is_file():
             problems.append(f"/v1/answer sources: '{src.get('id')}' is no knowledge file")
             continue
