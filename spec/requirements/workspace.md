@@ -376,3 +376,67 @@ Test scenarios:
 - T-WS-020b (anywhere, same tests): a fixture with a "to extend" line in M6 `done` fails; a fixture M7 `in review` with one open line in M4 fails.
 - T-WS-020c (anywhere, automated by the same tool on the real repositories, to write): the listed count for each milestone equals the count of lines found by a plain search of the requirement files; the test names no total, because the count changes with every pull request.
 - T-WS-020d (anywhere, automated by the tool's own run in isvara's CI, to write): a pull request of isvara that adds a "to write" line to an M5 requirement while M5 is `in review` fails its check.
+
+### R-WS-022 A milestone that waits for the author's review does not hold up the next one, and every place shows it
+
+Why: on 2026-12-01 the author asked, on seeing the roadmap, "Did you forget to update the roadmap?" M4 had been started on the author's word while M3.6 waited for the author's review. The gate, the image, its description and M4's review page all read the first milestone that is not done as the only open one, so the image showed M3.6 as in progress and M4 as not started, and M4's page said it had not opened, while the roadmap and nine merged pull requests said the reverse. The method had no state for "finished, waiting for the author", so the author's go and the tools disagreed.
+
+Source: the author, 2026-11-30 ("Start M4") and 2026-12-01 ("Did you forget to update the roadmap in private cloud workspace? ... We are still doing SDD, right?"); DESIGN-33; DESIGN-21; R-WS-016.
+
+Milestone: M4.
+
+- Given [ROADMAP.md](../../ROADMAP.md), where a milestone's heading ends with `: in review` when its work is finished and the author has not yet reviewed it
+- When the gate, the roadmap image, its description and the review pages are made
+- Then the open milestone is the first one that is neither done nor in review, and the gate, its hook and its check read that milestone
+- And the image and its description show four states: done, in review, in progress (the open milestone) and not started, and every milestone of ROADMAP.md has its own box
+- And the review page of a milestone in review says it is ready for the author's review, and the page of the open milestone says what is built and tested so far
+- And a milestone in review has no unticked work line, the same as a done one, except a line that carries the author's word that it waits (`Waiting for the author:` and the reason)
+- And the check fails when any of these differ from the headings, and runs on every pull request
+
+Test scenarios:
+- T-WS-022a (anywhere, automated by [tools/test_milestone_gate.py](../../tools/test_milestone_gate.py)): a roadmap whose M1 is done, M2 is in review and M3 is not done has M3 as its open milestone; a roadmap whose last milestone is in review has none open.
+- T-WS-022b (anywhere, automated by [tools/test_status_check.py](../../tools/test_status_check.py)): a roadmap with M1 done, M2 in review and M3 not done draws M2 as in review, M3 as in progress, and a description that says so; an image that shows M2 as in progress fails.
+- T-WS-022c (anywhere, automated by [tools/status_check.py](../../tools/status_check.py) on the real roadmap): every `### M` heading of ROADMAP.md has a box in the image, so M4.5 is drawn; one heading without a box fails.
+- T-WS-022d (anywhere, automated by [tools/test_milestone_review.py](../../tools/test_milestone_review.py)): with M3.6 in review and M4 not done, M4's page does not say "Not started" and M3.6's page does not say "opens after".
+
+### R-WS-023 Every merged pull request is on the roadmap, and work starts only on a line that exists
+
+Why: on 2026-11-30 and 2026-12-01 nine pull requests merged for M4, M3.6 and the specification (isvara 81 to 86, workspace 171 to 173), and none of them was ticked or written as a line of ROADMAP.md. M4 had two work lines when its first build began, so no pull request of M4's step 1 had a line to tick (Rules of the milestones: the first pull request of a milestone writes its lines). The roadmap lagged the work by about a day, and the author found it from the image. The rule "the architect updates the roadmap after each merge" has no trigger in a project that runs one thread for each step, so it failed (R-WS-016 failed the same way for the status).
+
+Source: the author, 2026-12-01 ("what else do you forget to update in terms of the spec?"); R-WS-016; R-WS-018; DESIGN-33; DESIGN-36.
+
+Milestone: M4.
+
+- Given the five repositories, and the work lines of [ROADMAP.md](../../ROADMAP.md) in the workspace's `main`
+- When a pull request opens or changes in any repository
+- Then its description holds one line `Roadmap: M<n>, <the start of a work line of that milestone, 25 characters or more>`, or `Roadmap: none, <a reason of three words or more>`, and the check fails when the line is missing, names a milestone that is not in ROADMAP.md, or names a line that is not there, so a build cannot start before its line is written
+- And when the check runs each day, in each repository's own CI over the repositories it can read, every pull request merged into a default branch more than 24 hours ago is either named in ROADMAP.md by its repository and number or its address, or carries `Roadmap: none` with its reason; the check lists the others and fails
+- And a work line that names a merged pull request and carries a QA report of that pull request is ticked, or the check fails and names the line
+- And the failing daily check keeps the workspace's `main` red until the lines are written, so the next pull request meets it
+
+Test scenarios:
+- T-WS-023a (anywhere, automated by `tools/roadmap_ledger.py`, to write, with planted breaks in `tools/test_roadmap_ledger.py`, to write): a pull request body with no `Roadmap:` line fails; a line `Roadmap: M9, Zzz` for a milestone with no such line fails; a line naming an existing work line passes; `Roadmap: none` with no reason fails and with a reason passes.
+- T-WS-023b (anywhere, same tests): in a fixture list of merged pull requests, one merged 30 hours ago with no line in ROADMAP.md and no `Roadmap:` line is listed and fails; one merged 2 hours ago passes; one named in the fixture ROADMAP.md as `isvara#82` passes.
+- T-WS-023c (anywhere, same tests): a fixture work line that names a merged pull request and carries its QA report but is unticked fails and names the line.
+- T-WS-023d (anywhere, automated by the same tool, run on stored fixtures of 2026-12-01, to write): the merged pull requests of that day (isvara 81 to 86, workspace 171 to 173) with the roadmap as it stood at the workspace commit 05bdef2 fail and list at least six of them; with the roadmap of the pull request that adds this requirement they pass. This scenario fails when the reason on the Why line is not met.
+- T-WS-023e (anywhere, automated by the daily workflow, to write): the workflow file runs on a schedule and on every pull request of the workspace, and a run with one fixture failure exits 1.
+
+### R-WS-021 The switch-over waits for capability parity
+
+Why: the rebuild's requirements were written from the plan, not from what isvara.io does today, so a capability that nobody listed disappears at the switch with no one having decided it (the MCP server was nearly one; the audit of 2026-12-01 found 20 of 31 rows partial or missing).
+
+Source: the author, 2026-12-01, project chat message cmsg_01X3UxyLa4XBDY98p6LoBNC4Kj1sL1NNtEWidgKyibagqk ("what other functionality did you forget? Review the existing Isvara capability and make sure there is no regressions"); CONSTRAINT-10; R-SITE-007; the list in [capability-parity.md](../design/capability-parity.md).
+
+Milestone: M7.
+
+- Given the list of capabilities in [capability-parity.md](../design/capability-parity.md)
+- When M7 is handed to QA, and again before the author approves the switch
+- Then every row is covered, or waived by the author with a date and a reason written in its row (the file's section Status words says what each word means)
+- And the list is made again from the live isvara.io and the fork's `main` at that time: each public address of the live sitemap, each MCP tool and resource, each response header, each setting of the Vercel project `isvara`, each workflow and each variable name has a row
+- And a row that is partial or missing blocks the switch, and so does a row whose waiver covers only a named part while the rest is not covered; a line that reads "proposed" or "open for the author" is no waiver
+- And a row that Waived or Part waived names the author's date and reason, and the live sitemap's every address has a row
+
+Test scenarios:
+- T-WS-021a (anywhere, manual by QA at M7, once before the hand-off and once before the switch): QA lists the live sitemap, the MCP tool and resource lists, the response headers of `/`, the project's variable names and the workflows, finds each on a row of the list, and reports any with no row; the verdict is "back" while one exists.
+- T-WS-021b (anywhere, automated by [`tools/spec_check.py`](../../tools/spec_check.py), extended, to write): the list with one row whose status is partial and whose waiver is empty fails the check when M7's heading says `in review` or `done`; the same row with a waiver that holds a date and a reason passes.
+

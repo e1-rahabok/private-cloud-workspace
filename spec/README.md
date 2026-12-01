@@ -40,7 +40,7 @@ Arrows: `-->` solid, `..>` dashed.
 | [brief.md](brief.md) | Goals, users, scope, principles, constraints, assumptions, risks, dependencies | The author's input; risks and dependencies together |
 | [requirements/](requirements) | What each part must do, with Why, Source, acceptance criteria and test scenarios | Together |
 | [design/system.md](design/system.md) | Parts, data flow, contracts C1 to C5, quality attributes, design choices | Claude |
-| [design/](design) | Designs of one feature or model: the knowledge model, the isvara.io plan | Claude |
+| [design/](design) | Designs of one feature or model: the knowledge model, the isvara.io plan, the capability parity list | Claude |
 | [test-plan.md](test-plan.md) | Test levels, environments, data, criteria, traceability, known gaps | Together |
 | [glossary.md](glossary.md) | Every ID, prefix and short name | Together |
 | [review/](review) | One page per milestone, for the author's review | Generated |
@@ -79,7 +79,7 @@ Arrows: `-->` solid, `..>` dashed.
 
 | File | Milestone |
 |---|---|
-| [workspace.md](requirements/workspace.md) | M2; R-WS-008 in M3 |
+| [workspace.md](requirements/workspace.md) | M2; R-WS-008 in M3; R-WS-020 in M5; R-WS-022 and R-WS-023 in M4 |
 | [kpi-definitions.md](requirements/kpi-definitions.md) | M2 (001 to 006; 004 dropped) |
 | [agent-e2-api.md](requirements/agent-e2-api.md) | M3 |
 | [lab-build.md](requirements/lab-build.md) | After release 1.0 (SCOPE-17) |
