@@ -178,7 +178,7 @@ Each item of four public baselines, and where release 1.0 meets it: [OWASP ASVS]
 | ASVS V14; twelve-factor III: configuration and secrets | DESIGN-9, DESIGN-26; R-WS-010, R-WS-011 |
 | Top 10 A05: misconfiguration; ASVS V14.4 | isvara.io's Content-Security-Policy and security headers (R-PROTECT-009); least rights in every workflow (R-WS-012) |
 | Top 10 A09: logging and monitoring | Question log, admin digest, Vercel logs; a log never holds a secret |
-| Top 10 A10: server-side request forgery | Agent E2's web lookup refuses private and non-HTTP addresses |
+| Top 10 A10: server-side request forgery | Agent E2's web lookup refuses private and non-HTTP addresses; redirects follow in R-WS-037 (SEC-8) |
 | LLM01: prompt injection | DESIGN-10 |
 | LLM02: sensitive information | Estate names swapped before the model; DESIGN-13 |
 | LLM05: output handling | Answers rendered without raw HTML; links allow-listed (R-PROTECT-008) |
