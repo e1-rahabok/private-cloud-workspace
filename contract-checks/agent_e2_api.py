@@ -21,6 +21,7 @@ import importlib.util
 import json
 import os
 import re
+import select
 import socket
 import subprocess
 import sys
@@ -183,18 +184,48 @@ def check_m3(url: str, agent_e2: Path, problems: list[str]) -> None:
          {"question": "q?", "attachments": [{"name": "a.csv", "type": "text/csv", "data": base64.b64encode(PNG).decode()}]}, None),
         ("unknown job", 404, "/v1/jobs/nothing", None, None),
         ("unknown trace", 404, "/v1/traces/nothing", None, None),
-        ("body above 40 MB", 413, "/v1/answer", None, b'{"question": "' + b"a" * (41 * 1024 * 1024) + b'"}'),
     ]
     for name, want, path, body, raw in refusals:
         got = http(url, path, body, raw=raw)[0]
         if got != want:
             problems.append(f"{path} ({name}): status {got}, expected {want}")
+    # A body above 40 MB is refused from its header alone (R-E2-014, R-E2-035): a raw socket writes the headers and
+    # reads the answer, because a client that sends the whole body fails while sending, before it reads the 413.
+    got = declared_length_status(url, 41 * 1024 * 1024)
+    if got != 413:
+        problems.append(f"/v1/answer (body above 40 MB): status {got}, expected 413")
     # An attachment is read: a screenshot and a CSV return attachments_read (R-E2-012, R-E2-013).
     status, out, _ = http(url, "/v1/answer", {"question": "What does this show?", "attachments": [
         {"name": "chart.png", "data": base64.b64encode(PNG).decode()},
         {"name": "vm.csv", "data": base64.b64encode(b"vm,ready\nvm-1,3.1\n").decode()}]})
     if status != 200 or not isinstance(out.get("attachments_read"), list):
         problems.append(f"/v1/answer with attachments: status {status}, 'attachments_read' is not a list")
+
+
+def declared_length_status(url: str, length: int) -> int | None:
+    """The status of a POST to /v1/answer that declares `length` bytes. The body is sent in chunks while the socket is
+    watched for the answer: a service that refuses from the header closes early, so a broken pipe ends the sending."""
+    host, port = url.removeprefix("http://").split(":")
+    with socket.create_connection((host, int(port)), timeout=10) as sock:
+        sock.sendall(f"POST /v1/answer HTTP/1.1\r\nHost: {host}\r\nContent-Type: application/json\r\n"
+                     f"Content-Length: {length}\r\nConnection: close\r\n\r\n".encode())
+        chunk, sent, data = b"a" * 65536, 0, b""
+        try:
+            while sent < length and not data:
+                if select.select([sock], [], [], 0)[0]:
+                    data = sock.recv(64)
+                    break
+                sock.sendall(chunk)
+                sent += len(chunk)
+            if not data:
+                data = sock.recv(64)
+        except (BrokenPipeError, ConnectionResetError):
+            try:
+                data = data or sock.recv(64)
+            except OSError:
+                pass
+    line = data.split(b"\r\n", 1)[0].split()
+    return int(line[1]) if len(line) > 1 else None
 
 
 def check_guarded(agent_e2: Path, problems: list[str]) -> None:
