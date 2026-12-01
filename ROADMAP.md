@@ -78,6 +78,8 @@ Claude's working method, about how Claude works and never about the product, rev
 
 ## Milestones
 
+The blockers of M5 to M9, who clears each, the author's one list of steps and the build order are in the [delivery plan](spec/design/delivery-plan.md).
+
 ### M1 Release 1.0 specified: done
 
 - **Outcome:** every requirement of release 1.0 is written, testable, free of contradictions and kept in the repository that implements it, and every later milestone has its review page. No code is written in M1.
