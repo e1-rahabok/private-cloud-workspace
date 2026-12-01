@@ -42,3 +42,7 @@ The author, 2026-12-01, asked why the reviews of the tutorial, the hosted copy o
 The author, 2026-12-01, on the milestones not done (M3.6, M4, M4.5, M5, M6, M8, M9): "Go get roadmap M3.6, M4, M4.5, M5, M6, M8, M9 done. Is there any information needed from me?"
 
 **Result:** the order of work of [ROADMAP.md](../../ROADMAP.md) lets those builds run beside the open milestone, on the parallel site only; the exception is in section Rules of the milestones and in [the build plan](../design/build-plan-remaining-milestones.md).
+
+The author, 2026-12-01, gave the alert address for R-WS-028 in the project chat. It is kept as the variable `ALERT_EMAIL` of the checking service and in no repository file.
+
+**Result:** the alert address is given; R-WS-028 names the variable.
