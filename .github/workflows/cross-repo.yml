@@ -79,6 +79,8 @@ jobs:
             if [ -f "$d/package-lock.json" ]; then ran=1; (cd "$d" && npm audit --omit=dev --audit-level=high) || exit 1; fi
           done
           if [ "$ran" = 0 ]; then echo "no package-lock.json: not run"; fi
+      - name: Every secret the repositories name has a row in the register (R-WS-030)
+        run: python private-cloud-workspace/tools/secrets_register.py --repos .
       - name: Contract and name checks
         run: python private-cloud-workspace/contract-checks/run_all.py --no-clone
       - name: Planted breaks of the checks
