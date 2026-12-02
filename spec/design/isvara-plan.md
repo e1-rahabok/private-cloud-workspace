@@ -46,7 +46,6 @@ The author's answer to what would bring an administrator back weekly (2026-11-26
 | Ask Agent E2 | Rebuild | Replaces AskIO; conversations, screenshots, CSV files, sources |
 | Write to us | New | Email and LinkedIn messages: corrections, additions, feedback, stories |
 | Quiz and mastery map | New | Rounds by path; shows strong and weak lenses |
-| Exam | New | Ten very hard questions; marks lost for a wrong answer |
 | 2am game | Keep | Debriefs cite the Book; numbers checked against the knowledge |
 | Calculators | Rebuild | Numbers from Agent E2's catalog; capacity planner first |
 | RVTools health check | Keep | Each check grounded in a catalog row or a file |
@@ -88,7 +87,7 @@ From release 1.0 (DESIGN-11):
 - **Quiz:** short rounds of multiple-choice questions on one path or crossing, from a pool, so a visitor can come back. Each wrong answer links to the section that explains it.
 - **Mastery map:** the paths as a grid, filled in as the visitor proves each part, showing which lens is weak ("strong in how CPU works, weak in how it is measured"). Kept in the visitor's browser; no account.
 - **Comparing scores:** as anonymous percentiles ("you beat 78% of visitors on this round"), and a share card for LinkedIn. There is no global board and no board for an event (round 6), because an open-book quiz proves little at the top and an anonymous board attracts abuse.
-- **Exam:** ten short, very hard questions; a wrong answer loses marks and a blank scores 0 (SCOPE-10). Requirements: isvara's [exam.md](https://github.com/e1-rahabok/isvara/blob/main/spec/requirements/exam.md).
+- **Quiz:** one set of questions, Agent E2's short Level 4 questions; a play of 10 drawn from the pool (SCOPE-10). Requirements: isvara's [practice.md](https://github.com/e1-rahabok/isvara/blob/main/spec/requirements/practice.md).
 - **Daily question:** one question a day, with how many visitors got it right, on the Practice page only.
 - **Quiz of the week:** five questions on the quote of the week, with a score to share; on the home page (isvara's [design-directions.md](https://github.com/e1-rahabok/isvara/blob/main/spec/design-directions.md), section The rhythm of a visit).
 
@@ -132,5 +131,5 @@ The milestones of [ROADMAP.md](../../ROADMAP.md), detailed in the [before and af
 
 1. M4 reading: the Book with its four ways in and courses, search, the link checks, the first infographic (the I/O path), old links redirected.
 2. M5 Ask and reader messages: Ask Agent E2 with protection; messages by email and LinkedIn.
-3. M6 practice and tools: quiz, quiz of the week, mastery map, exam, daily question; calculators rebuilt on the catalog.
+3. M6 practice and tools: quiz, quiz of the week, mastery map, daily question; calculators rebuilt on the catalog.
 4. M7 switch-over: What's New, the manual, the header and home page, and the switch from the parallel site in one release (DESIGN-29).

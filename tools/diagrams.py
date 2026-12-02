@@ -135,7 +135,7 @@ def roadmap(out: str | None = None) -> None:
     b(440, 200, "M4 isvara.io reading", ["The Book, courses,", "search, infographics"], st["M4"])
     b(650, 200, "M5 isvara.io Ask", ["Agent E2, messages,", "protection"], st["M5"])
     b(860, 200, "M7 isvara.io switch-over", ["Home, What's New, manual;", "old links redirected"], st["M7"])
-    b(650, 320, "M6 isvara.io practice", ["Quiz, exam, daily question;", "catalog calculators"], st["M6"])
+    b(650, 320, "M6 isvara.io practice", ["Quiz, daily question;", "catalog calculators"], st["M6"])
     b(440, 420, "M4.5 Interactive diagrams", ["The Book's doors as", "text-bearing drawings"], st["M4.5"])
     b(860, 420, "M9 Your own vCenter", ["Standalone app, hosted on", "isvara.io; needs only M2"], st["M9"])
 

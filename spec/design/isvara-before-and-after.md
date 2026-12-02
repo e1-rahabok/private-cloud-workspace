@@ -15,7 +15,7 @@ To review: write "Reviewed" under the heading Review at the end, or name a featu
 ## The site in one view
 
 - **Before:** a reading site over the author's five books (the Executive Summary and Parts 1 to 4), converted from Word into HTML chapters. AskIO answers from the whole book in its context. Ten tools, an RVTools health check, the 2am game and downloads sit around it.
-- **After:** the Book, the author's Word book, read in its order or as a course per topic through the three learning paths. Agent E2 answers questions. Visitors contribute corrections and files, practise with a quiz and an exam, and see what changed each week. The books stay downloadable.
+- **After:** the Book, the author's Word book, read in its order or as a course per topic through the three learning paths. Agent E2 answers questions. Visitors contribute corrections and files, practise with a quiz, and see what changed each week. The books stay downloadable.
 - **Kept:** the two themes, light and dark; the 2am game, the RVTools health check, downloads, the MCP endpoint and Team.
 - **Changed look:** the Signal design gives way to a look drawn from the content, chosen in isvara's [design-directions.md](https://github.com/e1-rahabok/isvara/blob/main/spec/design-directions.md): a page opens with a common misreading, struck through, then what is true and the evidence (Author, SCOPE-8, 2026-11-28).
 - **Gone:** the book reader, AskIO, the Operations Score, the self-assessment, the cost calculator and the SLA builder (Author, SCOPE-9); Homelabs, removed already in M2 (Author, R-REPO-011).
@@ -116,13 +116,12 @@ All from the plan's Protection table (Author, DESIGN-12; Round 2, Q-WS-61, Q-WS-
 - **After:** `/practice` holds four things (Author, SCOPE-9):
   - **Quiz:** short rounds on one path or crossing, drawn from a pool so a visitor can come back; each wrong answer links to the section that explains it.
   - **Mastery map:** the paths as a grid against the four lenses, filled in as the visitor proves each part ("strong in how CPU works, weak in how it is measured"), kept in the browser.
-  - **Exam:** `/exam`, ten very hard questions, options as in Agent E2 with every correct one ticked, +3 and −1, dated (Author, SCOPE-10; Round 2, Q-WS-109 to Q-WS-118; requirements in isvara's [exam.md](https://github.com/e1-rahabok/isvara/blob/main/spec/requirements/exam.md)).
   - **Daily question:** one question a day for everyone, with the share of visitors who got it right, on the Practice page.
   - **Quiz of the week:** five questions on the quote of the week, with a score to share, on the home page.
   - **2am game:** kept; its debriefs cite the Book, and its numbers are checked against the knowledge files. Its nightly board, one per UTC day, stays as it is. Claude's call: SCOPE-9's dropped global board is the quiz's.
 - **Comparing scores:** anonymous percentiles and a share card; no global board and no event board (Author, SCOPE-9; round 6).
-- **Quiz questions:** Agent E2's short Level 4 questions, as written there, never written fresh unless the author says so (the author, 2026-12-02); each with the fingerprints of the files it cites, checked by a judge, and stopped from building when a cited file changes, as the exam's are (Round 2, Q-WS-112). Multi-select with exact-match scoring, as in Agent E2. Claude's call: the pool is every short question that cites a file, 71 of 167 today within 100 words; the exam takes the 10 shortest of the 26 within 70 words, so a small topic offers no round; the author reviews the exam's ten.
-- **Header:** the exam sits in Practice beside the 2am game. Claude's call: the new header has one entry for practice (see Header and home page).
+- **Quiz questions:** Agent E2's short Level 4 questions, as written there, never written fresh unless the author says so (the author, 2026-12-02); each with the fingerprints of the files it cites, checked by a judge, and stopped from building when a cited file changes, as set in Round 2 (Q-WS-112). Multi-select with exact-match scoring, as in Agent E2. Claude's call: the pool is every short question (100 words or less) that cites a file and has no attachment, about 36 of 167 today; a play draws 10 of them, so a small topic offers no round and shows all it holds; there is no exam and no second set (the author, 2026-12-02: "Just have 1 set of fun quiz, not 2.").
+- **Header:** the quiz sits in Practice beside the 2am game. Claude's call: the new header has one entry for practice (see Header and home page).
 
 ### Tools
 
@@ -200,7 +199,7 @@ The plan's order, mapped to the milestones:
 
 1. M4 isvara.io reading: the Book with its courses, search, the link checks, the first infographic, redirects from old addresses.
 2. M5 Ask and reader messages: Ask Agent E2 with protection, the public Agent E2's host, messages by email and LinkedIn.
-3. M6 isvara.io practice and tools: quiz, quiz of the week, mastery map, exam, daily question, the tools of the table above.
+3. M6 isvara.io practice and tools: quiz, quiz of the week, mastery map, daily question, the tools of the table above.
 4. M7 isvara.io switched over: home page, What's New, manual, header, downloads, MCP, the switch from the preview.
 
 ## Review
