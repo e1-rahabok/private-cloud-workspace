@@ -61,6 +61,7 @@ Rules, tools and paths of this project: Private Cloud Manager and its repositori
 - After any handoff or replacement of the project chat: the first post of the new chat session names the commit of CLAUDE.md and of CLAUDE-PROJECT.md it read on `main`, and lists the open threads and the open pull requests. The author can see a missing post.
 - QA, at the start of each run: states whether the project chat's first post since its last replacement names those two commits, and fails the run's report when it does not.
 - In each report to the project chat: give the state of every open thread, the idle ones included, by its real state (working, waiting on a named step, done), never by the app's label "waiting on you".
+- When the author corrects a behaviour: the project chat sends the lesson to the architect in the same turn, and the architect writes it as a rule in this file through a pull request, without asking the author. A lesson is in this file when it happens, not when the author asks where it is.
 - The project chat resolves a thread as soon as its work is reported and acted on: an idle thread is not a finished one, and a finished one is resolved.
 - When a blocker stops all merges: tell the author at once, in its own message.
 - Settings work (repository, Vercel, secrets, rulesets) runs in a session on the author's laptop, never in a cloud session ([spec/design/one-time-setup.md](spec/design/one-time-setup.md)).
