@@ -18,17 +18,11 @@ Every secret the project uses, where it is kept and how it is replaced, and the 
   - When gone: The parallel site's answers fail; Vercel issues a new one at the next deployment.
   - Replace by: Redeploy.
   - Expiry: Vercel renews it; it lives for hours.
-- **`UPSTREAM_SYNC_TOKEN`**
-  - Kept in: GitHub secret of the isvara fork.
-  - Used by: `sync-from-original.yml`.
-  - When gone: The weekly sync fails.
-  - Replace by: New fine-grained token on the one repository, contents write.
-  - Expiry: shown in GitHub, Settings, Developer settings, Personal access tokens.
 - **`AGENT_E2_READ_TOKEN`**
-  - Kept in: GitHub secret of agent-isv/isvara.
-  - Used by: `refresh-content.yml`.
+  - Kept in: GitHub secret of agent-isv/isvara until the switch-over (M7), then of e1-rahabok/isvara.
+  - Used by: `refresh-content.yml`, to read the export schema of private-cloud-workspace while that repository is private; agent-e2 is public.
   - When gone: The weekly refresh fails.
-  - Replace by: New fine-grained token with read on agent-e2 only.
+  - Replace by: New fine-grained token with read on private-cloud-workspace only.
   - Expiry: shown in GitHub, Developer settings.
 - **`BLOB_READ_WRITE_TOKEN`**
   - Kept in: GitHub secret of agent-isv/isvara and a Vercel variable.
