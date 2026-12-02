@@ -128,8 +128,9 @@ class Services(unittest.TestCase):
         by = {s["name"]: s for s in services}
         self.assertEqual(len(services), 4)
         self.assertEqual(by["Agent E2 public"]["address"], "none")
-        for n in ("isvara.io", "isvara-next", "PCM public demo"):
-            self.assertTrue(by[n]["address"].startswith("https://") and by[n]["address"].endswith("/health"), n)
+        for n in ("Agent E2 public", "isvara.io", "PCM public demo"):
+            self.assertEqual(by[n]["address"], "none", n)  # R-WS-028: no address until the service can be checked
+        self.assertTrue(by["isvara-next"]["address"].startswith("https://") and by["isvara-next"]["address"].endswith("/health"))
         self.assertFalse(by["PCM public demo"]["watch_ask"])
 
     def test_the_file_is_valid_yaml(self):
