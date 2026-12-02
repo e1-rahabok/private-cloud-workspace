@@ -121,6 +121,17 @@ class PlantedBreaks(unittest.TestCase):
         write(path, data)
         self.assertTrue(any("scenario_words" in p for p in c4.check_export(self.copy)))
 
+    def test_a_main_knowledge_outside_the_knowledge_list_fails(self):  # T-EXPORT-001a, R-E2-036
+        path = self.copy / "questions/records.json"
+        data = read(path)
+        q = next(r for r in data["records"] if r["knowledge"])
+        q["main_knowledge"] = "no/such/file"
+        write(path, data)
+        self.assertTrue(any(q["id"] in p and "main_knowledge" in p for p in c4.check_export(self.copy)))
+        q["main_knowledge"] = q["knowledge"][0]["id"]
+        write(path, data)
+        self.assertFalse(any("main_knowledge" in p for p in c4.check_export(self.copy)))
+
     def test_a_question_listed_twice_fails(self):  # T-EXPORT-001a
         path = self.copy / "questions/records.json"
         data = read(path)

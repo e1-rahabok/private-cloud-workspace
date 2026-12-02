@@ -10,7 +10,7 @@ contract-checks/knowledge_export_schema.json, then checks what a schema cannot:
   - every `related`, `internal_derive` and image path of every record resolves to a record or an image file of the export,
   - every record of human-knowledge/records.json has its file, and the file's fingerprint is the record's,
   - every file of human-knowledge/ of the export has a record,
-  - every question record of questions/records.json cites knowledge files that are records of the export, with their fingerprints, and `cites_no_file` agrees with the list,
+  - every question record of questions/records.json cites knowledge files that are records of the export, with their fingerprints, `cites_no_file` agrees with the list, and `main_knowledge`, when present, is one of the listed files,
   - the manifest's counts equal the records written.
 When the isvara clone holds website/book/export-pin.json, it also checks that isvara's copy of the schema equals this one,
 so both sides check against the same file (R-EXPORT-001).
@@ -205,6 +205,9 @@ def check_export(export: Path) -> list[str]:
                         problems.append(f"questions/records.json: record {r.get('id')}: {field} is {r.get(field)}, the text counts {value}")
             if r.get("cites_no_file") != (not r["knowledge"]):
                 problems.append(f"questions/records.json: record {r.get('id')}: cites_no_file does not agree with its knowledge list")
+            main = r.get("main_knowledge")
+            if main is not None and main not in [k.get("id") for k in r["knowledge"]]:
+                problems.append(f"questions/records.json: record {r.get('id')}: main_knowledge {main} is not in its knowledge list")
             for k in r["knowledge"]:
                 if prints.get(k.get("id")) is None:
                     problems.append(f"questions/records.json: record {r.get('id')}: knowledge file {k.get('id')} is no record of the export")
