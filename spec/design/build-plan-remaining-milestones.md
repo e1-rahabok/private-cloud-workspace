@@ -14,8 +14,8 @@ Written on 2026-12-01 by the architect. It orders the work left in [ROADMAP.md](
 ## State of the milestones
 
 - M1 to M3.5 are done. M3.6 is in review.
-- M4 is open. Built: the Book's pages from the five Word files, the PDF script, the store prefix, the old-address redirects, the converter move, the `ai-knowledge` rename, the same-branch checks, the Office zip script, the roadmap's four states.
-- M4 not built: lines 233 to 237, 240 to 242 and 245 to 250 of the roadmap (courses, search, the pages around the text, the one-pull-request edition, the test-debt scenarios, the ledger check, speed, journey tests, public readiness, best-practice review, secrets register, CodeQL and notices). The two tutorial lines carried over from M3.6 are open too (R-WS-034, R-WS-035).
+- M4 is open. Built: the Book's pages from the five Word files, the PDF script, the store prefix, the old-address redirects, the converter move, the `ai-knowledge` rename, the same-branch checks, the roadmap's four states. The Office zip is specified and its script is not built (it moved to after release 1.0).
+- M4 not built: lines 233 to 237, 240 to 242 and 245 to 250 of the roadmap (courses, search, the pages around the text, the one-pull-request edition, the test-debt scenarios, the ledger check, speed, public readiness, best-practice review, CodeQL and notices). The tutorial lines (R-WS-034, R-WS-035), the Office zip script, the journey tests, the secrets register's rotation steps and the script policy moved to after release 1.0 on 2026-12-02 (the author).
 - M4.5 to M9 are not started. M4.5 has its requirements (R-DIAGRAM-001 to 004).
 
 ## Closing M4 before M4.5
@@ -57,8 +57,8 @@ Each task is one build thread and one QA thread, started through the project cha
   - Requirements: R-CONTENT-016, R-CONTENT-017.
   - Tests: the scenarios of both.
   - Needs the author: Nothing.
-- **B5** (isvara): Speed limits on three pages and the Playwright journey tests on each preview at two widths.
-  - Requirements: R-PERF-001 to R-PERF-003, R-JOURNEY-010.
+- **B5** (isvara): Speed limits on three pages. The Playwright journey tests (R-JOURNEY-010) moved to after release 1.0.
+  - Requirements: R-PERF-001 to R-PERF-003.
   - Tests: the scenarios of each.
   - Needs the author: Nothing.
 
@@ -70,11 +70,11 @@ B1 to B5 run after each other. B2 and B3 may swap. B5 runs last, because it meas
   - Requirements: R-WS-023.
   - Tests: its test scenarios.
   - Needs the author: Nothing.
-- **W2** (all five): CodeQL workflow and third-party notices; the register of secrets with rotation steps.
-  - Requirements: R-WS-031, R-WS-032, R-WS-030.
+- **W2** (all five): CodeQL workflow and third-party notices; the register of secrets file exists; its rotation steps and the owner checklist (R-WS-030) moved to after release 1.0.
+  - Requirements: R-WS-031, R-WS-032.
   - Tests: the scenarios of each.
-  - Needs the author: The one-time owner checklist inside R-WS-030 is the author's.
-- **W3** (private-cloud-workspace): The tutorial: every rule in force, the rules template, chapter 17 that runs the whole loop with QA.
+  - Needs the author: Nothing.
+- **W3** (private-cloud-workspace, after release 1.0): The tutorial: every rule in force, the rules template, chapter 17 that runs the whole loop with QA.
   - Requirements: R-WS-034, R-WS-035.
   - Tests: the scenarios of each.
   - Needs the author: The author's review of the tutorial stays open in M3.6.
@@ -106,9 +106,9 @@ M9 needs only M2. The author opened it beside M4 on 2026-12-01 (section Decision
   - M5: a host account for the public Agent E2 (Vercel's container runtime in the Agent ISV team), a bot-check service. The uptime check is a scheduled GitHub workflow (R-WS-028) and needs no account. A cost goes to the author first, under CONSTRAINT-1.
   - M6: the review of the exam and quiz questions.
   - M8: a lab session and the lab's packet counters (Q-WS-140 is deferred by the author, 2026-12-01: low priority).
-  - Token expiry dates (R-WS-030): the author left the values to the session (2026-12-01: "Don't worry about it. Go get your job done."); the session sets them from the defaults of the requirement. The key budget (R-WS-029) waits until after release 1.0 (the author, 2026-12-02). A paid step of US$10 or more still waits for the author's go (CONSTRAINT-1).
+  - Token expiry dates (R-WS-030, after release 1.0): the author left the values to the session (2026-12-01: "Don't worry about it. Go get your job done."). The key budget (R-WS-029) waits until after release 1.0 (the author, 2026-12-02). A paid step of US$10 or more still waits for the author's go (CONSTRAINT-1).
   - Repository settings of public readiness (R-WS-038): after release 1.0, the author applies the settings listed in the project files folder, report `2026-12-01-repo-settings-to-apply.md` (the author, 2026-12-01).
-- Blocked by M7: only the switch-over pull request, the redirect of the live isvara.io, the link on the live site, and R-WS-033's restore test on a scratch project, which uses the author's Vercel account.
+- Blocked by M7: only the switch-over pull request, the redirect of the live isvara.io and the link on the live site. R-WS-033's restore test moved to after release 1.0.
 
 ## First two build tasks
 
