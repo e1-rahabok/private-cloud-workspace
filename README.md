@@ -27,7 +27,7 @@ Colour key: green = By people, for people; blue = For AI to read; purple = For p
 Boxes, nested as drawn:
 - n1 **The Book** (By people, for people): Private Cloud Management, 5th edition Executive Summary and 4 parts, with spreadsheets, slides, diagrams.
 - n2 **The Workshop** (By people, for people): Operationalize Your World A 1-day workshop for VMware IT practitioners, on the SP5 Framework.
-- n3 **The Site** (For people, built with AI): isvara.io Public website for learning: articles, tools, practice, Ask. Articles written by AI from Agent E2. The Book to download.
+- n3 **The Site** (For people, built with AI): isvara.io Public website for learning: the Book to read and download, tools, practice and Ask.
 - n4 **The AI Brain** (For AI to read): Agent E2 Holds the knowledge, for AI to read. Answers questions; defines every KPI, threshold and metric name.
 - n5 **The Data** (No AI): VCF vCommunity Adapter Management pack for VCF Operations. Calculates the Agent E2 KPIs; adds features. No AI.
 - n6 **The Demo** (For people, built with AI): Private Cloud Manager (PCM) Web app for operations teams. Shows the KPIs; Agent E2 explains them. A demo in release 1.0.
@@ -37,7 +37,7 @@ Arrows (from, to, label):
 - n1 The Book --> n2 The Workshop: SP5
 - n2 The Workshop --> n3 The Site: stands behind
 - n1 The Book --> n4 The AI Brain: extracted; kept in agreement
-- n4 The AI Brain --> n3 The Site: articles; Ask Agent E2
+- n4 The AI Brain --> n3 The Site: Book text; Ask Agent E2
 - n4 The AI Brain --> n5 The Data: KPI definitions, names
 - n4 The AI Brain --> n6 The Demo: explains the KPIs
 - n5 The Data --> n6 The Demo: KPIs, read from VCF Operations

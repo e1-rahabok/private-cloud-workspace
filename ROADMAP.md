@@ -23,13 +23,13 @@ Boxes, nested as drawn:
 - n3 **M2 Contracts, clean-up** (Done): Checks in every repository; names, PCM folders
 - n4 **M3 Agent E2 for both** (Done): Jobs, files, sources, grader, Day 2 only
 - n5 **M8 PCM live demo** (Not started): Adapter fixes, live L2; every lab test
-- n6 **M3.5 PCM public demo** (Done): Synthetic demo online; Agent E2 within limits
+- n6 **PCM public demo** (Done): Synthetic demo online; Agent E2 within limits
 - n7 **M4 isvara.io reading** (In progress): The Book, courses, search, infographics
 - n8 **M5 isvara.io Ask** (Not started): Agent E2, messages, protection
 - n9 **M7 isvara.io switch-over** (Not started): Home, What's New, manual; old links redirected
-- n10 **M3.6 Tutorial online** (In review): The method tutorial on the parallel isvara.io
+- n10 **Tutorial online** (In review): The method tutorial on the parallel isvara.io
 - n11 **M6 isvara.io practice** (Not started): Quiz, exam, daily question; catalog calculators
-- n12 **M4.5 Interactive diagrams** (In review): The Book's doors as text-bearing drawings
+- n12 **Interactive diagrams** (In review): The Book's doors as text-bearing drawings
 - n13 **M9 Your own vCenter** (Not started): Standalone app, hosted on isvara.io; needs only M2
 
 Arrows (from, to, label):
@@ -38,14 +38,14 @@ Arrows (from, to, label):
 - n3 M2 Contracts, clean-up --> n4 M3 Agent E2 for both
 - n4 M3 Agent E2 for both --> n5 M8 PCM live demo
 - n3 M2 Contracts, clean-up --> n7 M4 isvara.io reading
-- n4 M3 Agent E2 for both --> n6 M3.5 PCM public demo
+- n4 M3 Agent E2 for both --> n6 PCM public demo
 - n4 M3 Agent E2 for both --> n8 M5 isvara.io Ask
 - n7 M4 isvara.io reading --> n8 M5 isvara.io Ask
 - n8 M5 isvara.io Ask --> n9 M7 isvara.io switch-over
 - n7 M4 isvara.io reading --> n11 M6 isvara.io practice
 - n11 M6 isvara.io practice --> n9 M7 isvara.io switch-over
-- n6 M3.5 PCM public demo --> n10 M3.6 Tutorial online
-- n7 M4 isvara.io reading --> n12 M4.5 Interactive diagrams
+- n6 PCM public demo --> n10 Tutorial online
+- n7 M4 isvara.io reading --> n12 Interactive diagrams
 
 Arrows: `-->` solid, `..>` dashed.
 

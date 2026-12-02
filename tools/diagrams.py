@@ -34,16 +34,16 @@ def system() -> None:
     k.box(40, 370, 260, "VCF vCommunity Adapter", ["Computes the KPIs inside VCF", "Operations, under vCommunity|"], "prod")
 
     k.box(680, 90, 260, "isvara.io", ["Public learning site;", "on Vercel; no live system"], "shared")
-    k.box(680, 230, 260, "Agent E2 for isvara.io", ["Where it runs: measured and chosen", "in M3.5 (Q-WS-4)"], "method", dash=True)
+    k.box(680, 230, 260, "Agent E2 for isvara.io", ["Where it runs: measured and", "chosen with the public demo"], "method", dash=True)
     k.box(680, 390, 260, "Vercel AI Gateway", ["Cloud model for release 1.0"], "guest")
 
-    k.arrow([(270, 130), (350, 130)], "C3", 310, 123)
-    k.arrow([(145, 171), (145, 300)], "C2 Suite API, scenario 7", 145, 240)
-    k.arrow([(475, 171), (475, 410), (300, 410)], "C1 KPI definitions", 475, 300, dash=True)
-    k.arrow([(600, 150), (640, 150), (640, 415), (680, 415)], "C5", 640, 300)
-    k.arrow([(600, 110), (680, 110)], "C4 export", 640, 103, dash=True)
-    k.arrow([(810, 156), (810, 230)], "C3", 810, 197, dash=True)
-    k.arrow([(810, 296), (810, 390)], "C5", 810, 345, dash=True)
+    k.arrow([(270, 130), (350, 130)], "Agent E2 API", 310, 123)
+    k.arrow([(145, 171), (145, 300)], "KPI metric keys, via the Suite API", 145, 240)
+    k.arrow([(475, 171), (475, 410), (300, 410)], "KPI definitions", 475, 300, dash=True)
+    k.arrow([(600, 150), (640, 150), (640, 415), (680, 415)], "model gateway", 640, 300)
+    k.arrow([(600, 110), (680, 110)], "knowledge export", 640, 103, dash=True)
+    k.arrow([(810, 156), (810, 230)], "Agent E2 API", 810, 197, dash=True)
+    k.arrow([(810, 296), (810, 390)], "model gateway", 810, 345, dash=True)
     k.finish(str(ROOT / "images" / "system.svg"))
 
 
@@ -62,7 +62,7 @@ def parts() -> None:
 
     part(20, 100, 250, "The Book", "Private Cloud Management, 5th edition", ["Executive Summary and 4 parts, with", "spreadsheets, slides, diagrams."], "prod", h=100)
     part(355, 100, 250, "The Workshop", "Operationalize Your World", ["A 1-day workshop for VMware IT", "practitioners, on the SP5 Framework."], "prod", h=100)
-    part(690, 100, 250, "The Site", "isvara.io", ["Public website for learning:", "articles, tools, practice, Ask.", "Articles written by AI from Agent E2.", "The Book to download."], "shared", h=120)
+    part(690, 100, 250, "The Site", "isvara.io", ["Public website for learning:", "the Book to read and download,", "tools, practice and Ask."], "shared", h=100)
     part(355, 270, 250, "The AI Brain", "Agent E2", ["Holds the knowledge, for AI to read.", "Answers questions; defines every", "KPI, threshold and metric name."], "method", h=100)
     part(20, 440, 250, "The Data", "VCF vCommunity Adapter", ["Management pack for VCF Operations.", "Calculates the Agent E2 KPIs;", "adds features. No AI."], "white", h=100)
     part(690, 440, 250, "The Demo", "Private Cloud Manager (PCM)", ["Web app for operations teams.", "Shows the KPIs; Agent E2 explains", "them. A demo in release 1.0."], "shared", h=100)
@@ -71,7 +71,7 @@ def parts() -> None:
     k.arrow([(270, 150), (355, 150)], "SP5", 312, 143)
     k.arrow([(605, 150), (690, 150)], "stands behind", 648, 143)
     k.arrow([(145, 200), (145, 320), (355, 320)], "extracted; kept in agreement", 145, 260)
-    k.arrow([(605, 320), (780, 320), (780, 220)], "articles; Ask Agent E2", 690, 313)
+    k.arrow([(605, 320), (780, 320), (780, 200)], "Book text; Ask Agent E2", 690, 313)
     k.arrow([(420, 370), (420, 490), (270, 490)], "KPI definitions, names", 345, 483)
     k.arrow([(540, 370), (540, 470), (690, 470)], "explains the KPIs", 615, 463)
     k.arrow([(270, 520), (690, 520)], "KPIs, read from VCF Operations", 480, 513)
@@ -85,6 +85,12 @@ def milestone_states() -> dict[str, str]:
     i = milestone_gate.open_milestone(ms)
     return {m["id"]: "done" if m["done"] else "in review" if m.get("review") else "in progress" if n == i else "not started"
             for n, m in enumerate(ms)}
+
+
+def half(text: str) -> str:
+    """A milestone added between two shows its name without its number: a page for people holds no ID like M3.5 (R-WS-039)."""
+    import re
+    return re.sub(r"^M\d+\.\d+ ", "", text)
 
 
 def roadmap_alt() -> str:
@@ -117,7 +123,7 @@ def roadmap(out: str | None = None) -> None:
 
     def b(x, y, title, lines, kind):
         boxed.append(title.split()[0])
-        k.box(x, y, w, title, lines, kind, h=h)
+        k.box(x, y, w, half(title), lines, kind, h=h)
 
     b(20, 80, "Claude's method", ["Rules, gate, hook;", "done before the milestones"], "prod")
     b(230, 80, "M1 Release 1.0 specified", ["Every requirement, isvara.io", "design; no code"], st["M1"])
@@ -162,7 +168,7 @@ def spec_chain() -> None:
     k.box(20, 100, w, "Author input", ["Answers to questions,", "word for word", "author-input/"], "prod", h=h)
     k.box(210, 100, w, "Brief", ["Goals, scope, principles,", "constraints, assumptions,", "risks, dependencies"], "prod", h=h)
     k.box(400, 100, w, "Requirements", ["What each part must do:", "Why, Source, Given,", "When, Then; scenarios"], "guest", h=h)
-    k.box(620, 60, w, "System design", ["How, and why: DESIGN-n", "with rejected options;", "contracts C1 to C5"], "method", h=h)
+    k.box(620, 60, w, "System design", ["How, and why: design choices", "with rejected options;", "the contracts between parts"], "method", h=h)
     k.box(620, 170, w, "Test plan", ["Levels, environments,", "data, criteria,", "traceability"], "guest", h=h)
     k.box(850, 115, 190, "Tests and code", ["In each repository,", "generated from the", "specification"], "white", h=h)
     k.arrow([(180, 142), (210, 142)])
