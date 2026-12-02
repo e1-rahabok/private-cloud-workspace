@@ -555,14 +555,16 @@ Milestone: M5.
 
 - Given isvara.io, the parallel site, PCM's public demo and the public Agent E2
 - When one of them fails its health address for 5 minutes, or Ask closes at its daily ceiling, or the kill switch is turned on
-- Then the author gets an email within 10 minutes that names the service and the reason
-- And a recovery sends one more email
-- And the checks run from outside Vercel and the lab, every 5 minutes, and read an address that makes no model call
-- And the author's alert address is the variable `ALERT_EMAIL` of the checking service, set there by the author's session and written in no repository
+- Then the author gets an email within 15 minutes that names the service and the reason, from the GitHub issue that the checking workflow opens with the service and the reason in its title
+- And a recovery closes that issue with a comment, and GitHub sends one more email
+- And the checks are a scheduled workflow of the workspace's repository, which runs from GitHub, outside Vercel and the lab, every 5 minutes, and read an address that makes no model call: each service's health address, which reports whether Ask is open and whether the kill switch is on; where a service has none, its build adds `/health` (an answer of 200 with `ok`, `ask` and `kill`)
+- And the email goes to the address of the author's GitHub account, which no repository holds, so no variable `ALERT_EMAIL` is needed
+- And the workflow never holds a credential, never calls a model, and opens at most one issue for a service while it is down
 
 Test scenarios:
 - T-WS-028a (anywhere, manual by QA): QA stops the stub health address of a preview for 6 minutes; expect one email within 10 minutes naming the service, and one on recovery.
-- T-WS-028b (anywhere, automated in isvara by a unit test with a stub notifier, to write): the daily ceiling closing Ask calls the notifier once, with the day's spend.
+- T-WS-028b (anywhere, automated in isvara by a unit test of the health route, to write): with the daily ceiling reached, the health address answers `ask: closed` with the day's spend, and with the kill switch on it answers `kill: true`; neither makes a model call.
+- T-WS-028c (anywhere, automated by a unit test of the checking script with stub answers, to write): a 500, a timeout, `ask: closed` and `kill: true` each open one issue naming the service and the reason; a second failure of the same service opens none; the next good answer closes the issue.
 
 ### R-WS-029 The gateway key has a monthly budget and an alert
 

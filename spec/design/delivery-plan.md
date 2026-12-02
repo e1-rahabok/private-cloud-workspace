@@ -10,7 +10,7 @@ Do these in this order. Each has a deadline: the milestone that stops without it
 |---|------|-----------|
 | 1 | Choose how isvara's CI runs without payment | Now: no isvara pull request can merge |
 | 2 | Allow the Vercel connector's create-deployment and cancel-deployment | M4 store write of the books and figures |
-| 3 | Decide the uptime-alert email sender | M5 uptime line |
+| 3 | Decided: uptime alerts come by GitHub issue email, no sender account | M5 uptime line |
 | 4 | Review the exam's ten questions and 20 quiz questions | M6 review |
 | 5 | Run one lab session, packet counters on | M8 live part |
 | 6 | Review M3.6 to M9, the switch-over approval included, in one batch | End of each milestone |
@@ -86,7 +86,7 @@ Clears means who removes the blocker. Claude is the architect, the builder or QA
 | Ask through Agent E2 | The host for the live path; CI | Claude; the author (step 1) |
 | Write to us | Public email setting (set); CI | Claude; the author (step 1) |
 | Script policy report-only | CI; a report endpoint with no stored data | Claude; the author (step 1) |
-| Uptime checks and alerts | Email sender account | The author (step 3) |
+| Uptime checks and alerts | None: GitHub sends the email | Nobody |
 | Protections tested by scripts | CI; BotID on the preview | Claude; the author (step 1) |
 | Test-debt check | CI | The author (step 1) |
 
@@ -159,6 +159,6 @@ Cost of this: the checks that only CI runs (cross-repo, roadmap ledger, branch c
 
 ## Open specification gaps
 
-- The uptime service and its email sender are not chosen. Working assumption: Vercel Cron and a free-tier email service (R-WS-028). Claude writes the choice into the requirement once step 3 is answered.
+- The uptime service is chosen: a scheduled GitHub workflow that opens an issue when a service fails and closes it on recovery, so GitHub sends the email (R-WS-028). Rejected: Vercel Cron, because it runs inside Vercel; a free uptime service, because it needs a new account. Limit: GitHub may delay a scheduled run by several minutes, so the requirement says 15 minutes.
 - The report endpoint of the script policy must store nothing a visitor writes. Claude adds the scenario in the first M5 pull request that touches it.
 - The lab's L2 layout (Q-WS-120) follows release 1.0.
