@@ -110,7 +110,7 @@ class PlantedBreaks(unittest.TestCase):
 
     def test_a_changed_question_text_or_a_wrong_count_fails(self):  # T-EXPORT-001a
         path = self.copy / "questions/records.json"
-        for field, bad in (("scenario_words", 1), ("longest_option_words", 1), ("options", 1), ("correct", 0)):
+        for field, bad in (("scenario_words", 1), ("longest_option_words", 1), ("options", 1), ("correct", 0), ("attachments", 99)):
             data = read(path)
             data["records"][0][field] = bad
             write(path, data)

@@ -135,13 +135,14 @@
     },
     "questionRecord": {
       "type": "object",
-      "required": ["id", "text", "knowledge", "cites_no_file", "options", "correct", "scenario_words", "longest_option_words"],
+      "required": ["id", "text", "knowledge", "cites_no_file", "attachments", "options", "correct", "scenario_words", "longest_option_words"],
       "additionalProperties": false,
       "properties": {
         "id": {"type": "string", "pattern": "^L4-"},
         "text": {"type": "string", "minLength": 1},
         "knowledge": {"type": "array", "items": {"$ref": "#/$defs/questionKnowledge"}},
         "cites_no_file": {"type": "boolean"},
+        "attachments": {"type": "integer"},
         "options": {"type": "integer"},
         "correct": {"type": "integer"},
         "scenario_words": {"type": "integer"},

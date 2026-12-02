@@ -30,6 +30,8 @@ import sys
 import tempfile
 from pathlib import Path
 
+import yaml
+
 HERE = Path(__file__).resolve().parent
 SCHEMA = HERE / "knowledge_export_schema.json"
 ISVARA_SCHEMA_COPY = "website/book/export/knowledge_export_schema.json"
@@ -113,7 +115,7 @@ _LIST_MARKER = re.compile(r"^\s*[-*]\s+")
 _OPTION_LINE = re.compile(r"^\s*[-*]\s*([A-Z])\.\s+(.*\S)\s*$")
 
 
-def question_counts(text: str) -> tuple[int, dict[str, int], list[str]]:
+def question_counts(text: str) -> tuple[int, dict[str, int], list[str], int]:
     """Recount a question from its text by the rule of R-E2-036: the words of the `## Prompt` section without the lettered
     option lines and without each line's leading list marker, the words of each option, and the letters under `## Answers`."""
     sections = list(re.finditer(r"^## (.+?)\s*$", text, re.M))
@@ -131,7 +133,9 @@ def question_counts(text: str) -> tuple[int, dict[str, int], list[str]]:
             options[o.group(1)] = len(o.group(2).split())
         else:
             words += len(_LIST_MARKER.sub("", line).split())
-    return words, options, [a.strip() for a in answers.strip().split(",") if a.strip()]
+    meta = re.search(r"## Metadata\s*```yaml\n(.*?)```", text, re.S)
+    attachments = ((yaml.safe_load(meta.group(1)) or {}).get("attachments") or []) if meta else []
+    return words, options, [a.strip() for a in answers.strip().split(",") if a.strip()], len(attachments)
 
 
 def check_export(export: Path) -> list[str]:
@@ -194,9 +198,9 @@ def check_export(export: Path) -> list[str]:
                 problems.append(f"questions/records.json: record {r.get('id')}: the id is listed twice")
             seen.add(r.get("id"))
             if isinstance(r.get("text"), str):
-                words, options, answers = question_counts(r["text"])
+                words, options, answers, attachments = question_counts(r["text"])
                 for field, value in (("scenario_words", words), ("longest_option_words", max(options.values(), default=0)),
-                                     ("options", len(options)), ("correct", len(answers))):
+                                     ("options", len(options)), ("correct", len(answers)), ("attachments", attachments)):
                     if r.get(field) != value:
                         problems.append(f"questions/records.json: record {r.get('id')}: {field} is {r.get(field)}, the text counts {value}")
             if r.get("cites_no_file") != (not r["knowledge"]):
