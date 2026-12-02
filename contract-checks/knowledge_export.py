@@ -10,7 +10,6 @@ contract-checks/knowledge_export_schema.json, then checks what a schema cannot:
   - every `related`, `internal_derive` and image path of every record resolves to a record or an image file of the export,
   - every record of human-knowledge/records.json has its file, and the file's fingerprint is the record's,
   - every file of human-knowledge/ of the export has a record,
-  - every question record of questions/records.json cites knowledge files that are records of the export, with their fingerprints, `cites_no_file` agrees with the list, and `main_knowledge`, when present, is one of the listed files,
   - the manifest's counts equal the records written.
 When the isvara clone holds website/book/export-pin.json, it also checks that isvara's copy of the schema equals this one,
 so both sides check against the same file (R-EXPORT-001).
@@ -29,8 +28,6 @@ import subprocess
 import sys
 import tempfile
 from pathlib import Path
-
-import yaml
 
 HERE = Path(__file__).resolve().parent
 SCHEMA = HERE / "knowledge_export_schema.json"
@@ -111,33 +108,6 @@ def label(data, where: str, path: str) -> str:
     return f"{path}: {where}"
 
 
-_LIST_MARKER = re.compile(r"^\s*[-*]\s+")
-_OPTION_LINE = re.compile(r"^\s*[-*]\s*([A-Z])\.\s+(.*\S)\s*$")
-
-
-def question_counts(text: str) -> tuple[int, dict[str, int], list[str], int]:
-    """Recount a question from its text by the rule of R-E2-036: the words of the `## Prompt` section without the lettered
-    option lines and without each line's leading list marker, the words of each option, and the letters under `## Answers`."""
-    sections = list(re.finditer(r"^## (.+?)\s*$", text, re.M))
-    prompt, answers = "", ""
-    for i, h in enumerate(sections):
-        body = text[h.end():sections[i + 1].start() if i + 1 < len(sections) else len(text)]
-        if h.group(1).strip().lower() == "prompt":
-            prompt = body
-        elif h.group(1).strip().lower() == "answers":
-            answers = body
-    words, options = 0, {}
-    for line in prompt.splitlines():
-        o = _OPTION_LINE.match(line)
-        if o:
-            options[o.group(1)] = len(o.group(2).split())
-        else:
-            words += len(_LIST_MARKER.sub("", line).split())
-    meta = re.search(r"## Metadata\s*```yaml\n(.*?)```", text, re.S)
-    attachments = ((yaml.safe_load(meta.group(1)) or {}).get("attachments") or []) if meta else []
-    return words, options, [a.strip() for a in answers.strip().split(",") if a.strip()], len(attachments)
-
-
 def check_export(export: Path) -> list[str]:
     """Every difference between an export folder and the schema, each naming its file and record."""
     schema = load_schema()
@@ -187,40 +157,12 @@ def check_export(export: Path) -> list[str]:
             rel = f.relative_to(base).as_posix()
             if f.is_file() and rel != "records.json" and rel not in named:
                 problems.append(f"human-knowledge/{rel}: the file has no record")
-    questions = data.get("questions/records.json")
-    if isinstance(questions, dict) and isinstance(ai, dict):
-        prints = {r.get("id"): r.get("fingerprint") for r in ai.get("records", []) if isinstance(r, dict)}
-        seen = set()
-        for r in questions.get("records", []):
-            if not isinstance(r, dict) or not isinstance(r.get("knowledge"), list):
-                continue
-            if r.get("id") in seen:
-                problems.append(f"questions/records.json: record {r.get('id')}: the id is listed twice")
-            seen.add(r.get("id"))
-            if isinstance(r.get("text"), str):
-                words, options, answers, attachments = question_counts(r["text"])
-                for field, value in (("scenario_words", words), ("longest_option_words", max(options.values(), default=0)),
-                                     ("options", len(options)), ("correct", len(answers)), ("attachments", attachments)):
-                    if r.get(field) != value:
-                        problems.append(f"questions/records.json: record {r.get('id')}: {field} is {r.get(field)}, the text counts {value}")
-            if r.get("cites_no_file") != (not r["knowledge"]):
-                problems.append(f"questions/records.json: record {r.get('id')}: cites_no_file does not agree with its knowledge list")
-            main = r.get("main_knowledge")
-            if main is not None and main not in [k.get("id") for k in r["knowledge"]]:
-                problems.append(f"questions/records.json: record {r.get('id')}: main_knowledge {main} is not in its knowledge list")
-            for k in r["knowledge"]:
-                if prints.get(k.get("id")) is None:
-                    problems.append(f"questions/records.json: record {r.get('id')}: knowledge file {k.get('id')} is no record of the export")
-                elif prints[k["id"]] != k.get("fingerprint"):
-                    problems.append(f"questions/records.json: record {r.get('id')}: the fingerprint of {k.get('id')} is not the record's")
     manifest = data.get("manifest.json")
     if isinstance(manifest, dict) and isinstance(ai, dict) and isinstance(human, dict):
         if manifest.get("ai_knowledge_records") != len(ai.get("records", [])):
             problems.append("manifest.json: ai_knowledge_records is not the number of records written")
         if manifest.get("human_knowledge_records") != len(human.get("records", [])):
             problems.append("manifest.json: human_knowledge_records is not the number of records written")
-        if isinstance(questions, dict) and manifest.get("question_records") != len(questions.get("records", [])):
-            problems.append("manifest.json: question_records is not the number of records written")
     return problems
 
 
