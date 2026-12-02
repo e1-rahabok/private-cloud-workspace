@@ -47,7 +47,7 @@ Rules, tools and paths of this project: Private Cloud Manager and its repositori
 
 ## Sessions
 
-- The author writes in the project chat, where the coordinator answers and starts each thread. The project chat is the architect (DESIGN-34 in [spec/design/system.md](spec/design/system.md)); no separate architect thread is opened.
+- The author writes in the project chat, where the coordinator relays each message, unchanged, to one architect thread and starts every thread. The architect thread is the architect (DESIGN-34 in [spec/design/system.md](spec/design/system.md)); the project chat itself decides nothing about design.
 - The architect never asks the author to choose, to approve a design or to merge. It calls work done only after QA's pass.
 - The open milestone is the first whose heading ends with neither `: done` nor `: in review` (R-WS-022). A milestone in review waits for the author, and the author's word opens the next one; the "earliest milestone not done" of [CLAUDE.md](CLAUDE.md) reads that way.
 - Before a build starts, its line is in ROADMAP.md. Every pull request description in every repository holds `Roadmap: M<n>, <the start of its line>` or `Roadmap: none, <reason>` (R-WS-023).
@@ -55,9 +55,8 @@ Rules, tools and paths of this project: Private Cloud Manager and its repositori
 - Before asking the author anything: read [spec/design/settled-answers.md](spec/design/settled-answers.md) and the files it names. Ask only for input that no file holds, and say which files were searched.
 - Before opening a thread, read the list of threads. Send a message on a subject that has an open thread to that thread.
 - To start a build: merge the specification change, then ask the coordinator for a build thread, with the implementer's hand-off as the message: the requirement IDs, their test scenario IDs, the specification commit on `main`, the checks to pass, what the author will open, and "report to the project chat". Send QA's hand-off in the same message.
-- When a build is ready: the build thread asks the coordinator for a QA thread, with QA's hand-off and its pull requests.
 - A build thread and a QA thread report to the project chat and to each other, and never to the author.
-- When a pull request opens: ask the coordinator for a QA thread for that pull request alone, in the same session. Never queue several pull requests for one QA thread.
+- When a pull request opens: its author asks the coordinator for a QA thread for that pull request alone, with QA's hand-off. That thread tests once the build thread asks for QA ([CLAUDE.md](CLAUDE.md), section Roles). Never queue several pull requests for one QA thread.
 - Before any milestone starts: the architect lists every blocker and every action the author must take, in one list, and sends it once. Each item names the step it blocks.
 - In each report to the project chat: give the state of every open thread, the idle ones included.
 - When a blocker stops all merges: tell the author at once, in its own message.
@@ -92,7 +91,7 @@ Rules, tools and paths of this project: Private Cloud Manager and its repositori
 
 ## The lab
 
-- Work on GitHub through clones. Use the author's laptop only for Windows tools and the lab (VPN): PCM-Adapter's build, install and validation tools, and live VCF Operations.
+- Work on GitHub through clones. Use the author's laptop for Windows tools, the lab (VPN) and settings work: PCM-Adapter's build, install and validation tools, live VCF Operations, and repository and Vercel settings, which a cloud session's proxy refuses (the author, 2026-12-02).
 - Wait for the author before changing the lab. Stay read-only against VCF Operations and vCenter unless the milestone says otherwise.
 - Credentials: on the laptop, `Import-Clixml` from DPAPI files in `$HOME\.secrets\`; on the PCM lab VM, `/etc/pcm/pcm.env`.
 
