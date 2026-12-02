@@ -33,6 +33,26 @@ Another way, also unproven: the project's cloud environment holds the token as a
 
 Risk: a token with Administration rights. It is limited to five repositories and 90 days, only the owner can read the secrets, a pull request from a fork cannot read them, and the workflow runs by hand only. Claude rotates both tokens after release 1.0.
 
+## Done from the author's laptop (2026-12-02)
+
+A Claude session on the author's laptop (Remote Control) has the GitHub CLI signed in as e1-rahabok, with the scopes gist, project, read:org, repo and workflow. The cloud rows above are refused only to a cloud session; the laptop session applies them directly, so no token, workflow or author click is needed. The Vercel command line is not installed there and is not needed: the Vercel connector covers the team Agent ISV.
+
+Applied to private-cloud-manager, agent-e2, PCM-Adapter, private-cloud-workspace and isvara, and read back:
+
+| Setting | How a laptop session sets it |
+|---|---|
+| Ruleset `protect-main` | `gh api -X POST repos/e1-rahabok/<repo>/rulesets --input reports/protect-main.json` (exported from PCM-Adapter's ruleset) |
+| Dependabot alerts | `gh api -X PUT repos/e1-rahabok/<repo>/vulnerability-alerts` |
+| Dependabot security updates | `gh api -X PATCH repos/e1-rahabok/<repo> -f 'security_and_analysis[dependabot_security_updates][status]=enabled'` |
+| Private vulnerability reporting | `gh api -X PUT repos/e1-rahabok/<repo>/private-vulnerability-reporting` |
+| Workflow permissions | `gh api -X PUT repos/e1-rahabok/<repo>/actions/permissions/workflow -f default_workflow_permissions=read -F can_approve_pull_request_reviews=<true or false>`: true for agent-e2 and isvara only |
+| Fork pull request approval | Already "first-time contributors" in all five; set with `gh api -X PUT repos/e1-rahabok/<repo>/actions/permissions/fork-pr-contributor-approval -f approval_policy=first_time_contributors` |
+| Actions secret | `gh secret set <NAME> --repo e1-rahabok/<repo>`, with the value read from a file in `$HOME\.secrets\`, never typed in chat |
+| Create, rename, visibility | `gh repo create`, `gh repo rename`, `gh repo edit --visibility` |
+
+The laptop's permission mode must allow `gh api` writes: the rule `PowerShell(gh api:*)` in the laptop's Claude settings. A session that finds it blocked asks the architect to tell the author this one line, once.
+
+Still open: the secret `AGENT_E2_READ_TOKEN`, whose value no file on the laptop holds. The author gives it by saving it to `$HOME\.secrets\agent-e2-read-token.xml`; a session then sets it from there.
 ## Steps left to the author after this
 
 None for any milestone, except those the delivery plan names (the Vercel connector permission, the uptime-alert email account, the exam review, the lab session and the milestone reviews). A session that finds a new step asks the architect, who adds it here with its reason before anyone asks the author.
