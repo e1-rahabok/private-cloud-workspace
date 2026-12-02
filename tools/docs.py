@@ -86,13 +86,19 @@ def link_paths(text: str, doc: Path, problems: list[str]) -> str:
     return "".join(TICK.sub(repl, chunk) if prose else chunk for chunk, prose in parts)
 
 
+def drop_box_tags(text: str) -> str:
+    """Boxes are named by what they are: the n1 to n6 tags the text generator adds mean nothing to a reader."""
+    text = re.sub(r"^(\s*- )n\d+ ", r"\1", text, flags=re.M)
+    return re.sub(r"(--> |\.\.> |<-> )n\d+ ", r"\1", text)
+
+
 def diagram_text(text: str, doc: Path, problems: list[str]) -> str:
     def repl(m):
         svg = (doc.parent / m.group(2)).resolve()
         if not svg.exists():
             problems.append(f"{doc.relative_to(ROOT)}: image {m.group(2)} not found")
             return m.group(0)
-        text = svg_to_text(str(svg))
+        text = drop_box_tags(svg_to_text(str(svg)))
         if "(outside any box)" in text:
             problems.append(f"{doc.relative_to(ROOT)}: {m.group(2)} has an arrow that starts or ends outside any box: fix its coordinates in tools/diagrams.py")
         return f"{m.group(1)}\n<details>\n<summary>{SUMMARY}</summary>\n\n{text}\n\n</details>\n"
