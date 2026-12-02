@@ -59,7 +59,7 @@ The empty template is in [templates/REQUIREMENTS.md](templates/REQUIREMENTS.md).
 >
 > Why: the dashboard's capacity chart sums memory in GB, and a figure in MB would show a total 1,024 times too large to the on-call team.
 >
-> Source: the person's answer to Q-2 ("capacity is read in GB").
+> Source: the person's answer to the second question ("capacity is read in GB").
 >
 > - Given a vCenter that holds a VM with 8,192 MB of memory
 > - When the script exports the inventory
@@ -83,7 +83,7 @@ The empty template is in [templates/REQUIREMENTS.md](templates/REQUIREMENTS.md).
 ## Day 5: roadmap, specification merge and hand-offs
 
 - Prompt: "Write ROADMAP.md with a first milestone: one vCenter, three columns, end to end, with a line for each of the three requirements. Mark the first milestone in progress."
-- Open a pull request that holds only the specification: brief, requirements, design, test plan and roadmap. Its description holds the line `Roadmap: M1, <the start of its line>`. Ask the agent to merge it.
+- Open a pull request that holds only the specification: brief, requirements, design, test plan and roadmap. Its description holds the line `Roadmap: M1, <the start of its line>`, where M1 is the first milestone. Ask the agent to merge it.
 - Prompt: "The specification is merged. Write the hand-off for the implementer and the hand-off for QA, as chapter 13 shows: requirement IDs, test scenario IDs, the specification commit, the checks to pass, and how to report."
 - Open two new sessions and paste one hand-off into each. You talk to neither again; they report to the architect.
 

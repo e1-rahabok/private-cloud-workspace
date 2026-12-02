@@ -75,9 +75,9 @@ The person is the domain expert and the user. The agent has three roles: archite
 
 ## Input and rulings
 
-For most of this project the split was drawn differently. The person made the decisions; the agent asked for them, recorded each answer as a numbered decision, and carried it out. The author named the flaw on 2026-11-28: "You record all decisions in DECISIONS.md. This makes you take my decisions as the authority, and then jump into execution." The decisions, the author said, are the agent's. On what the agent should bring instead, the author listed scope, goals, requirements, assumptions, constraints and rationale.
+For most of this project the split was drawn differently. The person made the decisions; the agent asked for them, recorded each answer as a numbered decision, and carried it out. The author named the flaw on 2026-11-28: recording every answer in a decision log made the agent treat the author's words as the authority and go straight to execution. The decisions, the author said, are the agent's. On what the agent should bring instead, the author listed scope, goals, requirements, assumptions, constraints and rationale.
 
-The decision log had made the habit worse. Once an answer was a numbered decision, it read as an order, and an order gets executed. The clearest case is in the log itself: WD-022 recorded the author's table of reasons why visitors come to isvara.io as a decision, and the site plan was rebuilt around it within the hour. Its status line was later changed to read: "The visitor model was a suggestion". The next section tells the story.
+The decision log had made the habit worse. Once an answer was a numbered decision, it read as an order, and an order gets executed. The clearest case is in the log itself: one entry recorded the author's table of reasons why visitors come to isvara.io as a decision, and the site plan was rebuilt around it within the hour. Its status line was later changed to read: "The visitor model was a suggestion". The next section tells the story.
 
 Three habits follow from the new split:
 

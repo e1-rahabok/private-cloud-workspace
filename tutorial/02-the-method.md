@@ -33,15 +33,15 @@ The agent then has a second role. As the implementer, it builds the code and the
 
 ## One home for each reason
 
-This project first kept a separate decision log, [DECISIONS.md](https://github.com/e1-rahabok/private-cloud-workspace/blob/8677e71/DECISIONS.md), with 46 entries from WD-001 to WD-046 (WD for "workspace decision"). The workspace retired it on 2026-11-28, for three reasons.
+This project first kept a separate decision log, [DECISIONS.md](https://github.com/e1-rahabok/private-cloud-workspace/blob/8677e71/DECISIONS.md), with 46 numbered entries. The workspace retired it on 2026-11-28, for three reasons.
 
 - **It turned answers into rulings.** Each answer the author gave in the interview became a numbered decision, and the agent then carried out the numbered decisions as orders. The answers were knowledge to design with. [Chapter 13](13-working-with-the-agent.md) shows where the habit led.
 - **It held a second copy.** An entry restated what the requirements already said, so a change had two places to land.
-- **It only grew.** An entry overtaken by a later one stayed, with a pointer: WD-022 says it was "replaced by WD-027", and WD-040 was "renamed by WD-042". A reader had to follow the chain to find what holds now.
+- **It only grew.** An entry overtaken by a later one stayed, with a pointer: one says it was "replaced by" another, and a third was "renamed by" a fourth. A reader had to follow the chain to find what holds now.
 
-One entry shows the second copy. [WD-015](https://github.com/e1-rahabok/private-cloud-workspace/blob/8677e71/DECISIONS.md#wd-015-pcms-live-demo), on PCM's live demo, holds five kinds of statement in one paragraph, and each of them has a better home:
+One entry shows the second copy. [The entry on PCM's live demo](https://github.com/e1-rahabok/private-cloud-workspace/blob/8677e71/DECISIONS.md#wd-015-pcms-live-demo) holds five kinds of statement in one paragraph (its "L2 workspace" is PCM's performance and capacity workspace), and each of them has a better home:
 
-| Part of WD-015 | Kind | Home |
+| Part of that entry | Kind | Home |
 |---|---|---|
 | "the L2 workspace only, for performance and capacity management only" | Scope | The brief, section Scope |
 | "says 'No data' when a value is stale" | Requirement | A requirement, with its reason |

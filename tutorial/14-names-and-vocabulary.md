@@ -18,7 +18,7 @@ Before adding a new term, check that it overlaps with no existing one. Two words
 
 ## IDs a reader can guess
 
-Workspace decisions were numbered W-001 to W-029. Nobody could guess what "W" stood for, and it sat next to PCM's own D- decisions. They became WD-, for "workspace decision": 208 references in 26 files, renamed in one change. Other IDs in this project follow the same pattern:
+Workspace decisions were numbered with a bare "W". Nobody could guess what the letter stood for, and it sat next to PCM's own decisions, which start with "D". The prefix became "WD", for "workspace decision": 208 references in 26 files, renamed in one change. Other IDs in this project follow the same pattern:
 
 | Kind | Means | Example |
 |---|---|---|
@@ -32,7 +32,7 @@ Workspace decisions were numbered W-001 to W-029. Nobody could guess what "W" st
 
 The brief also uses SCOPE-, PRINCIPLE-, ASSUMPTION- and DEPENDENCY-, each named for the kind of statement it holds ([chapter 6](06-constraints-assumptions-risks-dependencies.md)). The WD- prefix retired with the decision log. Its outcomes now live in these IDs, and the [glossary](../spec/glossary.md) keeps a row for WD- that points to the brief and the system design, so old notes can still be read.
 
-Retiring an ID is a rename in which one old name can become two new ones. WD-024 held both the contributions queue of isvara.io and the protection of the public site, so each requirement that cited it moved to one of two new design choices, by what the requirement was about. A search and replace cannot make that choice; each citing file needs its own look.
+Retiring an ID is a rename in which one old name can become two new ones. One decision held both the contributions queue of isvara.io and the protection of the public site, so each requirement that cited it moved to one of two new design choices, by what the requirement was about. A search and replace cannot make that choice; each citing file needs its own look.
 
 ## Numbers in the order of work
 
