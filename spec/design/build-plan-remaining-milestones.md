@@ -103,7 +103,7 @@ M9 needs only M2. The author opened it beside M4 on 2026-12-01 (section Decision
 - Buildable now with no account and no spend: B1, B2, B3, B4, B5, W1, W2, W3, S1, S2, C1 and, after M4 is in review, D1, F1 to F3, G1 to G3 and the code of E1 to E4 and H1.
 - Needs the author before it can finish:
   - The upload of the new edition, Word, PDF and archive files at their names and figures to `next/` (the author's laptop, the author's write token).
-  - M5: a host account for the public Agent E2 (Vercel's container runtime in the Agent ISV team), a bot-check service, an uptime service. A cost goes to the author first, under CONSTRAINT-1.
+  - M5: a host account for the public Agent E2 (Vercel's container runtime in the Agent ISV team), a bot-check service. The uptime check is a scheduled GitHub workflow (R-WS-028) and needs no account. A cost goes to the author first, under CONSTRAINT-1.
   - M6: the review of the exam and quiz questions.
   - M8: a lab session and the lab's packet counters (Q-WS-140 is deferred by the author, 2026-12-01: low priority).
   - Token expiry dates (R-WS-030): the author left the values to the session (2026-12-01: "Don't worry about it. Go get your job done."); the session sets them from the defaults of the requirement. The key budget (R-WS-029) waits until after release 1.0 (the author, 2026-12-02). A paid step of US$10 or more still waits for the author's go (CONSTRAINT-1).
