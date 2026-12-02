@@ -49,7 +49,7 @@ Applied to private-cloud-manager, agent-e2, PCM-Adapter, private-cloud-workspace
 - Create, rename, visibility: `gh repo create`, `gh repo rename`, `gh repo edit --visibility`.
 The laptop's permission mode must allow `gh api` writes: the rule `PowerShell(gh api:*)` in the laptop's Claude settings. A session that finds it blocked asks the architect to tell the author this one line, once.
 
-Still open: the secret `AGENT_E2_READ_TOKEN`, whose value no file on the laptop holds. The author gives it by saving it to `$HOME\.secrets\agent-e2-read-token.xml`; a session then sets it from there.
+Nothing is left for the author here: agent-e2 and private-cloud-workspace are public, so the isvara weekly refresh reads them with the default token and the secret `AGENT_E2_READ_TOKEN` is gone (isvara pull request 17).
 ## Steps left to the author after this
 
 None for any milestone, except those the delivery plan names (the Vercel connector permission, the uptime-alert email account, the exam review, the lab session and the milestone reviews). A session that finds a new step asks the architect, who adds it here with its reason before anyone asks the author.
