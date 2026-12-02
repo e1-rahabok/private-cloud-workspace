@@ -128,9 +128,19 @@ class Services(unittest.TestCase):
         by = {s["name"]: s for s in services}
         self.assertEqual(len(services), 4)
         self.assertEqual(by["Agent E2 public"]["address"], "none")
-        for n in ("isvara.io", "isvara-next", "PCM public demo"):
-            self.assertTrue(by[n]["address"].startswith("https://") and by[n]["address"].endswith("/health"), n)
+        for n in ("Agent E2 public", "isvara.io", "PCM public demo"):
+            self.assertEqual(by[n]["address"], "none", n)  # R-WS-028: no address until the service can be checked
+        self.assertTrue(by["isvara-next"]["address"].startswith("https://") and by["isvara-next"]["address"].endswith("/health"))
         self.assertFalse(by["PCM public demo"]["watch_ask"])
+
+    def test_every_entry_without_an_address_has_a_reason_in_a_comment_above_it(self):
+        lines = (ROOT / "uptime" / "services.yml").read_text(encoding="utf-8").splitlines()
+        for i, line in enumerate(lines):
+            if line.strip() == "address: none":
+                name = lines[i - 1]
+                above = [x for x in lines[:i - 1] if x.strip()][-1] if i > 1 else ""
+                self.assertTrue(name.strip().startswith("- name:"), line)
+                self.assertTrue(above.lstrip().startswith("#"), "no reason above: " + name)
 
     def test_the_file_is_valid_yaml(self):
         yaml.safe_load((ROOT / "uptime" / "services.yml").read_text(encoding="utf-8"))
