@@ -277,7 +277,7 @@ The blockers of M5 to M9, who clears each, the author's one list of steps and th
 - [x] The diagram component and its checks: one SVG component with the text under it, `diagram-map.json` and the check that every box opens a section (R-DIAGRAM-001, R-DIAGRAM-002). (isvara#156). QA: passed before the repository reset of 2026-12-01
 - [x] The six diagrams as drafts on the parallel site: the SP5 framework, the proactive operations map, the cadence map, the finding and alert flow, the pillar relations and the consumer and provider view, each read by the author once in the final batch (R-DIAGRAM-003, R-DIAGRAM-004). (isvara#156). QA: passed before the repository reset of 2026-12-01
 
-### M5 Ask and reader messages: not started
+### M5 Ask and reader messages: in progress
 
 - **Outcome:** on the parallel site, a visitor asks Agent E2 a question, with screenshots and CSV files, follows its progress and opens its sources; writes to isvara.io by email or a LinkedIn message, with no form on the site; and the protection layers stop floods, bots, unsafe files and hidden instructions.
 - **Needs:** M3 for the Agent E2 API, and M4 for the Book that sources open. The injection guard is decided (DESIGN-10).
