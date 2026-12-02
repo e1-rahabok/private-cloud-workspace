@@ -62,6 +62,7 @@ Rules, tools and paths of this project: Private Cloud Manager and its repositori
 - QA, at the start of each run: states whether the project chat's first post since its last replacement names those two commits, and fails the run's report when it does not.
 - In each report to the project chat: give the state of every open thread, the idle ones included, by its real state (working, waiting on a named step, done), never by the app's label "waiting on you".
 - When the author corrects a behaviour: the project chat sends the lesson to the architect in the same turn, and the architect writes it as a rule in this file through a pull request, without asking the author. A lesson is in this file when it happens, not when the author asks where it is.
+- When a thread needs the author's input: write it as a requirement with full context, never a short yes or no: what the thing is, why it is asked, what each option changes for the author's users, and the recommendation. When the matter is method or specification, decide it and say so (the author, 2026-12-02: "You decide. We're in SDD mode. You ask for requirements with full context not short form").
 - The project chat resolves a thread as soon as its work is reported and acted on: an idle thread is not a finished one, and a finished one is resolved.
 - When a blocker stops all merges: tell the author at once, in its own message.
 - Settings work (repository, Vercel, secrets, rulesets) runs in a session on the author's laptop, never in a cloud session ([spec/design/one-time-setup.md](spec/design/one-time-setup.md)).
