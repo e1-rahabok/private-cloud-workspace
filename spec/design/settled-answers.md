@@ -113,11 +113,11 @@ The author's words of 2026-12-01: the laptop and the token step "was a complete 
 - The build log never prints the token or a figure's content; the script prints keys and sizes only (T-DEPLOY-005l).
 - The first run is a dry run that lists the keys it would write and writes none; the second run writes. The written keys are the ones R-DEPLOY-005 allows.
 - Permission the session needs: the Vercel connector's tool `create_deployment` allowed, and the tool `cancel_deployment`. The connector lists no tool that deletes a deployment, so the session cancels a running one and leaves no alias; Vercel's own retention removes the rest (not yet proven, see below).
-- The live store is linked to `isvara-next` for the run: a temporary link, which gives the project its own `BLOB_READ_WRITE_TOKEN` and which the session removes after the last upload of the edition (R-DEPLOY-005, T-DEPLOY-005m). The author's link of 2026-12-01 is that link.
+- The live store is linked to `isvara-next` for the run: a link, which gives the project its own `BLOB_READ_WRITE_TOKEN`. The author's link of 2026-12-01 is that link, and the author kept it on 2026-12-02 (secrets register, accepted risk): no session removes it.
 
 Not yet proven; the first dry run settles each, and a session that finds one false stops and reports it to the architect:
 - The connector can create a deployment of an existing project from a branch or a file set.
-- The connector or the API can remove the link after the last upload. When it cannot, the author removes it in the Vercel dashboard (Storage, the store, Connect Project), the only step left to the author.
+- The link stays after the last upload, by the author's decision of 2026-12-02. Should the author ever want it gone, it is removed in the Vercel dashboard (Storage, the store, Connect Project).
 - A build step can reach the store and GitHub, and its time limit holds the figure upload; the script's `--skip-existing` lets a cut run resume.
 
 Where the author grants the permission, once (written 2026-12-01 at the author's order; the author asked when he would be told):
