@@ -76,7 +76,7 @@ Impact: 1 breaks a visitor, an agent or the author's work on the first day; 2 lo
 - **CAP-16** (impact 2, missing): The Fleet Console's static files, `/fleet-console/index.html` and its script.
   - Specification: R-TOOL-007 hides `/fleet` only; the file answers 200 today and would show the hidden console.
   - Closed by: R-TOOL-007, extended.
-- **CAP-17** (impact 3, covered): The weekly refresh of the books from the store into the downloads (`refresh-content.yml`, secret `BLOB_READ_WRITE_TOKEN`) and the Monday sync from the original into the fork (`sync-from-original.yml`).
+- **CAP-17** (impact 3, covered): The weekly refresh of the books from the store into the downloads (`refresh-content.yml`, secret `BLOB_READ_WRITE_TOKEN`) (the Monday sync from the original is deleted: isvara is a public repository and not a fork).
   - Specification: R-SITE-005, R-CONTENT-016, R-DEPLOY-003.
 - **CAP-18** (impact 3, missing): The page for an unknown address (`not-found.tsx`).
   - Specification: No requirement.

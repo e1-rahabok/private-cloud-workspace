@@ -61,7 +61,7 @@ Plan, in order:
 
 What changes after the move:
 
-- The weekly sync with agent-isv/isvara (`sync-from-original.yml`) cannot merge a history that shares nothing with the parent. It stays off until M7, when the author's approval of the switch-over decides how the two repositories join.
+- The weekly sync with agent-isv/isvara is deleted: the new isvara shares no history with it. At M7 the live project's Git source changes to this repository (R-DEPLOY-004 in isvara).
 - Actions secrets are not copied. The pull-request checks use none. `refresh-content.yml` runs only in agent-isv/isvara.
 - The M7 switch-over of DESIGN-29 was a pull request from the fork into agent-isv/isvara. A repository that is not a fork cannot open one, so the switch-over becomes a reconnection of the Vercel project `isvara` to the new repository, on the author's approval (CONSTRAINT-10). Claude writes that change into DESIGN-29, M7 and R-DEPLOY-004 in the pull request of step 7.
 - Pull request numbers restart in the new repository.
