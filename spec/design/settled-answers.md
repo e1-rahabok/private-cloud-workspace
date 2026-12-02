@@ -97,7 +97,7 @@ Who does each step of getting a new edition's files into the one live Blob store
   - What: T-DEPLOY-005a compares the old keys before and after
 - **Token on `isvara-next`**
   - Who: Session
-  - What: Remove `BLOB_READ_WRITE_TOKEN` there after the figure upload
+  - What: Leave `BLOB_READ_WRITE_TOKEN` there: the author kept it on 2026-12-02 (see the secrets register, accepted risk)
 - **Switch-over**
   - Who: Author
   - What: Approves it after the side-by-side review (CONSTRAINT-10); only the author can
