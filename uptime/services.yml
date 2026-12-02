@@ -5,12 +5,15 @@
 #   The kill switch and a failed check still do. The default is true.
 assignee: e1-rahabok
 services:
+  # isvara.io is still the old site, which has no /health; it gets its address at the switch-over (milestone M7).
   - name: isvara.io
-    address: https://isvara.io/health
+    address: none
   - name: isvara-next
     address: https://isvara-next.vercel.app/health
+  # The demo's host answers an automated request with 429 and Vercel's security checkpoint, so its address waits until the
+  # host lets the check through (a Vercel setting changed in a laptop session, DESIGN-26); a stopped demo goes unnoticed until then.
   - name: PCM public demo
-    address: https://pcm-demo-mu.vercel.app/health
+    address: none
     watch_ask: false
   - name: Agent E2 public
     address: none
