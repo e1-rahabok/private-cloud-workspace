@@ -750,16 +750,18 @@ Source: the author, 2026-12-02: "Why didn't you remove AI-Speak, LLM-ese from AI
 
 Milestone: M4.
 
-- Given every page of isvara.io and of the parallel site that a person reads, except the Book's chapters and the technical notes, which are the author's text (CONSTRAINT-11)
+- Given every page that a person reads on isvara.io and on the parallel site, drawings and the text of drawings included, except the Book's chapters and the technical notes, which are the author's text (CONSTRAINT-11)
 - When the site is built
-- Then the visible text of each page, drawing text included, holds no flagged phrase of [flagged-phrases.yaml](../../writing/flagged-phrases.yaml)
-- And it holds no internal ID: a requirement, test, question, design, milestone or contract ID such as R-WS-006, Q-WS-4, M3.5, DESIGN-7 or C2
-- And it holds no sentence of the form "X, not Y" and no "not only X but Y"
-- And it holds no sentence that names the text itself, such as "in plain words" or "in short"
+- Then the visible text of each page holds no phrase of the lists `flagged_phrases` and `page_phrases` in [flagged-phrases.yaml](../../writing/flagged-phrases.yaml)
+- And it holds no internal ID of the patterns in `page_id_patterns` of the same file, the forms R-WS-006, Q-WS-4, DESIGN-7, M3.5, "contract C2" and "scenario 7"
+- And it holds no sentence of the form "X, not Y", "not X, but Y" or "not only X but Y"
+- And it holds no list of three or more items that begin with the same labels "Does", "Sends" or "Reads"
 - And a page that fails any of these fails the build, with the page, the line and the rule
+- And the pages of PCM's public demo are read by QA only, until a later requirement adds a build check to that repository
 - And before such a page goes to the author, QA reads it in the browser as its reader and lists each line the reader could not follow ([CLAUDE.md](../../CLAUDE.md), section QA)
 
 Test scenarios:
-- T-WS-039a (anywhere, automated in isvara by `website/tests/check-page-writing.mjs` against the built site, to write): each route outside the Book and the notes passes; a planted page with "R-WS-006", one with "M3.5", one with a flagged word from the list, one with "not a tool, but a method" and one with "in plain words" each fails and names the page, the line and the rule.
-- T-WS-039b (anywhere, automated by the same test): the text of the diagrams on `/concept` holds none of the IDs found there on 2026-12-02 (M3.5, Q-WS-4, C1, C2, "scenario 7"); the line "Articles written by AI from Agent E2" is gone, because the Book's pages are the author's text.
-- T-WS-039c (anywhere, manual by QA, on the preview of each page a person reads): QA reads the page as its reader and lists the lines with an ID, an unexplained abbreviation, a slogan, an "X, not Y" or a sentence about the text itself; the list is empty, or the build goes back.
+- T-WS-039a (anywhere, automated in isvara by `website/tests/check-page-writing.mjs` against the built site, to write): each route outside the Book and the notes passes; a planted page with "R-WS-006", one with "DESIGN-7", one with "M3.5", one with a flagged word from the list, one with "not a tool, but a method", one with "in plain words" and one with the slogan of the list each fails and names the page, the line and the rule.
+- T-WS-039b (anywhere, automated by the same test): the SVG of the concept page, [`website/public/concept/parts.svg`](https://github.com/e1-rahabok/isvara/blob/main/website/public/concept/parts.svg), and the other drawings of that page hold none of the IDs found there on 2026-12-02 (M3.5, Q-WS-4, C1, C2, "scenario 7") and not the line "Articles written by AI from Agent E2"; the rendered pages hold not the slogan "Until you've defined good, every complaint is a crisis", which [`website/user-interface/frame/model.ts`](https://github.com/e1-rahabok/isvara/blob/main/website/user-interface/frame/model.ts) held.
+- T-WS-039c (anywhere, manual by QA, on the preview of each page a person reads, PCM's public demo included): QA reads the page as its reader and lists the lines with an ID, an unexplained abbreviation, a slogan, an "X, not Y" or a sentence about the text itself; the list is empty, or the work goes back.
+- T-WS-039d (anywhere, automated by the same test as T-WS-039a, to write): a planted page with a list of three items that begin "Does:", "Sends:", "Reads:" fails and names the rule; a page whose list has two such items passes.
