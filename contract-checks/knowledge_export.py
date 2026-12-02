@@ -109,6 +109,31 @@ def label(data, where: str, path: str) -> str:
     return f"{path}: {where}"
 
 
+_LIST_MARKER = re.compile(r"^\s*[-*]\s+")
+_OPTION_LINE = re.compile(r"^\s*[-*]\s*([A-Z])\.\s+(.*\S)\s*$")
+
+
+def question_counts(text: str) -> tuple[int, dict[str, int], list[str]]:
+    """Recount a question from its text by the rule of R-E2-036: the words of the `## Prompt` section without the lettered
+    option lines and without each line's leading list marker, the words of each option, and the letters under `## Answers`."""
+    sections = list(re.finditer(r"^## (.+?)\s*$", text, re.M))
+    prompt, answers = "", ""
+    for i, h in enumerate(sections):
+        body = text[h.end():sections[i + 1].start() if i + 1 < len(sections) else len(text)]
+        if h.group(1).strip().lower() == "prompt":
+            prompt = body
+        elif h.group(1).strip().lower() == "answers":
+            answers = body
+    words, options = 0, {}
+    for line in prompt.splitlines():
+        o = _OPTION_LINE.match(line)
+        if o:
+            options[o.group(1)] = len(o.group(2).split())
+        else:
+            words += len(_LIST_MARKER.sub("", line).split())
+    return words, options, [a.strip() for a in answers.strip().split(",") if a.strip()]
+
+
 def check_export(export: Path) -> list[str]:
     """Every difference between an export folder and the schema, each naming its file and record."""
     schema = load_schema()
@@ -161,9 +186,19 @@ def check_export(export: Path) -> list[str]:
     questions = data.get("questions/records.json")
     if isinstance(questions, dict) and isinstance(ai, dict):
         prints = {r.get("id"): r.get("fingerprint") for r in ai.get("records", []) if isinstance(r, dict)}
+        seen = set()
         for r in questions.get("records", []):
             if not isinstance(r, dict) or not isinstance(r.get("knowledge"), list):
                 continue
+            if r.get("id") in seen:
+                problems.append(f"questions/records.json: record {r.get('id')}: the id is listed twice")
+            seen.add(r.get("id"))
+            if isinstance(r.get("text"), str):
+                words, options, answers = question_counts(r["text"])
+                for field, value in (("scenario_words", words), ("longest_option_words", max(options.values(), default=0)),
+                                     ("options", len(options)), ("correct", len(answers))):
+                    if r.get(field) != value:
+                        problems.append(f"questions/records.json: record {r.get('id')}: {field} is {r.get(field)}, the text counts {value}")
             if r.get("cites_no_file") != (not r["knowledge"]):
                 problems.append(f"questions/records.json: record {r.get('id')}: cites_no_file does not agree with its knowledge list")
             for k in r["knowledge"]:
