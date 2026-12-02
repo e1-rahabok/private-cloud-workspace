@@ -146,7 +146,7 @@ Test scenarios:
 
 ### R-WS-011 No repository holds a token, key or password
 
-Why: isvara is private on a free plan, where GitHub runs no secret scanning, and a secret pushed to any of the five repositories is copied to every clone at once.
+Why: a secret pushed to any of the five repositories is copied to every clone at once, and isvara holds the most secrets.
 
 Source: DESIGN-26.
 
@@ -369,7 +369,7 @@ Milestone: M5.
 - And a milestone from M5 on whose heading says `in review` or `done` fails the check while any scenario of its requirements is on the list
 - And the switch-over, M7, fails the same way while any scenario of M4, M5, M6 or M7 is on the list
 - And a scenario that the test plan allows to stay unrun (a lab scenario before M8, section Environments) is not on the list, because it reads "not run before M8", never "to write"
-- And the check runs in this repository's CI over the public clones, and in isvara's own CI over the four public clones, since isvara is private (R-WS-002's way)
+- And the check runs in this repository's CI over the public clones, and in isvara's own CI over the four other clones (R-WS-002's way)
 
 Test scenarios:
 - T-WS-020a (anywhere, automated by `tools/test_debt.py`, to write, with planted breaks in `tools/test_test_debt.py`, to write): a fixture milestone M5 `in review` with one "to write" line fails and names the line; the same line in M4 `in review` passes and is listed; the same fixture with the line rewritten to a real test path passes.

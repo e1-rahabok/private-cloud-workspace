@@ -10,7 +10,7 @@ Audit of 2026-12-01, made from clones of each repository and the GitHub settings
 | agent-e2 | public | |
 | PCM-Adapter | public | A fork of vmbro/VCF-Operations-vCommunity. |
 | private-cloud-manager | public | |
-| isvara (the fork) | private | A fork of agent-isv/isvara. Author's go to publish: 2026-12-01. |
+| isvara | public | Not a fork: a one-commit snapshot of the old fork's `main`, published 2026-12-01. |
 
 ## Checks
 

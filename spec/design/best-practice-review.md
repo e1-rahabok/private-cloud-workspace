@@ -36,7 +36,7 @@ Each area is read at every review. Accessibility is out, by the author's decisio
 Read from the clones, GitHub's settings, Vercel's team Agent ISV and the live response headers of `isvara-next.vercel.app` and `isvara.io`. High means money or access can be lost unnoticed; medium means a professional reviewer would ask; low means polish.
 
 - **1. High.** No ruleset on `main` in three public repositories; Dependabot security updates off in all four. R-WS-038 specifies both. Covered by: R-WS-038. The author deferred it until after release 1.0 on 2026-12-01 and accepted the gap.
-- **2. Medium.** The isvara fork is private on the free plan, so rulesets and secret scanning are unavailable until it is public. Covered by: R-WS-025, R-WS-038.
+- **2. Medium.** Closed on 2026-12-01: isvara is public, so rulesets and secret scanning are available. Covered by: R-WS-025, R-WS-038.
 - **3. High.** One gateway key spent US$373.92 of US$400 with no reset or alert. Three of six budgets have no alert and three alert only at 100%. The only monthly cap is the team's US$200, against US$50 meant for isvara.io (Q-WS-104). Covered by: R-WS-029, M4.
 - **4. High.** No uptime check or alert on isvara.io, the parallel site, the public PCM demo or the public Agent E2. Covered by: R-WS-028, M5.
 - **5. High.** No register of secrets, no rotation steps, no token expiry rule. Covered by: R-WS-030, M4.
