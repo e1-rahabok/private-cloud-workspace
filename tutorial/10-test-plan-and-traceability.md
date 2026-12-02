@@ -16,7 +16,7 @@ Each level proves something the others cannot. The examples are this project's.
 | Contract | Both sides of a seam agree | The KPI definitions check; the Agent E2 API check |
 | Specification | The documents are complete and linked | Every requirement has a source and a test |
 | Page | What a user sees works | PCM's page tests in a headless browser |
-| Journey | A visitor's path across several pages leads where it should | PCM's rehearsal of its demo script; isvara.io's journey tests on the Vercel preview |
+| Journey | A visitor's path across several pages leads where it should | PCM's rehearsal of its demo script; isvara.io's journey tests, planned for after release 1.0 |
 | Evaluation | A model's answers are right, cited and safe | Agent E2's graded answer set; isvara.io's citation and injection batteries |
 | Lab | The product works on the real system | The adapter's live validation against VCF Operations |
 | Acceptance | A milestone's outcome holds, including what no script can judge | The milestone's review page; a demo walk-through |
@@ -55,7 +55,7 @@ The adapter's [Live Validation Test Plan](https://github.com/e1-rahabok/PCM-Adap
 - **A pass rule.** One line per scenario, PASS, FAIL or NOT RUN, and the run fails when any scenario failed or did not run.
 - **The demo end to end.** Every page can pass on its own while the walk through them fails: a step that leads nowhere, or a number that changes between two steps.
 
-The same holds for a product with pages. A page test proves one page; a journey test proves that the pages lead to each other. isvara.io's eight journey requirements each walk one journey of the visitor experience ([chapter 8](08-design.md)) on the Vercel preview. The workspace's [test plan](../spec/test-plan.md) now asks both of every product: a drawing with journey tests where there are pages, and a plan of its own where there are lab tests.
+The same holds for a product with pages. A page test proves one page; a journey test proves that the pages lead to each other. isvara.io's eight journey requirements each walk one journey of the visitor experience ([chapter 8](08-design.md)); they run on the Vercel preview after release 1.0. The workspace's [test plan](../spec/test-plan.md) now asks both of every product: a drawing with journey tests where there are pages, and a plan of its own where there are lab tests.
 
 ## The oracle
 
