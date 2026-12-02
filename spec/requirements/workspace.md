@@ -600,7 +600,7 @@ Why: a leaked token is stopped only as fast as the author finds where it is used
 
 Source: DESIGN-9; DESIGN-26; the review of 2026-12-01, finding 5; the author, 2026-12-01 (account security is outside the project's scope).
 
-Milestone: M4.
+Milestone: after release 1.0 (the author, 2026-12-02).
 
 - Given every secret named in a workflow, a Vercel project or the lab's `pcm.env`
 - When the register in [secrets-register.md](../design/secrets-register.md) is read
@@ -654,7 +654,7 @@ Why: DESIGN-27 says isvara.io redeploys from GitHub, but GitHub holds the code a
 
 Source: DESIGN-27; the review of 2026-12-01, finding 8.
 
-Milestone: M7.
+Milestone: after release 1.0 (the author, 2026-12-02).
 
 - Given the Vercel projects `isvara`, `isvara-next` and `pcm-demo`
 - When the recovery record in [secrets-register.md](../design/secrets-register.md) is read
@@ -670,7 +670,7 @@ Why: the author asked on 2026-12-01 whether the tutorial is current and complete
 
 Source: the author, 2026-12-01: "Have you been updating the Tutorial? Is it completely done? Does it enable VMware admin to master SDD?"; R-WS-017; R-WS-021 to R-WS-029; DESIGN-34; DESIGN-36.
 
-Milestone: M4.
+Milestone: after release 1.0 (the author, 2026-12-02).
 
 - Given the tutorial in [tutorial/](../../tutorial) and each rule of CLAUDE.md and of R-WS-020 to R-WS-029
 - When a fresh reviewer lists each rule and the chapter that teaches it
@@ -693,7 +693,7 @@ Why: the tutorial's reader is a VMware administrator who is not a developer (R-W
 
 Source: the author, 2026-12-01: "Does it enable VMware admin to master SDD?"; the author, 2026-11-29: "so that other people can learn SDD"; R-WS-017; GOAL-6.
 
-Milestone: M4.
+Milestone: after release 1.0 (the author, 2026-12-02).
 
 - Given a reader who has finished the tutorial and has one private repository and one agent
 - When the reader follows chapter 17

@@ -85,7 +85,7 @@ Who does each step of getting a new edition's files into the one live Blob store
   - What: Run the conversion script of the repository on the store's Word files; check the page count and the cover (R-DEPLOY-005)
 - **Archives and Office zip**
   - Who: Session
-  - What: Build with `build-pack.mjs` and the Office zip script, then write at their names
+  - What: Build with `build-pack.mjs`, then write at their names. The Office zip script comes after release 1.0
 - **Figures**
   - Who: Session
   - What: Run the upload script with `--figures-only --skip-existing` to `next/book-media/`; never overwrite a figure key

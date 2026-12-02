@@ -21,7 +21,7 @@ How release 1.0 is proven: what is tested, at which level, where each test runs,
 | Unit tests | One part's logic, against fakes | Each repository's tests | Every pull request of that repository |
 | Contract checks | Both sides of a contract agree; each planted break fails | [`contract-checks/`](../contract-checks) | Every pull request of every repository; daily |
 | Page tests | A page renders and behaves, with stub services | PCM's Playwright page tests; isvara's build | Every pull request of that repository |
-| Journey tests | A visitor's path through several pages leads where it should | isvara's journey tests on the Vercel preview, from M4; PCM's demo rehearsals, synthetic and live | Every pull request of isvara from M4; before every PCM demo |
+| Journey tests | A visitor's path through several pages leads where it should | isvara's journey tests on the Vercel preview, after release 1.0; PCM's demo rehearsals, synthetic and live | Every pull request of isvara after release 1.0; before every PCM demo |
 | Speed budget | A page's Core Web Vitals, first-load script and fonts stay inside the limits | isvara's Lighthouse CI and size check on the Vercel preview (R-PERF-001 to R-PERF-003), from M4 | Every pull request of isvara from M4 |
 | Model evaluations | Answers are right, cited and safe | Agent E2's graded answer set; isvara.io's two batteries | A change that needs one by the table below; the author's go from US$10 |
 | Lab tests | The system works on real VCF Operations data; PCM's values equal VCF Operations' | The adapter's `validate.ps1`; PCM's `Test-Live.ps1` ([test plan](https://github.com/e1-rahabok/private-cloud-manager/blob/main/spec/test-plan.md)) | M8, in a session with the author |
@@ -44,7 +44,7 @@ A test runs only for a need: a requirement it proves, or a change it verifies (P
 | What changed | Tests | Cost | Starts |
 |---|---|---|---|
 | Documents, the specification, the checks, the test runner | Specification checks, unit tests of the changed tools | None | Every pull request |
-| Code around the model: Agent E2's service, PCM's and isvara.io's pages | Unit tests, contract checks, page tests; journey tests from M4 | None | Every pull request |
+| Code around the model: Agent E2's service, PCM's and isvara.io's pages | Unit tests, contract checks, page tests; journey tests after release 1.0 | None | Every pull request |
 | Your own vCenter application, from M9 | Page tests on the built folder (R-VCENTER-001 to R-VCENTER-014); the author's look | None; no model call | Every pull request; the author's look before the live merge |
 | What Agent E2's model reads: knowledge files, prompts, the agent's steps, search | Knowledge rules and retrieval checks (free); then the answer set | About US$2 a run | Free checks with the change; then the answer set, under US$10 without asking |
 | Agent E2's model or its settings | The answer set | About US$2 a run | With the change, under US$10 without asking |
@@ -162,5 +162,5 @@ Each repository runs its own tests on every pull request and every push to main,
 | agent-e2 | `python3 project/tools/rules_check.py`; unit tests of the harness and the benchmark runner | The benchmark needs the gateway key |
 | PCM-Adapter | `python -m pytest tests`, from `Management Pack` | `pwsh tools/build/build.ps1`, `install.ps1`, `restart.ps1`, `validate.ps1` (the lab) |
 | private-cloud-manager | Unit and page tests per workspace ([pcm/README.md](https://github.com/e1-rahabok/private-cloud-manager/blob/main/pcm/README.md)); `node demo/rehearse.mjs` | Install on the lab VM ([deploy/README.md](https://github.com/e1-rahabok/private-cloud-manager/blob/main/deploy/README.md)); `pwsh tools/lab/Test-Live.ps1`, to write ([test plan](https://github.com/e1-rahabok/private-cloud-manager/blob/main/spec/test-plan.md)) |
-| isvara | `npm run lint`, `typecheck`, `build`, `test:rvtools`; from M4: journey tests, Lighthouse | `npm run eval` and `eval:injection` need a server and the key |
+| isvara | `npm run lint`, `typecheck`, `build`, `test:rvtools`; from M4: Lighthouse; after release 1.0: journey tests | `npm run eval` and `eval:injection` need a server and the key |
 | All four together | `uv run contract-checks/run_all.py` (this repository) | |
