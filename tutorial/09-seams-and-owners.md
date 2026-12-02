@@ -4,7 +4,7 @@
 
 A seam is any place where two parts depend on each other: an API call, a file one part writes and another reads, a definition two parts must agree on. Bugs gather at seams, because each side is tested on its own and nobody tests where they meet. The contracts at the seams are part of the design ([chapter 8](08-design.md)), and the agent writes them.
 
-List every seam as a contract, with these fields. In this project the contracts C1 to C5 are a section of the design, [spec/design/system.md](../spec/design/system.md):
+List every seam as a contract, with these fields. In this project the five contracts between the parts are a section of the design, [spec/design/system.md](../spec/design/system.md):
 
 | Field | Meaning |
 |---|---|
