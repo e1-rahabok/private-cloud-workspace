@@ -65,7 +65,7 @@ PCM is a web app for operations roles, from the CIO to the platform engineer. It
 
 It sends questions, and the facts on the screen, to Agent E2.
 
-It reads synthetic data of a bank called ACME for the demo's roles. For one role, the platform engineer on the lab, it reads live values from VCF Operations.
+It reads synthetic data of a made-up global bank called Acme Corp for the demo's roles. For one role, the platform engineer on the lab, it reads live values from VCF Operations.
 
 ### isvara.io
 
@@ -93,7 +93,7 @@ It reads the specification and the code of Agent E2, the adapter, PCM and isvara
 Colour key: grey = PCM; blue = Agent E2; green = VCF vCommunity Adapter; purple = isvara.io; orange = Model.
 
 Boxes, nested as drawn:
-- **PCM** (PCM): Web app for operations roles; synthetic ACME or live data; the lab VM
+- **PCM** (PCM): Web app for operations roles; synthetic Acme Corp data or live data; the lab VM
 - **Agent E2 for PCM** (Agent E2): Knowledge service over HTTP; owns all domain knowledge; same lab VM, port 8090
 - **isvara.io** (isvara.io): Public learning site; on Vercel; no live system
 - **Agent E2 for isvara.io** (Agent E2): Where it runs: measured and chosen with the public demo

@@ -18,7 +18,7 @@ Before adding a new term, check that it overlaps with no existing one. Two words
 
 ## IDs a reader can guess
 
-Workspace decisions were numbered with a bare "W". Nobody could guess what the letter stood for, and it sat next to PCM's own decisions, which start with "D". The prefix became "WD", for "workspace decision": 208 references in 26 files, renamed in one change. Other IDs in this project follow the same pattern:
+Workspace decisions were numbered with a bare "W". Nobody could guess what the letter stood for, and it sat next to the decisions of Private Cloud Manager (PCM), which start with "D". The prefix became WD (workspace decision): 208 references in 26 files, renamed in one change. Other IDs in this project follow the same pattern:
 
 | Kind | Means | Example |
 |---|---|---|
@@ -60,7 +60,7 @@ A planned check goes further: a fresh session sees only the folder tree and gues
 Some names carry identity, and only the person can choose them:
 
 - The product is **Private Cloud Manager**. The author's books keep **Private Cloud Management**, the name of the discipline: the concepts, the framework and the practice. The software implements what the book teaches.
-- The management pack keeps the name **VCF vCommunity Adapter** and the metric prefix `vCommunity|`. The agent had chosen "PCM" for both when the author delegated the naming. The author reversed it: the pack is a vCommunity project of vExperts and VMUG members, and the name shows a grassroots effort.
+- The management pack keeps the name **VCF vCommunity Adapter** and the metric prefix `vCommunity|`. The agent had chosen "PCM" for both when the author delegated the naming. The author reversed it: the pack is a vCommunity project of vExperts and members of the VMware User Group (VMUG), and the name shows a grassroots effort.
 
 The agent can propose names that are short, guessable and free of overlap. Whether a name says the right thing about who made it, and for whom, is the person's call.
 

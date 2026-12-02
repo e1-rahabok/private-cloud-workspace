@@ -92,7 +92,7 @@ Rules for Claude in spec-driven development, for any project. The project's own 
 
 - At the start of each milestone, and before a repository or a site is made public or switched over: the architect reads each area of the best-practice list of the project (<path of the best-practice review file>) against the repositories, the platforms and the lab, and writes the gaps, with severity, into that file.
 - Name a gap before the person finds it. A gap that costs money or opens access goes to the person in the same session, with its context, options and a recommendation.
-- Write each confirmed gap as a requirement or a ROADMAP line before any work on it.
+- Write each confirmed gap as a requirement or a ROADMAP.md line before any work on it.
 - Add an area to the list when a gap shows one is missing.
 
 ## Replies to the author
@@ -130,7 +130,7 @@ Stop the line of work, add a question that asks for input, with Claude's working
 
 - Never weaken, skip, delete or loosen a test or a check. A failure is a bug to fix or a question for the person.
 - Change a contract between two parts in three steps: add the new shape, move each consumer, remove the old shape.
-- Give every new contract a check, or a ROADMAP line that adds one. Add a gap to a check's baseline only with a question in OPEN-QUESTIONS.md.
+- Give every new contract a check, or a ROADMAP.md line that adds one. Add a gap to a check's baseline only with a question in OPEN-QUESTIONS.md.
 - Before each commit: run and pass the checks listed in CLAUDE-PROJECT.md.
 - Tick a line of ROADMAP.md only with a link to QA's report, or with the words that the line changes the specification alone.
 
@@ -158,7 +158,7 @@ Stop the line of work, add a question that asks for input, with Claude's working
 
 ## Git
 
-- One branch and one pull request per change. Mark finished ROADMAP lines with their pull request. Never push to a default branch.
+- One branch and one pull request per change. Mark finished ROADMAP.md lines with their pull request. Never push to a default branch.
 - Never merge while checks are pending or failing. Never merge a build before QA has passed it.
 - Put a warning at the top of the pull request and the report when a contract's shape changes, a design choice or requirement is reversed, or files are deleted.
 - Wait for the person before deleting data. Never print, log or commit a credential.

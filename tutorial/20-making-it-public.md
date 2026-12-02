@@ -8,14 +8,14 @@ A repository or a site that strangers can open needs rules that a private one do
 - **Why:** a repository made public cannot be made private again without its copies, forks and caches staying out there. A secret or a document you may not redistribute stays readable in its history.
 - **The rows:** secrets, personal data, third-party material, licence, security policy, branch protection, scanning, workflows, documentation and code quality. Each is read on the full history as well as on the main branch.
 - **A repository that is public already:** a failed row is listed in the roadmap with its fix.
-- **Enforced by:** a QA row for each repository, and a search of the full history for secrets and personal data.
+- **Enforced by:** a quality assurance (QA) row for each repository, and a search of the full history for secrets and personal data.
 - **Prompt:** "Audit this repository before it goes public: search its whole history for secrets, personal data and files we may not redistribute, and write one row per check."
 
 ## The hygiene of a public repository
 
 Strangers read a public repository to judge the work, and anyone can fork it, open a pull request or run its workflows.
 
-- **Documentation:** a README that says what the repository is, how to run it and where the specification is.
+- **Documentation:** a README.md that says what the repository is, how to run it and where the specification is.
 - **A security policy file** that says how to report a vulnerability privately, and, when the private reporting switch is on, that channel. Until then the policy names another private way to report.
 - **A licence file,** or a question that records the owner's pending decision. A repository with no licence can be read and forked on GitHub, and nobody has the right to reuse it elsewhere.
 - **A third-party notices file** that lists each item the repository ships that someone else owns, with its owner, its licence and where it is used.

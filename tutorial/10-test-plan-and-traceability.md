@@ -12,7 +12,7 @@ Each level proves something the others cannot. The examples are this project's.
 
 | Level | What it proves | Example |
 |---|---|---|
-| Unit | One module does its job | PCM's unit tests; the adapter's tests with a fake API |
+| Unit | One module does its job | The unit tests of Private Cloud Manager (PCM); the adapter's tests with a fake API |
 | Contract | Both sides of a seam agree | The KPI definitions check; the Agent E2 API check |
 | Specification | The documents are complete and linked | Every requirement has a source and a test |
 | Page | What a user sees works | PCM's page tests in a headless browser |
@@ -37,7 +37,7 @@ Every scenario says where it runs: "anywhere", on any machine with fakes, or "la
 
 Name the data each level uses, and who keeps it true.
 
-- **Synthetic data with known answers.** PCM's demo customer, ACME Corp, is generated from a fixed specification, so every expected number is known before the code runs. Each regeneration of the code is checked against those numbers.
+- **Synthetic data with known answers.** PCM's demo customer, Acme Corp, is generated from a fixed specification, so every expected number is known before the code runs. Each regeneration of the code is checked against those numbers.
 - **Fakes.** A fake Suite API answers the way VCF Operations does, including the failures: one scenario has it return an error for the second batch of objects, to prove the adapter publishes nothing built from half a read.
 - **Boundaries.** A pair on each side of a limit catches an off-by-one: samples 9 and 11 minutes old around the 10-minute limit for stale data.
 - **Planted breaks.** Each check has a test that breaks one side on purpose and expects the check to fail ([chapter 11](11-checks.md)).
@@ -52,7 +52,7 @@ The adapter's [Live Validation Test Plan](https://github.com/e1-rahabok/PCM-Adap
 - **The levels,** each with its command and where it runs.
 - **A run order** of ten steps, from access and the adapter's own validation to the demo end to end. A step whose condition fails stops the run, and every later scenario is reported as not run. The key list is checked before any figure, since a key missing from the lab would fail every figure after it.
 - **Safety.** Every lab call only reads, with the read-only account, and no credential is printed or saved in a screenshot.
-- **A pass rule.** One line per scenario, PASS, FAIL or NOT RUN, and the run fails when any scenario failed or did not run.
+- **A pass rule.** One line per scenario with its result, pass, fail or not run, and the run fails when any scenario failed or did not run.
 - **The demo end to end.** Every page can pass on its own while the walk through them fails: a step that leads nowhere, or a number that changes between two steps.
 
 The same holds for a product with pages. A page test proves one page; a journey test proves that the pages lead to each other. isvara.io's eight journey requirements each walk one journey of the visitor experience ([chapter 8](08-design.md)); they run on the Vercel preview after release 1.0. The workspace's [test plan](../spec/test-plan.md) now asks both of every product: a drawing with journey tests where there are pages, and a plan of its own where there are lab tests.

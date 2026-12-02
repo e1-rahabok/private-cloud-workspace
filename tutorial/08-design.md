@@ -4,7 +4,7 @@
 
 Requirements say what the product must do. The design says how the parts will do it within the constraints, and why this way. It is the architect's document, so in this method the agent writes it. The person reads it for two reasons: to catch a mistake about the domain that the agent cannot see, and to learn how the system works, so that later answers and reviews are better informed.
 
-In this project the workspace's design is [spec/design/system.md](../spec/design/system.md). Each repository keeps the design of its own inside, such as PCM's [core design note](https://github.com/e1-rahabok/private-cloud-manager/blob/main/pcm/core/design-notes/pcm-core.md) and Agent E2's [ARCHITECTURE.md](https://github.com/e1-rahabok/agent-e2/blob/main/ARCHITECTURE.md). The examples in this chapter come from all three.
+In this project the workspace's design is [spec/design/system.md](../spec/design/system.md). Each repository keeps the design of its own inside, such as the [core design note](https://github.com/e1-rahabok/private-cloud-manager/blob/main/pcm/core/design-notes/pcm-core.md) of Private Cloud Manager (PCM) and Agent E2's [ARCHITECTURE.md](https://github.com/e1-rahabok/agent-e2/blob/main/ARCHITECTURE.md). The examples in this chapter come from all three.
 
 ## Contents of a design
 
@@ -57,8 +57,8 @@ Start with a short threat model: what is worth protecting, who might attack it, 
 - **Data leaves only by rule.** When Agent E2 searches the web for current facts, its query drops words that look like the customer's system names, so the names of VMs, hosts and datastores stay on site. It refuses private and local network addresses, so a crafted link cannot reach the customer's internal systems, and it treats every fetched page as untrusted text.
 - **Instructions hidden in a question.** isvara.io will check each visitor's question with one small model call before Agent E2 sees it, and a flagged question gets a fixed reply.
 - **Secrets.** The agent never sees a password. On the author's laptop, credentials are encrypted files that only the author's Windows account can open; on the lab's virtual machine they sit in a file that only root and the `pcm` group can read.
-- **A public baseline.** A threat model built feature by feature covers only the threats each feature raised. Check the whole design against a published list as well: OWASP ASVS for the application, the OWASP Top 10 and its list for LLM applications, and the twelve-factor rule on configuration. Map each item to the choice that meets it, and reread the map at every milestone review (section Security baseline of the [system design](../spec/design/system.md)).
-- **The supply chain.** Most of a web site's code is its dependencies. Dependabot keeps them current, CI fails on a high or critical advisory, and actions from outside GitHub are pinned by commit.
+- **A public baseline.** A threat model built feature by feature covers only the threats each feature raised. Check the whole design against a published list as well: the Open Worldwide Application Security Project (OWASP) Application Security Verification Standard for the application, the OWASP Top 10 and its list for applications built on large language models, and the twelve-factor rule on configuration. Map each item to the choice that meets it, and reread the map at every milestone review (section Security baseline of the [system design](../spec/design/system.md)).
+- **The supply chain.** Most of a web site's code is its dependencies. Dependabot keeps them current, continuous integration (CI) fails on a high or critical advisory, and actions from outside GitHub are pinned by commit.
 
 ### Scalability
 
@@ -89,7 +89,7 @@ The target comes from the requirement, and the requirement from the person's kno
 
 ### Testability
 
-PCM's prototype serves synthetic data, ACME Corp, a made-up global bank, through the same API contract that live data will fill later. The expected numbers are known in advance, so every regeneration of the code is checked automatically, and switching to the lab replaces only the collection layer (section 3.13).
+PCM's prototype serves synthetic data, Acme Corp, a made-up global bank, through the same API contract that live data will fill later. The expected numbers are known in advance, so every regeneration of the code is checked automatically, and switching to the lab replaces only the collection layer (section 3.13).
 
 ### Cost
 
@@ -97,7 +97,7 @@ Model spending has a monthly limit ([chapter 6](06-constraints-assumptions-risks
 
 ## The visitor's view
 
-Requirements written feature by feature can each be right while nobody can yet say what the product will be. The rebuild of isvara.io had requirements for every page and no drawing of the site as a visitor meets it. The author asked for one: "I don't see any overall UI design at all. What is experience for visitor? I'm not referring to UX theme as that does not change. I'm referring to rough mock so I know what the menu, flow, functionalities, will be. Right now, I don't have clear idea what it will be. If it's not documented, how will you test?"
+Requirements written feature by feature can each be right while nobody can yet say what the product will be. The rebuild of isvara.io had requirements for every page and no drawing of the site as a visitor meets it. The author asked for one, and meant by UX (user experience) the visual theme: "I don't see any overall UI design at all. What is experience for visitor? I'm not referring to UX theme as that does not change. I'm referring to rough mock so I know what the menu, flow, functionalities, will be. Right now, I don't have clear idea what it will be. If it's not documented, how will you test?"
 
 The answer is a design document of its own, isvara's [visitor-experience.md](https://github.com/e1-rahabok/isvara/blob/main/spec/visitor-experience.md). It names who visits and why, then draws the site map, the header and menu, a rough mock of each page, and seven journeys, each from the page where a visitor arrives to the page where they get what they came for. The mocks are text and rough on purpose: boxes and the order of their contents, with no colours or sizes, which the existing design already sets. Like the rest of the design, it is the agent's to write, and the person reads it to see the product before it is built. Each journey then becomes a requirement with a test that walks it ([chapter 10](10-test-plan-and-traceability.md)).
 
@@ -113,7 +113,7 @@ A choice is written in the design, beside the part it shapes, and nowhere else. 
 
 ## The person's part
 
-The architect cannot design without the expert. PCM's storage keeps "the 20-second peak" of each 5-minute interval, and hourly rollups that keep the maximum and the 95th percentile, because "a few seconds of spike vanish in 300 seconds of average". That is the author's domain knowledge, from the SP5 framework the author teaches, turned into a storage design. The agent could not have chosen it alone, and the author would not have written the retention table. Reading the design is how the person catches the place where the agent misread the domain, and how the person learns the parts of the system they will later be asked about.
+The architect cannot design without the expert. PCM's storage keeps "the 20-second peak" of each 5-minute interval, and hourly rollups that keep the maximum and the 95th percentile, because "a few seconds of spike vanish in 300 seconds of average". That is the author's domain knowledge, from the SP5 Framework, the IT business strategy supported by five components: Policy, Pillars, Process, People, Platform, which the author teaches, turned into a storage design. The agent could not have chosen it alone, and the author would not have written the retention table. Reading the design is how the person catches the place where the agent misread the domain, and how the person learns the parts of the system they will later be asked about.
 
 ## In VMware terms
 

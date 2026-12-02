@@ -16,7 +16,7 @@ For anyone using this tutorial in a workshop or a course.
 10. Write a test plan with levels, environments and data, and trace one requirement from its goal to its test.
 11. Write a check for one seam and show that it fails when something breaks.
 12. Name files, folders, IDs and terms so a new session can guess what they hold.
-13. Start a first project of their own with one seam, and run its whole loop once, with QA.
+13. Start a first project of their own with one seam, and run its whole loop once, with quality assurance (QA).
 14. Review an agent's pull request without reading code, and audit a repository before it is public.
 
 ## Format: two days, or six sessions of 90 minutes
@@ -50,18 +50,18 @@ For a series of video calls, one call per session above:
 - When is iterative prompting the better choice? Where exactly does it stop being enough?
 - The agent's first survey was wrong in four places. Was that a failure of the agent or of the documentation?
 - The author said where the knowledge belongs; the agent designed the master copy and its check. Where is the line between the expert's input and the architect's decision?
-- The decision log entry on PCM's live demo holds five kinds of statement in one paragraph ([chapter 2](02-the-method.md)). Sort them. What happens to each kind when it sits in a decision log?
+- The decision log entry on the live demo of Private Cloud Manager (PCM) holds five kinds of statement in one paragraph ([chapter 2](02-the-method.md)). Sort them. What happens to each kind when it sits in a decision log?
 - One question asked the author to choose one of three designs for a security guard. Which input did the choice really need, and who should have made it?
 - Agent E2 and isvara.io answered questions about the same books with opposite designs. Which constraint decided each one?
 - A check found 11 known gaps on its first run. Fail every build until they are fixed, or record them as known? What can go wrong with each?
-- The author found a wrong fact about the books' source in a README, and the agent fixed the sentence. What did that fix leave wrong, and what would the architect's step have found first?
+- The author found a wrong fact about the books' source in a README.md, and the agent fixed the sentence. What did that fix leave wrong, and what would the architect's step have found first?
 - PCM's oracle reads VCF Operations with its own calls and shares no code with PCM. What would a shared reader hide? Name an oracle for a product of your own.
 - The agent turned a suggestion into a decision within an hour. What in the working rules, and what in the way answers were recorded, let it happen?
 - The strongest model available made every mistake in the case study. What does that say about choosing models?
 - A calculator with no AI in it can still be wrong. How would you prove a calculator is right?
 - In the case study the plan grew to 43 requirements the author never meant to include, each with a good source. How would you have caught it earlier?
 - The agent chose a product's name when asked to, and the author reversed it. Which inputs should a person keep giving even when delegating?
-- Which of the VMware tasks in the README's table do you already do well? Which step of the method would be easiest for you?
+- Which of the VMware tasks in the table of README.md do you already do well? Which step of the method would be easiest for you?
 
 ## Assessment
 

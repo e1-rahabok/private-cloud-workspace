@@ -22,7 +22,7 @@ Each requirement has an ID, a short title, its reason, its source, the behaviour
 > Source: the author's answer to a question ("No need to wait 15 minutes"); the scope in the brief; a second answer (10 minutes for a value).
 >
 > - Given the VCF vCommunity Adapter collects every 5 minutes
-> - When the newest sample of a metric is more than 10 minutes old (one cycle plus a margin of one cycle) when PCM reads it
+> - When the newest sample of a metric is more than 10 minutes old (one cycle plus a margin of one cycle) when Private Cloud Manager (PCM) reads it
 > - Then the current value shows "No data" in grey, with the time of the newest sample
 > - And it is never shown as 0 or coloured green
 >

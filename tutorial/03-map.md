@@ -31,7 +31,7 @@ That last point matters more than it seems. An agent that only works on GitHub c
 
 - Writing the map from memory instead of from a survey of the code.
 - Describing the plan as if it were the present.
-- Leaving "TODO" lines in it. Either fill them in or turn them into questions for the interview.
+- Leaving placeholder lines in it. Either fill them in or turn them into questions for the interview.
 
 ## Exercise
 

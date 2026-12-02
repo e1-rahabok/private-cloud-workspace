@@ -1,6 +1,6 @@
 # 17. Your first project
 
-A plan for a VMware administrator who has read this tutorial and wants to run the whole method once on their own work. It takes about a week of evenings. The plan runs the loop from end to end: your input, the architect's specification change, the hand-offs, the build, QA's report, the merge and the architect's report. The example is invented for this chapter; swap in your own.
+A plan for a VMware administrator who has read this tutorial and wants to run the whole method once on their own work. It takes about a week of evenings. The plan runs the loop from end to end: your input, the architect's specification change, the hand-offs, the build, the report of quality assurance (QA), the merge and the architect's report. The example is invented for this chapter; swap in your own.
 
 ## Tools
 

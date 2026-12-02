@@ -48,7 +48,7 @@ The roadmap is also the ledger: each pull request that merges is named in it, by
 
 - **A pull request names its line.** Its description holds one line, `Roadmap: M3, <the start of a work line>`, where M3 is the third milestone, or `Roadmap: none, <a reason>`. A check fails the pull request when the line is missing or names a line that does not exist, so a build cannot start before its line is written.
 - **A daily check reads the merges.** Every pull request merged more than 24 hours ago is named in the roadmap or carries `Roadmap: none` with its reason.
-- **A tick needs proof.** A line is ticked only with a link to QA's report, or with the words that it changes the specification alone. A line ticked while its own pull request listed a test as not run is the failure this stops.
+- **A tick needs proof.** A line is ticked only with a link to the report of quality assurance (QA), or with the words that it changes the specification alone. A line ticked while its own pull request listed a test as not run is the failure this stops.
 - **Why:** the rule "the architect updates the roadmap after each merge" has no trigger in a project that runs one thread for each step, so it failed, and the author found nine unrecorded merges from a drawing. A rule the agent must remember is a check waiting to be written.
 
 ## Tests still to write
@@ -87,7 +87,7 @@ The checks are what make the early rule safe. Without them, merging unreviewed w
 
 A conversation that settles several questions in a row produces several pull requests that touch the same files, such as the roadmap. Opened side by side, they conflict. Build each one on top of the one before it instead. Merging the last one then merges the whole stack.
 
-What a requirement cites goes in before the requirement. The specification check refuses a requirement whose source names an ID that does not exist yet, and each repository's CI reads those IDs from the parent's main branch. So when the author answered six questions on one day, the parent recorded the answers in a pull request of its own and merged it first. Then each child repository's pull request could cite them.
+What a requirement cites goes in before the requirement. The specification check refuses a requirement whose source names an ID that does not exist yet, and each repository's continuous integration (CI) reads those IDs from the parent's main branch. So when the author answered six questions on one day, the parent recorded the answers in a pull request of its own and merged it first. Then each child repository's pull request could cite them.
 
 A check that runs in one repository only sets the order too. The check that every repository holds the same [CLAUDE.md](../CLAUDE.md) runs in the workspace's CI and compares the workspace's copy with each child's main branch. When the method changed on 2026-11-28, the new CLAUDE.md went into the four children first, where nothing compares it, and into the workspace last, whose pull request then found all five copies equal. In the other order, the workspace's pull request would have failed until every child had caught up.
 

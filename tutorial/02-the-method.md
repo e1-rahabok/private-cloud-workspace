@@ -29,7 +29,7 @@ Each decision is written where it takes effect:
 - A behaviour goes into a requirement, with its reason beside it ([chapter 7](07-requirements-and-acceptance.md)).
 - A choice of how goes into the design, with the options it rejected ([chapter 8](08-design.md)).
 
-The agent then has a second role. As the implementer, it builds the code and the documents from the specification, and only from it. The agent has a third role, QA: a separate session that tests the build against the specification and sends its verdict, with proof for each test, before the build merges. The three roles come in that order, also for a correction: a fact the person corrects goes into the specification first, and the files change from there ([chapter 13](13-working-with-the-agent.md)).
+The agent then has a second role. As the implementer, it builds the code and the documents from the specification, and only from it. The agent has a third role, quality assurance (QA): a separate session that tests the build against the specification and sends its verdict, with proof for each test, before the build merges. The three roles come in that order, also for a correction: a fact the person corrects goes into the specification first, and the files change from there ([chapter 13](13-working-with-the-agent.md)).
 
 ## One home for each reason
 
@@ -39,7 +39,7 @@ This project first kept a separate decision log, [DECISIONS.md](https://github.c
 - **It held a second copy.** An entry restated what the requirements already said, so a change had two places to land.
 - **It only grew.** An entry overtaken by a later one stayed, with a pointer: one says it was "replaced by" another, and a third was "renamed by" a fourth. A reader had to follow the chain to find what holds now.
 
-One entry shows the second copy. [The entry on PCM's live demo](https://github.com/e1-rahabok/private-cloud-workspace/blob/8677e71/DECISIONS.md#wd-015-pcms-live-demo) holds five kinds of statement in one paragraph (its "L2 workspace" is PCM's performance and capacity workspace), and each of them has a better home:
+One entry shows the second copy. [The entry on the live demo of Private Cloud Manager (PCM)](https://github.com/e1-rahabok/private-cloud-workspace/blob/8677e71/DECISIONS.md#wd-015-pcms-live-demo) holds five kinds of statement in one paragraph (its "L2 workspace" is PCM's performance and capacity workspace), and each of them has a better home:
 
 | Part of that entry | Kind | Home |
 |---|---|---|

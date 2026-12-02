@@ -30,7 +30,7 @@ A goal describes a change in the world. "Rebuild isvara.io" is a task. "isvara.i
 
 A goal without a measure cannot tell you when you are done, or when to stop. This project's measures of authority are concrete: isvara.io's position in search results for about 20 searches that define the field, returning visitors, questions asked, and contributions from the vCommunity once they open.
 
-Other statements of success are judgements, such as customers who see the PCM demo and "find it useful and want to copy the repositories privately". A judgement still works as a measure when someone is named to make it at a set time. A count works better: the number of colleagues who ask for the repositories after a demo can be tracked from the first demo onward.
+Other statements of success are judgements, such as customers who see the Private Cloud Manager (PCM) demo and "find it useful and want to copy the repositories privately". A judgement still works as a measure when someone is named to make it at a set time. A count works better: the number of colleagues who ask for the repositories after a demo can be tracked from the first demo onward.
 
 ## Failure
 
