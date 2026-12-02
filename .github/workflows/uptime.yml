@@ -1,0 +1,28 @@
+name: Uptime
+
+# The outside check of the public services (R-WS-028): every 5 minutes from GitHub, outside Vercel and the lab.
+# It reads each health address of uptime/services.yml, makes no model call, holds no secret, and opens or closes one issue
+# for a service with the repository's own token (tools/uptime_check.py). Its rights are contents: read and issues: write.
+
+on:
+  schedule:
+    - cron: "*/5 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  check:
+    name: Check the public services
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Read the health addresses and keep one issue for each stopped service
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 tools/uptime_check.py
