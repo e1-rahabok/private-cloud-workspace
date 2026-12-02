@@ -37,7 +37,7 @@ Every short name and ID used in this workspace, with what it means and where it 
 | Word | Meaning |
 |---|---|
 | PCM | Private Cloud Manager, the web app (CONSTRAINT-3) |
-| SP5 | The SP5 Framework, the IT business strategy supported by five components: Policy, Pillars, Process, People, Platform ([Agent E2's files](https://github.com/e1-rahabok/agent-e2/tree/main/ai-knowledge/sp5-framework)) |
+| SP5 | The IT business strategy of five components: Policy, Pillars, Process, People, Platform ([Agent E2's files](https://github.com/e1-rahabok/agent-e2/tree/main/ai-knowledge/sp5-framework)) |
 | Five pillars | The pillars of the SP5 Framework: availability, performance, security, capacity, value |
 | E1, E2 | E1: the author, Iwan Rahabok. E2: version 2.0 of him, available 24/7 |
 | Release 1.0 | The goal: PCM as a lab demo, a cloud model, isvara.io public on Vercel |
