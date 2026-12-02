@@ -25,7 +25,7 @@ The settings are applied by a workflow, not by the session, so each change is sp
 
 1. The author creates a GitHub fine-grained token: github.com, Settings, Developer settings, Fine-grained tokens, Generate. Owner `e1-rahabok`, repositories: the five, expiry 90 days, permissions Administration (read and write), Contents (read and write), Actions (read and write), Secrets (read and write), Metadata (read).
 2. The author creates a Vercel token: vercel.com, Account Settings, Tokens, scope Agent ISV, expiry 90 days.
-3. The author saves both as secrets of the workspace repository, `ADMIN_GITHUB_TOKEN` and `ADMIN_VERCEL_TOKEN`: github.com/e1-rahabok/private-cloud-workspace, Settings, Secrets and variables, Actions, New repository secret.
+3. The author saves both as secrets of the workspace repository, `ADMIN_GITHUB_TOKEN` and `ADMIN_VERCEL_TOKEN`: github.com/e1-rahabok/private-cloud-workspace, Settings, Secrets and variables, Actions, New repository secret. Store them as secrets of a GitHub environment named `repo-admin` with the author as required reviewer, not as plain repository secrets: a workflow changed on a branch then cannot read them, and every run waits for the author's approval. The `repo-admin` workflow also runs only by manual start from `main`.
 4. Claude writes the workflow `repo-admin`, started by hand, that reads a spec file of actions (create, rename, visibility, ruleset, Dependabot, Actions permissions, Vercel Git link) and applies them with those tokens. Each action has a test on a scratch repository first.
 5. Claude starts it with a workflow dispatch. Whether the session's proxy allows a dispatch is not yet proven; the first step is a harmless dispatch with no token.
 
