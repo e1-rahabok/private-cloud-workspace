@@ -11,7 +11,7 @@ Do these in this order. Each has a deadline: the milestone that stops without it
 | 1 | Choose how isvara's CI runs without payment | Now: no isvara pull request can merge |
 | 2 | Allow the Vercel connector's create-deployment and cancel-deployment | M4 store write of the books and figures |
 | 3 | Decided: uptime alerts come by GitHub issue email, no sender account | M5 uptime line |
-| 4 | Review the exam's ten questions and 20 quiz questions | M6 review |
+| 4 | Review the exam's ten questions | M6 review |
 | 5 | Run one lab session, packet counters on | M8 live part |
 | 6 | Review M3.6 to M9, the switch-over approval included, in one batch | End of each milestone |
 
@@ -98,7 +98,7 @@ Clears means who removes the blocker. Claude is the architect, the builder or QA
 | Line | Blockers | Clears |
 |------|----------|--------|
 | Quote of the week | The converted books from M4 | Claude |
-| Quiz, exam, daily question | Review of the ten and 20 questions | The author (step 4) |
+| Quiz, exam, daily question | Review of the exam's ten questions | The author (step 4) |
 | Tools on Agent E2's numbers | Agent E2's export at a pinned commit | Claude |
 | Test scenarios written | Time only | Claude |
 

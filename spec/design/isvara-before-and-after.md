@@ -116,12 +116,12 @@ All from the plan's Protection table (Author, DESIGN-12; Round 2, Q-WS-61, Q-WS-
 - **After:** `/practice` holds four things (Author, SCOPE-9):
   - **Quiz:** short rounds on one path or crossing, drawn from a pool so a visitor can come back; each wrong answer links to the section that explains it.
   - **Mastery map:** the paths as a grid against the four lenses, filled in as the visitor proves each part ("strong in how CPU works, weak in how it is measured"), kept in the browser.
-  - **Exam:** `/exam`, ten very hard questions, four options, +3 and −1, dated (Author, SCOPE-10; Round 2, Q-WS-109 to Q-WS-118; requirements in isvara's [exam.md](https://github.com/e1-rahabok/isvara/blob/main/spec/requirements/exam.md)).
+  - **Exam:** `/exam`, ten very hard questions, options as in Agent E2 with every correct one ticked, +3 and −1, dated (Author, SCOPE-10; Round 2, Q-WS-109 to Q-WS-118; requirements in isvara's [exam.md](https://github.com/e1-rahabok/isvara/blob/main/spec/requirements/exam.md)).
   - **Daily question:** one question a day for everyone, with the share of visitors who got it right, on the Practice page.
   - **Quiz of the week:** five questions on the quote of the week, with a score to share, on the home page.
   - **2am game:** kept; its debriefs cite the Book, and its numbers are checked against the knowledge files. Its nightly board, one per UTC day, stays as it is. Claude's call: SCOPE-9's dropped global board is the quiz's.
 - **Comparing scores:** anonymous percentiles and a share card; no global board and no event board (Author, SCOPE-9; round 6).
-- **Quiz questions:** Agent E2's short Level 4 questions, as written there, never written fresh unless the author says so (the author, 2026-12-02); each with the fingerprints of the files it cites, checked by a judge, and stopped from building when a cited file changes, as the exam's are (Round 2, Q-WS-112). Multi-select with exact-match scoring, as in Agent E2. Claude's call: the pool is every short question that cites a file, about 50 today, the exam takes the 10 shortest of the 18 within 70 words, so a small topic offers no round; the author reviews the exam's ten.
+- **Quiz questions:** Agent E2's short Level 4 questions, as written there, never written fresh unless the author says so (the author, 2026-12-02); each with the fingerprints of the files it cites, checked by a judge, and stopped from building when a cited file changes, as the exam's are (Round 2, Q-WS-112). Multi-select with exact-match scoring, as in Agent E2. Claude's call: the pool is every short question that cites a file, 71 of 167 today within 100 words; the exam takes the 10 shortest of the 26 within 70 words, so a small topic offers no round; the author reviews the exam's ten.
 - **Header:** the exam sits in Practice beside the 2am game. Claude's call: the new header has one entry for practice (see Header and home page).
 
 ### Tools
