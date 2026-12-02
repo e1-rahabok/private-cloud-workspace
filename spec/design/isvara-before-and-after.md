@@ -121,7 +121,7 @@ All from the plan's Protection table (Author, DESIGN-12; Round 2, Q-WS-61, Q-WS-
   - **Quiz of the week:** five questions on the quote of the week, with a score to share, on the home page.
   - **2am game:** kept; its debriefs cite the Book, and its numbers are checked against the knowledge files. Its nightly board, one per UTC day, stays as it is. Claude's call: SCOPE-9's dropped global board is the quiz's.
 - **Comparing scores:** anonymous percentiles and a share card; no global board and no event board (Author, SCOPE-9; round 6).
-- **Quiz questions:** written from the misconceptions of the files they cite, each with the files' fingerprints, checked by a judge, and stopped from building when a cited file changes, as the exam's are (Round 2, Q-WS-112). Claude's call: the pool holds at least 10 questions for every topic whose course has at least 10 sections of the Book; the author reviews the exam's ten and reviews 20 quiz questions, since the quiz is open-book practice.
+- **Quiz questions:** Agent E2's short Level 4 questions, as written there, never written fresh unless the author says so (the author, 2026-12-02); each with the fingerprints of the files it cites, checked by a judge, and stopped from building when a cited file changes, as the exam's are (Round 2, Q-WS-112). Multi-select with exact-match scoring, as in Agent E2. Claude's call: the pool is every short question that cites a file, about 50 today, so a small topic offers no round; the author reviews the exam's ten.
 - **Header:** the exam sits in Practice beside the 2am game. Claude's call: the new header has one entry for practice (see Header and home page).
 
 ### Tools
