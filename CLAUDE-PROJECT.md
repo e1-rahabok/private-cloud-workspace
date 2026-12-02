@@ -58,6 +58,8 @@ Rules, tools and paths of this project: Private Cloud Manager and its repositori
 - A build thread and a QA thread report to the project chat and to each other, and never to the author.
 - When a pull request opens: its author asks the coordinator for a QA thread for that pull request alone, with QA's hand-off. That thread tests once the build thread asks for QA ([CLAUDE.md](CLAUDE.md), section Roles). Never queue several pull requests for one QA thread.
 - Before any milestone starts: the architect lists every blocker and every action the author must take, in one list, and sends it once. Each item names the step it blocks.
+- After any handoff or replacement of the project chat: the first post of the new chat session names the commit of CLAUDE.md and of CLAUDE-PROJECT.md it read on `main`, and lists the open threads and the open pull requests. The author can see a missing post.
+- QA, at the start of each run: states whether the project chat's first post since its last replacement names those two commits, and fails the run's report when it does not.
 - In each report to the project chat: give the state of every open thread, the idle ones included.
 - When a blocker stops all merges: tell the author at once, in its own message.
 - Settings work (repository, Vercel, secrets, rulesets) runs in a session on the author's laptop, never in a cloud session ([spec/design/one-time-setup.md](spec/design/one-time-setup.md)).
