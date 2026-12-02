@@ -34,3 +34,18 @@ flagged_phrases:
   '(?i)\bready for (your|the author''s) approval\b': 'ready for your review'
 # Repository terms: one word per concept (project/terms.md). Checked in every markdown file except
 # project/terms.md, project/author-questions.md (the author's own words), and benchmark/results/.
+
+# Phrases for pages a person reads inside a product (R-WS-039). Only the page check reads this list, not tools/style.py,
+# because documents may say "in short". Each key is a Python regular expression; the value says what to write instead.
+page_phrases:
+  '(?i)\bin plain (words|english|terms)\b': 'drop it; state the fact'
+  '(?i)\b(in short|in other words|put simply|simply put|to put it simply)\b': 'drop it; state the fact'
+  '(?i)\b(this page|this section|the text below) (explains|describes|shows|covers)\b': 'say the fact itself'
+  '(?i)\bUntil you.ve defined good, every complaint is a crisis\b': 'slogan found on 2026-12-02; state the mechanism'
+  '(?i)\bArticles written by AI from Agent E2\b': 'drop it; the Book is the author''s text'
+# Patterns of internal IDs, for the same check. A bare "M3" or "C2" also matches ordinary text, so only the forms below are read.
+page_id_patterns:
+  - '\b(R|T|Q)-[A-Z0-9]+-\d+[a-z]?\b'
+  - '\b(DESIGN|SCOPE|CONSTRAINT|PRINCIPLE|DEPENDENCY|GOAL|ASSUMPTION|RISK|SEC)-\d+\b'
+  - '\bM\d+\.\d+\b'
+  - '\b(milestone|contract|scenario) (M|C)?\d+\b'
