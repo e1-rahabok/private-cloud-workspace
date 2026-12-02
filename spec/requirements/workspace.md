@@ -568,9 +568,9 @@ Test scenarios:
 
 Why: on 2026-12-01 one gateway key had spent US$373.92 of US$400 with no reset and no alert, three of six budgets had no alert and three alerted only at 100%, and the only monthly cap, US$200 on the team, is four times the US$50 a month meant for isvara.io. A leaked or looping key then spends the author's money before anyone looks.
 
-Source: CONSTRAINT-1; Q-WS-104; DESIGN-20; the review of 2026-12-01, finding 3; the author, 2026-12-02: "It's a demo. Use existing one" (no new keys: the deployments and test runs keep sharing the existing key).
+Source: CONSTRAINT-1; Q-WS-104; DESIGN-20; the review of 2026-12-01, finding 3; the author, 2026-12-02: "It's a demo. Use existing one" (no new keys: the deployments and test runs keep sharing the existing key); the author, 2026-12-02: "Defer the alerts after release 1. I need to see the demo side by side first".
 
-Milestone: M4.
+Milestone: after release 1.0 (the author, 2026-12-02).
 
 - Given the Vercel AI Gateway budgets of the team Agent ISV
 - When they are read

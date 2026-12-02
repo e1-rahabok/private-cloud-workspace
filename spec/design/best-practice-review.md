@@ -60,6 +60,6 @@ Read from the clones, GitHub's settings, Vercel's team Agent ISV and the live re
 
 ## Order
 
-- First: settings that cost minutes and close real gaps, R-WS-038 (after release 1.0, the author, 2026-12-01) and R-WS-029.
+- First: settings that cost minutes and close real gaps, R-WS-038 (after release 1.0, the author, 2026-12-01) and R-WS-029 (after release 1.0, the author, 2026-12-02).
 - Before the first visitor question (M5): R-WS-028.
 - In M4: R-WS-030, R-WS-031, R-WS-032. In M7: R-WS-033 and R-PROTECT-011.
