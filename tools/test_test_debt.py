@@ -54,6 +54,17 @@ class Planted(unittest.TestCase):
         self.assertEqual(debt.failures(found("M5"), self.sections(text)), [])
 
 
+class Quoting(unittest.TestCase):
+    def test_a_scenario_that_quotes_the_words_in_its_text_is_not_debt(self):
+        line = '- T-X-001a (anywhere, automated by [tools/x.py](../x.py)): a line that reads "to write" or "to extend" fails'
+        self.assertIsNone(debt.DEBT.search(debt.status(line)))
+        self.assertIsNotNone(debt.DEBT.search(debt.status(line.replace("py)):", "py), to write):"))))
+
+    def test_the_status_survives_parentheses_inside_it(self):
+        line = "- T-X-001a (anywhere, automated by a check (planned), to extend): text (more)"
+        self.assertEqual(debt.status(line), "(anywhere, automated by a check (planned), to extend)")
+
+
 class RealRepositories(unittest.TestCase):
     def test_the_listed_count_of_each_milestone_equals_a_plain_search(self):
         req_files, _, _ = files([])
@@ -62,7 +73,8 @@ class RealRepositories(unittest.TestCase):
         plain = 0
         for rf in req_files:
             for line in rf.path.read_text(encoding="utf-8").splitlines():
-                if re.match(r"- T-[A-Z0-9]+-\d{3}[a-z] \(", line) and re.search(r"\bto (?:write|extend)\b", line):
+                head = re.match(r"- T-[A-Z0-9]+-\d{3}[a-z] \(([^:]*?)\):", line)  # the status, before the first "):"
+                if head and re.search(r"\bto (?:write|extend)\b", head.group(1)):
                     plain += 1
         self.assertEqual(len(listed), plain)
 

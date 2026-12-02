@@ -34,6 +34,17 @@ def number(mid: str) -> int:
     return int(re.match(r"M(\d+)", mid).group(1))
 
 
+def status(line: str) -> str:
+    """The parenthetical after the scenario ID, where the scenario says how it is tested; its text is not read."""
+    start = line.index("(")
+    depth = 0
+    for i in range(start, len(line)):
+        depth += {"(": 1, ")": -1}.get(line[i], 0)
+        if depth == 0:
+            return line[start: i + 1]
+    return line[start:]
+
+
 def debts(req_files: list[ReqFile], reqs: dict[str, dict]) -> list[dict]:
     """Every scenario line that reads "to write" or "to extend", with its requirement, file and milestone."""
     ms = review.milestones(reqs)
@@ -47,7 +58,7 @@ def debts(req_files: list[ReqFile], reqs: dict[str, dict]) -> list[dict]:
             if h.group(2).startswith("Dropped:"):
                 continue
             for m in SCENARIO_LINE.finditer(body):
-                if DEBT.search(m.group(0)):
+                if DEBT.search(status(m.group(0))):
                     out.append({"scenario": m.group(1), "req": h.group(1), "file": rf.name,
                                 "milestone": owner.get(h.group(1), "after release 1.0")})
     return out
