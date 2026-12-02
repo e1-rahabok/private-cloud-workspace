@@ -523,6 +523,8 @@ The eval prints a count and never fails ([evals/run.mjs](https://github.com/e1-r
 
 **Answer:** Format is MCQ. Have a penalty for wrong answer. 0 for no answer. Keep the exams at isvara.io
 
+**Answer, added 2026-12-02 (the author said it earlier in the project chat; no file recorded it, so the recommendation above stood):** "I did say a few days ago, pick Level 400 but short, as human can't read long questions." And: "Why did you waste time and token to generate 20 questions when Agent E2 has 300?" The questions come from Agent E2's Level 4 questions, the short ones, never written fresh (R-EXAM-012 in isvara's exam.md).
+
 ## Fixes Claude makes without asking
 
 Each is a mistake with only one right answer. Say so here if you object.

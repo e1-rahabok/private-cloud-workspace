@@ -130,7 +130,7 @@ Every interface between two repositories. Each has one owner, its consumers, whe
 
 ### C4 Knowledge content for isvara
 
-- Agent E2's export feeds isvara.io's search terms (glossary, misreadings, metric names, user terms) and the tools' numbers. It also carries the files of agent-e2's [`human-knowledge/notes`](https://github.com/e1-rahabok/agent-e2/tree/main/human-knowledge/notes) as they are: the author's notes that join the Book (CONSTRAINT-11). The Book's other pages come from the Word book (DESIGN-3). The export's structure is built for a model to read, so its shape is design work (ROADMAP M1), built in ROADMAP M4.
+- Agent E2's export feeds isvara.io's search terms (glossary, misreadings, metric names, user terms) and the tools' numbers. It also carries Agent E2's short Level 4 benchmark questions, as written, for the quiz and the exam (R-E2-036), and the files of agent-e2's [`human-knowledge/notes`](https://github.com/e1-rahabok/agent-e2/tree/main/human-knowledge/notes) as they are: the author's notes that join the Book (CONSTRAINT-11). The Book's other pages come from the Word book (DESIGN-3). The export's structure is built for a model to read, so its shape is design work (ROADMAP M1), built in ROADMAP M4.
 - **Shape:** one schema in this workspace, [`contract-checks/knowledge_export_schema.json`](../../contract-checks/knowledge_export_schema.json), that agent-e2's export and isvara.io's build both check against ([knowledge-export.md](../requirements/knowledge-export.md)).
 - **Status:** not built; planned in ROADMAP M4.
 
