@@ -564,23 +564,22 @@ Test scenarios:
 - T-WS-028a (anywhere, manual by QA): QA stops the stub health address of a preview for 6 minutes; expect one email within 10 minutes naming the service, and one on recovery.
 - T-WS-028b (anywhere, automated in isvara by a unit test with a stub notifier, to write): the daily ceiling closing Ask calls the notifier once, with the day's spend.
 
-### R-WS-029 Every spend has its own key, a monthly budget and an alert
+### R-WS-029 The gateway key has a monthly budget and an alert
 
 Why: on 2026-12-01 one gateway key had spent US$373.92 of US$400 with no reset and no alert, three of six budgets had no alert and three alerted only at 100%, and the only monthly cap, US$200 on the team, is four times the US$50 a month meant for isvara.io. A leaked or looping key then spends the author's money before anyone looks.
 
-Source: CONSTRAINT-1; Q-WS-104; DESIGN-20; the review of 2026-12-01, finding 3.
+Source: CONSTRAINT-1; Q-WS-104; DESIGN-20; the review of 2026-12-01, finding 3; the author, 2026-12-02: "It's a demo. Use existing one" (no new keys: the deployments and test runs keep sharing the existing key).
 
 Milestone: M4.
 
 - Given the Vercel AI Gateway budgets of the team Agent ISV
 - When they are read
-- Then isvara.io's public Agent E2, PCM's public demo, the lab VM and test runs each have their own key
-- And each key of a deployment has a monthly budget, and the sum of the monthly budgets of the deployed keys is at most the monthly figure of CONSTRAINT-1 for that use
-- And each key has an alert at 50% and at 80% of its budget
-- And a test-run key has the budget of one run and no reset
+- Then the existing key has a monthly budget with a period, and the monthly cap of the team is at most the monthly figure of CONSTRAINT-1
+- And the key has an alert at 50% and at 80% of its budget
+- And no new key is created for a deployment or a test run, and a change of an amount waits for the author's go after the amounts are listed
 
 Test scenarios:
-- T-WS-029a (anywhere, manual by QA, with the Vercel connector's budget listing): one row per key with its use, budget, period and alert thresholds; a key with no period, no alert or a shared use fails.
+- T-WS-029a (anywhere, manual by QA, with the Vercel connector's budget listing): the listing shows the key with its budget, period and alerts at 50% and 80%, and a team cap not above CONSTRAINT-1's figure; a key with no period or no alert fails.
 
 ### R-WS-030 Every secret the project controls has a register entry and a rotation step
 

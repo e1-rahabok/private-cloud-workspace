@@ -7,7 +7,7 @@ Every secret the project uses, where it is kept and how it is replaced, and the 
 [`tools/secrets_register.py`](../../tools/secrets_register.py) reads the five repositories and fails on a secret's name that has no row here (T-WS-030a). Each row gives where the secret is kept, what uses it, what breaks when it is gone, how to replace it, and its expiry. A token that can expire is created with an expiry of at most 90 days, and the date is set in the platform when the token is made: no file here can hold it, so a row says which platform shows it. Rights are the least that the use needs.
 
 - **`AI_GATEWAY_API_KEY`**
-  - Kept in: Vercel project variable of `isvara`; `/etc/pcm/pcm.env` on the lab VM; one key for each use (R-WS-029).
+  - Kept in: Vercel project variable of `isvara`; `/etc/pcm/pcm.env` on the lab VM, with the same existing key for each use (R-WS-029).
   - Used by: Agent E2, PCM, isvara.io.
   - When gone: Answers fail.
   - Replace by: Create a gateway key, set it where it is kept, revoke the old one.
