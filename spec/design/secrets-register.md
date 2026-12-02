@@ -12,6 +12,12 @@ Every secret the project uses, where it is kept and how it is replaced, and the 
   - When gone: Answers fail.
   - Replace by: Create a gateway key, set it where it is kept, revoke the old one.
   - Expiry: none by itself; a monthly budget of the key is planned after release 1.0 (R-WS-029).
+- **The uptime workflow**
+  - Kept in: no secret. The workflow uses the built-in token of its run, with `contents: read` and `issues: write` (R-WS-028). The author's email address stays with GitHub and in no repository.
+  - Used by: the scheduled uptime check of the workspace's repository.
+  - When gone: no alert comes when a service stops; GitHub switches off a scheduled workflow of a public repository after 60 days without activity.
+  - Replace by: re-enable the workflow in the Actions tab.
+  - Expiry: none.
 - **`VERCEL_OIDC_TOKEN`**
   - Kept in: supplied by Vercel to each deployment of `isvara-next`; never stored.
   - Used by: the parallel site, to reach the AI Gateway in place of a key (DESIGN-29).

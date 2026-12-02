@@ -45,7 +45,7 @@ The author, 2026-12-01, on the milestones not done (M3.6, M4, M4.5, M5, M6, M8, 
 
 The author, 2026-12-01, gave the alert address for R-WS-028 in the project chat. It is kept as the variable `ALERT_EMAIL` of the checking service and in no repository file.
 
-**Result:** the alert address is given; R-WS-028 names the variable.
+**Result:** the alert address is given. Superseded on 2026-12-02: the alert goes by GitHub's email for an issue assigned to the author, so R-WS-028 names no variable and no repository holds the address.
 
 The author, 2026-12-01, on the budgets and token expiry dates that the session had listed as still needed: "Don't worry about it. Go get your job done."
 

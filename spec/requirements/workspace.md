@@ -554,15 +554,25 @@ Source: DESIGN-24 (Top 10 A09, logging and monitoring); the review of 2026-12-01
 Milestone: M5.
 
 - Given isvara.io, the parallel site, PCM's public demo and the public Agent E2
-- When one of them fails its health address for 5 minutes, or Ask closes at its daily ceiling, or the kill switch is turned on
-- Then the author gets an email within 10 minutes that names the service and the reason
-- And a recovery sends one more email
-- And the checks run from outside Vercel and the lab, every 5 minutes, and read an address that makes no model call
-- And the author's alert address is the variable `ALERT_EMAIL` of the checking service, set there by the author's session and written in no repository
+- When one of them fails two checks in a row, or Ask closes at its daily ceiling, or the kill switch is turned on
+- Then within 15 minutes of the first failed check, or of the first check that reads Ask closed or the kill switch on, an issue is open in the workspace's repository, assigned to the author's GitHub account, with the service and the reason in its title
+- And GitHub emails the author, the assignee, when the issue opens
+- And one good check closes the issue with a comment, and GitHub emails the author again
+- And a service has at most one open issue while it is down
+- And the checks are a scheduled workflow of the workspace's repository that runs every 5 minutes from GitHub, outside Vercel and the lab
+- And a check reads the service's health address and makes no model call
+- And a health address answers 200 with `ok`, `ask` (`open` or `closed`) and `kill` (`true` or `false`); isvara.io's and the parallel site's is `/health`, Agent E2's is its existing `/v1/health`, which gains `ask` and `kill` only if it serves Ask, and PCM's public demo gets `/health` if it has none
+- And a service with no address yet, the public Agent E2 until the host of DEPENDENCY-4 exists, has the entry `address: none` in `uptime/services.yml`; the check prints "not deployed" for it and opens no issue, and giving it an address starts its checks
+- And the workflow's token has the permissions `contents: read` and `issues: write` and no other; the workflow holds no secret and calls no model
+- And the author's address stays with GitHub and is written in no repository
 
 Test scenarios:
-- T-WS-028a (anywhere, manual by QA): QA stops the stub health address of a preview for 6 minutes; expect one email within 10 minutes naming the service, and one on recovery.
-- T-WS-028b (anywhere, automated in isvara by a unit test with a stub notifier, to write): the daily ceiling closing Ask calls the notifier once, with the day's spend.
+- T-WS-028a (anywhere, manual by QA): QA stops the stub health address of a preview for 11 minutes; expect an issue assigned to the author within 15 minutes of the first failed check, naming the service, and its email; then restore it and expect the issue closed with a comment and a second email.
+- T-WS-028b (anywhere, automated in isvara by a unit test of the health route, to write): with the daily ceiling reached, the health address answers `ask: closed` with the day's spend, and with the kill switch on it answers `kill: true`; neither makes a model call.
+- T-WS-028c (anywhere, automated by a unit test of the checking script with stub answers, to write): one failed check opens no issue and a second in a row opens one, assigned to the author and naming the service and the reason; a further failure of the same service opens no other; `ask: closed` and `kill: true` each open one; the next good answer closes the issue; an entry with `address: none` prints "not deployed" and opens none.
+- T-WS-028d (anywhere, automated by a unit test of the workflow file, to write): the workflow's `permissions` hold `contents: read` and `issues: write` and nothing else, and it names no secret.
+- T-WS-028e (anywhere, automated in PCM and in agent-e2 by a unit test of each health address, to write): PCM's `/health` and Agent E2's `/v1/health` answer 200 with `ok`, and make no model call.
+- T-WS-028f (anywhere, manual by QA, after the build): the Actions list of the workspace's repository shows a scheduled run of the check less than 30 minutes old; GitHub stops scheduled runs of a public repository with no activity for 60 days, and the repository's pull requests keep it active.
 
 ### R-WS-029 The gateway key has a monthly budget and an alert
 

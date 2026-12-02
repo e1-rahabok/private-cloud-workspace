@@ -10,7 +10,7 @@ Do these in this order. Each has a deadline: the milestone that stops without it
 |---|------|-----------|
 | 1 | Choose how isvara's CI runs without payment | Now: no isvara pull request can merge |
 | 2 | Allow the Vercel connector's create-deployment and cancel-deployment | M4 store write of the books and figures |
-| 3 | Decide the uptime-alert email sender | M5 uptime line |
+| 3 | Decided: uptime alerts come by GitHub issue email, no sender account | M5 uptime line |
 | 4 | Review the exam's ten questions and 20 quiz questions | M6 review |
 | 5 | Run one lab session, packet counters on | M8 live part |
 | 6 | Review M3.6 to M9, the switch-over approval included, in one batch | End of each milestone |
@@ -19,7 +19,7 @@ Steps:
 
 - Step 1: the author will not pay GitHub, so the plan has no paid option. Options and the recommendation are in section Actions without payment. The author answers one word: public, wait or laptop.
 - Step 2: the books' and figures' store write is a session's job, after the author's go, from the Word files already in the project's files (DEPENDENCY-10, R-DEPLOY-005, T-CONTENT-007a); the author uploads nothing by hand. The permission is the one in [settled-answers.md](settled-answers.md), section on the store write: open https://claude.ai/customize/connectors, the Vercel connector, set `create_deployment` and `cancel_deployment` to Allowed. A dry run comes first and writes nothing. The prompt in the thread is answered once in each thread that writes.
-- Step 3: the outside check must email the author when a service stops (R-WS-028). Claude proposes Vercel Cron for the checks and a free-tier email service for the mail. The author creates the account and gives the key. Cost: under US$10 a month, so no go is needed (CONSTRAINT-1).
+- Step 3: decided. The outside check is a scheduled GitHub workflow that opens an issue assigned to the author when a service stops, and GitHub sends the email (R-WS-028). The author creates no account and gives no key. Cost: none.
 - Step 4: each question has a page in isvara's review folder when M6 is built. Mark each as right, wrong or unclear (DEPENDENCY-5).
 - Step 5: laptop, VPN to the lab. Q-WS-85 is decided: the adapter reports state 3 first, and Claude turns the two packet counters on in the lab policy only after the author approves, because it changes the lab (settled-answers.md). The author's approval is the step.
 - Step 6: from each milestone's review page. M7's review page carries the switch-over approval after the side-by-side look (CONSTRAINT-10, DEPENDENCY-6), so it is one ask.
@@ -86,7 +86,7 @@ Clears means who removes the blocker. Claude is the architect, the builder or QA
 | Ask through Agent E2 | The host for the live path; CI | Claude; the author (step 1) |
 | Write to us | Public email setting (set); CI | Claude; the author (step 1) |
 | Script policy report-only | CI; a report endpoint with no stored data | Claude; the author (step 1) |
-| Uptime checks and alerts | Email sender account | The author (step 3) |
+| Uptime checks and alerts | None: GitHub sends the email | Nobody |
 | Protections tested by scripts | CI; BotID on the preview | Claude; the author (step 1) |
 | Test-debt check | CI | The author (step 1) |
 
@@ -159,6 +159,6 @@ Cost of this: the checks that only CI runs (cross-repo, roadmap ledger, branch c
 
 ## Open specification gaps
 
-- The uptime service and its email sender are not chosen. Working assumption: Vercel Cron and a free-tier email service (R-WS-028). Claude writes the choice into the requirement once step 3 is answered.
+- The uptime service is chosen: a scheduled GitHub workflow that opens an issue when a service fails and closes it on recovery, so GitHub sends the email (R-WS-028). Rejected: Vercel Cron, because it runs inside Vercel; a free uptime service, because it needs a new account. Limit: GitHub may delay a scheduled run by several minutes, so the requirement says 15 minutes.
 - The report endpoint of the script policy must store nothing a visitor writes. Claude adds the scenario in the first M5 pull request that touches it.
 - The lab's L2 layout (Q-WS-120) follows release 1.0.
