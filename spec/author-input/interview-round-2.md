@@ -387,7 +387,7 @@ You said downloads and the weekly refresh continue (Q-WS-55). **Recommendation:*
 
 ## F. isvara.io exam
 
-From [spec/requirements/isvara-exam.md](https://github.com/e1-rahabok/isvara/blob/main/spec/requirements/exam.md).
+From the retired exam requirements, [exam.md](https://github.com/e1-rahabok/isvara/blob/d46edeb96e7fb8418f0995e7a2feb93973fb6cf6/spec/requirements/exam.md) at the commit before isvara#71 merged.
 
 ### Q-WS-109 One correct option per question?
 
