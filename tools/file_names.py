@@ -30,6 +30,8 @@ EXEMPT = {
     "agent-e2": ["ai-knowledge/", "benchmark/questions/"],
     "PCM-Adapter": ["Management Pack/content/"],
 }
+# Route folders named for a public address that visitors and links already use (R-WS-007): the folder keeps the address.
+PUBLIC_ADDRESS = {"isvara": re.compile(r"website/app/(\([a-z]+\)/)?whats-new")}
 REVIEW_PAGE = re.compile(r"^spec/review/M\d+(?:\.\d+)?\.md$")
 
 
@@ -46,6 +48,8 @@ def problems_in(repo: str, paths: list[str]) -> list[str]:
             continue
         parts = path.split("/")
         for i, part in enumerate(parts):
+            if repo in PUBLIC_ADDRESS and PUBLIC_ADDRESS[repo].fullmatch("/".join(parts[: i + 1])):
+                continue  # the folder keeps its public address; the names below it are still checked
             name = part
             if i == len(parts) - 1 and "." in part[1:]:
                 name = part.rsplit(".", 1)[0]  # a file's extension is not part of its name
