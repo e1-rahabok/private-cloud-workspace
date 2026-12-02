@@ -24,7 +24,7 @@ Every secret the project uses, where it is kept and how it is replaced, and the 
   - When gone: Uploads fail; reading from the public base keeps working.
   - Replace by: New token of the store in Vercel, set in both places, then revoke the old.
   - Expiry: none set by Vercel; rotate at most every 90 days.
-  - Accepted risk: on 2026-12-01 E1 pasted the live store's token once into the project chat, and PowerShell saved it on two history lines. On 2026-12-02 E1 decided to keep it and not rotate it: "You know this entire repo is just a demo. Keep the vercel token."
+  - Accepted risk: on 2026-12-01 E1 pasted the live store's token once into the project chat, and PowerShell on the laptop saved it on two lines of its history. On 2026-12-02 E1 decided to keep the token and not rotate it ("You know this entire repo is just a demo. Keep the vercel token."), and to leave it on `isvara-next` ("leave it"), so T-DEPLOY-005c is not applied. The 90-day rotation above is not applied to this token until E1 says otherwise, and no session asks E1 about it again.
 - **`UPSTASH_REDIS_REST_TOKEN`** (also read as **`KV_REST_API_TOKEN`**)
   - Kept in: Vercel project variable of `isvara`.
   - Used by: Visit counter, feedback, usage and the 2am board.
