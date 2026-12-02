@@ -11,7 +11,7 @@ word do not count: `thresholds-performance.yaml` holds no "old".
 Outside the check, by R-WS-007: names that are titles written for readers or for the model, which describe their
 content (EXEMPT below), and the review pages spec/review/M<n>.md, each named for the milestone it reviews.
 
-A repository with no clone is reported as not run: isvara is private, so the workspace's CI cannot read it, and
+A repository with no clone is reported as not run: the workspace's CI does not check out isvara, and
 isvara's own CI runs this check (R-WS-002). tools/test_file_names.py plants a break and expects a failure.
 Exit 0: no problem. Exit 1: a problem. Exit 2: no repository could be read.
 """

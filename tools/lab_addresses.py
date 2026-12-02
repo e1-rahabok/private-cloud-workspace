@@ -14,8 +14,8 @@ comma-separated list (on the author's laptop, from `$HOME\\.secrets\\lab.json`),
 itself is never committed.
 
 Outside the rule: the author's books as isvara.io serves them (`website/book/books/` in isvara) and as Agent E2 converts them (`human-knowledge/books/`), which are published as
-they are, and this check and its planted breaks, which name the private ranges. A repository with no clone is reported as not run: isvara is private,
-and its own CI runs this check (R-WS-002). tools/test_lab_addresses.py plants a break of each kind.
+they are, and this check and its planted breaks, which name the private ranges. A repository with no clone is reported as not run: the workspace's CI does not check
+out isvara, and its own CI runs this check (R-WS-002). tools/test_lab_addresses.py plants a break of each kind.
 Exit 0: no problem. Exit 1: a problem. Exit 2: no repository could be read.
 """
 from __future__ import annotations

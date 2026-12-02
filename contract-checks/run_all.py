@@ -28,7 +28,7 @@ OWNER = "e1-rahabok"
 HERE = Path(__file__).resolve().parent
 TOOLS = HERE.parent / "tools"
 # (title, script, the clones it needs). The name checks also read isvara when its clone is there, and report it as
-# not run otherwise: isvara is private, and its own CI runs them (R-WS-002).
+# not run otherwise: the workspace's CI does not check out isvara, and its own CI runs them (R-WS-002).
 CHECKS = [
     ("C1 KPI definitions", HERE / "kpi_definitions.py", ["agent-e2", "PCM-Adapter"]),
     ("C3 Agent E2 API", HERE / "agent_e2_api.py", ["agent-e2", "private-cloud-manager"]),

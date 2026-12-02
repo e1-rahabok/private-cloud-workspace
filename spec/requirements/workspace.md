@@ -439,7 +439,7 @@ Milestone: M7.
 - Given the list of capabilities in [capability-parity.md](../design/capability-parity.md)
 - When M7 is handed to QA, and again before the author approves the switch
 - Then every row is covered, or waived by the author with a date and a reason written in its row (the file's section Status words says what each word means)
-- And the list is made again from the live isvara.io and the fork's `main` at that time: each public address of the live sitemap, each MCP tool and resource, each response header, each setting of the Vercel project `isvara`, each workflow and each variable name has a row
+- And the list is made again from the live isvara.io and isvara's `main` at that time: each public address of the live sitemap, each MCP tool and resource, each response header, each setting of the Vercel project `isvara`, each workflow and each variable name has a row
 - And a row that is partial or missing blocks the switch, and so does a row whose waiver covers only a named part while the rest is not covered; a line that reads "proposed" or "open for the author" is no waiver
 - And a row that Waived or Part waived names the author's date and reason, and the live sitemap's every address has a row
 
@@ -520,7 +520,6 @@ Milestone: after release 1.0 (the author, 2026-12-01).
 - When the author applies its GitHub settings
 - Then secret scanning and push protection are on, Dependabot alerts and security updates are on, and private vulnerability reporting is on, so the security policy has a private channel
 - And `main` is protected by a ruleset named `protect-main`, as in PCM-Adapter: active, on the default branch, requiring a pull request with no required approvals, blocking force-push and deletion, with the repository's admin role allowed to bypass, whose literal body is in [public-readiness.md](../design/public-readiness.md), section Settings to apply
-- And the isvara fork's weekly sync keeps pushing to `main` under the owner's admin bypass, and runs once after the ruleset is applied and passes; a refused push is reported to the architect and the sync then opens a pull request instead
 - And no status check is required by the ruleset until the cross-repo checks no longer deadlock a change that spans repositories (R-WS-024); a required check that a sibling's merge can break would block both pull requests
 - And the repository's Actions settings give workflows read-only token rights by default, forbid a workflow to approve pull requests, and require approval before a workflow runs for every pull request from an outside contributor
 
