@@ -555,7 +555,7 @@ Milestone: M5.
 
 - Given isvara.io, the parallel site, PCM's public demo and the public Agent E2
 - When one of them fails two checks in a row, or Ask closes at its daily ceiling, or the kill switch is turned on
-- Then within 15 minutes of the first failed check, an issue is open in the workspace's repository, assigned to the author's GitHub account, with the service and the reason in its title
+- Then within 15 minutes of the first failed check, or of the first check that reads Ask closed or the kill switch on, an issue is open in the workspace's repository, assigned to the author's GitHub account, with the service and the reason in its title
 - And GitHub emails the author, the assignee, when the issue opens
 - And one good check closes the issue with a comment, and GitHub emails the author again
 - And a service has at most one open issue while it is down
