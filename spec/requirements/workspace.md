@@ -731,3 +731,25 @@ Milestone: M4.
 Test scenarios:
 - T-WS-037a (anywhere, manual by QA): QA reads each SEC row of the review; a row with no requirement, no fix and no written reason fails.
 - T-WS-037b (anywhere, manual by QA): for each fix, QA plants the break the finding describes (a redirect to a private address for SEC-8, a cross-site POST of `text/plain` for SEC-9) and expects it refused.
+
+### R-WS-039 A page a person reads is written in that person's words
+
+Why: on 2026-12-02 the author found AI-written pages for people that still held generated wording, although the writing rules already forbade it. The word list reads only Markdown documents and finds only listed words, so the live pages passed every check while they showed internal milestone, question and contract IDs, a "Does, Sends, Reads" template, a sentence that talks about itself ("in plain words") and the slogan "Until you've defined good, every complaint is a crisis".
+
+Source: the author, 2026-12-02: "Why didn't you remove AI-Speak, LLM-ese from AI-written page? Isn't the instruction already in your instruction? What does it take so you write for Human when a page is for human?"; R-WS-006; DESIGN-7.
+
+Milestone: M4.
+
+- Given every page of isvara.io and of the parallel site that a person reads, except the Book's chapters and the technical notes, which are the author's text (CONSTRAINT-11)
+- When the site is built
+- Then the visible text of each page, drawing text included, holds no flagged phrase of [flagged-phrases.yaml](../../writing/flagged-phrases.yaml)
+- And it holds no internal ID: a requirement, test, question, design, milestone or contract ID such as R-WS-006, Q-WS-4, M3.5, DESIGN-7 or C2
+- And it holds no sentence of the form "X, not Y" and no "not only X but Y"
+- And it holds no sentence that names the text itself, such as "in plain words" or "in short"
+- And a page that fails any of these fails the build, with the page, the line and the rule
+- And before such a page goes to the author, QA reads it in the browser as its reader and lists each line the reader could not follow ([CLAUDE.md](../../CLAUDE.md), section QA)
+
+Test scenarios:
+- T-WS-039a (anywhere, automated in isvara by `website/tests/check-page-writing.mjs` against the built site, to write): each route outside the Book and the notes passes; a planted page with "R-WS-006", one with "M3.5", one with a flagged word from the list, one with "not a tool, but a method" and one with "in plain words" each fails and names the page, the line and the rule.
+- T-WS-039b (anywhere, automated by the same test): the text of the diagrams on `/concept` holds none of the IDs found there on 2026-12-02 (M3.5, Q-WS-4, C1, C2, "scenario 7"); the line "Articles written by AI from Agent E2" is gone, because the Book's pages are the author's text.
+- T-WS-039c (anywhere, manual by QA, on the preview of each page a person reads): QA reads the page as its reader and lists the lines with an ID, an unexplained abbreviation, a slogan, an "X, not Y" or a sentence about the text itself; the list is empty, or the build goes back.
