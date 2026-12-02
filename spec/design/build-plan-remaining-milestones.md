@@ -15,7 +15,7 @@ Written on 2026-12-01 by the architect. It orders the work left in [ROADMAP.md](
 
 - M1 to M3.5 are done. M3.6 is in review.
 - M4 is open. Built: the Book's pages from the five Word files, the PDF script, the store prefix, the old-address redirects, the converter move, the `ai-knowledge` rename, the same-branch checks, the Office zip script, the roadmap's four states.
-- M4 not built: lines 233 to 237, 240 to 242 and 245 to 250 of the roadmap (courses, search, the pages around the text, the one-pull-request edition, the test-debt scenarios, the ledger check, speed, journey tests, public readiness, best-practice review, budgets, secrets register, CodeQL and notices). The two tutorial lines carried over from M3.6 are open too (R-WS-034, R-WS-035).
+- M4 not built: lines 233 to 237, 240 to 242 and 245 to 250 of the roadmap (courses, search, the pages around the text, the one-pull-request edition, the test-debt scenarios, the ledger check, speed, journey tests, public readiness, best-practice review, secrets register, CodeQL and notices). The two tutorial lines carried over from M3.6 are open too (R-WS-034, R-WS-035).
 - M4.5 to M9 are not started. M4.5 has its requirements (R-DIAGRAM-001 to 004).
 
 ## Closing M4 before M4.5
@@ -106,7 +106,7 @@ M9 needs only M2. The author opened it beside M4 on 2026-12-01 (section Decision
   - M5: a host account for the public Agent E2 (Vercel's container runtime in the Agent ISV team), a bot-check service, an uptime service. A cost goes to the author first, under CONSTRAINT-1.
   - M6: the review of the exam and quiz questions.
   - M8: a lab session and the lab's packet counters (Q-WS-140 is deferred by the author, 2026-12-01: low priority).
-  - Budgets and token expiry dates (R-WS-029, R-WS-030): the author left the values to the session (2026-12-01: "Don't worry about it. Go get your job done."); the session sets them from the defaults of the requirements. A paid step of US$10 or more still waits for the author's go (CONSTRAINT-1).
+  - Token expiry dates (R-WS-030): the author left the values to the session (2026-12-01: "Don't worry about it. Go get your job done."); the session sets them from the defaults of the requirement. The key budget (R-WS-029) waits until after release 1.0 (the author, 2026-12-02). A paid step of US$10 or more still waits for the author's go (CONSTRAINT-1).
   - Repository settings of public readiness (R-WS-038): after release 1.0, the author applies the settings listed in the project files folder, report `2026-12-01-repo-settings-to-apply.md` (the author, 2026-12-01).
 - Blocked by M7: only the switch-over pull request, the redirect of the live isvara.io, the link on the live site, and R-WS-033's restore test on a scratch project, which uses the author's Vercel account.
 
