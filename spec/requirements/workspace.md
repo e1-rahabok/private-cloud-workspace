@@ -562,7 +562,7 @@ Milestone: M5.
 - And the checks are a scheduled workflow of the workspace's repository that runs every 5 minutes from GitHub, outside Vercel and the lab
 - And a check reads the service's health address and makes no model call
 - And a health address answers 200 with `ok`, `ask` (`open` or `closed`) and `kill` (`true` or `false`); isvara.io's and the parallel site's is `/health`, Agent E2's is its existing `/v1/health`, which gains `ask` and `kill` only if it serves Ask, and PCM's public demo gets `/health` if it has none
-- And a service with no address yet, the public Agent E2 until the host of DEPENDENCY-4 exists, has the entry `address: none` in `uptime/services.yml`; the check prints "not deployed" for it and opens no issue, and giving it an address starts its checks
+- And a service with no address yet, the public Agent E2 until the host of DEPENDENCY-4 exists, has the entry `address: none` in [`uptime/services.yml`](../../uptime/services.yml); the check prints "not deployed" for it and opens no issue, and giving it an address starts its checks
 - And the workflow's token has the permissions `contents: read` and `issues: write` and no other; the workflow holds no secret and calls no model
 - And the author's address stays with GitHub and is written in no repository
 
