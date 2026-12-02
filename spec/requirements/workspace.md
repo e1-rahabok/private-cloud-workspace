@@ -27,7 +27,7 @@ Source: DESIGN-5; Q-WS-I1.
 - When it is opened or updated
 - Then the cross-repo checks run on it with the pull request's branch in place of that repository's main
 - And they also run daily on main, and on demand
-- And isvara, the one private repository, runs them in its own CI with the four public repositories checked out, because the workspace's CI cannot read isvara without a token
+- And isvara runs them in its own CI with the four other repositories checked out; the workspace's CI does not check out isvara
 
 Test scenarios:
 - T-WS-002a (anywhere, automated by GitHub Actions): a pull request in each child repository, isvara included, shows the cross-repo checks as a status; each child calls [.github/workflows/cross-repo.yml](../../.github/workflows/cross-repo.yml).
