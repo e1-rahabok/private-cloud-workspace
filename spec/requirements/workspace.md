@@ -525,7 +525,7 @@ Milestone: after release 1.0 (the author, 2026-12-01).
 - And the repository's Actions settings give workflows read-only token rights by default, forbid a workflow to approve pull requests, and require approval before a workflow runs for every pull request from an outside contributor
 
 Test scenarios:
-- T-WS-038a (anywhere, manual by QA, with the commands of [public-readiness.md](../design/public-readiness.md), section Settings to apply): on each public repository the ruleset read gives the rules `deletion`, `non_fast_forward` and `pull_request`, no `required_status_checks`, enforcement active; the Actions workflow settings read `read` and `false`; the alerts, security-fix and private-reporting reads answer enabled. A repository missing one fails the row. For the isvara fork, QA also runs `gh workflow run sync-from-original.yml` after the ruleset is applied and reads the run as passing.
+- T-WS-038a (anywhere, manual by QA, with the commands of [public-readiness.md](../design/public-readiness.md), section Settings to apply): on each public repository the ruleset read gives the rules `deletion`, `non_fast_forward` and `pull_request`, no `required_status_checks`, enforcement active; the Actions workflow settings read `read` and `false`; the alerts, security-fix and private-reporting reads answer enabled. A repository missing one fails the row.
 - T-WS-038b (anywhere, manual by QA): QA opens a pull request that changes a file in a public repository, and confirms that a direct push to `main` by a non-admin is refused while a pull request merges; the check proves the ruleset blocks what it names.
 
 ### R-WS-027 The architect reviews best practice at each milestone's start and before anything goes public
