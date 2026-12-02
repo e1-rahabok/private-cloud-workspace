@@ -10,6 +10,7 @@ contract-checks/knowledge_export_schema.json, then checks what a schema cannot:
   - every `related`, `internal_derive` and image path of every record resolves to a record or an image file of the export,
   - every record of human-knowledge/records.json has its file, and the file's fingerprint is the record's,
   - every file of human-knowledge/ of the export has a record,
+  - every question record of questions/records.json cites knowledge files that are records of the export, with their fingerprints, and `cites_no_file` agrees with the list,
   - the manifest's counts equal the records written.
 When the isvara clone holds website/book/export-pin.json, it also checks that isvara's copy of the schema equals this one,
 so both sides check against the same file (R-EXPORT-001).
@@ -157,12 +158,27 @@ def check_export(export: Path) -> list[str]:
             rel = f.relative_to(base).as_posix()
             if f.is_file() and rel != "records.json" and rel not in named:
                 problems.append(f"human-knowledge/{rel}: the file has no record")
+    questions = data.get("questions/records.json")
+    if isinstance(questions, dict) and isinstance(ai, dict):
+        prints = {r.get("id"): r.get("fingerprint") for r in ai.get("records", []) if isinstance(r, dict)}
+        for r in questions.get("records", []):
+            if not isinstance(r, dict) or not isinstance(r.get("knowledge"), list):
+                continue
+            if r.get("cites_no_file") != (not r["knowledge"]):
+                problems.append(f"questions/records.json: record {r.get('id')}: cites_no_file does not agree with its knowledge list")
+            for k in r["knowledge"]:
+                if prints.get(k.get("id")) is None:
+                    problems.append(f"questions/records.json: record {r.get('id')}: knowledge file {k.get('id')} is no record of the export")
+                elif prints[k["id"]] != k.get("fingerprint"):
+                    problems.append(f"questions/records.json: record {r.get('id')}: the fingerprint of {k.get('id')} is not the record's")
     manifest = data.get("manifest.json")
     if isinstance(manifest, dict) and isinstance(ai, dict) and isinstance(human, dict):
         if manifest.get("ai_knowledge_records") != len(ai.get("records", [])):
             problems.append("manifest.json: ai_knowledge_records is not the number of records written")
         if manifest.get("human_knowledge_records") != len(human.get("records", [])):
             problems.append("manifest.json: human_knowledge_records is not the number of records written")
+        if isinstance(questions, dict) and manifest.get("question_records") != len(questions.get("records", [])):
+            problems.append("manifest.json: question_records is not the number of records written")
     return problems
 
 

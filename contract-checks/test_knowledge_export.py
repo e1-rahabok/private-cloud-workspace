@@ -89,6 +89,25 @@ class PlantedBreaks(unittest.TestCase):
         write(path, data)
         self.assertTrue(any("ai_knowledge_records" in p for p in c4.check_export(self.copy)))
 
+    def test_a_question_that_cites_a_missing_or_changed_knowledge_file_fails(self):  # T-EXPORT-001a
+        path = self.copy / "questions/records.json"
+        data = read(path)
+        q = next(r for r in data["records"] if r["knowledge"])
+        q["knowledge"][0]["fingerprint"] = "0" * 64
+        write(path, data)
+        self.assertTrue(any(q["id"] in p and "fingerprint" in p for p in c4.check_export(self.copy)))
+        q["knowledge"][0] = {"id": "no/such/file", "fingerprint": "0" * 64}
+        write(path, data)
+        self.assertTrue(any(q["id"] in p and "no/such/file" in p for p in c4.check_export(self.copy)))
+
+    def test_a_question_marked_as_citing_no_file_with_a_list_fails(self):  # T-EXPORT-001a
+        path = self.copy / "questions/records.json"
+        data = read(path)
+        q = next(r for r in data["records"] if r["knowledge"])
+        q["cites_no_file"] = True
+        write(path, data)
+        self.assertTrue(any(q["id"] in p and "cites_no_file" in p for p in c4.check_export(self.copy)))
+
     def test_isvaras_copy_of_the_schema_must_equal_this_one(self):  # T-EXPORT-001a
         isvara = Path(tempfile.mkdtemp())
         try:
