@@ -18,34 +18,34 @@ What release 1.0 holds and why is in the [brief](spec/brief.md): its goals and s
 Colour key: green = Done; blue = In review; orange = In progress; white = Not started.
 
 Boxes, nested as drawn:
-- n1 **Claude's method** (Done): Rules, gate, hook; done before the milestones
-- n2 **M1 Release 1.0 specified** (Done): Every requirement, isvara.io design; no code
-- n3 **M2 Contracts, clean-up** (Done): Checks in every repository; names, PCM folders
-- n4 **M3 Agent E2 for both** (Done): Jobs, files, sources, grader, Day 2 only
-- n5 **M8 PCM live demo** (Not started): Adapter fixes, live L2; every lab test
-- n6 **PCM public demo** (Done): Synthetic demo online; Agent E2 within limits
-- n7 **M4 isvara.io reading** (In progress): The Book, courses, search, infographics
-- n8 **M5 isvara.io Ask** (Not started): Agent E2, messages, protection
-- n9 **M7 isvara.io switch-over** (Not started): Home, What's New, manual; old links redirected
-- n10 **Tutorial online** (In review): The method tutorial on the parallel isvara.io
-- n11 **M6 isvara.io practice** (Not started): Quiz, daily question; catalog calculators
-- n12 **Interactive diagrams** (In review): The Book's doors as text-bearing drawings
-- n13 **M9 Your own vCenter** (Not started): Standalone app, hosted on isvara.io; needs only M2
+- **Claude's method** (Done): Rules, gate, hook; done before the milestones
+- **M1 Release 1.0 specified** (Done): Every requirement, isvara.io design; no code
+- **M2 Contracts, clean-up** (Done): Checks in every repository; names, PCM folders
+- **M3 Agent E2 for both** (Done): Jobs, files, sources, grader, Day 2 only
+- **M8 PCM live demo** (Not started): Adapter fixes, live L2; every lab test
+- **PCM public demo** (Done): Synthetic demo online; Agent E2 within limits
+- **M4 isvara.io reading** (In progress): The Book, courses, search, infographics
+- **M5 isvara.io Ask** (Not started): Agent E2, messages, protection
+- **M7 isvara.io switch-over** (Not started): Home, What's New, manual; old links redirected
+- **Tutorial online** (In review): The method tutorial on the parallel isvara.io
+- **M6 isvara.io practice** (Not started): Quiz, daily question; catalog calculators
+- **Interactive diagrams** (In review): The Book's doors as text-bearing drawings
+- **M9 Your own vCenter** (Not started): Standalone app, hosted on isvara.io; needs only M2
 
 Arrows (from, to, label):
-- n1 Claude's method --> n2 M1 Release 1.0 specified
-- n2 M1 Release 1.0 specified --> n3 M2 Contracts, clean-up
-- n3 M2 Contracts, clean-up --> n4 M3 Agent E2 for both
-- n4 M3 Agent E2 for both --> n5 M8 PCM live demo
-- n3 M2 Contracts, clean-up --> n7 M4 isvara.io reading
-- n4 M3 Agent E2 for both --> n6 PCM public demo
-- n4 M3 Agent E2 for both --> n8 M5 isvara.io Ask
-- n7 M4 isvara.io reading --> n8 M5 isvara.io Ask
-- n8 M5 isvara.io Ask --> n9 M7 isvara.io switch-over
-- n7 M4 isvara.io reading --> n11 M6 isvara.io practice
-- n11 M6 isvara.io practice --> n9 M7 isvara.io switch-over
-- n6 PCM public demo --> n10 Tutorial online
-- n7 M4 isvara.io reading --> n12 Interactive diagrams
+- Claude's method --> M1 Release 1.0 specified
+- M1 Release 1.0 specified --> M2 Contracts, clean-up
+- M2 Contracts, clean-up --> M3 Agent E2 for both
+- M3 Agent E2 for both --> M8 PCM live demo
+- M2 Contracts, clean-up --> M4 isvara.io reading
+- M3 Agent E2 for both --> PCM public demo
+- M3 Agent E2 for both --> M5 isvara.io Ask
+- M4 isvara.io reading --> M5 isvara.io Ask
+- M5 isvara.io Ask --> M7 isvara.io switch-over
+- M4 isvara.io reading --> M6 isvara.io practice
+- M6 isvara.io practice --> M7 isvara.io switch-over
+- PCM public demo --> Tutorial online
+- M4 isvara.io reading --> Interactive diagrams
 
 Arrows: `-->` solid, `..>` dashed.
 

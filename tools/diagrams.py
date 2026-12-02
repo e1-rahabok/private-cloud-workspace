@@ -68,7 +68,7 @@ def parts() -> None:
     part(690, 440, 250, "The Demo", "Private Cloud Manager (PCM)", ["Web app for operations teams.", "Shows the KPIs; Agent E2 explains", "them. A demo in release 1.0."], "shared", h=100)
 
     k.arrow([(145, 100), (145, 78), (815, 78), (815, 100)], "the Book to download", 480, 71)
-    k.arrow([(270, 150), (355, 150)], "SP5", 312, 143)
+    k.arrow([(270, 150), (355, 150)], "SP5 Framework", 312, 143)
     k.arrow([(605, 150), (690, 150)], "stands behind", 648, 143)
     k.arrow([(145, 200), (145, 320), (355, 320)], "extracted; kept in agreement", 145, 260)
     k.arrow([(605, 320), (780, 320), (780, 200)], "Book text; Ask Agent E2", 690, 313)
