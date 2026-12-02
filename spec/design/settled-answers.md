@@ -46,7 +46,7 @@ Every answer the author gave on 2026-11-28 to 2026-12-01, and the file that hold
   - Answer: Vercel's container runtime in the team Agent ISV; no new host
   - Kept in: DESIGN-16 in the [system design](system.md)
 - **Alert address**
-  - Answer: Given on 2026-12-01; kept as the variable `ALERT_EMAIL` of the checking service and in no repository file
+  - Answer: Given on 2026-12-01; kept in no repository file. The alert goes by GitHub's own email for the issue that the checking workflow opens, to the author's GitHub address, so no variable holds the address (R-WS-028).
   - Kept in: R-WS-028
 - **Budgets and token expiry dates**
   - Answer: The author, 2026-12-01, on budgets and token expiry dates: "Don't worry about it. Go get your job done." The session sets the values from the defaults of the requirements; the key budget and alerts (R-WS-029) wait until after release 1.0 (the author, 2026-12-02). A paid step of US$10 or more still waits for the author's go (CONSTRAINT-1)
