@@ -2,7 +2,7 @@
 
 Written 2026-12-01 at the author's order: a session must name every step only the author can do, once, so later sessions never ask. The author wants spec-driven development with automation (the author, 2026-12-01: "I want SDD").
 
-## What a cloud session cannot do
+## Actions refused to a cloud session
 
 Each row was met on 2026-12-01. The cause is the platform's rule for a cloud session, not a missing design.
 
