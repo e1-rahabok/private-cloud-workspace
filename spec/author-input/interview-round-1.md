@@ -523,7 +523,9 @@ The eval prints a count and never fails ([evals/run.mjs](https://github.com/e1-r
 
 **Answer:** Format is MCQ. Have a penalty for wrong answer. 0 for no answer. Keep the exams at isvara.io
 
-**Answer, added 2026-12-02 (the author said it earlier in the project chat; no file recorded it, so the recommendation above stood):** "I did say a few days ago, pick Level 400 but short, as human can't read long questions." And: "Why did you waste time and token to generate 20 questions when Agent E2 has 300?" The questions come from Agent E2's Level 4 questions, the short ones, never written fresh (R-EXAM-012 in isvara's exam.md).
+**Answer, added 2026-12-02 (the author said it earlier in the project chat; no file recorded it, so the recommendation above stood):** "I did say a few days ago, pick Level 400 but short, as human can't read long questions." And: "Why did you waste time and token to generate 20 questions when Agent E2 has 300?" The questions come from Agent E2's Level 4 questions, the short ones, never written fresh (R-EXAM-012 in isvara's exam.md, since removed).
+
+**Answer, added 2026-12-02 (project chat):** "Just have 1 set of fun quiz, not 2." And, asked how many questions: "So what your decision? How many questions?" Decision: one quiz, one pool of Agent E2's short Level 4 questions, 10 drawn for each play; there is no exam. The rule is in SCOPE-10 and in isvara's R-PRACTICE-002 and R-PRACTICE-009.
 
 ## Fixes Claude makes without asking
 

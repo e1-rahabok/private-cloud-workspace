@@ -29,4 +29,4 @@ Nothing is left for the author here: agent-e2 and private-cloud-workspace are pu
 
 ## Steps left to the author after this
 
-None for any milestone, except those the delivery plan names (the Vercel connector permission, the exam review, the lab session and the milestone reviews). A session that finds a new step asks the architect, who adds it here with its reason before anyone asks the author.
+None for any milestone, except those the delivery plan names (the Vercel connector permission, the quiz review, the lab session and the milestone reviews). A session that finds a new step asks the architect, who adds it here with its reason before anyone asks the author.

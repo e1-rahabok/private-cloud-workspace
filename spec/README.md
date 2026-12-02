@@ -91,7 +91,6 @@ Arrows: `-->` solid, `..>` dashed.
 | PCM-Adapter's [clean-up.md](https://github.com/e1-rahabok/PCM-Adapter/blob/main/spec/requirements/clean-up.md) | M2; R-REPO-009 after release 1.0 |
 | private-cloud-manager's [live-demo.md](https://github.com/e1-rahabok/private-cloud-manager/blob/main/spec/requirements/live-demo.md) | M8; R-LIVE-034 after release 1.0 |
 | private-cloud-manager's [clean-up.md](https://github.com/e1-rahabok/private-cloud-manager/blob/main/spec/requirements/clean-up.md) | M2 |
-| isvara's [exam.md](https://github.com/e1-rahabok/isvara/blob/main/spec/requirements/exam.md) | M6 |
 | isvara's [content.md](https://github.com/e1-rahabok/isvara/blob/main/spec/requirements/content.md) | M4 (002 to 021), M6 (001) |
 | isvara's [ask.md](https://github.com/e1-rahabok/isvara/blob/main/spec/requirements/ask.md), [write-to-us.md](https://github.com/e1-rahabok/isvara/blob/main/spec/requirements/write-to-us.md), [protection.md](https://github.com/e1-rahabok/isvara/blob/main/spec/requirements/protection.md) | M5 |
 | isvara's [practice.md](https://github.com/e1-rahabok/isvara/blob/main/spec/requirements/practice.md), [tools.md](https://github.com/e1-rahabok/isvara/blob/main/spec/requirements/tools.md) | M6 |

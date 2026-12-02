@@ -94,7 +94,7 @@ M9 needs only M2. The author opened it beside M4 on 2026-12-01 (section Decision
 
 - **D1** (M4.5): The six interactive diagrams, as text-bearing SVG with boxes that open Book sections (requirements from S2). Needs the author: nothing.
 - **E1 to E4** (M5): E1 the Ask screen with screenshots, CSV files, progress and sources, R-ASK-001 to R-ASK-013; E2 write to us by email or LinkedIn, no form, R-WRITE-001 to R-WRITE-005; E3 the protection layers with stubs for the bot check, R-PROTECT-001 to R-PROTECT-010 and the script policy, first report only; E4 the scripted protection tests and the test-debt check, R-WS-020. Needs the author: hosting for the public Agent E2 (DEPENDENCY-4) and the bot-check service account.
-- **F1 to F3** (M6): F1 the exam, R-EXAM-001 to R-EXAM-016; F2 the quiz, daily question, 2am debriefs and the quote of the week, R-PRACTICE-001 to R-PRACTICE-006, R-PRACTICE-008, R-SITE-012, R-SITE-013; F3 the calculators from Agent E2's catalog, R-TOOL-001 to R-TOOL-009. Needs the author: the review of the exam's ten questions and 20 quiz questions (DEPENDENCY-5) before M6 is done; the build does not wait for it.
+- **F1 to F3** (M6): F1 the quiz, daily question, 2am debriefs and the quote of the week, R-PRACTICE-001 to R-PRACTICE-006, R-PRACTICE-008, R-PRACTICE-010 to R-PRACTICE-014, R-SITE-012, R-SITE-013; F3 the calculators from Agent E2's catalog, R-TOOL-001 to R-TOOL-009. Needs the author: the review of the quiz questions (DEPENDENCY-5) before M6 is done; the build does not wait for it.
 - **G1 to G3** (M7, parallel site only): G1 the home page, What's New, the MCP server, R-MCP-001 to R-MCP-013; G2 the Applications page and header, R-SITE-021, and the old-address redirects; G3 the rest of the parity list, R-WS-021. Needs the author: the switch-over pull request is never opened; the comparison and the approval are the author's (DEPENDENCY-6).
 - **H1** (M8): The cloud part: adapter changes R-ADP-018 to R-ADP-023, R-ADP-026, and PCM's live demo code R-LIVE-001 to R-LIVE-040, tested with fakes. Needs the author: the lab session (DEPENDENCY-7), the two packet counters (Q-WS-85); Q-WS-140 is deferred by the author, 2026-12-01, as low priority; live checks stay "not run" and are listed.
 
@@ -104,7 +104,7 @@ M9 needs only M2. The author opened it beside M4 on 2026-12-01 (section Decision
 - Needs the author before it can finish:
   - The upload of the new edition, Word, PDF and archive files at their names and figures to `next/` (the author's laptop, the author's write token).
   - M5: a host account for the public Agent E2 (Vercel's container runtime in the Agent ISV team), a bot-check service. The uptime check is a scheduled GitHub workflow (R-WS-028) and needs no account. A cost goes to the author first, under CONSTRAINT-1.
-  - M6: the review of the exam and quiz questions.
+  - M6: the review of the quiz questions.
   - M8: a lab session and the lab's packet counters (Q-WS-140 is deferred by the author, 2026-12-01: low priority).
   - Token expiry dates (R-WS-030, after release 1.0): the author left the values to the session (2026-12-01: "Don't worry about it. Go get your job done."). The key budget (R-WS-029) waits until after release 1.0 (the author, 2026-12-02). A paid step of US$10 or more still waits for the author's go (CONSTRAINT-1).
   - Repository settings of public readiness (R-WS-038): after release 1.0, the author applies the settings listed in the project files folder, report `2026-12-01-repo-settings-to-apply.md` (the author, 2026-12-01).
@@ -121,6 +121,6 @@ On 2026-12-01 the author chose option 1: M9 (lane C) may start beside M4, on the
 
 The first task of lane C is C1: scribe S3 writes the two scenarios that read "to write" (T-VCENTER-002a, T-VCENTER-011f) in isvara's [your-own-vcenter.md](https://github.com/e1-rahabok/isvara/blob/main/spec/requirements/your-own-vcenter.md), then the build thread builds R-VCENTER-001 to R-VCENTER-014 from the Fleet Console's features.
 
-The author, 2026-12-01: "Why can't this wait until the website is up so I can review side by side?" Every review of the author (the tutorial, the courses, the infographic, Your own vCenter, the exam and quiz questions) is one final batch on the whole parallel site, beside the live site. No build waits for a review.
+The author, 2026-12-01: "Why can't this wait until the website is up so I can review side by side?" Every review of the author (the tutorial, the courses, the infographic, Your own vCenter, the quiz questions) is one final batch on the whole parallel site, beside the live site. No build waits for a review.
 
 On 2026-12-01, later, the author ordered the rest done: "Go get roadmap M3.6, M4, M4.5, M5, M6, M8, M9 done." This lifts the wait of M4.5 to M6 for the build. The order is this file's: M4 first, then M4.5, M5, M6 and M8, with M9's lane C beside them; one build thread at a time, one QA batch for each milestone, merge after QA's pass, the parallel site only. The author's reviews, the lab session of M8, the paid host of M5 (its cost goes to the author first, CONSTRAINT-1) and the switch-over of M7 stay the author's.
