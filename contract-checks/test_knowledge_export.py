@@ -100,6 +100,23 @@ class PlantedBreaks(unittest.TestCase):
         write(path, data)
         self.assertTrue(any(q["id"] in p and "no/such/file" in p for p in c4.check_export(self.copy)))
 
+    def test_main_knowledge_is_optional_and_must_be_a_listed_file(self):  # T-E2-036e
+        path = self.copy / "questions/records.json"
+        data = read(path)
+        q = next(r for r in data["records"] if r["knowledge"])
+        q.pop("main_knowledge", None)
+        write(path, data)
+        self.assertEqual(c4.check_export(self.copy), [])
+        q["main_knowledge"] = q["knowledge"][0]["id"]
+        write(path, data)
+        self.assertEqual(c4.check_export(self.copy), [])
+        q["main_knowledge"] = "no/such/file"
+        write(path, data)
+        self.assertTrue(any(q["id"] in p and "main_knowledge" in p and "no/such/file" in p for p in c4.check_export(self.copy)))
+        q["main_knowledge"] = 5
+        write(path, data)
+        self.assertTrue(any(q["id"] in p and "main_knowledge" in p for p in c4.check_export(self.copy)))
+
     def test_a_question_marked_as_citing_no_file_with_a_list_fails(self):  # T-EXPORT-001a
         path = self.copy / "questions/records.json"
         data = read(path)
