@@ -15,19 +15,19 @@ Boxes, nested as drawn:
 - n1 **PCM** (PCM): Web app for operations roles; synthetic ACME or live data; the lab VM
 - n2 **Agent E2 for PCM** (Agent E2): Knowledge service over HTTP; owns all domain knowledge; same lab VM, port 8090
 - n3 **isvara.io** (isvara.io): Public learning site; on Vercel; no live system
-- n4 **Agent E2 for isvara.io** (Agent E2): Where it runs: measured and chosen in M3.5 (Q-WS-4)
+- n4 **Agent E2 for isvara.io** (Agent E2): Where it runs: measured and chosen with the public demo
 - n5 **VCF Operations**: the lab's VCF Operations
   - n6 **VCF vCommunity Adapter** (VCF vCommunity Adapter): Computes the KPIs inside VCF Operations, under vCommunity|
 - n7 **Vercel AI Gateway** (Model): Cloud model for release 1.0
 
 Arrows (from, to, label):
-- n1 PCM --> n2 Agent E2 for PCM: C3
-- n1 PCM --> n5 VCF Operations: C2 Suite API, scenario 7
-- n2 Agent E2 for PCM ..> n6 VCF vCommunity Adapter: C1 KPI definitions
-- n2 Agent E2 for PCM --> n7 Vercel AI Gateway: C5
-- n2 Agent E2 for PCM ..> n3 isvara.io: C4 export
-- n3 isvara.io ..> n4 Agent E2 for isvara.io: C3
-- n4 Agent E2 for isvara.io ..> n7 Vercel AI Gateway: C5
+- n1 PCM --> n2 Agent E2 for PCM: Agent E2 API
+- n1 PCM --> n5 VCF Operations: KPI metric keys, via the Suite API
+- n2 Agent E2 for PCM ..> n6 VCF vCommunity Adapter: KPI definitions
+- n2 Agent E2 for PCM --> n7 Vercel AI Gateway: model gateway
+- n2 Agent E2 for PCM ..> n3 isvara.io: knowledge export
+- n3 isvara.io ..> n4 Agent E2 for isvara.io: Agent E2 API
+- n4 Agent E2 for isvara.io ..> n7 Vercel AI Gateway: model gateway
 
 Notes on the diagram:
 - Dashed: planned, or files with no call at run time
