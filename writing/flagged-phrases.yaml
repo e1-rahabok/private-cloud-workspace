@@ -49,3 +49,11 @@ page_id_patterns:
   - '\b(DESIGN|SCOPE|CONSTRAINT|PRINCIPLE|DEPENDENCY|GOAL|ASSUMPTION|RISK|SEC)-\d+\b'
   - '\bM\d+\.\d+\b'
   - '\b(milestone|contract|scenario) (M|C)?\d+\b'
+  - '\bn[1-6]\b'    # node tag of a drawing (R-WS-039)
+# Abbreviations a page may use (R-WS-039): the Book's terms only. Each key is the abbreviation; `first_use` is the wording
+# the page's first use holds, and `later` is the short form a later use may take. An abbreviation not listed here fails
+# unless the page defines it itself.
+page_abbreviations:
+  SP5:
+    first_use: 'the SP5 Framework, the IT business strategy supported by five components: Policy, Pillars, Process, People, Platform'
+    later: 'SP5 Framework'
