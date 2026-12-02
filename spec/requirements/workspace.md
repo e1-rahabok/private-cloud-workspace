@@ -564,14 +564,17 @@ Milestone: M5.
 - And a health address answers 200 with `ok`, `ask` (`open` or `closed`) and `kill` (`true` or `false`); isvara.io's and the parallel site's is `/health`, Agent E2's is its existing `/v1/health`, which gains `ask` and `kill` only if it serves Ask, and PCM's public demo gets `/health` if it has none
 - And a service with no address yet, the public Agent E2 until the host of DEPENDENCY-4 exists, has the entry `address: none` in [`uptime/services.yml`](../../uptime/services.yml); the check prints "not deployed" for it and opens no issue, and giving it an address starts its checks
 - And the workflow's token has the permissions `contents: read` and `issues: write` and no other; the workflow holds no secret and calls no model
+- And a service whose questions start closed, PCM's public demo, has `watch_ask: false` in its entry: a closed Ask there is its normal state and opens no issue, while a stopped site and the kill switch still do
+- And the `ask` and `kill` of isvara.io's health address come from the settings `ASK_DAILY_CEILING_USD` and `ASK_KILL_SWITCH`, which R-PROTECT-005 and R-PROTECT-006 adopt; the day's spend comes from the spend counter of R-PROTECT-005, and until that counter exists the health address reports spend 0 and `ask: open`
+- And the issues carry the label `uptime`, which the first issue creates
 - And the author's address stays with GitHub and is written in no repository
 
 Test scenarios:
 - T-WS-028a (anywhere, manual by QA): QA stops the stub health address of a preview for 11 minutes; expect an issue assigned to the author within 15 minutes of the first failed check, naming the service, and its email; then restore it and expect the issue closed with a comment and a second email.
-- T-WS-028b (anywhere, automated in isvara by a unit test of the health route, to write): with the daily ceiling reached, the health address answers `ask: closed` with the day's spend, and with the kill switch on it answers `kill: true`; neither makes a model call.
-- T-WS-028c (anywhere, automated by a unit test of the checking script with stub answers, to write): one failed check opens no issue and a second in a row opens one, assigned to the author and naming the service and the reason; a further failure of the same service opens no other; `ask: closed` and `kill: true` each open one; the next good answer closes the issue; an entry with `address: none` prints "not deployed" and opens none.
-- T-WS-028d (anywhere, automated by a unit test of the workflow file, to write): the workflow's `permissions` hold `contents: read` and `issues: write` and nothing else, and it names no secret.
-- T-WS-028e (anywhere, automated in PCM and in agent-e2 by a unit test of each health address, to write): PCM's `/health` and Agent E2's `/v1/health` answer 200 with `ok`, and make no model call.
+- T-WS-028b (anywhere, automated in isvara by a unit test of the health route): with the daily ceiling reached, the health address answers `ask: closed` with the day's spend, and with the kill switch on it answers `kill: true`; neither makes a model call.
+- T-WS-028c (anywhere, automated by a unit test of the checking script with stub answers): one failed check opens no issue and a second in a row opens one, assigned to the author and naming the service and the reason; a further failure of the same service opens no other; `ask: closed` and `kill: true` each open one; the next good answer closes the issue; an entry with `address: none` prints "not deployed" and opens none.
+- T-WS-028d (anywhere, automated by a unit test of the workflow file): the workflow's `permissions` hold `contents: read` and `issues: write` and nothing else, and it names no secret.
+- T-WS-028e (anywhere, automated in PCM by a unit test of its health address; in agent-e2 once its host exists, to write): PCM's `/health` and Agent E2's `/v1/health` answer 200 with `ok`, and make no model call.
 - T-WS-028f (anywhere, manual by QA, after the build): the Actions list of the workspace's repository shows a scheduled run of the check less than 30 minutes old; GitHub stops scheduled runs of a public repository with no activity for 60 days, and the repository's pull requests keep it active.
 
 ### R-WS-029 The gateway key has a monthly budget and an alert
