@@ -15,7 +15,7 @@ Written on 2026-12-01 by the architect. It orders the work left in [ROADMAP.md](
 
 - M1 to M3.5 are done. M3.6 is in review.
 - M4 is open. Built: the Book's pages from the five Word files, the PDF script, the store prefix, the old-address redirects, the converter move, the `ai-knowledge` rename, the same-branch checks, the roadmap's four states. The Office zip is specified and its script is not built (it moved to after release 1.0).
-- M4 not built: lines 233 to 237, 240 to 242 and 245 to 250 of the roadmap (courses, search, the pages around the text, the one-pull-request edition, the test-debt scenarios, the ledger check, speed, public readiness, best-practice review, CodeQL and notices). The tutorial lines (R-WS-034, R-WS-035), the Office zip script, the journey tests, the secrets register's rotation steps and the script policy moved to after release 1.0 on 2026-12-02 (the author).
+- M4 not built: the roadmap lines for (courses, search, the pages around the text, the one-pull-request edition, the test-debt scenarios, the ledger check, speed, public readiness, best-practice review, CodeQL and notices). The tutorial lines (R-WS-034, R-WS-035), the Office zip script, the journey tests, the secrets register's rotation steps and the script policy moved to after release 1.0 on 2026-12-02 (the author).
 - M4.5 to M9 are not started. M4.5 has its requirements (R-DIAGRAM-001 to 004).
 
 ## Closing M4 before M4.5
