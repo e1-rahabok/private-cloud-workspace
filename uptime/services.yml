@@ -1,0 +1,16 @@
+# The services the outside check reads every 5 minutes (R-WS-028). One entry for each public service.
+# address: the service's health address, which answers 200 with ok, ask (open or closed) and kill (true or false), or `none`
+#   while the service is not deployed: the check prints "not deployed" and opens no issue. Giving it an address starts its checks.
+# watch_ask: false while the service's questions have never been opened, so a closed Ask is expected and opens no issue.
+#   The kill switch and a failed check still do. The default is true.
+assignee: e1-rahabok
+services:
+  - name: isvara.io
+    address: https://isvara.io/health
+  - name: isvara-next
+    address: https://isvara-next.vercel.app/health
+  - name: PCM public demo
+    address: https://pcm-demo-mu.vercel.app/health
+    watch_ask: false
+  - name: Agent E2 public
+    address: none
