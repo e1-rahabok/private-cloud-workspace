@@ -2,7 +2,7 @@
 
 A session never asks the author for a repository or Vercel setting: a session on the author's laptop applies it. The author wants spec-driven development with automation (the author, 2026-12-01: "I want SDD").
 
-## What only a laptop session does
+## Laptop sessions and cloud sessions
 
 - A cloud session cannot create, rename or change the visibility of a repository, and cannot change a repository's rulesets, Dependabot, Actions permissions or secrets: its GitHub proxy refuses repository settings writes.
 - A cloud session cannot change a Vercel project's Git link, fix GitHub billing, send a request to GitHub Support, or read a Vercel variable marked Sensitive (R-WS-011).
