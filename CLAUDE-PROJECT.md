@@ -57,6 +57,11 @@ Rules, tools and paths of this project: Private Cloud Manager and its repositori
 - To start a build: merge the specification change, then ask the coordinator for a build thread, with the implementer's hand-off as the message: the requirement IDs, their test scenario IDs, the specification commit on `main`, the checks to pass, what the author will open, and "report to the project chat". Send QA's hand-off in the same message.
 - When a build is ready: the build thread asks the coordinator for a QA thread, with QA's hand-off and its pull requests.
 - A build thread and a QA thread report to the project chat and to each other, and never to the author.
+- When a pull request opens: ask the coordinator for a QA thread for that pull request alone, in the same session. Never queue several pull requests for one QA thread.
+- Before any milestone starts: the architect lists every blocker and every action the author must take, in one list, and sends it once. Each item names the step it blocks.
+- In each report to the project chat: give the state of every open thread, the idle ones included.
+- When a blocker stops all merges: tell the author at once, in its own message.
+- Settings work (repository, Vercel, secrets, rulesets) runs in a session on the author's laptop, never in a cloud session ([spec/design/one-time-setup.md](spec/design/one-time-setup.md)).
 - QA's report on work that merged before QA tested it: a comment on its merged pull request.
 - Models, as the author approved on 2026-11-28: the default, mid-tier model for a build thread, a QA thread and routine work; the strongest model at extra-high effort only for a design thread the author allows.
 - Never use the model Fable 5.2 for any thread or session: the author is token-limited (the author, 2026-11-30). Use Sonnet 5.5 or Haiku 5.5. Use Opus 5.5 only with the author's word.
