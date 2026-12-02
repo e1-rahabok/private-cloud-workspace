@@ -527,6 +527,8 @@ The eval prints a count and never fails ([evals/run.mjs](https://github.com/e1-r
 
 **Answer, added 2026-12-02 (project chat):** "Just have 1 set of fun quiz, not 2." And, asked how many questions: "So what your decision? How many questions?" Decision: one quiz, one pool of Agent E2's short Level 4 questions, 10 drawn for each play; there is no exam. The rule is in SCOPE-10 and in isvara's R-PRACTICE-002 and R-PRACTICE-009.
 
+**Answer, added 2026-12-02 12:06 UTC (the author's tap on a decision card in the project chat):** "Derive from file". The card asked how a quiz question gets its topic and lens. Decision: a question's topic is the first three path segments of its main knowledge file (for example `vsphere/technology/cpu` is CPU); its lens comes from that file's folder, one of the four lenses of the knowledge model (measured, works, fails, managed); a file in no lens counts in the topic but colours no lens cell; a topic with fewer than 3 questions offers no round. The rule is in agent-e2's R-E2-036 and in isvara's R-PRACTICE-002 and R-PRACTICE-004.
+
 ## Fixes Claude makes without asking
 
 Each is a mistake with only one right answer. Say so here if you object.
