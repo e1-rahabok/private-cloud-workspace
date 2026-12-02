@@ -79,7 +79,7 @@ The workspace holds the specification of the whole product, the roadmap, and the
 
 It sends nothing at run time. A check fails a change that breaks the agreement between two parts.
 
-It reads each repository, to compare it with what the specification says.
+It reads the specification and the code of Agent E2, the adapter, PCM and isvara.io, to compare each with what the specification says.
 
 ## The places the parts run
 
