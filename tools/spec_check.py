@@ -21,7 +21,7 @@ Rules (spec/README.md, spec/requirements/README.md, R-WS-003, DESIGN-8):
   exists and that contract-checks/run_all.py runs, or says it is planned in a ROADMAP milestone (R-WS-001).
 
     python tools/spec_check.py                    # every repository; exit 1 on any problem
-    python tools/spec_check.py --repos agent-e2   # only these child repositories (CI cannot read isvara)
+    python tools/spec_check.py --repos agent-e2   # only these child repositories (the workspace's CI does not check out isvara)
 """
 from __future__ import annotations
 

@@ -25,7 +25,7 @@ The open milestone, the first whose heading does not end with ": done", must hav
 every ID citation from the text it copies and fails when an ID, a file name or a test count remains in a page.
 
 Requirement files are read from every repository (DESIGN-4, tools/requirement_files.py). A page that lists a
-requirement of a repository not read (CI cannot read isvara) is reported as not run, never as checked.
+requirement of a repository not read (the workspace's CI does not check out isvara) is reported as not run, never as checked.
 
     python tools/milestone_review.py           # write spec/review/M<n>.md for each milestone with requirements
     python tools/milestone_review.py --check   # exit 1 when a page differs from what the files say

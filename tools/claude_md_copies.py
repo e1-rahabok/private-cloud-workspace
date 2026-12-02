@@ -4,7 +4,7 @@ CLAUDE.md is the method, for any project; CLAUDE-PROJECT.md is the repository's 
 next to this repository, as for contract-checks/run_all.py.
 
     python tools/claude_md_copies.py                         # the four child repositories
-    python tools/claude_md_copies.py agent-e2 PCM-Adapter    # only these (CI cannot read isvara)
+    python tools/claude_md_copies.py agent-e2 PCM-Adapter    # only these (the workspace CI does not check out isvara)
 
 Exit 0 when every copy is equal, 1 when one differs or a file is missing, 2 when a clone is missing.
 """

@@ -10,7 +10,7 @@ Audit of 2026-12-01, made from clones of each repository and the GitHub settings
 | agent-e2 | public | |
 | PCM-Adapter | public | A fork of vmbro/VCF-Operations-vCommunity. |
 | private-cloud-manager | public | |
-| isvara (the fork) | private | A fork of agent-isv/isvara. Author's go to publish: 2026-12-01. |
+| isvara | public | Not a fork: a one-commit snapshot of the old fork's `main`, published 2026-12-01. |
 
 ## Checks
 
@@ -81,7 +81,7 @@ Each check is read on the full history as well as on `main`. Status words: pass,
 - 9 Documentation: README is 32 lines and has no contributing guide
 - 10 Code quality: CI runs the checks
 
-### isvara fork
+### isvara
 
 - 1 Secrets: pass (re-read 2026-12-01: pattern scan of files and all 195 commits finds no token value, key or credential file)
 - 2 Personal data: pass (re-read 2026-12-01): the bot address in `refresh-content.yml` is a Gmail account the project owns; the author's public email, which the author declared public on 2026-11-30, is in [`OPEN-QUESTIONS.md`](../../OPEN-QUESTIONS.md) and [`spec/requirements/write-to-us.md`](https://github.com/e1-rahabok/isvara/blob/main/spec/requirements/write-to-us.md)
@@ -94,18 +94,18 @@ Each check is read on the full history as well as on `main`. Status words: pass,
 - 9 Documentation: pass (re-read 2026-12-01): a contributing guide exists and `ISSUES_TO_CREATE.md` is gone
 - 10 Code quality: CI runs lint, typecheck and tests
 
-Re-read on 2026-12-01 at the author's word "public", on the fork's `main` and all 405 commits of its 41 branches at the time of the read: no token, key or credential file in files or history; the only email addresses are the author's public one, the project's two bot accounts, VMware's default `administrator@vsphere.local` and test fixtures; the only private-looking addresses are test fixtures; no tracked document except the author's own workbooks; every workflow without `pull_request_target`. Result: no finding. A fork of a private repository cannot go public, so the isvara repository is being moved. Done on 2026-12-01: the old private fork was renamed `isvara-archive` by the author, and a snapshot of `main` was scanned (files and its single commit) with no finding. Planned: the author creates an empty public repository `e1-rahabok/isvara` at github.com/new, because a session cannot create one, and Claude pushes the snapshot, one commit with no history and no old pull requests (the author: "No need to keep history"). The new repository is not a fork, so GitHub allows it public.
+Re-read on 2026-12-01 at the author's word "public", on the old fork's `main` and all 405 commits of its 41 branches at the time of the read: no token, key or credential file in files or history; the only email addresses are the author's public one, the project's two bot accounts, VMware's default `administrator@vsphere.local` and test fixtures; the only private-looking addresses are test fixtures; no tracked document except the author's own workbooks; every workflow without `pull_request_target`. Result: no finding. A fork of a private repository cannot go public, so the isvara repository is being moved. Done on 2026-12-01: the old private fork was renamed `isvara-archive` by the author, and a snapshot of `main` was scanned (files and its single commit) with no finding. Planned: the author creates an empty public repository `e1-rahabok/isvara` at github.com/new, because a session cannot create one, and Claude pushes the snapshot, one commit with no history and no old pull requests (the author: "No need to keep history"). The new repository is not a fork, so GitHub allows it public.
 
 Commits carrying the author's email as author, in the audit's clones: workspace 58 of 170, agent-e2 51 of 128, PCM-Adapter 51 of 106, private-cloud-manager 58 of 131, isvara 59 of 171. The address is the author's public email (the author, 2026-11-30 and 2026-12-01): it stays in history and in files, nothing is rewritten, and it is not a finding.
 
-Not read: the repositories' Actions settings for fork pull requests and default workflow permissions (the audit session's proxy refused the call), and the fork's security settings.
+Not read: the repositories' Actions settings for fork pull requests and default workflow permissions (the audit session's proxy refused the call), and the isvara repository's security settings.
 
 ## Order
 
 1. private-cloud-workspace and private-cloud-manager can be made professional first: both have no secret and no third-party file. They are public already; they lack only a security policy, branch protection and Dependabot security updates.
 2. agent-e2 keeps the Broadcom PDFs as an accepted risk, and needs only its security-hygiene fixes.
 3. PCM-Adapter needs the emails of upstream authors judged: they are the upstream authors' own file headers, kept from the fork.
-4. The isvara fork can go public: its rows pass, the author gave the go on 2026-12-01, and the author clicks the visibility change because a session cannot.
+4. The new isvara repository can go public: its rows pass, the author gave the go on 2026-12-01, and the author clicks the visibility change because a session cannot.
 
 ## Settings to apply
 
@@ -144,6 +144,6 @@ The author said on 2026-12-01 to decide what makes sense. Each setting is applie
 - Private vulnerability reporting: `gh api -X PUT repos/OWNER/REPO/private-vulnerability-reporting`; read back with `gh api repos/OWNER/REPO/private-vulnerability-reporting`.
 - Actions token rights: `gh api -X PUT repos/OWNER/REPO/actions/permissions/workflow -f default_workflow_permissions=read -F can_approve_pull_request_reviews=false`; read back with the same path.
 - Fork pull requests: `gh api -X PUT repos/OWNER/REPO/actions/permissions/fork-pr-contributor-approval -f approval_policy=all_external_contributors`; read back with the same path. Why: a stranger's pull request can run workflows, so the author sees it before it runs.
-- The isvara fork is set the same way when it is made public, and not before. Visibility changes only on the author's go (R-WS-025).
+- The new isvara repository is set the same way when it is made public, and not before. Visibility changes only on the author's go (R-WS-025).
 
 Not run by the audit: the audit's session had no non-admin account and its proxy refused the Actions settings calls, so the refusal of a direct push by a non-admin, and the Actions token rights and fork-approval settings, were never exercised or read. Each is written as a requirement and a scenario for QA's session to run, with the commands above. The ruleset body is taken from PCM-Adapter's live ruleset; none was applied by the audit.

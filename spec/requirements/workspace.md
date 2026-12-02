@@ -27,7 +27,7 @@ Source: DESIGN-5; Q-WS-I1.
 - When it is opened or updated
 - Then the cross-repo checks run on it with the pull request's branch in place of that repository's main
 - And they also run daily on main, and on demand
-- And isvara, the one private repository, runs them in its own CI with the four public repositories checked out, because the workspace's CI cannot read isvara without a token
+- And isvara runs them in its own CI with the four other repositories checked out; the workspace's CI does not check out isvara
 
 Test scenarios:
 - T-WS-002a (anywhere, automated by GitHub Actions): a pull request in each child repository, isvara included, shows the cross-repo checks as a status; each child calls [.github/workflows/cross-repo.yml](../../.github/workflows/cross-repo.yml).
@@ -146,7 +146,7 @@ Test scenarios:
 
 ### R-WS-011 No repository holds a token, key or password
 
-Why: isvara is private on a free plan, where GitHub runs no secret scanning, and a secret pushed to any of the five repositories is copied to every clone at once.
+Why: a secret pushed to any of the five repositories is copied to every clone at once, and isvara holds the most secrets.
 
 Source: DESIGN-26.
 
@@ -369,7 +369,7 @@ Milestone: M5.
 - And a milestone from M5 on whose heading says `in review` or `done` fails the check while any scenario of its requirements is on the list
 - And the switch-over, M7, fails the same way while any scenario of M4, M5, M6 or M7 is on the list
 - And a scenario that the test plan allows to stay unrun (a lab scenario before M8, section Environments) is not on the list, because it reads "not run before M8", never "to write"
-- And the check runs in this repository's CI over the public clones, and in isvara's own CI over the four public clones, since isvara is private (R-WS-002's way)
+- And the check runs in this repository's CI over the public clones, and in isvara's own CI over the four other clones (R-WS-002's way)
 
 Test scenarios:
 - T-WS-020a (anywhere, automated by `tools/test_debt.py`, to write, with planted breaks in `tools/test_test_debt.py`, to write): a fixture milestone M5 `in review` with one "to write" line fails and names the line; the same line in M4 `in review` passes and is listed; the same fixture with the line rewritten to a real test path passes.
@@ -439,7 +439,7 @@ Milestone: M7.
 - Given the list of capabilities in [capability-parity.md](../design/capability-parity.md)
 - When M7 is handed to QA, and again before the author approves the switch
 - Then every row is covered, or waived by the author with a date and a reason written in its row (the file's section Status words says what each word means)
-- And the list is made again from the live isvara.io and the fork's `main` at that time: each public address of the live sitemap, each MCP tool and resource, each response header, each setting of the Vercel project `isvara`, each workflow and each variable name has a row
+- And the list is made again from the live isvara.io and isvara's `main` at that time: each public address of the live sitemap, each MCP tool and resource, each response header, each setting of the Vercel project `isvara`, each workflow and each variable name has a row
 - And a row that is partial or missing blocks the switch, and so does a row whose waiver covers only a named part while the rest is not covered; a line that reads "proposed" or "open for the author" is no waiver
 - And a row that Waived or Part waived names the author's date and reason, and the live sitemap's every address has a row
 
@@ -520,7 +520,6 @@ Milestone: after release 1.0 (the author, 2026-12-01).
 - When the author applies its GitHub settings
 - Then secret scanning and push protection are on, Dependabot alerts and security updates are on, and private vulnerability reporting is on, so the security policy has a private channel
 - And `main` is protected by a ruleset named `protect-main`, as in PCM-Adapter: active, on the default branch, requiring a pull request with no required approvals, blocking force-push and deletion, with the repository's admin role allowed to bypass, whose literal body is in [public-readiness.md](../design/public-readiness.md), section Settings to apply
-- And the isvara fork's weekly sync keeps pushing to `main` under the owner's admin bypass, and runs once after the ruleset is applied and passes; a refused push is reported to the architect and the sync then opens a pull request instead
 - And no status check is required by the ruleset until the cross-repo checks no longer deadlock a change that spans repositories (R-WS-024); a required check that a sibling's merge can break would block both pull requests
 - And the repository's Actions settings give workflows read-only token rights by default, forbid a workflow to approve pull requests, and require approval before a workflow runs for every pull request from an outside contributor
 

@@ -82,7 +82,7 @@ Who does each step of getting a new edition's files into the one live Blob store
   - What: Only when the author changes a file again: copy it to the store, then say so in the project chat
 - **PDF files from the Word files**
   - Who: Session
-  - What: Run the conversion script of the fork on the store's Word files; check the page count and the cover (R-DEPLOY-005)
+  - What: Run the conversion script of the repository on the store's Word files; check the page count and the cover (R-DEPLOY-005)
 - **Archives and Office zip**
   - Who: Session
   - What: Build with `build-pack.mjs` and the Office zip script, then write at their names
