@@ -375,7 +375,7 @@ Test scenarios:
 - T-WS-020a (anywhere, automated by [tools/test_debt.py](../../tools/test_debt.py), with planted breaks in [tools/test_test_debt.py](../../tools/test_test_debt.py)): a fixture milestone M5 `in review` with one "to write" line fails and names the line; the same line in M4 `in review` passes and is listed; the same fixture with the line rewritten to a real test path passes.
 - T-WS-020b (anywhere, same tests): a fixture with a "to extend" line in M6 `done` fails; a fixture M7 `in review` with one open line in M4 fails.
 - T-WS-020c (anywhere, automated by the same tool on the real repositories, in [tools/test_test_debt.py](../../tools/test_test_debt.py)): the listed count for each milestone equals the count of lines found by a plain search of the requirement files; the test names no total, because the count changes with every pull request.
-- T-WS-020d (anywhere, automated by the tool's own run in isvara's CI, to write): a pull request of isvara that adds a "to write" line to an M5 requirement while M5 is `in review` fails its check.
+- T-WS-020d (anywhere, automated by the tool's own run in isvara's CI): a pull request of isvara that adds a "to write" line to an M5 requirement while M5 is `in review` fails its check.
 
 ### R-WS-022 A milestone that waits for the author's review does not hold up the next one, and every place shows it
 
