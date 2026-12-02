@@ -39,17 +39,14 @@ A Claude session on the author's laptop (Remote Control) has the GitHub CLI sign
 
 Applied to private-cloud-manager, agent-e2, PCM-Adapter, private-cloud-workspace and isvara, and read back:
 
-| Setting | How a laptop session sets it |
-|---|---|
-| Ruleset `protect-main` | `gh api -X POST repos/e1-rahabok/<repo>/rulesets --input reports/protect-main.json` (exported from PCM-Adapter's ruleset) |
-| Dependabot alerts | `gh api -X PUT repos/e1-rahabok/<repo>/vulnerability-alerts` |
-| Dependabot security updates | `gh api -X PATCH repos/e1-rahabok/<repo> -f 'security_and_analysis[dependabot_security_updates][status]=enabled'` |
-| Private vulnerability reporting | `gh api -X PUT repos/e1-rahabok/<repo>/private-vulnerability-reporting` |
-| Workflow permissions | `gh api -X PUT repos/e1-rahabok/<repo>/actions/permissions/workflow -f default_workflow_permissions=read -F can_approve_pull_request_reviews=<true or false>`: true for agent-e2 and isvara only |
-| Fork pull request approval | Already "first-time contributors" in all five; set with `gh api -X PUT repos/e1-rahabok/<repo>/actions/permissions/fork-pr-contributor-approval -f approval_policy=first_time_contributors` |
-| Actions secret | `gh secret set <NAME> --repo e1-rahabok/<repo>`, with the value read from a file in `$HOME\.secrets\`, never typed in chat |
-| Create, rename, visibility | `gh repo create`, `gh repo rename`, `gh repo edit --visibility` |
-
+- Ruleset `protect-main`: `gh api -X POST repos/e1-rahabok/<repo>/rulesets --input protect-main.json`, the file exported from PCM-Adapter's ruleset.
+- Dependabot alerts: `gh api -X PUT repos/e1-rahabok/<repo>/vulnerability-alerts`.
+- Dependabot security updates: `gh api -X PATCH repos/e1-rahabok/<repo> -f 'security_and_analysis[dependabot_security_updates][status]=enabled'`.
+- Private vulnerability reporting: `gh api -X PUT repos/e1-rahabok/<repo>/private-vulnerability-reporting`.
+- Workflow permissions: `gh api -X PUT repos/e1-rahabok/<repo>/actions/permissions/workflow -f default_workflow_permissions=read -F can_approve_pull_request_reviews=<true or false>`. Use true for agent-e2 and isvara only.
+- Fork pull request approval: all five already read "first-time contributors". Set it with `gh api -X PUT repos/e1-rahabok/<repo>/actions/permissions/fork-pr-contributor-approval -f approval_policy=first_time_contributors`.
+- Actions secret: `gh secret set <NAME> --repo e1-rahabok/<repo>`, with the value read from a file in `$HOME\.secrets\`, never typed in chat.
+- Create, rename, visibility: `gh repo create`, `gh repo rename`, `gh repo edit --visibility`.
 The laptop's permission mode must allow `gh api` writes: the rule `PowerShell(gh api:*)` in the laptop's Claude settings. A session that finds it blocked asks the architect to tell the author this one line, once.
 
 Still open: the secret `AGENT_E2_READ_TOKEN`, whose value no file on the laptop holds. The author gives it by saving it to `$HOME\.secrets\agent-e2-read-token.xml`; a session then sets it from there.
