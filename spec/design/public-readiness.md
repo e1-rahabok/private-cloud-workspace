@@ -90,7 +90,7 @@ Each check is read on the full history as well as on `main`. Status words: pass,
 - 5 Security policy: pass (re-read 2026-12-01): [`SECURITY.md`](../../SECURITY.md) is present
 - 6 Branch protection: not read (a repository setting; the session cannot read it)
 - 7 Scanning: not read (a repository setting; the session cannot read it)
-- 8 Workflows: pass (re-read 2026-12-01): `refresh-content.yml` and `sync-from-original.yml` use secrets and write rights and are manual or scheduled; the pull-request workflow uses no secret; no comment says the repository is private
+- 8 Workflows: pass (re-read 2026-12-01): `refresh-content.yml` uses secrets and write rights and is manual or scheduled (the sync workflow is deleted); the pull-request workflow uses no secret; no comment says the repository is private
 - 9 Documentation: pass (re-read 2026-12-01): a contributing guide exists and `ISSUES_TO_CREATE.md` is gone
 - 10 Code quality: CI runs lint, typecheck and tests
 
