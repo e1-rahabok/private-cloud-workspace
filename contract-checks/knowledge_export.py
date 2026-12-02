@@ -206,7 +206,7 @@ def check_export(export: Path) -> list[str]:
             if r.get("cites_no_file") != (not r["knowledge"]):
                 problems.append(f"questions/records.json: record {r.get('id')}: cites_no_file does not agree with its knowledge list")
             main = r.get("main_knowledge")
-            if main is not None and main not in {k.get("id") for k in r["knowledge"] if isinstance(k, dict)}:
+            if isinstance(main, str) and main not in {k.get("id") for k in r["knowledge"] if isinstance(k, dict)}:
                 problems.append(f"questions/records.json: record {r.get('id')}: main_knowledge {main} is not listed under knowledge")
             for k in r["knowledge"]:
                 if prints.get(k.get("id")) is None:

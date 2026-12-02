@@ -113,9 +113,10 @@ class PlantedBreaks(unittest.TestCase):
         q["main_knowledge"] = "no/such/file"
         write(path, data)
         self.assertTrue(any(q["id"] in p and "main_knowledge" in p and "no/such/file" in p for p in c4.check_export(self.copy)))
-        q["main_knowledge"] = 5
-        write(path, data)
-        self.assertTrue(any(q["id"] in p and "main_knowledge" in p for p in c4.check_export(self.copy)))
+        for bad in (5, [q["knowledge"][0]["id"]], {"id": q["knowledge"][0]["id"]}):
+            q["main_knowledge"] = bad
+            write(path, data)
+            self.assertTrue(any(q["id"] in p and "main_knowledge" in p for p in c4.check_export(self.copy)), bad)
 
     def test_a_question_marked_as_citing_no_file_with_a_list_fails(self):  # T-EXPORT-001a
         path = self.copy / "questions/records.json"
