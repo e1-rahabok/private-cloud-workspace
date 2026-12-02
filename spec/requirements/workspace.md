@@ -414,9 +414,9 @@ Milestone: M4.
 - And a work line that names a merged pull request and carries a QA report of that pull request is ticked, or the check fails and names the line
 - And the failing daily check keeps the workspace's `main` red until the lines are written, so the next pull request meets it
 - And a pull request that Dependabot opens is exempt from the `Roadmap:` line and from the daily list, because GitHub writes its description and it holds no milestone work (DESIGN-25)
-- And the daily list starts at 2026-11-30 23:00 UTC, the merge time of the first pull request this requirement names (isvara 81), because earlier pull requests were merged before the rule existed
+- And the daily list covers only pull requests merged from the moment this requirement's own pull request merged, because earlier pull requests were merged before the rule existed and cannot name a line; the tool reads that moment from the first commit on the workspace's `main` that holds the heading of R-WS-023, and holds no list of exempt pull requests and no date of its own
 - And the start of the named line is read as a prefix of the line, 25 characters or more: a shorter start fits too many lines, so a pull request names its line by at least 25 characters of it, not by a short title
-- And the daily check cannot fail before 2026-12-01 23:00 UTC, the ledger start plus the 24-hour grace, the first moment a pull request merged under this rule can be older than the grace; a green daily run before then proves nothing
+- And the daily check cannot fail before that moment plus the 24-hour grace, the first moment a pull request merged under this rule can be older than the grace; a green daily run before then proves nothing
 - And each of the four other repositories calls the workspace's workflow `roadmap-ledger.yml` from a workflow file of its own, so its pull requests are checked and its merges are listed
 
 Test scenarios:
@@ -425,8 +425,10 @@ Test scenarios:
 - T-WS-023c (anywhere, same tests): a fixture work line that names a merged pull request and carries its QA report but is unticked fails and names the line.
 - T-WS-023d (anywhere, automated by the same tool, run on stored fixtures of 2026-12-01): the merged pull requests of that day (isvara 81 to 86, workspace 171 to 173) with the roadmap as it stood at the workspace commit 05bdef2 fail and list at least six of them; with the roadmap of the pull request that adds this requirement they pass. This scenario fails when the reason on the Why line is not met.
 - T-WS-023e (anywhere, automated by the daily workflow): the workflow file runs on a schedule and on every pull request of the workspace, and a run with one fixture failure exits 1.
-- T-WS-023f (anywhere, automated by the test of [`tools/roadmap_ledger.py`](../../tools/roadmap_ledger.py)): a fixture pull request by `dependabot[bot]` with no line passes; one merged before 2026-11-30 23:00 UTC with no line is not listed; a line `Roadmap: M9, Your own vCenter` (16 characters) fails and names the floor, and the same line extended to `Roadmap: M9, The application Your own vCenter` passes.
+- T-WS-023f (anywhere, automated by the test of [`tools/roadmap_ledger.py`](../../tools/roadmap_ledger.py)): a fixture pull request by `dependabot[bot]` with no line passes; one merged before the first commit that holds R-WS-023 with no line is not listed; a line `Roadmap: M9, Your own vCenter` (16 characters) fails and names the floor, and the same line extended to `Roadmap: M9, The application Your own vCenter` passes.
 - T-WS-023g (anywhere, automated by [`tools/test_workflows.py`](../../tools/test_workflows.py) over each repository's clone): each of agent-e2, PCM-Adapter, private-cloud-manager and isvara holds a workflow file that calls `e1-rahabok/private-cloud-workspace/.github/workflows/roadmap-ledger.yml@main` on `pull_request` and on a schedule, with `contents: read` and `pull-requests: read` only; a repository without it fails.
+
+- T-WS-023h (anywhere, to write; automated by the test of [`tools/roadmap_ledger.py`](../../tools/roadmap_ledger.py) on a fixture history): a fixture pull request merged before the commit that adds the R-WS-023 heading, with no ROADMAP.md line and no `Roadmap: none`, is not listed; one merged after that commit, with neither, is listed and the check exits 1; the 67 pull requests 188 to 239 of the workspace stay unlisted, and the tool holds no list or date for them. This scenario fails when the start is a hard-coded date or list.
 
 ### R-WS-021 The switch-over waits for capability parity
 
