@@ -21,7 +21,7 @@ breaks. Outside R-REPO-006 also: every requirement file and review page, which n
 them. Outside R-REPO-007 and R-REPO-008 also: only the requirement files that forbid PCM's old paths; any other
 requirement file that links an old path fails, as T-REPO-008e asks.
 
-A repository with no clone is reported as not run: isvara is private, so the workspace's CI cannot read it, and
+A repository with no clone is reported as not run: the workspace's CI does not check out isvara, and
 isvara's own CI runs this check (R-WS-002). tools/test_forbidden_names.py plants a break of each kind and expects a failure.
 Exit 0: no problem. Exit 1: a problem. Exit 2: no repository could be read.
 """

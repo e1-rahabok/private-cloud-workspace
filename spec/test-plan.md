@@ -144,7 +144,7 @@ Each repository runs its own tests on every pull request and every push to main,
 | agent-e2 | [tests.yml](https://github.com/e1-rahabok/agent-e2/blob/main/.github/workflows/tests.yml) | The rules check, the harness and runner unit tests, the project tools' tests |
 | PCM-Adapter | [ci.yml](https://github.com/e1-rahabok/PCM-Adapter/blob/main/.github/workflows/ci.yml) | Unit tests, lint, security scan, dependency audit |
 | private-cloud-manager | [tests.yml](https://github.com/e1-rahabok/private-cloud-manager/blob/main/.github/workflows/tests.yml) | Every unit test, then every page test, one after the other |
-| isvara | [`.github/workflows/checks.yml`](../.github/workflows/checks.yml), in the private repository | Lint, type check, the RVTools test, the link gate, the build |
+| isvara | [`.github/workflows/checks.yml`](../.github/workflows/checks.yml), in isvara's own repository | Lint, type check, the RVTools test, the link gate, the build |
 
 - Why: on 2026-11-28 PCM's L2 page test LPG-20 failed on main and nobody saw it, because only sessions ran it (RISK-7 in the [brief](brief.md)).
 - A test that needs the lab or the gateway key stays out of CI (section Environments).
@@ -152,7 +152,7 @@ Each repository runs its own tests on every pull request and every push to main,
 ## Known gaps
 
 - **Scenario to automated test:** a scenario names its test in prose ("automated by ..."), and no check confirms that the test exists. Every repository runs its own tests in CI since 2026-11-28 (section Own tests in CI), so the next step is that spec_check reads the named path of each scenario in a done milestone and fails when it does not exist.
-- **isvara in the workspace's CI:** isvara is private, so the workspace's CI cannot read it; isvara runs the cross-repo checks in its own CI with the four public repositories checked out (R-WS-002).
+- **isvara in the workspace's CI:** the workspace's CI does not check out isvara; isvara runs the cross-repo checks in its own CI with the four public repositories checked out (R-WS-002).
 - **Contracts without a check:** C2 and C4, planned in M8 and M4.
 
 ## Commands per repository

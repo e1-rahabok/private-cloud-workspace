@@ -8,8 +8,7 @@ Anthropic, AWS, Slack, Vercel), private key blocks, and a password, secret, toke
 A value that is a placeholder passes: it holds `...`, `<`, `$`, `{`, "example", "changeme", "placeholder", "your",
 "xxx", "dummy", "fake" or "test", or it is the sample password of a vendor's example file (VMware1!).
 
-isvara is private on a free plan, where GitHub runs no secret scanning, so this check is the one that covers it there;
-the public repositories also have GitHub's secret scanning and push protection. A repository with no clone is reported
+all five repositories are public and have GitHub's secret scanning and push protection; this check adds the values GitHub's patterns miss. A repository with no clone is reported
 as not run. The report names the file, the line and the kind, never the value. tools/test_secret_values.py plants a break
 of each kind. Exit 0: no problem. Exit 1: a problem. Exit 2: no repository could be read.
 """

@@ -12,6 +12,15 @@ Every answer the author gave on 2026-11-28 to 2026-12-01, and the file that hold
 
 ## Answers and where each is kept
 
+- **GitHub plan**
+  - Answer: The author will not pay GitHub; every repository is public so that Actions stay free (the author, 2026-12-01)
+  - Kept in: [public-readiness.md](public-readiness.md)
+- **Visibility of the repositories**
+  - Answer: All five repositories are public, by the author's decision (the author, 2026-12-01: "public")
+  - Kept in: R-WS-025 in [workspace.md](../requirements/workspace.md), [public-readiness.md](public-readiness.md)
+- **The live store's token**
+  - Answer: The token pasted once into the project chat stays; it is not rotated (the author, 2026-12-02: "You know this entire repo is just a demo. Keep the vercel token.")
+  - Kept in: [secrets-register.md](secrets-register.md), `BLOB_READ_WRITE_TOKEN`
 - **Merging**
   - Answer: The architect merges its own pull requests after QA's pass and green checks; the author is never asked to merge or to look at a branch
   - Kept in: [CLAUDE-PROJECT.md](../../CLAUDE-PROJECT.md), section Several repositories
@@ -73,7 +82,7 @@ Who does each step of getting a new edition's files into the one live Blob store
   - What: Only when the author changes a file again: copy it to the store, then say so in the project chat
 - **PDF files from the Word files**
   - Who: Session
-  - What: Run the conversion script of the fork on the store's Word files; check the page count and the cover (R-DEPLOY-005)
+  - What: Run the conversion script of the repository on the store's Word files; check the page count and the cover (R-DEPLOY-005)
 - **Archives and Office zip**
   - Who: Session
   - What: Build with `build-pack.mjs` and the Office zip script, then write at their names

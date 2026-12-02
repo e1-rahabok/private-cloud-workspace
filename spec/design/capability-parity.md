@@ -6,7 +6,7 @@ The list of what isvara.io does today, set against the specification of the rebu
 
 - **Read on 2026-12-01:** the fork's `main` (code, workflows, `.env.example`), the live isvara.io (public pages, `robots.txt`, `sitemap.xml`, `llms.txt`, response headers, the MCP tool and resource lists), and the settings of the Vercel project `isvara` (domains, routes, variable names, drains, firewall; no value read).
 - **Compared with:** the requirements of isvara and of the workspace, the [site map](https://github.com/e1-rahabok/isvara/blob/main/spec/site-map.md), the [before and after](isvara-before-and-after.md) and [ROADMAP.md](../../ROADMAP.md).
-- **Live is behind the fork:** isvara.io still serves `/estate`, `/homelabs` and the Signal design; the fork's `main` serves `/health-check` and no Homelabs.
+- **Live is behind the parallel site:** isvara.io still serves `/estate`, `/homelabs` and the Signal design; the parallel site serves `/health-check` and no Homelabs.
 - **Rows:** each row is a capability a visitor, an agent or the author has today. Statuses are those of the audit; a row becomes covered when its proposed requirement is merged and QA has passed its scenarios.
 
 ## Status words
