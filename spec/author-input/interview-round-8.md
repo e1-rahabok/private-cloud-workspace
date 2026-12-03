@@ -106,6 +106,14 @@ The author, 2026-12-03, in the project chat, after being told that a quiz play i
 **Result:** the quiz and the daily question of release 1.0 hold the pool of 36 text questions of R-PRACTICE-009 and no question with an attachment. Showing the screenshot, chart or table of a question on isvara.io, the Agent E2 export step that carries a question's images, and the specification of both move to the list After release 1.0 in [ROADMAP.md](../../ROADMAP.md). No release 1.0 gate reads them. The rule that leaves attachment questions out of the pool (SCOPE-10, R-PRACTICE-009) stays as it is.
 
 
+## Agent E2 is not a speaker of content
+
+The author, 2026-12-03, in the project chat, after seeing the heading "What Agent E2 says about" on the parallel site.
+
+**The author's words:** "The site has many instances of "What Agent E2 says about ". Agent E2 is just an AI Agent. It answers questions, that's all. It is not an influencer or guru that gives unsolicited advice. Even if it does, visitors don't care. What they care is the content. The overall website is already full of text and not enough infographic."
+
+**Result:** R-CONTENT-027 in isvara's content.md, a bullet in [writing/README.md](../../writing/README.md) and three `page_phrases` in [flagged-phrases.yaml](../../writing/flagged-phrases.yaml). The infographic remark is a proposal list for the author, not yet a requirement.
+
 ## The home page's answer card, the "For leaders" label and the question's code block
 
 The author, 2026-12-03, in the project chat, with two screenshots of the new site's home page and of the quiz of the week.
