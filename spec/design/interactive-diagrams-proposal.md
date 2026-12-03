@@ -26,7 +26,7 @@ Need: SCOPE-9 in the [brief](../brief.md) makes infographics a core feature of r
 |---|---|---|---|
 | Cadence map (interactive) | Who reviews what, on which surface, at which cadence | Part 2: Proactive Operations, Role-based Contents; Part 1: Process | Adapt. Best single entry door for the role journeys and for the CIO. |
 | SP5 framework (SVG) | Strategy, Policy, People, Process; five pillars; Inventory and Configuration; Platform | Part 1: SP5 Framework and its three chapters | Yes. Front door of "the SP5 framework, in order" on `/learn`: each box opens its chapter. |
-| Pillar of operations (PNG) | How ten pillars feed each other, from six drivers such as Contention and Utilization | Part 1: Value Management, Cost, Capacity | Adapt. SVG graph: a node lights its links and opens its chapter. |
+| Pillar of operations (draw.io file, replaces the PNG) | How 18 boxes feed each other, from seven grey drivers such as Contention and Share | Part 1: Value Management, Cost, Capacity | Adapt. SVG graph: a node lights its links and opens its chapter. |
 | Health (PNG) | Present health: up, fast, safe. Future health: capacity, configuration, inventory | Part 1: SP5 Framework, Health and Basic Terminology | Adapt. Redraw as text on the page, searchable; tabs add little. Low priority. |
 | Proactive operations (PNG) | Reactive path beside four proactive streams, both ending in a human expert | Part 2: Proactive Operations; Executive Summary | Yes. The CIO message in one picture; each stream opens a chapter. |
 | Day-to-day operations (PNG) | Day-to-day routines with their timeline; week-to-year deep analysis by L2 | Part 2: Live Screen, Daily Health Check, Business Applications | Adapt. Fold into the cadence map as a view; no separate diagram. |
@@ -55,7 +55,8 @@ Agent E2's knowledge is the master (agent-e2 CLAUDE-PROJECT.md, section Facts an
 - New difference: the cadence map says Monthly 0.5 day; Agent E2 says 1 day. Corrected to 1 day, unless the author's Word figure says otherwise.
 - Pillars: the author's rule (2026-11-30) is Availability, Performance, Security, Capacity, Value. Compliance belongs to the description of Security, not to its name. Part 1 of the Word book still lists "Security and Compliance management" (line 1520 of its text); that is the author's own text, and the author decides whether to change it. [overview.md](https://github.com/e1-rahabok/agent-e2/blob/main/ai-knowledge/sp5-framework/concepts/overview.md), lines 29 to 34, lists availability, performance, security, capacity, value, and says the SP5 diagram labels them Compliance and Cost + Price.
 - Sustainability, Inventory and Configuration are not pillars in either source (Part 1, "What's missing in the 5 pillars?"; overview.md line 34).
-- So the pillar drawing is right to show Cost, Price, Sustainability, Inventory and Configuration as nodes under the pillars. The SP5 drawing's labels become "Security" and "Value".
+- Update 2026-12-03: the author's file `Ops Management.drawio` is the original of the pillar drawing and replaces the PNG. It draws Compliance, Security, Cost, Price and Value as separate boxes, with Share and Buffer as separate grey boxes, and each box has a tooltip. The file's box set wins over the earlier text that the drawing shows no Compliance box; Security and Value remain the names in prose (R-DIAGRAM-003).
+- The SP5 drawing's labels become "Security" and "Value".
 
 ## Mini website or one site
 
