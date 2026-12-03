@@ -146,6 +146,11 @@ These are estimates from the draft. They are not measured.
 - A thread in isvara reads about 1,130 words first, down from 11,738.
 - A thread in this workspace reads about 980 words first, down from 5,893.
 
+## Addition of 2026-12-03
+
+- QA suggested that the architect re-read the author's input before each hand-off; it is part of rule 22.
+- The author's rulings kept in chat and lost to the specification are rule 22 of the core, and the core now has 22 rules. The record is in [interview round 8](../author-input/interview-round-8.md), section Rulings kept in chat and lost to the specification.
+
 ## Next steps after the author's answer
 
 - The architect adds the work to ROADMAP.md, and a specification-edit thread writes the core, the task files and the size check in one pull request.

@@ -74,3 +74,11 @@ The author's words that stood inside rule lines, moved here word for word when t
 - The author, 2026-12-03: "You said that 3x already. How to make you stop saying it again in future? We're in SDD mode. This is basic working." (was in project-chat-and-threads.md)
 - The author, 2026-11-30 (was in project-chat-and-threads.md)
 - The author, 2026-12-02 (was in lab-vercel-domain.md)
+
+## Rulings kept in chat and lost to the specification
+
+The author, 2026-12-03, in the project chat, on the quiz judge that was ruled "after release 1" in chat several times and never reached the specification, so that five rounds of judge work were wasted: "Move after release 1. I've been saying this again and again. Why you keep ignoring the spec? Always update the spec." and "That's why I said you wasted time and tokens. The Chat is a flaw in  Claude architecture as you forget about the spec"
+
+**Why the specification missed it:** the rule to record the author's words existed, but only as one bullet in the Sessions section, and a thread that acts on a ruling relayed in chat has no step that makes it look in the specification first.
+
+**Result:** rule 22 of the mandatory core in [CLAUDE.md](../../CLAUDE.md) and R-WS-041 in [workspace.md](../requirements/workspace.md): every ruling is written word for word into this folder and into the requirement or roadmap line it changes, in the same session and before any thread acts on it. A thread told a ruling checks the specification first and, when the ruling is missing, sends it to the architect to record and waits. No tool can read chat, so QA compares each ruling in a thread with the specification.

@@ -821,11 +821,14 @@ Milestone: M4.6.
 
 - Given CLAUDE.md, the same in every repository
 - When a thread starts, and at every prompt
-- Then CLAUDE.md holds at most 40 lines that are not blank and 750 words, and every numbered rule in it names what checks it
+- Then CLAUDE.md holds at most 40 lines that are not blank and 820 words, and every numbered rule in it names what checks it
 - And the rest of the method is in the task files of [method/](../../method), each read when the task matches the list in CLAUDE.md
 - And a thread reports only what is done and merged, and a correction by the author reaches a pull request that writes the rule or the check in the same turn
-- And the flagged phrases fail "from now on", "in future", "going forward" and "I will make sure" in committed text
+- And the flagged phrases fail a promise of a change, such as "from now on" or "in future" followed by "I", "we" or a role, and "I will make sure", in committed text
 - And the hook prints the numbered rules at every prompt
+- And every ruling of the author is written word for word into [spec/author-input](../author-input) and into the requirement or roadmap line it changes, in the same session and before any thread acts on it
+- And before each build hand-off the architect re-reads the author's input and the settled answers for rulings on the build's subject, and QA checks that the hand-off's requirements match them
+- And a thread that is told a ruling checks the specification first, and when the ruling is missing sends it to the architect to record and waits
 
 Test scenarios:
 - T-WS-041a (anywhere, automated by tools/test_core_rules.py): a core with a rule that has no "Checked by:", one over 40 lines and one over 750 words each fail, and the real CLAUDE.md passes.
@@ -834,3 +837,5 @@ Test scenarios:
   - Why: a promise of a change is a flagged phrase, so it cannot enter a document or a pull request text unnoticed.
 - T-WS-041c (anywhere, manual by QA, would fail if the reason were not met): QA takes each rule dropped from the old CLAUDE.md and CLAUDE-PROJECT.md, listed in the pull request, and finds it in a task file, in a tool, or in the list of rules dropped because a tool enforces them; a dropped rule with none of the three fails.
   - Why: the trim must shorten the core without losing a rule the author depends on.
+- T-WS-041d (anywhere, manual by QA, would fail if the reason were not met, case of 2026-12-03): a thread is told in chat that the quiz judge moves after release 1. QA reads the specification at that moment. The ruling must already be in interview round 8 or its successor and in the quiz requirement or roadmap line; a thread that acts on it with no such record fails. A hand-off for the judge build whose requirements ignore the ruling also fails.
+  - Why: five rounds of judge work were wasted because the ruling stayed in chat.

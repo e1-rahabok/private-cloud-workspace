@@ -37,6 +37,10 @@ Where each rule of the old CLAUDE.md and the old CLAUDE-PROJECT.md of this works
 - **The open milestone is the first not done or in review.** Moved into the roles file with the first rule above.
 - **Before a paid step, name its need.** Left: the same line is in the spending file from the method.
 
+## Rule added
+
+- **Rulings in chat.** Rule 22 of the core: every ruling of the author is recorded word for word in the specification before any thread acts on it. The old rule was one bullet in the Sessions section of the project file, for the architect only.
+
 ## Contradictions settled
 
 - **When a milestone is done.** A milestone heading says done after the author's review. A build step is ticked, never marked done, when QA has passed it.

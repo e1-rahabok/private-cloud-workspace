@@ -27,6 +27,7 @@ Mandatory core of spec-driven development, for any project. Every rule is one li
 19. Text a person reads has plain words, no internal ID, code name or undefined abbreviation, no slogan, no "X, not Y". Checked by: the style check; a QA row.
 20. Replies to the author use bullets and short sentences, no thanks or apology, and separate what is known, believed and not checked. Checked by: the author.
 21. Platform memory holds only pointers. Every rule lives in a repository file. When work remains, end the session with the next prompt. Checked by: QA quotes the memory at each run.
+22. Write every ruling of the author word for word into spec/author-input, and into the requirement or roadmap line it changes, in the same session and before any thread acts on it. A thread told a ruling checks the spec first; if the ruling is missing, it sends it to the architect to record and waits. Before each build hand-off the architect re-reads spec/author-input and the settled answers for rulings on the build's subject. Checked by: QA compares each ruling in the thread, and the hand-off's requirements, with the spec; the author.
 
 ## Task files
 

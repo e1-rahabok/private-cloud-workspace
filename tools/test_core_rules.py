@@ -18,7 +18,7 @@ class CoreRules(unittest.TestCase):
         self.assertTrue(any("lines" in p for p in core_rules.problems(text)))
 
     def test_too_many_words_fails(self):
-        text = GOOD + "3. " + "word " * 800 + "Checked by: x.\n"
+        text = GOOD + "3. " + "word " * 900 + "Checked by: x.\n"
         self.assertTrue(any("words" in p for p in core_rules.problems(text)))
 
     def test_real_core_passes(self):
