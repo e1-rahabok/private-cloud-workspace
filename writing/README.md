@@ -31,5 +31,5 @@ The general writing rules of every repository of Private Cloud Manager, held onc
 ## The check
 
 - [tools/style.py](../tools/style.py) checks the flagged phrases in every document, and the headings and tables in documents for people. With `--repo` it checks a child repository's clone.
-- [isvara's check:page-copy](https://github.com/e1-rahabok/isvara/blob/main/website/tests/check-page-copy.mjs) reads the tagline rule on every built page outside the Book's text, and fails the build with the page and the line.
+- [isvara's check:page-taglines](https://github.com/e1-rahabok/isvara/blob/main/website/tests/check-page-taglines.mjs) reads the tagline rule on every built page outside the Book's text, and fails the build with the page and the line.
 - What no pattern finds, slogans, "X, not Y", hedging and praise, is left to review: read each changed line with the lines around it.
