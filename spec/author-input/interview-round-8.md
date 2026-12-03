@@ -1,0 +1,107 @@
+# Interview, round 8
+
+The author's input from 2026-12-03, word for word, with what Claude made of it. IDs are explained in the [glossary](../glossary.md).
+
+## Resolving finished threads without saying so
+
+The author, 2026-12-03, in the project chat, after the project chat said again: "From now on I resolve a finished thread as soon as its pull request merges." The author wrote: "You said that 3x already. How to make you stop saying it again in future? We're in SDD mode. This is basic working."
+
+**Result:** a rule in [CLAUDE-PROJECT.md](../../CLAUDE-PROJECT.md), section Sessions. The project chat resolves a finished thread by itself when its work is finished and each of its pull requests is merged or closed. It makes no announcement and posts no line about housekeeping. It posts only a result, a question, a failure or the state of the open threads. The author never has to ask for it.
+
+## VMware expert role and domain checks
+
+The author, 2026-12-03, in the project chat, on how Claude loads VMware knowledge. The author wrote: "Whose choice? Did the Claude readme say you are VMware VCDX, an expert in vSphere performance management and capacity management? How to ensure you load VMware skills as you have 0 knowledge, hence making all sorts of dumb mistakes all over the places."
+
+The author wrote on the sources: "Yes. why do you need more? That's 2000 pages. I thought it's too much? Remember I do not want Fable."
+
+The author answered the proposed rules: "Do you agree with the QA row and the first-message rule above? YES." and "Screenshot questions in the quiz: in or out? I recommend in. AGREE" and "Which other domain mistakes did you find today, so the QA row is tested on real cases? I EXPECT YOU TO DO THAT. If you cannot, be specific and ask me." (Superseded 2026-12-03, see the section Screenshot questions after release 1.0.)
+
+On the fifth pillar names, the author wrote: "A: Security and Value everywhere. The overview image text is fixed."
+
+**Result:**
+- [CLAUDE.md](../../CLAUDE.md), section Before acting: every thread starts as a VMware Certified Design Expert level specialist, reads the Agent E2 glossary and only the knowledge files that cover its task (the Word books are about 2,000 pages), and lists them at the top of its first message.
+- Section Roles: each hand-off names those Agent E2 files.
+- Section QA: one row per domain fact with the file, section and quoted line; a fact with no file behind it fails the build; a conflict between the file and the author's original goes to the architect.
+- [CLAUDE-PROJECT.md](../../CLAUDE-PROJECT.md), section Domain: the Agent E2 file is read before a build and a QA row too, not only before a requirement.
+- The pillar names are Security and Value everywhere.
+- The quiz includes the screenshot questions; the architect thread writes that requirement. (Superseded 2026-12-03, see the section Screenshot questions after release 1.0.)
+
+**2026-12-03, how to show a conflict between two sources.** On a plan to have the builder put two conflicting sources side by side with the exact lines quoted, the author wrote: "In future, no need to build. The builder does a poor job as it chops the context. Just show me links to both files, with text to search. Write down in your spec"
+
+**Result:**
+- [CLAUDE-PROJECT.md](../../CLAUDE-PROJECT.md), section Sessions: a question that depends on a conflict between two sources gives a link to each file and the exact text to search for in each, and builds no side-by-side page.
+
+The author, 2026-12-03, on the pillars drawing (reported by the project chat): the new file `Ops Management.drawio` in agent-e2 (commit 5a0826f) replaces the old `pillar-of-operations.png`, which was missing Share. The file has Share and Buffer as separate grey boxes, and the boxes Compliance, Security, Sustainability, Inventory, Configuration, Value, Cost and Price, and tooltips on most boxes. The author also said that both finding flow diagrams are valid: the original is more detailed and Agent E2's is higher level on purpose; the finding flow stays as drawn.
+
+**Result:** the file is the original of the pillars drawing, and its box set wins over R-DIAGRAM-003 and T-DIAGRAM-003a where they conflict; Security and Value stay the pillar names in prose (isvara's diagrams.md). The finding flow stays as drawn. Q-ISVARA-19 asks for the text of six boxes: three whose tooltips repeat another box's and three with no tooltip.
+
+## Repeated promises of change
+
+The author, 2026-12-03, in the project chat: "You've said "change from now on" a hundred times in the last few months. What is needed so you stop lying? Maybe trim your own rules? The rules in the repository are too long for you to differentiate mandatory and secondary rules?"
+
+**Result:** a proposal for the author's review in [rules-trim-proposal.md](../design/rules-trim-proposal.md): the sizes of the rule files, the rules that repeat, contradict or are already checked by a tool, a draft of a short mandatory core, and a rule against promising a change. No rule is changed or deleted until the author answers.
+
+**2026-12-03, open drawing items go to the side-by-side review.** On the open questions about the drawings (the text of six pillar boxes, the arrows without a tooltip, the unlinked boxes of the consumer and provider view, the frame at 375 pixels), the author wrote: "Document as items to review for me as part of my manual side by side review. I'll review them as one integrated set as the big picture matters more than the details."
+
+**Result:** the items are Part B of isvara's [book-vs-agent-e2.md](https://github.com/e1-rahabok/isvara/blob/main/spec/book-vs-agent-e2.md), each with its page link and the source file with text to search. Q-ISVARA-19 is answered by that list. No build waits for them; each drawing stays a draft until the author's review.
+
+**2026-12-03, the five pillars and the boxes under them.** On the rule that the pillars drawing shows no Compliance box, the author wrote: "No box title compliance is a wrong rule. There only 5 pillars of operations. Obviously, as the diagram gets details, additional boxes will appear. This thing is a logical drilling down of typical diagrams."
+
+**Result:** the pillars of operations are five. The drawing drills down: the other boxes of `Ops Management.drawio`, Compliance among them, are the detail that appears as the drawing gets more detailed. No rule forbids a Compliance box. Recorded in isvara's [diagrams.md](https://github.com/e1-rahabok/isvara/blob/main/spec/requirements/diagrams.md), R-DIAGRAM-003.
+
+## Reasoning before asking
+
+The author, 2026-12-03, in the project chat, after threads asked about a Compliance box, about Share against Buffer, and about a difference between two finding flow diagrams. The author wrote: "Why are so mechanical ? You have written rules that load VMware domain expertise. Does that rules bring operations management, performance management, capacity management expertise and keywords?
+
+You are asking level 101 question. You are thinking mechanically with 0 understanding of the rules you've written down"
+
+**Why the specification missed it:** the rule named files to read and gave no order of reasoning. It loaded knowledge and left the thread to ask. CLAUDE.md's Stop and ask also treated "two documents disagree" as a reason to stop, so a detailed drawing and a higher-level one of the same model looked like a conflict.
+
+**Result:** R-WS-040 in [workspace.md](../requirements/workspace.md) and the rule in [CLAUDE-PROJECT.md](../../CLAUDE-PROJECT.md), section Domain: before any question, a thread decides as a VCDX-level performance and capacity specialist from the Agent E2 files (layer of each source, pillar of each box, lever and its layer, label against tooltip) and asks only for what the files lack. The rule lives in this one file; each repository's CLAUDE-PROJECT.md already sends work across repositories to it. The cases of that day are the test scenarios.
+
+## Quotes moved out of the rule files
+
+The author's words that stood inside rule lines, moved here word for word when the rules were trimmed. The rule lines keep a link to this section.
+
+- The author, 2026-11-28: "Anything under $10 no need my approval" (was in spending)
+- The author, 2026-12-03: "you butchered the cadence map. It was ALREADY in HTML, why did you need to redesign it?" (was in conversions.md)
+- The author, 2026-12-03: "ensure you follow the original. Do not create ugly diagram." (was in conversions.md)
+- The author, 2026-12-01: "Next time, always give context when you are asking", after a question about "the zip" that did not say which zip (was in replies-and-questions.md)
+- The author, 2026-12-02: AI-written pages for people still held generated wording (was in writing.md)
+- The author, 2026-12-02: "pick Level 400 but short", said earlier, recorded nowhere, and the opposite written as the rule (was in project-chat-and-threads.md)
+- The author, 2026-12-03: "In future, no need to build. The builder does a poor job as it chops the context. Just show me links to both files, with text to search." (was in project-chat-and-threads.md)
+- The author, 2026-12-02: "You decide. We're in SDD mode. You ask for requirements with full context not short form" (was in project-chat-and-threads.md)
+- The author, 2026-12-03: "You said that 3x already. How to make you stop saying it again in future? We're in SDD mode. This is basic working." (was in project-chat-and-threads.md)
+- The author, 2026-11-30 (was in project-chat-and-threads.md)
+- The author, 2026-12-02 (was in lab-vercel-domain.md)
+
+## Rulings kept in chat and lost to the specification
+
+The author, 2026-12-03, in the project chat, on the quiz judge that was ruled "after release 1" in chat several times and never reached the specification, so that five rounds of judge work were wasted: "Move after release 1. I've been saying this again and again. Why you keep ignoring the spec? Always update the spec." and "That's why I said you wasted time and tokens. The Chat is a flaw in  Claude architecture as you forget about the spec"
+
+**Why the specification missed it:** the rule to record the author's words existed, but only as one bullet in the Sessions section, and a thread that acts on a ruling relayed in chat has no step that makes it look in the specification first.
+
+**Result:** rule 22 of the mandatory core in [CLAUDE.md](../../CLAUDE.md) and R-WS-041 in [workspace.md](../requirements/workspace.md): every ruling is written word for word into this folder and into the requirement or roadmap line it changes, in the same session and before any thread acts on it. A thread told a ruling checks the specification first and, when the ruling is missing, sends it to the architect to record and waits. No tool can read chat, so QA compares each ruling in a thread with the specification.
+
+- **The quiz's model judge** (isvara R-PRACTICE-003, R-PRACTICE-012), 2026-12-03:
+  - Words: "Why do we need the judge? What is the problem you are trying to solve? Agent E2  questions are proven"; "You already updated the spec that a judge is not needed. That's after release 1."; "Move after release 1. I've been saying this again and again. Why you keep ignoring the spec? Always update the spec."
+  - Result: the judge moves after release 1.0 and no release 1.0 gate reads it; the free checks stay; no check or reading keeps a question out for arithmetic (unenforced in release 1.0), and Agent E2 corrects any question that needs a computed value.
+
+## Infrastructure questions until release 1.0
+
+The author, 2026-12-03, in the project chat, on threads that kept asking infrastructure questions while the author wanted to compare the new website with the live one by hand
+
+**The author's words:** "You said no more infrastructure questions to me until release 1.0 is out so that we can focus on the manual side-by-side website comparison. Why did you keep on asking unnecessary questions before you deliver the new website for manual side by side review? Stop!"
+
+**Why the specification missed it:** the earlier ruling was given in chat and no rule in the core or the roadmap held it, so a thread that did not remember it asked.
+
+**Result:** rule 9 of the mandatory core in [CLAUDE.md](../../CLAUDE.md), and the milestone M4.6 line in [ROADMAP.md](../../ROADMAP.md): until release 1.0 is out, no thread asks the author about infrastructure, CI, repository settings, emails or tooling. It decides, or records the point for after release 1.0.
+
+## Screenshot questions after release 1.0
+
+The author, 2026-12-03, in the project chat, after being told that a quiz play is 10 questions drawn from the pool of 36 (R-PRACTICE-002).
+
+**The author's words:** "If yes defer screenshot question to after release 1. Focus on delivering the new isvara site for my manual side by side comparison. I need to see the whole thing first. Details can follow later"
+
+**Result:** the quiz and the daily question of release 1.0 hold the pool of 36 text questions of R-PRACTICE-009 and no question with an attachment. Showing the screenshot, chart or table of a question on isvara.io, the Agent E2 export step that carries a question's images, and the specification of both move to the list After release 1.0 in [ROADMAP.md](../../ROADMAP.md). No release 1.0 gate reads them. The rule that leaves attachment questions out of the pool (SCOPE-10, R-PRACTICE-009) stays as it is.
+
