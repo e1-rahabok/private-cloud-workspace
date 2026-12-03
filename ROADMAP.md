@@ -283,6 +283,7 @@ The blockers of M5 to M9, who clears each, the author's one list of steps and th
 - **Requirements:** R-WS-041 in [workspace.md](spec/requirements/workspace.md).
 - [ ] The workspace's CLAUDE.md, task files, hook and size check (R-WS-041).
 - [ ] The same CLAUDE.md and a trimmed CLAUDE-PROJECT.md in agent-e2, PCM-Adapter, private-cloud-manager, isvara and isvara-2 (R-WS-041).
+- [ ] QA's gaps and the ruling of 2026-12-03 on infrastructure questions: a test of the stale-section check, plain-form references, more promise phrases, rule 7 linking the domain file, and rule 9 asking the author nothing about infrastructure until release 1.0 is out (R-WS-041).
 
 ### M5 Ask and reader messages: in progress
 

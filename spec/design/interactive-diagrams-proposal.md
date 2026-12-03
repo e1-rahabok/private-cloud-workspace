@@ -47,7 +47,7 @@ Need: SCOPE-9 in the [brief](../brief.md) makes infographics a core feature of r
 
 ## Differences between the drawings, settled from the sources
 
-Agent E2's knowledge is the master (agent-e2 CLAUDE-PROJECT.md, section Facts and sources); the Word books carry the author's text. Both were read.
+Agent E2's knowledge is the master ([agent-e2 CLAUDE-PROJECT.md](https://github.com/e1-rahabok/agent-e2/blob/main/CLAUDE-PROJECT.md), section Facts and sources); the Word books carry the author's text. Both were read.
 
 - Review times: [proactive-operations.md](https://github.com/e1-rahabok/agent-e2/blob/main/ai-knowledge/sp5-framework/concepts/proactive-operations.md), lines 49 to 52, gives the daily check about 5 minutes when there is no problem, the weekly check about 1 hour and the monthly review about 1 day. It says the image shows 10 minutes and that 5 is right (also line 116).
 - The Word books state no duration in their text. Agent E2 wins.
