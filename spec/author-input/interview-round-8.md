@@ -105,3 +105,11 @@ The author, 2026-12-03, in the project chat, after being told that a quiz play i
 
 **Result:** the quiz and the daily question of release 1.0 hold the pool of 36 text questions of R-PRACTICE-009 and no question with an attachment. Showing the screenshot, chart or table of a question on isvara.io, the Agent E2 export step that carries a question's images, and the specification of both move to the list After release 1.0 in [ROADMAP.md](../../ROADMAP.md). No release 1.0 gate reads them. The rule that leaves attachment questions out of the pool (SCOPE-10, R-PRACTICE-009) stays as it is.
 
+
+## The home page's answer card, the "For leaders" label and the question's code block
+
+The author, 2026-12-03, in the project chat, with two screenshots of the new site's home page and of the quiz of the week.
+
+**The author's words:** "Why does the title say "The Answer"? Nothing is clickable. What is site functionality or feature you're trying to show off here? Misconception? Show me the spec that resulted in this nonsensical design. BTW, it's placed next to a quote, but unrelated to it. The title "For Leader" is way too obscure. CIO won't have time to search. Bad formatting on the question. That's supposed to be esxtop. So it should be monospace font."
+
+**Result:** [R-SITE-002](https://github.com/e1-rahabok/isvara/blob/main/spec/requirements/site.md) in isvara: the author's answer is a line under the home page's title, the quote of the week stands in a box of its own, titled by itself, and the link to the page for CIOs reads "CIO brief: the eleven corrections on one page"; the menu and the page carry the name "CIO brief". [R-PRACTICE-013](https://github.com/e1-rahabok/isvara/blob/main/spec/requirements/practice.md) in isvara: a question's fenced block shows in monospace on the quiz, the quiz of the week and the daily question.
