@@ -10,7 +10,8 @@ Read when the task matches. The mandatory core is in [CLAUDE.md](../CLAUDE.md). 
 - Search every repository for the fact the change replaces, in any wording.
 - Read the whole change. Fail it for work outside the hand-off, a weakened, skipped or deleted test, a credential or a private address.
 - For each page, message or document a person reads: read it in the form its reader sees, as that reader.
-- Write one row that lists each of its lines with an internal ID, a code name, an abbreviation the page does not define, a slogan, an "X, not Y", a flagged phrase or a sentence about the text itself.
+- Write one row for each page that the change adds or edits, with the page's address and every heading and sentence of the change as read; a report with no such row for a changed page fails.
+- In that row, list each of its lines with an internal ID, a code name, an abbreviation the page does not define, a slogan, an "X, not Y", a flagged phrase or a sentence about the text itself.
 - Send the work back when that row lists any line.
 - Check each claim of the implementer's report against the branch.
 - Write one row for each test scenario and each check above: what was done, the result (pass, fail or not run), and the proof: the command with its last lines, a screenshot, or the address with its answer.
