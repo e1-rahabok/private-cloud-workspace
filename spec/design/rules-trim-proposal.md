@@ -25,7 +25,7 @@ For the author's review. Nothing in this proposal is in force, and no rule is de
 
 - Rule lines are the lines that start with a dash. PCM-Adapter writes its rules as paragraphs.
 - A thread in this workspace reads 5,893 words before it starts. A thread in isvara reads 11,738.
-- The six clones hold 42,063 words of rules in all. The same CLAUDE.md is 17,946 of them.
+- The six clones hold 41,907 words of rules in all. The same CLAUDE.md is 17,946 of them.
 - 537 of the 673 lines of isvara's file describe the site's architecture. They are documentation, not rules.
 - About 320 rule lines in all, with no marker for mandatory or secondary.
 
