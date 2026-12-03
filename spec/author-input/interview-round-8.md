@@ -96,3 +96,12 @@ The author, 2026-12-03, in the project chat, on threads that kept asking infrast
 **Why the specification missed it:** the earlier ruling was given in chat and no rule in the core or the roadmap held it, so a thread that did not remember it asked.
 
 **Result:** rule 9 of the mandatory core in [CLAUDE.md](../../CLAUDE.md), and the milestone M4.6 line in [ROADMAP.md](../../ROADMAP.md): until release 1.0 is out, no thread asks the author about infrastructure, CI, repository settings, emails or tooling. It decides, or records the point for after release 1.0.
+
+## Screenshot questions after release 1.0
+
+The author, 2026-12-03, in the project chat, after being told that a quiz play is 10 questions drawn from the pool of 36 (R-PRACTICE-002).
+
+**The author's words:** "If yes defer screenshot question to after release 1. Focus on delivering the new isvara site for my manual side by side comparison. I need to see the whole thing first. Details can follow later"
+
+**Result:** the quiz and the daily question of release 1.0 hold the pool of 36 text questions of R-PRACTICE-009 and no question with an attachment. Showing the screenshot, chart or table of a question on isvara.io, the Agent E2 export step that carries a question's images, and the specification of both move to the list After release 1.0 in [ROADMAP.md](../../ROADMAP.md). No release 1.0 gate reads them. The rule that leaves attachment questions out of the pool (SCOPE-10, R-PRACTICE-009) stays as it is.
+
