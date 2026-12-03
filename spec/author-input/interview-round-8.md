@@ -37,7 +37,9 @@ The author, 2026-12-03, on the pillars drawing (reported by the project chat): t
 
 ## Reasoning before asking
 
-The author, 2026-12-03, in the project chat, after threads asked about a Compliance box, about Share against Buffer, and about a difference between two finding flow diagrams. The author wrote: "Why are so mechanical ? You have written rules that load VMware domain expertise. Does that rules bring operations management, performance management, capacity management expertise and keywords? You are asking level 101 question. You are thinking mechanically with 0 understanding of the rules you've written down"
+The author, 2026-12-03, in the project chat, after threads asked about a Compliance box, about Share against Buffer, and about a difference between two finding flow diagrams. The author wrote: "Why are so mechanical ? You have written rules that load VMware domain expertise. Does that rules bring operations management, performance management, capacity management expertise and keywords?
+
+You are asking level 101 question. You are thinking mechanically with 0 understanding of the rules you've written down"
 
 **Why the specification missed it:** the rule named files to read and gave no order of reasoning. It loaded knowledge and left the thread to ask. CLAUDE.md's Stop and ask also treated "two documents disagree" as a reason to stop, so a detailed drawing and a higher-level one of the same model looked like a conflict.
 

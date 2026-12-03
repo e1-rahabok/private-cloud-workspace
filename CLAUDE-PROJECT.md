@@ -109,7 +109,7 @@ Rules, tools and paths of this project: Private Cloud Manager and its repositori
 - Reason in this order:
   - Name the layer of each source: a higher-level view and a detailed view of one model do not conflict; the detailed view adds boxes under the top level.
   - The five pillars (Availability, Performance, Security, Capacity, Value) are the top level. A detailed drawing drills each pillar into measures and levers: Compliance under Security, Cost and Price under Value. A box the overview lacks is a child of a pillar, never a contradiction.
-  - Name each lever by what it does and which layer produces it. Reservation in planning becomes Share in running: relative priority under contention. Buffer is headroom held back after HA, subtracted in capacity and ignored in performance. They are two levers; never ask whether to merge them.
+  - Name each lever by what it does and which layer produces it. Share feeds contention as the quality-of-service lever, and reservation in the planning stage becomes share in the running stage (overview.md, section Capacity). Buffer is headroom held back after HA, subtracted in capacity and ignored in performance. They are two levers; never ask whether to merge them.
   - A label names a box and its tooltip explains it. A tooltip that adds detail to its label is no conflict. A tooltip that repeats another box's is a defect to report.
   - Search the glossary entry of each term and read its Not to confuse with line before judging that a term is misused.
 - Two sources conflict only when, at the same layer, they give a different number, threshold, formula or name for the same thing. Only then follow the conflict rule above: a link to each file and the text to search for.
