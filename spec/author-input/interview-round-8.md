@@ -14,7 +14,7 @@ The author, 2026-12-03, in the project chat, on how Claude loads VMware knowledg
 
 The author wrote on the sources: "Yes. why do you need more? That's 2000 pages. I thought it's too much? Remember I do not want Fable."
 
-The author answered the proposed rules: "Do you agree with the QA row and the first-message rule above? YES." and "Screenshot questions in the quiz: in or out? I recommend in. AGREE" and "Which other domain mistakes did you find today, so the QA row is tested on real cases? I EXPECT YOU TO DO THAT. If you cannot, be specific and ask me."
+The author answered the proposed rules: "Do you agree with the QA row and the first-message rule above? YES." and "Screenshot questions in the quiz: in or out? I recommend in. AGREE" and "Which other domain mistakes did you find today, so the QA row is tested on real cases? I EXPECT YOU TO DO THAT. If you cannot, be specific and ask me." (Superseded 2026-12-03, see the section Screenshot questions after release 1.0.)
 
 On the fifth pillar names, the author wrote: "A: Security and Value everywhere. The overview image text is fixed."
 
@@ -24,7 +24,7 @@ On the fifth pillar names, the author wrote: "A: Security and Value everywhere. 
 - Section QA: one row per domain fact with the file, section and quoted line; a fact with no file behind it fails the build; a conflict between the file and the author's original goes to the architect.
 - [CLAUDE-PROJECT.md](../../CLAUDE-PROJECT.md), section Domain: the Agent E2 file is read before a build and a QA row too, not only before a requirement.
 - The pillar names are Security and Value everywhere.
-- The quiz includes the screenshot questions; the architect thread writes that requirement.
+- The quiz includes the screenshot questions; the architect thread writes that requirement. (Superseded 2026-12-03, see the section Screenshot questions after release 1.0.)
 
 **2026-12-03, how to show a conflict between two sources.** On a plan to have the builder put two conflicting sources side by side with the exact lines quoted, the author wrote: "In future, no need to build. The builder does a poor job as it chops the context. Just show me links to both files, with text to search. Write down in your spec"
 
