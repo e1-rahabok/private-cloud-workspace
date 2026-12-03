@@ -25,3 +25,8 @@ On the fifth pillar names, the author wrote: "A: Security and Value everywhere. 
 - [CLAUDE-PROJECT.md](../../CLAUDE-PROJECT.md), section Domain: the Agent E2 file is read before a build and a QA row too, not only before a requirement.
 - The pillar names are Security and Value everywhere.
 - The quiz includes the screenshot questions; the architect thread writes that requirement.
+
+**2026-12-03, how to show a conflict between two sources.** On a plan to have the builder put two conflicting sources side by side with the exact lines quoted, the author wrote: "In future, no need to build. The builder does a poor job as it chops the context. Just show me links to both files, with text to search. Write down in your spec"
+
+**Result:**
+- [CLAUDE-PROJECT.md](../../CLAUDE-PROJECT.md), section Sessions: a question that depends on a conflict between two sources gives a link to each file and the exact text to search for in each, and builds no side-by-side page.
