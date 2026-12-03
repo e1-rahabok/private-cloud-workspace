@@ -85,4 +85,4 @@ The author, 2026-12-03, in the project chat, on the quiz judge that was ruled "a
 
 - **The quiz's model judge** (isvara R-PRACTICE-003, R-PRACTICE-012), 2026-12-03:
   - Words: "Why do we need the judge? What is the problem you are trying to solve? Agent E2  questions are proven"; "You already updated the spec that a judge is not needed. That's after release 1."; "Move after release 1. I've been saying this again and again. Why you keep ignoring the spec? Always update the spec."
-  - Result: the judge moves after release 1.0 and no release 1.0 gate reads it; free checks and QA's one reading for arithmetic stay.
+  - Result: the judge moves after release 1.0 and no release 1.0 gate reads it; the free checks stay; no check or reading keeps a question out for arithmetic (unenforced in release 1.0), and Agent E2 corrects any question that needs a computed value.
