@@ -10,7 +10,7 @@ VMware administrators have the author's knowledge inside their own private cloud
 
 What release 1.0 holds and why is in the [brief](spec/brief.md): its goals and success (GOAL-4, GOAL-5), its scope (SCOPE-1 to SCOPE-11, and SCOPE-20) and what waits until after it (SCOPE-12 to SCOPE-19). How it is built is in the [system design](spec/design/system.md), and how it is proven in the [test plan](spec/test-plan.md). isvara.io's rebuild comes first and is most of the work (M4 to M7); PCM's live demo (M8) needs the lab, and Your own vCenter (M9), a standalone web application that isvara.io hosts and links to, comes last because it is not urgent. It needs only M2, never M7.
 
-![Release 1.0 milestones and what each depends on: Claude's method done before them; M1 to M3.5 done; M3.6 in review; M4 in progress; M4.5 in review; M5 to M9 not started; M1 leads to M2; M2 to M3 and M4; M3 to M3.5, M5 and M8; M3.5 to M3.6; M4 to M4.5, M5 and M6; M5 and M6 to M7; M9 needs only M2 and has no arrow](images/roadmap.svg)
+![Release 1.0 milestones and what each depends on: Claude's method done before them; M1 to M3.5 done; M3.6 in review; M4 in progress; M4.5 to M9 not started; M1 leads to M2; M2 to M3 and M4; M3 to M3.5, M5 and M8; M3.5 to M3.6; M4 to M4.5, M5 and M6; M5 and M6 to M7; M9 needs only M2 and has no arrow](images/roadmap.svg)
 
 <details>
 <summary>Text of the diagram, for readers that cannot see it</summary>
@@ -29,7 +29,7 @@ Boxes, nested as drawn:
 - **M7 isvara.io switch-over** (Not started): Home, What's New, manual; old links redirected
 - **Tutorial online** (In review): The method tutorial on the parallel isvara.io
 - **M6 isvara.io practice** (Not started): Quiz, daily question; catalog calculators
-- **Interactive diagrams** (In review): The Book's doors as text-bearing drawings
+- **Interactive diagrams** (Not started): The Book's doors as text-bearing drawings
 - **M9 Your own vCenter** (Not started): Standalone app, hosted on isvara.io; needs only M2
 
 Arrows (from, to, label):
