@@ -82,3 +82,7 @@ The author, 2026-12-03, in the project chat, on the quiz judge that was ruled "a
 **Why the specification missed it:** the rule to record the author's words existed, but only as one bullet in the Sessions section, and a thread that acts on a ruling relayed in chat has no step that makes it look in the specification first.
 
 **Result:** rule 22 of the mandatory core in [CLAUDE.md](../../CLAUDE.md) and R-WS-041 in [workspace.md](../requirements/workspace.md): every ruling is written word for word into this folder and into the requirement or roadmap line it changes, in the same session and before any thread acts on it. A thread told a ruling checks the specification first and, when the ruling is missing, sends it to the architect to record and waits. No tool can read chat, so QA compares each ruling in a thread with the specification.
+
+- **The quiz's model judge** (isvara R-PRACTICE-003, R-PRACTICE-012), 2026-12-03:
+  - Words: "Why do we need the judge? What is the problem you are trying to solve? Agent E2  questions are proven"; "You already updated the spec that a judge is not needed. That's after release 1."; "Move after release 1. I've been saying this again and again. Why you keep ignoring the spec? Always update the spec."
+  - Result: the judge moves after release 1.0 and no release 1.0 gate reads it; free checks and QA's one reading for arithmetic stay.
