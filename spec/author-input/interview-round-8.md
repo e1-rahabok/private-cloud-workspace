@@ -59,6 +59,30 @@ You are asking level 101 question. You are thinking mechanically with 0 understa
 
 **Result:** R-WS-040 in [workspace.md](../requirements/workspace.md) and the rule in [CLAUDE-PROJECT.md](../../CLAUDE-PROJECT.md), section Domain: before any question, a thread decides as a VCDX-level performance and capacity specialist from the Agent E2 files (layer of each source, pillar of each box, lever and its layer, label against tooltip) and asks only for what the files lack. The rule lives in this one file; each repository's CLAUDE-PROJECT.md already sends work across repositories to it. The cases of that day are the test scenarios.
 
+## Quotes moved out of the rule files
+
+The author's words that stood inside rule lines, moved here word for word when the rules were trimmed. The rule lines keep a link to this section.
+
+- The author, 2026-11-28: "Anything under $10 no need my approval" (was in spending)
+- The author, 2026-12-03: "you butchered the cadence map. It was ALREADY in HTML, why did you need to redesign it?" (was in conversions.md)
+- The author, 2026-12-03: "ensure you follow the original. Do not create ugly diagram." (was in conversions.md)
+- The author, 2026-12-01: "Next time, always give context when you are asking", after a question about "the zip" that did not say which zip (was in replies-and-questions.md)
+- The author, 2026-12-02: AI-written pages for people still held generated wording (was in writing.md)
+- The author, 2026-12-02: "pick Level 400 but short", said earlier, recorded nowhere, and the opposite written as the rule (was in project-chat-and-threads.md)
+- The author, 2026-12-03: "In future, no need to build. The builder does a poor job as it chops the context. Just show me links to both files, with text to search." (was in project-chat-and-threads.md)
+- The author, 2026-12-02: "You decide. We're in SDD mode. You ask for requirements with full context not short form" (was in project-chat-and-threads.md)
+- The author, 2026-12-03: "You said that 3x already. How to make you stop saying it again in future? We're in SDD mode. This is basic working." (was in project-chat-and-threads.md)
+- The author, 2026-11-30 (was in project-chat-and-threads.md)
+- The author, 2026-12-02 (was in lab-vercel-domain.md)
+
+## Rulings kept in chat and lost to the specification
+
+The author, 2026-12-03, in the project chat, on the quiz judge that was ruled "after release 1" in chat several times and never reached the specification, so that five rounds of judge work were wasted: "Move after release 1. I've been saying this again and again. Why you keep ignoring the spec? Always update the spec." and "That's why I said you wasted time and tokens. The Chat is a flaw in  Claude architecture as you forget about the spec"
+
+**Why the specification missed it:** the rule to record the author's words existed, but only as one bullet in the Sessions section, and a thread that acts on a ruling relayed in chat has no step that makes it look in the specification first.
+
+**Result:** rule 22 of the mandatory core in [CLAUDE.md](../../CLAUDE.md) and R-WS-041 in [workspace.md](../requirements/workspace.md): every ruling is written word for word into this folder and into the requirement or roadmap line it changes, in the same session and before any thread acts on it. A thread told a ruling checks the specification first and, when the ruling is missing, sends it to the architect to record and waits. No tool can read chat, so QA compares each ruling in a thread with the specification.
+
 - **The quiz's model judge** (isvara R-PRACTICE-003, R-PRACTICE-012), 2026-12-03:
   - Words: "Why do we need the judge? What is the problem you are trying to solve? Agent E2  questions are proven"; "You already updated the spec that a judge is not needed. That's after release 1."; "Move after release 1. I've been saying this again and again. Why you keep ignoring the spec? Always update the spec."
   - Result: the judge moves after release 1.0 and no release 1.0 gate reads it; free checks and QA's one reading for arithmetic stay.
