@@ -86,3 +86,13 @@ The author, 2026-12-03, in the project chat, on the quiz judge that was ruled "a
 - **The quiz's model judge** (isvara R-PRACTICE-003, R-PRACTICE-012), 2026-12-03:
   - Words: "Why do we need the judge? What is the problem you are trying to solve? Agent E2  questions are proven"; "You already updated the spec that a judge is not needed. That's after release 1."; "Move after release 1. I've been saying this again and again. Why you keep ignoring the spec? Always update the spec."
   - Result: the judge moves after release 1.0 and no release 1.0 gate reads it; the free checks stay; no check or reading keeps a question out for arithmetic (unenforced in release 1.0), and Agent E2 corrects any question that needs a computed value.
+
+## Infrastructure questions until release 1.0
+
+The author, 2026-12-03, in the project chat, on threads that kept asking infrastructure questions while the author wanted to compare the new website with the live one by hand
+
+**The author's words:** "You said no more infrastructure questions to me until release 1.0 is out so that we can focus on the manual side-by-side website comparison. Why did you keep on asking unnecessary questions before you deliver the new website for manual side by side review? Stop!"
+
+**Why the specification missed it:** the earlier ruling was given in chat and no rule in the core or the roadmap held it, so a thread that did not remember it asked.
+
+**Result:** rule 9 of the mandatory core in [CLAUDE.md](../../CLAUDE.md), and the milestone M4.6 line in [ROADMAP.md](../../ROADMAP.md): until release 1.0 is out, no thread asks the author about infrastructure, CI, repository settings, emails or tooling. It decides, or records the point for after release 1.0.

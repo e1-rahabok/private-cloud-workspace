@@ -46,7 +46,7 @@ class PromisesOfChange(unittest.TestCase):
             return style.problems_of("private-cloud-workspace", Path(tmp), "README.md", flagged)
 
     def test_a_promise_fails(self):
-        for text in ["# Notes\n\nFrom now on the thread checks it.\n", "# Notes\n\nIn future we merge first.\n", "# Notes\n\nI will make sure it ships.\n"]:
+        for text in ["# Notes\n\nFrom now on the thread checks it.\n", "# Notes\n\nIn future we merge first.\n", "# Notes\n\nI will make sure it ships.\n", "# Notes\n\nFrom now on, QA reads it.\n", "# Notes\n\nI'll check it next time.\n"]:
             self.assertTrue(self.run_text(text), text)
 
     def test_the_quoted_words_pass(self):

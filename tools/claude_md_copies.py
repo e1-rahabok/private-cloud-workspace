@@ -20,24 +20,24 @@ ROOT = Path(__file__).resolve().parents[1]
 REPOS = ["agent-e2", "PCM-Adapter", "private-cloud-manager", "isvara"]
 
 
-SECTION_REF = re.compile(r"\[(CLAUDE(?:-PROJECT)?\.md)\]\([^)]*\),? section ([A-Z][A-Za-z ]+?)(?=[ ,.;:)]| and |$)")
+SECTION_REF = re.compile(r"(CLAUDE(?:-PROJECT)?\.md)(?:\]\((?!http)[^)]*\))?`?,? section ([A-Z][A-Za-z ]+?)(?=[ ,.;:)]| and |$)")
 SCANNED = ["method", "spec/requirements", "spec/design", "tutorial"]
 SKIPPED = {"rules-trim-proposal.md", "rules-trim-map.md", "16-case-study.md"}  # records of the trim itself
 
 
-def stale_sections() -> list[str]:
+def stale_sections(root: Path = ROOT) -> list[str]:
     """Section references to CLAUDE.md or CLAUDE-PROJECT.md whose heading no longer exists."""
-    heads = {n: set(re.findall(r"^#+ (.+?)\s*$", (ROOT / n).read_text(encoding="utf-8"), re.M))
+    heads = {n: set(re.findall(r"^#+ (.+?)\s*$", (root / n).read_text(encoding="utf-8"), re.M))
              for n in ("CLAUDE.md", "CLAUDE-PROJECT.md")}
     out = []
     for d in SCANNED:
-        for f in sorted((ROOT / d).rglob("*.md")):
+        for f in sorted((root / d).rglob("*.md")):
             if f.name in SKIPPED:
                 continue
             for i, line in enumerate(f.read_text(encoding="utf-8").splitlines(), 1):
                 for m in SECTION_REF.finditer(line):
                     if m.group(2).strip() not in heads[m.group(1)]:
-                        out.append(f"{f.relative_to(ROOT)}:{i} cites section {m.group(2).strip()} of {m.group(1)}, which has no such heading")
+                        out.append(f"{f.relative_to(root)}:{i} cites section {m.group(2).strip()} of {m.group(1)}, which has no such heading")
     return out
 
 

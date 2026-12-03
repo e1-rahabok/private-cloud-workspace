@@ -34,6 +34,8 @@ flagged_phrases:
   '(?i)\bready for (your|the author''s) approval\b': 'ready for your review'
   '(?i)(?<!")\b(from now on|going forward|in future),? (i|we|claude|the (thread|session|architect|builder|project chat)|each thread|every thread|threads|sessions)\b': 'report what is merged: write the rule or the check, link it, and say nothing about the future (R-WS-041)'
   '(?i)(?<!")\bi (will|''ll) make sure\b(?!")': 'report what is merged (R-WS-041)'
+  '(?i)(?<!")\b(from now on|going forward),\s': 'report what is merged: write the rule or the check, link it, and say nothing about the future (R-WS-041)'
+  '(?i)(?<!")\bi''ll (always|never|ensure|check|add|write|do|fix|update|make)\b': 'report what is merged (R-WS-041)'
 # Repository terms: one word per concept (project/terms.md). Checked in every markdown file except
 # project/terms.md, project/author-questions.md (the author's own words), and benchmark/results/.
 
