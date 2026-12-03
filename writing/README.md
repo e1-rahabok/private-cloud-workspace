@@ -24,7 +24,7 @@ The general writing rules of every repository of Private Cloud Manager, held onc
 
 - Titles and headings are noun phrases that name the topic, as in a reference book: "Sub-metric formulas" names a topic, where "How each sub-metric is calculated" asks a question.
 - No questions, no openers How, Why, What, When, Where, Which or Who, no commands and no claims in a heading. A claim is a fact: it goes in a bullet under the heading.
-- Agent E2 is named as the assistant that answers a visitor's question, and nowhere as the speaker of content. No heading, label or sentence says that Agent E2 says, thinks, knows, recommends or advises; a source is a link titled by the file (E1, 2026-12-03, R-CONTENT-027 in isvara).
+- Agent E2 is named as the assistant that answers a visitor's question, and nowhere as the speaker of content. No heading, label or sentence says that Agent E2 says, thinks, knows, recommends or advises; a source is a link titled by the file (E1, 2026-12-03, R-CONTENT-027 in isvara). The phrases are the list `speaker_phrases` in [flagged-phrases.yaml](flagged-phrases.yaml), read by isvara's `check:agent-labels` in the page code and in the built pages.
 - At most 8 words in a title and 9 in a heading; words in parentheses do not count.
 - Tables have short cells, about 12 words and at most 16, and at most 4 columns when cells hold text; a table of numbers can have more. A row with a long explanation becomes one bullet block: a bold item, one sub-bullet per field.
 

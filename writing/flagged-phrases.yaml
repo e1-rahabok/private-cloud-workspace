@@ -47,9 +47,6 @@ page_phrases:
   '(?i)\b(this page|this section|the text below) (explains|describes|shows|covers)\b': 'say the fact itself'
   '(?i)\bUntil you.ve defined good, every complaint is a crisis\b': 'slogan found on 2026-12-02; state the mechanism'
   '(?i)\bArticles written by AI from Agent E2\b': 'drop it; the Book is the author''s text'
-  '(?i)\b(what|how|where) agent e2 (says|thinks|knows|recommends|advises|suggests)\b': 'name the topic; Agent E2 is not a speaker (E1, 2026-12-03)'
-  '(?i)\bagent e2 (recommends|advises|suggests|thinks|believes)\b': 'state the content; Agent E2 only answers a visitor''s question (E1, 2026-12-03)'
-  '(?i)\bthe (operations )?advisor behind\b': 'Agent E2 answers questions; it is no advisor (E1, 2026-12-03)'
 # Patterns of internal IDs, for the same check. A bare "M3" or "C2" also matches ordinary text, so only the forms below are read.
 page_id_patterns:
   - '\b(R|T|Q)-[A-Z0-9]+-\d+[a-z]?\b'
@@ -70,3 +67,13 @@ allowed_abbreviations: [VM, HA, CPU, DRS, vCenter, ESXi, vSphere, VCF, RAM, SLA,
 # Drawings whose text is taken from the Book (R-WS-039, CONSTRAINT-11): the author's own words, out of scope like the Book. Each entry is a file name and the reason; the check skips the text of a listed file only.
 book_figures:
   io-path.svg: 'Book figure of the storage I/O path; its labels (HBA, SSD, GAVG, KAVG, VMFS) are the author''s words'
+
+# Phrases that present Agent E2 or an advisor as the speaker of a page's content (R-CONTENT-027 in isvara, E1, 2026-12-03).
+# Agent E2 answers a visitor's question and does nothing else on a page. isvara's `npm run check:agent-labels` reads this list
+# in the page code and in the built pages. Each key is a regular expression, written with a leading (?i); the value says what to write instead.
+speaker_phrases:
+  '(?i)\b(what|how|where) agent e2 (says|thinks|knows|recommends|advises|suggests)\b': 'name the topic; Agent E2 is not a speaker'
+  '(?i)\bagent e2 (recommends|advises|suggests|thinks|believes|reads|scores)\b': 'state the content; Agent E2 only answers a visitor''s question'
+  '(?i)\bagent e2(''|’)s (numbers|kpi|files|catalog|dashboard|dashboards|planning|capacity)\b': 'name the thing: the catalog, the knowledge files, the numbers'
+  '(?i)\bthe knowledge agent e2\b': 'the knowledge files'
+  '(?i)\badvisor\b': 'Agent E2 answers questions; it is no advisor'
