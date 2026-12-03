@@ -73,6 +73,13 @@ Rules, tools and paths of this project: Private Cloud Manager and its repositori
 - Never use the model Fable 5.2 for any thread or session: the author is token-limited (the author, 2026-11-30). Use Sonnet 5.5 or Haiku 5.5. Use Opus 5.5 only with the author's word.
 - The platform's memory and project instructions hold only what [CLAUDE.md](CLAUDE.md), section Where rules live, allows: a pointer to these two files, the repositories' names, the author's permission to merge, the ID of the message that gave it, and the folder of the project files that holds the author's Word books.
 
+## Conversions
+
+- When the author supplies a drawing, a page or a document to put on a site: the original is the reference. Keep its layout, order, grouping, colours, labels, arrows and panels.
+- A page already in HTML is ported as HTML. A bitmap is redrawn as SVG with each element at the original's position. No new design replaces the original.
+- The only differences are facts that a requirement names as corrected, each with its reason (the author, 2026-12-03: "you butchered the cadence map. It was ALREADY in HTML, why did you need to redesign it?").
+- Before the build: the architect writes the original's address and its elements into the requirement. QA compares the built page with the original side by side, and fails any element that moved, vanished or was invented.
+
 ## Spending
 
 - Before a paid step: name its need ([CLAUDE.md](CLAUDE.md), section Need), then its cost.

@@ -54,3 +54,7 @@ The author, 2026-12-01, on the budgets and token expiry dates that the session h
 The author, 2026-12-01, on the laptop and token steps of a store write: "That token step was a complete waste of my time", and he asked how the runbook keeps a session from asking again.
 
 **Result:** a store write runs in the cloud: a deployment of `isvara-next` whose build step uses the project's own token through a temporary link of the store, removed after the last upload; the author types no token and uses no laptop (R-DEPLOY-005, T-DEPLOY-005m; [the runbook](../design/settled-answers.md)). The author's own link of 2026-12-01 is that temporary link.
+
+The author, 2026-12-03, on the cadence map of the parallel site: "you butchered the cadence map. It was ALREADY in HTML, why did you need to redesign it? Where in the spec did you write down you need to overhaul HTML input to a totally different diagram?"
+
+**Result:** the specification never said to keep the original layout, and requirement R-DIAGRAM-001 forced every drawing into one grid of boxes. Each drawing now keeps the layout of the author's original (R-DIAGRAM-005 in isvara's diagrams.md), and the rule for every conversion of the author's input is in CLAUDE-PROJECT.md, section Conversions.
