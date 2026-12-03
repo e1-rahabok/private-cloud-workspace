@@ -62,3 +62,7 @@ The author, 2026-12-03, on the cadence map of the parallel site: "you butchered 
 The author, 2026-12-03, on the cadence map's Technical details gallery: "The gallery is for you to use in the book pages. It's not meant to go together as 1 set in a page by itself. It's part of The SP5 Framework. I supplied the page to override the book as it's in HTML format."
 
 **Result:** the gallery's drawings are figures for pages of the Book's SP5 framework part and not a page set of their own; the author's HTML page overrides the Book where they differ. Q-ISVARA-16 keeps its question on the four information panels, and Q-ISVARA-15 and 17 on which source wins are asked again with this answer in view.
+
+The author, 2026-12-03, on the four open choices of the six drawings (Q-ISVARA-15 to 18 in isvara's OPEN-QUESTIONS.md): "1. Live is 5 second. Monthly is 1 day. Update Agent E2 as appropriate. Ensure knowledge is sync 2. You can port and link, but ensure you follow the original. Do not create ugly diagram. 3. Mine 4. Agree"
+
+**Result:** the cadence map shows Live 5 seconds and Monthly 1 day, and Agent E2's knowledge states the Live time; the four information panels are ported with the author's text and look and linked to the Book; the proactive operations map keeps the author's words; every box links to its Book section (R-DIAGRAM-001, 003 and 005).

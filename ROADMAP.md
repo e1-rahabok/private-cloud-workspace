@@ -269,6 +269,7 @@ The blockers of M5 to M9, who clears each, the author's one list of steps and th
 - [x] The diagram component and its checks: one SVG component with the text under it, `diagram-map.json` and the check that every box opens a section (R-DIAGRAM-001, R-DIAGRAM-002). (isvara#156). QA: passed before the repository reset of 2026-12-01
 - [x] The six diagrams as drafts on the parallel site: the SP5 framework, the proactive operations map, the cadence map, the finding and alert flow, the pillar relations and the consumer and provider view, each read by the author once in the final batch (R-DIAGRAM-003, R-DIAGRAM-004). (isvara#156). QA: passed before the repository reset of 2026-12-01
 - [ ] Each of the six drawings keeps the layout of the author's original (R-DIAGRAM-001, R-DIAGRAM-003, R-DIAGRAM-005): the cadence map ported as HTML with its panels and gallery, the other five redrawn as SVG at the original's positions. Need: the author, 2026-12-03, found the cadence map redesigned into a different diagram; the specification had not required the original layout. Rule: [Conversions](CLAUDE-PROJECT.md) and the proposal's section Adaptations for every diagram.
+- [ ] Agent E2 states the Live review time of the cadence map, 5 seconds, and its Monthly time of 1 day, and isvara's figures, Book pages and quiz data agree with it (R-DIAGRAM-003). Need: the author, 2026-12-03: "Live is 5 second. Monthly is 1 day. Update Agent E2 as appropriate. Ensure knowledge is sync".
 
 ### M5 Ask and reader messages: in progress
 
