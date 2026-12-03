@@ -35,6 +35,14 @@ The author, 2026-12-03, on the pillars drawing (reported by the project chat): t
 
 **Result:** the file is the original of the pillars drawing, and its box set wins over R-DIAGRAM-003 and T-DIAGRAM-003a where they conflict; Security and Value stay the pillar names in prose (isvara's diagrams.md). The finding flow stays as drawn. Q-ISVARA-19 asks for the text of six boxes: three whose tooltips repeat another box's and three with no tooltip.
 
+**2026-12-03, open drawing items go to the side-by-side review.** On the open questions about the drawings (the text of six pillar boxes, the arrows without a tooltip, the unlinked boxes of the consumer and provider view, the frame at 375 pixels), the author wrote: "Document as items to review for me as part of my manual side by side review. I'll review them as one integrated set as the big picture matters more than the details."
+
+**Result:** the items are Part B of isvara's [book-vs-agent-e2.md](https://github.com/e1-rahabok/isvara/blob/main/spec/book-vs-agent-e2.md), each with its page link and the source file with text to search. Q-ISVARA-19 is answered by that list. No build waits for them; each drawing stays a draft until the author's review.
+
+**2026-12-03, the five pillars and the boxes under them.** On the rule that the pillars drawing shows no Compliance box, the author wrote: "No box title compliance is a wrong rule. There only 5 pillars of operations. Obviously, as the diagram gets details, additional boxes will appear. This thing is a logical drilling down of typical diagrams."
+
+**Result:** the pillars of operations are five. The drawing drills down: the other boxes of `Ops Management.drawio`, Compliance among them, are the detail that appears as the drawing gets more detailed. No rule forbids a Compliance box. Recorded in isvara's [diagrams.md](https://github.com/e1-rahabok/isvara/blob/main/spec/requirements/diagrams.md), R-DIAGRAM-003.
+
 ## Reasoning before asking
 
 The author, 2026-12-03, in the project chat, after threads asked about a Compliance box, about Share against Buffer, and about a difference between two finding flow diagrams. The author wrote: "Why are so mechanical ? You have written rules that load VMware domain expertise. Does that rules bring operations management, performance management, capacity management expertise and keywords?
