@@ -34,3 +34,13 @@ On the fifth pillar names, the author wrote: "A: Security and Value everywhere. 
 The author, 2026-12-03, on the pillars drawing (reported by the project chat): the new file `Ops Management.drawio` in agent-e2 (commit 5a0826f) replaces the old `pillar-of-operations.png`, which was missing Share. The file has Share and Buffer as separate grey boxes, and the boxes Compliance, Security, Sustainability, Inventory, Configuration, Value, Cost and Price, and tooltips on most boxes. The author also said that both finding flow diagrams are valid: the original is more detailed and Agent E2's is higher level on purpose; the finding flow stays as drawn.
 
 **Result:** the file is the original of the pillars drawing, and its box set wins over R-DIAGRAM-003 and T-DIAGRAM-003a where they conflict; Security and Value stay the pillar names in prose (isvara's diagrams.md). The finding flow stays as drawn. Q-ISVARA-19 asks for the text of six boxes: three whose tooltips repeat another box's and three with no tooltip.
+
+## Reasoning before asking
+
+The author, 2026-12-03, in the project chat, after threads asked about a Compliance box, about Share against Buffer, and about a difference between two finding flow diagrams. The author wrote: "Why are so mechanical ? You have written rules that load VMware domain expertise. Does that rules bring operations management, performance management, capacity management expertise and keywords?
+
+You are asking level 101 question. You are thinking mechanically with 0 understanding of the rules you've written down"
+
+**Why the specification missed it:** the rule named files to read and gave no order of reasoning. It loaded knowledge and left the thread to ask. CLAUDE.md's Stop and ask also treated "two documents disagree" as a reason to stop, so a detailed drawing and a higher-level one of the same model looked like a conflict.
+
+**Result:** R-WS-040 in [workspace.md](../requirements/workspace.md) and the rule in [CLAUDE-PROJECT.md](../../CLAUDE-PROJECT.md), section Domain: before any question, a thread decides as a VCDX-level performance and capacity specialist from the Agent E2 files (layer of each source, pillar of each box, lever and its layer, label against tooltip) and asks only for what the files lack. The rule lives in this one file; each repository's CLAUDE-PROJECT.md already sends work across repositories to it. The cases of that day are the test scenarios.
