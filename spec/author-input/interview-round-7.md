@@ -66,3 +66,11 @@ The author, 2026-12-03, on the cadence map's Technical details gallery: "The gal
 The author, 2026-12-03, on the four open choices of the six drawings (Q-ISVARA-15 to 18 in isvara's OPEN-QUESTIONS.md): "1. Live is 5 second. Monthly is 1 day. Update Agent E2 as appropriate. Ensure knowledge is sync 2. You can port and link, but ensure you follow the original. Do not create ugly diagram. 3. Mine 4. Agree"
 
 **Result:** the cadence map shows Live 5 seconds and Monthly 1 day, and Agent E2's knowledge states the Live time; the four information panels are ported with the author's text and look and linked to the Book; the proactive operations map keeps the author's words; every box links to its Book section (R-DIAGRAM-001, 003 and 005).
+
+The author, 2026-12-03, on the name of the fifth pillars (Compliance or Security, Cost + Price or Value): "A: Security and Value everywhere. The overview image text is fixed."
+
+**Result:** every text, drawing and quiz question names the pillars Security and Value; Agent E2's overview image description is corrected first, then the drawings follow (agent-e2 pull request on branch claude/project-thread-uyssed).
+
+The author, 2026-12-03, asked whether the two Agent E2 overview pictures (the SP5 diagram and the pillar relations diagram, which still show Compliance and Cost + Price) are redrawn or only noted: "Note first"
+
+**Result:** Agent E2's overview keeps a note that the two pictures still show the old labels. Redrawing the two pictures is parked for a later milestone; nothing is redrawn now.
