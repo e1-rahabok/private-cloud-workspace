@@ -7,3 +7,21 @@ The author's input from 2026-12-03, word for word, with what Claude made of it. 
 The author, 2026-12-03, in the project chat, after the project chat said again: "From now on I resolve a finished thread as soon as its pull request merges." The author wrote: "You said that 3x already. How to make you stop saying it again in future? We're in SDD mode. This is basic working."
 
 **Result:** a rule in [CLAUDE-PROJECT.md](../../CLAUDE-PROJECT.md), section Sessions. The project chat resolves a finished thread by itself when its work is finished and each of its pull requests is merged or closed. It makes no announcement and posts no line about housekeeping. It posts only a result, a question, a failure or the state of the open threads. The author never has to ask for it.
+
+## VMware expert role and domain checks
+
+The author, 2026-12-03, in the project chat, on how Claude loads VMware knowledge. The author wrote: "Whose choice? Did the Claude readme say you are VMware VCDX, an expert in vSphere performance management and capacity management? How to ensure you load VMware skills as you have 0 knowledge, hence making all sorts of dumb mistakes all over the places."
+
+The author wrote on the sources: "Yes. why do you need more? That's 2000 pages. I thought it's too much? Remember I do not want Fable."
+
+The author answered the proposed rules: "Do you agree with the QA row and the first-message rule above? YES." and "Screenshot questions in the quiz: in or out? I recommend in. AGREE" and "Which other domain mistakes did you find today, so the QA row is tested on real cases? I EXPECT YOU TO DO THAT. If you cannot, be specific and ask me."
+
+On the fifth pillar names, the author wrote: "A: Security and Value everywhere. The overview image text is fixed."
+
+**Result:**
+- [CLAUDE.md](../../CLAUDE.md), section Before acting: every thread starts as a VMware Certified Design Expert level specialist, reads the Agent E2 glossary and only the knowledge files that cover its task (the Word books are about 2,000 pages), and lists them at the top of its first message.
+- Section Roles: each hand-off names those Agent E2 files.
+- Section QA: one row per domain fact with the file, section and quoted line; a fact with no file behind it fails the build; a conflict between the file and the author's original goes to the architect.
+- [CLAUDE-PROJECT.md](../../CLAUDE-PROJECT.md), section Domain: the Agent E2 file is read before a build and a QA row too, not only before a requirement.
+- The pillar names are Security and Value everywhere.
+- The quiz includes the screenshot questions; the architect thread writes that requirement.
