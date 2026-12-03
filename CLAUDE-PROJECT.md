@@ -103,7 +103,7 @@ Rules, tools and paths of this project: Private Cloud Manager and its repositori
 ## Domain
 
 - Release 1.0 only (SCOPE-1): a lab demo on a cloud model. Build nothing toward the on-premises deployment with a local model; keep the text that describes it.
-- Change domain knowledge (a KPI, threshold, formula, scoring model or explanation) in agent-e2 first (DESIGN-2). Before writing a requirement on existing behaviour, also read the Agent E2 knowledge file that explains it.
+- Change domain knowledge (a KPI, threshold, formula, scoring model or explanation) in agent-e2 first (DESIGN-2). Before writing a requirement on existing behaviour, a build or a QA row that states a domain fact, also read the Agent E2 knowledge file that explains it. The glossary is [`ai-knowledge/glossary.md`](https://github.com/e1-rahabok/agent-e2/blob/main/ai-knowledge/glossary.md) in agent-e2; the task's other files come from [`ai-knowledge/vsphere/`](https://github.com/e1-rahabok/agent-e2/tree/main/ai-knowledge/vsphere), `vcf-operations/`, `sp5-framework/`, `guest-os/` and `catalog/` (the threshold tables), named in the hand-off. The author's Word books are read only for the chapter that matters, when a file is silent.
 
 ## The lab
 
