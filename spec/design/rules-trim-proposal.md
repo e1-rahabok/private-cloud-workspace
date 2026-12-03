@@ -16,7 +16,7 @@ For the author's review. Nothing in this proposal is in force, and no rule is de
 | File | Lines | Words | Rule lines |
 |---|---|---|---|
 | [CLAUDE.md](../../CLAUDE.md), the same in six clones | 170 | 2,991 | 118 |
-| [CLAUDE-PROJECT.md](../../CLAUDE-PROJECT.md) of this workspace | 117 | 2,523 | 81 |
+| [CLAUDE-PROJECT.md](../../CLAUDE-PROJECT.md) of this workspace | 127 | 2,902 | 86 |
 | [private-cloud-manager](https://github.com/e1-rahabok/private-cloud-manager/blob/main/CLAUDE-PROJECT.md) | 29 | 409 | 14 |
 | [agent-e2](https://github.com/e1-rahabok/agent-e2/blob/main/CLAUDE-PROJECT.md) | 100 | 2,350 | 68 |
 | [PCM-Adapter](https://github.com/e1-rahabok/PCM-Adapter/blob/main/CLAUDE-PROJECT.md) | 77 | 806 | 9 |
@@ -24,8 +24,8 @@ For the author's review. Nothing in this proposal is in force, and no rule is de
 | isvara-2, a byte-for-byte copy of isvara's file | 673 | 8,747 | 87 |
 
 - Rule lines are the lines that start with a dash. PCM-Adapter writes its rules as paragraphs.
-- A thread in this workspace reads 5,514 words before it starts. A thread in isvara reads 11,738.
-- The six clones hold 41,500 words of rules in all. The same CLAUDE.md is 17,946 of them.
+- A thread in this workspace reads 5,893 words before it starts. A thread in isvara reads 11,738.
+- The six clones hold 42,063 words of rules in all. The same CLAUDE.md is 17,946 of them.
 - 537 of the 673 lines of isvara's file describe the site's architecture. They are documentation, not rules.
 - About 320 rule lines in all, with no marker for mandatory or secondary.
 
@@ -41,7 +41,7 @@ A rule that a tool enforces needs no prose in six files. One line names the tool
 | Only the open milestone changes | milestone gate | explanation in [CLAUDE.md](../../CLAUDE.md), section Order of work |
 | Merged branches are deleted | branch cleanup | four bullets in [CLAUDE-PROJECT.md](../../CLAUDE-PROJECT.md) |
 | Every diagram is drawn by the script | diagram check | one bullet in [CLAUDE-PROJECT.md](../../CLAUDE-PROJECT.md) |
-| Checks that run on every pull request | CI workflows | lists in isvara, agent-e2 and private-cloud-manager |
+| Checks that run on every pull request | GitHub Actions workflows | lists in isvara, agent-e2 and private-cloud-manager |
 
 Not enforced by any tool, so they stay as rules: QA passes before a merge, no role checks its own work, the specification changes before the code. Merge protection on `main` was not read in this audit.
 
@@ -50,7 +50,7 @@ Not enforced by any tool, so they stay as rules: QA passes before a merge, no ro
 Each subject is written in several files. Each would be written once, in the file a thread reads for that subject.
 
 - **Spending.** Search "Start a step that spends money only" in [CLAUDE.md](../../CLAUDE.md), "When the step costs under US$10" in [CLAUDE-PROJECT.md](../../CLAUDE-PROJECT.md), "Start a paid step under US$10 without asking" in [agent-e2](https://github.com/e1-rahabok/agent-e2/blob/main/CLAUDE-PROJECT.md), and "Spending on Vercel AI Gateway" in the isvara, PCM-Adapter and private-cloud-manager files.
-- **Read the open milestone first.** Search "No hook runs here" in each child file, and "Before each reply on an approved ask" in [CLAUDE.md](../../CLAUDE.md).
+- **Read the open milestone first.** Search "No hook runs here" in the isvara and private-cloud-manager files, "No milestone hook runs here" in the agent-e2 and PCM-Adapter files, and "Before each reply on an approved ask" in [CLAUDE.md](../../CLAUDE.md).
 - **Merging.** Search "Merge your own pull request" in [CLAUDE-PROJECT.md](../../CLAUDE-PROJECT.md), "Always land the work on" in agent-e2, "When QA passes the build" in [CLAUDE.md](../../CLAUDE.md), and the row Merging in [settled-answers.md](settled-answers.md).
 - **Asking the author.** Search "Before asking the author: search" in [CLAUDE.md](../../CLAUDE.md), "Before asking the author anything" in [CLAUDE-PROJECT.md](../../CLAUDE-PROJECT.md), "Before asking the author, look up" in agent-e2, and "Rule of asking" in [settled-answers.md](settled-answers.md).
 - **Writing.** Search "Text a person reads" in [CLAUDE.md](../../CLAUDE.md), "Writing rules:" in [CLAUDE-PROJECT.md](../../CLAUDE-PROJECT.md), and "Before writing any text" in agent-e2.
@@ -102,7 +102,7 @@ About ten rule lines carry the author's quoted words and a date. The quote is a 
 11. The architect, the builder and QA are separate threads. No role checks its own work. QA passes before a merge. Checked by: QA mark on each ticked roadmap line.
 12. QA runs every test scenario itself and shows proof in each row. Checked by: the architect reads the report.
 13. Never weaken, skip or delete a test or a check. A failure is a bug or a question. Checked by: QA reads the whole change.
-14. One branch and one pull request for each change, with the attribution lines and one roadmap line. Merge when checks pass. Checked by: roadmap ledger, CI.
+14. One branch and one pull request for each change, with the attribution lines and one roadmap line. Merge when checks pass. Checked by: roadmap ledger, the automatic checks of the pull request.
 15. Never commit or print a credential or a private address. Checked by: secret check, address check.
 16. Wait for the author before changing the lab or deleting data. Never delete a branch that is ahead of main. Checked by: the author.
 17. Spend under US$10 after naming the need. Wait for the author's go at US$10 or more. Report what was spent. Checked by: the author.
@@ -138,13 +138,13 @@ These are estimates from the draft. They are not measured.
 | File | Words now | Words after |
 |---|---|---|
 | CLAUDE.md, each clone | 2,991 | 530 |
-| CLAUDE-PROJECT.md, this workspace | 2,523 | 450 |
+| CLAUDE-PROJECT.md, this workspace | 2,902 | 450 |
 | CLAUDE-PROJECT.md, isvara | 8,747 | 600 |
 | CLAUDE-PROJECT.md, agent-e2 | 2,350 | 500 |
 | Task files in `method/`, read when the task matches | 0 | 3,500 |
 
 - A thread in isvara reads about 1,130 words first, down from 11,738.
-- A thread in this workspace reads about 980 words first, down from 5,514.
+- A thread in this workspace reads about 980 words first, down from 5,893.
 
 ## Next steps after the author's answer
 
