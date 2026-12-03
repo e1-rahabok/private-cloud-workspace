@@ -35,6 +35,12 @@ The author, 2026-12-03, on the pillars drawing (reported by the project chat): t
 
 **Result:** the file is the original of the pillars drawing, and its box set wins over R-DIAGRAM-003 and T-DIAGRAM-003a where they conflict; Security and Value stay the pillar names in prose (isvara's diagrams.md). The finding flow stays as drawn. Q-ISVARA-19 asks for the text of six boxes: three whose tooltips repeat another box's and three with no tooltip.
 
+## Repeated promises of change
+
+The author, 2026-12-03, in the project chat: "You've said "change from now on" a hundred times in the last few months. What is needed so you stop lying? Maybe trim your own rules? The rules in the repository are too long for you to differentiate mandatory and secondary rules?"
+
+**Result:** a proposal for the author's review in [rules-trim-proposal.md](../design/rules-trim-proposal.md): the sizes of the rule files, the rules that repeat, contradict or are already checked by a tool, a draft of a short mandatory core, and a rule against promising a change. No rule is changed or deleted until the author answers.
+
 **2026-12-03, open drawing items go to the side-by-side review.** On the open questions about the drawings (the text of six pillar boxes, the arrows without a tooltip, the unlinked boxes of the consumer and provider view, the frame at 375 pixels), the author wrote: "Document as items to review for me as part of my manual side by side review. I'll review them as one integrated set as the big picture matters more than the details."
 
 **Result:** the items are Part B of isvara's [book-vs-agent-e2.md](https://github.com/e1-rahabok/isvara/blob/main/spec/book-vs-agent-e2.md), each with its page link and the source file with text to search. Q-ISVARA-19 is answered by that list. No build waits for them; each drawing stays a draft until the author's review.
