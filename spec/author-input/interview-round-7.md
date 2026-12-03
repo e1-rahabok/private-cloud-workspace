@@ -70,3 +70,7 @@ The author, 2026-12-03, on the four open choices of the six drawings (Q-ISVARA-1
 The author, 2026-12-03, on the name of the fifth pillars (Compliance or Security, Cost + Price or Value): "A: Security and Value everywhere. The overview image text is fixed."
 
 **Result:** every text, drawing and quiz question names the pillars Security and Value; Agent E2's overview image description is corrected first, then the drawings follow (agent-e2 pull request on branch claude/project-thread-uyssed).
+
+The author, 2026-12-03, asked whether the two Agent E2 overview pictures (the SP5 diagram and the pillar relations diagram, which still show Compliance and Cost + Price) are redrawn or only noted: "Note first"
+
+**Result:** Agent E2's overview keeps a note that the two pictures still show the old labels. Redrawing the two pictures is parked for a later milestone; nothing is redrawn now.
