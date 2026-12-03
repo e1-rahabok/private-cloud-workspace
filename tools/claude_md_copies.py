@@ -13,6 +13,8 @@ from __future__ import annotations
 import sys
 from pathlib import Path
 
+import core_rules
+
 ROOT = Path(__file__).resolve().parents[1]
 REPOS = ["agent-e2", "PCM-Adapter", "private-cloud-manager", "isvara"]
 
@@ -20,6 +22,9 @@ REPOS = ["agent-e2", "PCM-Adapter", "private-cloud-manager", "isvara"]
 def main(names: list[str]) -> int:
     method = (ROOT / "CLAUDE.md").read_bytes()
     problems = missing = 0
+    for p in core_rules.problems(method.decode("utf-8")):  # the core stays short and names its checks (R-WS-041)
+        print(f"FAIL {p}")
+        problems += 1
     for name in names or REPOS:
         repo = ROOT.parent / name
         if not repo.is_dir():
