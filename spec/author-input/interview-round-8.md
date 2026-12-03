@@ -58,3 +58,19 @@ You are asking level 101 question. You are thinking mechanically with 0 understa
 **Why the specification missed it:** the rule named files to read and gave no order of reasoning. It loaded knowledge and left the thread to ask. CLAUDE.md's Stop and ask also treated "two documents disagree" as a reason to stop, so a detailed drawing and a higher-level one of the same model looked like a conflict.
 
 **Result:** R-WS-040 in [workspace.md](../requirements/workspace.md) and the rule in [CLAUDE-PROJECT.md](../../CLAUDE-PROJECT.md), section Domain: before any question, a thread decides as a VCDX-level performance and capacity specialist from the Agent E2 files (layer of each source, pillar of each box, lever and its layer, label against tooltip) and asks only for what the files lack. The rule lives in this one file; each repository's CLAUDE-PROJECT.md already sends work across repositories to it. The cases of that day are the test scenarios.
+
+## Quotes moved out of the rule files
+
+The author's words that stood inside rule lines, moved here word for word when the rules were trimmed. The rule lines keep a link to this section.
+
+- The author, 2026-11-28: "Anything under $10 no need my approval" (was in spending)
+- The author, 2026-12-03: "you butchered the cadence map. It was ALREADY in HTML, why did you need to redesign it?" (was in conversions.md)
+- The author, 2026-12-03: "ensure you follow the original. Do not create ugly diagram." (was in conversions.md)
+- The author, 2026-12-01: "Next time, always give context when you are asking", after a question about "the zip" that did not say which zip (was in replies-and-questions.md)
+- The author, 2026-12-02: AI-written pages for people still held generated wording (was in writing.md)
+- The author, 2026-12-02: "pick Level 400 but short", said earlier, recorded nowhere, and the opposite written as the rule (was in project-chat-and-threads.md)
+- The author, 2026-12-03: "In future, no need to build. The builder does a poor job as it chops the context. Just show me links to both files, with text to search." (was in project-chat-and-threads.md)
+- The author, 2026-12-02: "You decide. We're in SDD mode. You ask for requirements with full context not short form" (was in project-chat-and-threads.md)
+- The author, 2026-12-03: "You said that 3x already. How to make you stop saying it again in future? We're in SDD mode. This is basic working." (was in project-chat-and-threads.md)
+- The author, 2026-11-30 (was in project-chat-and-threads.md)
+- The author, 2026-12-02 (was in lab-vercel-domain.md)

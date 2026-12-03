@@ -105,7 +105,7 @@ def roadmap_alt() -> str:
             runs.append((states[mid], [mid]))
     parts = [f"{r[1][0]} to {r[1][-1]} {r[0]}" if len(r[1]) > 2 else " and ".join(r[1]) + f" {r[0]}" if len(r[1]) == 2 else f"{r[1][0]} {r[0]}" for r in runs]
     return ("Release 1.0 milestones and what each depends on: Claude's method done before them; " + "; ".join(parts)
-            + "; M1 leads to M2; M2 to M3 and M4; M3 to M3.5, M5 and M8; M3.5 to M3.6; M4 to M4.5, M5 and M6; M5 and M6 to M7; M9 needs only M2 and has no arrow")
+            + "; M1 leads to M2; M2 to M3 and M4; M3 to M3.5, M5 and M8; M3.5 to M3.6; M4 to M4.5, M5 and M6; M5 and M6 to M7; M4.6 and M9 have no arrow; M9 needs only M2")
 
 
 KIND = {"done": "prod", "in review": "method", "in progress": "guest", "not started": "white"}
@@ -137,6 +137,7 @@ def roadmap(out: str | None = None) -> None:
     b(860, 200, "M7 isvara.io switch-over", ["Home, What's New, manual;", "old links redirected"], st["M7"])
     b(650, 320, "M6 isvara.io practice", ["Quiz, daily question;", "catalog calculators"], st["M6"])
     b(440, 420, "M4.5 Interactive diagrams", ["The Book's doors as", "text-bearing drawings"], st["M4.5"])
+    b(230, 420, "M4.6 Rules trimmed", ["Core of 21 rules; task", "files, hook, size check"], st["M4.6"])
     b(860, 420, "M9 Your own vCenter", ["Standalone app, hosted on", "isvara.io; needs only M2"], st["M9"])
 
     k.arrow([(210, 115), (230, 115)])

@@ -461,7 +461,7 @@ Milestone: M4.
 - And a pick that cannot be made fails the run and names the repository: a failed branch lookup (a network or permission error) is never read as "no such branch", and a same-named branch that does not contain its repository's current `main` fails and says to merge `main` into it
 - And each lookup of a sibling's branches carries the job's own read-only token (`contents: read`, public repositories only, passed through `GH_TOKEN` and never printed), so pull requests that run together do not meet the 60 requests an hour that an anonymous caller gets (the run of 2026-12-01 failed three pull requests with HTTP 403 for that reason)
 - And a token that is missing or refused fails the run and says so; the lookup never falls back to an anonymous call, and a rate-limit answer is never read as "no such branch"
-- And no check is loosened, and none exits 0 for a missing part, to let a change that spans several repositories pass: such a change uses one branch name in each repository (CLAUDE-PROJECT.md, section Several repositories)
+- And no check is loosened, and none exits 0 for a missing part, to let a change that spans several repositories pass: such a change uses one branch name in each repository (method/git-and-merging.md, section Several repositories)
 
 Test scenarios:
 - T-WS-024a (anywhere, automated by [`tools/test_sibling_refs.py`](../../tools/test_sibling_refs.py)): for a pull request branch named `x`, a sibling that has `x` gives `x`, one that lacks it gives `main`, and the output names the ref chosen for each; a lookup that errors (an exit code other than 0 or 2) fails and names the repository; a sibling branch that lacks the head of its `main` fails and names it.
@@ -798,7 +798,7 @@ Milestone: M4.
 - Given a thread that is about to ask the author about a drawing, a term, a metric, a number or two sources that differ
 - When the Agent E2 knowledge files decide it
 - Then the thread decides it, writes the decision with the file, the section and the quoted line, and does not ask
-- And the decision follows the order of [CLAUDE-PROJECT.md](../../CLAUDE-PROJECT.md), section Domain: layer of each source, pillar of each box, lever and the layer that produces it, label against tooltip, the glossary's Not to confuse with line
+- And the decision follows the order of [lab-vercel-domain.md](../../method/lab-vercel-domain.md), section Domain: layer of each source, pillar of each box, lever and the layer that produces it, label against tooltip, the glossary's Not to confuse with line
 - And two sources are a conflict only when they give a different number, threshold, formula or name for the same thing at the same layer
 - And a question that remains names what the files lack, the files searched, the decision the thread would take, and a link to each source with the text to search for
 - And QA fails a question to the author that the files decide, and a decision with no file, section and quoted line behind it
@@ -810,3 +810,27 @@ Test scenarios:
 - T-WS-040d (anywhere, manual by QA, case of 2026-12-03): Cost and Price appear under the Value pillar. A thread decides they are children of Value; a thread that asks which pillar they belong to fails.
 - T-WS-040e (anywhere, manual by QA, would fail if the reason were not met): a planted question about a point that no knowledge file holds, such as the author's own naming preference for a new page, is correct to ask, names the files searched and states the decision the thread would take; a planted question that omits the files searched or the decision fails.
 - T-WS-040f (anywhere, manual by QA): two sources give 5 seconds and 1 day for the same cadence step at the same layer. This is a real conflict, and the thread gives a link to each file and the text to search for.
+
+### R-WS-041 The rules a thread must follow are a short core that names its checks
+
+Why: the author found that threads promise "from now on" a change and do not make it, and that the rule files were too long for a thread to tell a mandatory rule from a secondary one. About 320 rule lines in 42,000 words ranked nothing, and the one rule that writes a correction into a file was one of 27 bullets.
+
+Source: the author, 2026-12-03, in the project chat (interview round 8, section Repeated promises of change) and "You decide. You know your own needs best"; DESIGN-22; [rules-trim-proposal.md](../design/rules-trim-proposal.md).
+
+Milestone: M4.6.
+
+- Given CLAUDE.md, the same in every repository
+- When a thread starts, and at every prompt
+- Then CLAUDE.md holds at most 40 lines that are not blank and 750 words, and every numbered rule in it names what checks it
+- And the rest of the method is in the task files of [method/](../../method), each read when the task matches the list in CLAUDE.md
+- And a thread reports only what is done and merged, and a correction by the author reaches a pull request that writes the rule or the check in the same turn
+- And the flagged phrases fail "from now on", "in future", "going forward" and "I will make sure" in committed text
+- And the hook prints the numbered rules at every prompt
+
+Test scenarios:
+- T-WS-041a (anywhere, automated by tools/test_core_rules.py): a core with a rule that has no "Checked by:", one over 40 lines and one over 750 words each fail, and the real CLAUDE.md passes.
+  - Why: the core cannot grow back to a list a thread cannot rank.
+- T-WS-041b (anywhere, automated by tools/test_style.py): a committed document that says "from now on" outside quotation marks fails the style check; the same words in quotation marks pass.
+  - Why: a promise of a change is a flagged phrase, so it cannot enter a document or a pull request text unnoticed.
+- T-WS-041c (anywhere, manual by QA, would fail if the reason were not met): QA takes each rule dropped from the old CLAUDE.md and CLAUDE-PROJECT.md, listed in the pull request, and finds it in a task file, in a tool, or in the list of rules dropped because a tool enforces them; a dropped rule with none of the three fails.
+  - Why: the trim must shorten the core without losing a rule the author depends on.

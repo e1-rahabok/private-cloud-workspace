@@ -83,7 +83,7 @@ QA (quality assurance) is Claude's third role, in a session of its own (DESIGN-3
 
 - **The memory row:** it goes to the architect and leaves the verdict as it is.
 - **Verdict:** pass, or back to the implementer. A remark is a failed row, or it is left out. A failed row, a row not run without a rule of this plan, or a claim without proof sends the work back; the implementer fixes it and asks QA again, and QA runs the failed rows and its own checks again.
-- **A fault of the specification:** a row that shows a requirement wrong, silent or untestable goes to the architect, who changes the specification before the build goes on ([CLAUDE.md](../CLAUDE.md), section Stop and ask).
+- **A fault of the specification:** a row that shows a requirement wrong, silent or untestable goes to the architect, who changes the specification before the build goes on ([method/replies-and-questions.md](../method/replies-and-questions.md), section Stop and ask).
 - **Report:** a comment on the pull request, and the verdict to the architect and the implementer. On a pass the implementer merges. When the result has an address that people open, QA opens it again after the merge and adds that row.
 - **After a pass:** the architect checks that every test scenario of the hand-off has a row with its proof (T-WS-018b), reads the result on main, ticks the roadmap line with a link to the report, and tells the author what QA saw.
 - **A defect the author finds after a pass:** the architect first adds or corrects the test scenario that should have caught it, then hands off the fix.

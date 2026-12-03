@@ -23,7 +23,7 @@ Every answer the author gave on 2026-11-28 to 2026-12-01, and the file that hold
   - Kept in: [secrets-register.md](secrets-register.md), `BLOB_READ_WRITE_TOKEN`
 - **Merging**
   - Answer: The architect merges its own pull requests after QA's pass and green checks; the author is never asked to merge or to look at a branch
-  - Kept in: [CLAUDE-PROJECT.md](../../CLAUDE-PROJECT.md), section Several repositories
+  - Kept in: [git-and-merging.md](../../method/git-and-merging.md), section Several repositories
 - **Word, Excel and PDF files**
   - Answer: The author uploaded the Word files, the two workbooks and the five PDF files to the store; a session needs no new upload from the author
   - Kept in: The runbook below, [DEPENDENCY-10](../brief.md)

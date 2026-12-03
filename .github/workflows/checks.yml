@@ -59,6 +59,8 @@ jobs:
         run: python private-cloud-workspace/tools/test_debt.py --repos agent-e2 PCM-Adapter private-cloud-manager
       - name: One source of milestone status (DESIGN-33)
         run: python private-cloud-workspace/tools/status_check.py
+      - name: The mandatory core stays short and names its checks (R-WS-041)
+        run: python private-cloud-workspace/tools/core_rules.py
       - name: Writing style of documents for people
         run: python private-cloud-workspace/tools/style.py
       - name: Links and diagram text

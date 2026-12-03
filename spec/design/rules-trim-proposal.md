@@ -81,7 +81,7 @@ About ten rule lines carry the author's quoted words and a date. The quote is a 
 ## Proposed structure
 
 - **Mandatory core.** One file, [CLAUDE.md](../../CLAUDE.md), the same in every repository, 21 rules of one line each. Each rule names what checks it. A thread reads it fully before anything else. The existing copy check keeps the clones equal.
-- **Task files.** A new folder `method/` in this workspace holds the rest, one file for each subject: roles and hand-offs, quality assurance, replies and questions, writing, spending, merging and pull requests, the project chat, conversions, the lab. The core names the file for each kind of task. A thread reads a file when its task matches.
+- **Task files.** A new folder [`method/`](../../method) in this workspace holds the rest, one file for each subject: roles and hand-offs, quality assurance, replies and questions, writing, spending, merging and pull requests, the project chat, conversions, the lab. The core names the file for each kind of task. A thread reads a file when its task matches.
 - **Repository files.** Each [CLAUDE-PROJECT.md](../../CLAUDE-PROJECT.md) holds only the rules of that repository, at most 40 lines. Runbooks and architecture move to documents named for what they hold.
 - **Input from the diagrams builder.** Loaded rules are about 14,000 words and isvara's file is about 8,700 of them, mostly architecture notes. The builder recommends a mandatory block of under 15 lines at the top of each rules file, with one rule such as: decide domain questions from Agent E2 yourself, and ask only for facts no file holds. The draft core merges that rule into rules 6 and 7. It has 21 lines, and the size check would take the limit the author prefers, 15 or 40 lines.
 - **Size check.** A new test fails when the core passes 40 lines or 700 words, or when a core rule has no named check. The core cannot grow back without a visible change.
@@ -141,7 +141,7 @@ These are estimates from the draft. They are not measured.
 | CLAUDE-PROJECT.md, this workspace | 2,902 | 450 |
 | CLAUDE-PROJECT.md, isvara | 8,747 | 600 |
 | CLAUDE-PROJECT.md, agent-e2 | 2,350 | 500 |
-| Task files in `method/`, read when the task matches | 0 | 3,500 |
+| Task files in [`method/`](../../method), read when the task matches | 0 | 3,500 |
 
 - A thread in isvara reads about 1,130 words first, down from 11,738.
 - A thread in this workspace reads about 980 words first, down from 5,893.
