@@ -40,3 +40,13 @@ The author, 2026-12-03, on the pillars drawing (reported by the project chat): t
 The author, 2026-12-03, in the project chat: "You've said "change from now on" a hundred times in the last few months. What is needed so you stop lying? Maybe trim your own rules? The rules in the repository are too long for you to differentiate mandatory and secondary rules?"
 
 **Result:** a proposal for the author's review in [rules-trim-proposal.md](../design/rules-trim-proposal.md): the sizes of the rule files, the rules that repeat, contradict or are already checked by a tool, a draft of a short mandatory core, and a rule against promising a change. No rule is changed or deleted until the author answers.
+
+## Reasoning before asking
+
+The author, 2026-12-03, in the project chat, after threads asked about a Compliance box, about Share against Buffer, and about a difference between two finding flow diagrams. The author wrote: "Why are so mechanical ? You have written rules that load VMware domain expertise. Does that rules bring operations management, performance management, capacity management expertise and keywords?
+
+You are asking level 101 question. You are thinking mechanically with 0 understanding of the rules you've written down"
+
+**Why the specification missed it:** the rule named files to read and gave no order of reasoning. It loaded knowledge and left the thread to ask. CLAUDE.md's Stop and ask also treated "two documents disagree" as a reason to stop, so a detailed drawing and a higher-level one of the same model looked like a conflict.
+
+**Result:** R-WS-040 in [workspace.md](../requirements/workspace.md) and the rule in [CLAUDE-PROJECT.md](../../CLAUDE-PROJECT.md), section Domain: before any question, a thread decides as a VCDX-level performance and capacity specialist from the Agent E2 files (layer of each source, pillar of each box, lever and its layer, label against tooltip) and asks only for what the files lack. The rule lives in this one file; each repository's CLAUDE-PROJECT.md already sends work across repositories to it. The cases of that day are the test scenarios.
