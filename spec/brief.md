@@ -93,6 +93,7 @@ The material began as the first edition of the author's book in 2014. Each year 
 - **SCOPE-18 The adapter's state codes.** Every row and KPI says why it has no value (R-ADP-013 to R-ADP-017). Why: the reason for a blank is useful, but a demo can show "No data" without it (DESIGN-17). Source: the author, 2026-11-27.
 - **SCOPE-19 Smaller items after release 1.0.** Why: each waits until release 1.0 is live. Source: the author, 2026-10-29, 2026-11-26 and 2026-11-27.
   - The grader's first graded runs: the author's grade of 20 answers, the pass of the answer set on the shipped configuration and the grading of the live-demo questions (R-E2-006, R-E2-026; the author, 2026-12-03: "Defer the judge of answer after release 1").
+  - The quiz's model judge (R-PRACTICE-003, R-PRACTICE-012 in isvara): the author, 2026-12-03: "Move after release 1. I've been saying this again and again. Why you keep ignoring the spec? Always update the spec." Release 1.0 keeps the fingerprints and QA's one reading of the pool for arithmetic.
   - A larger answer set for Agent E2's grader, from about 15 questions toward 40, weighted to the questions visitors ask.
   - The review gate on knowledge files (Q-WS-10).
   - Executable flow steps and the capacity consultation in Agent E2 (Q-WS-62).
