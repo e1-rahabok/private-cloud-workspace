@@ -30,7 +30,7 @@ Read when the task matches. The mandatory core is in [CLAUDE.md](../CLAUDE.md). 
 - The implementer reads the hand-off and the files it names, changes no specification file, and reports only to the architect.
 - When the implementer finds the specification wrong or silent: it stops and reports to the architect.
 - When the build is ready: the implementer lists each test scenario of the hand-off with its result and its proof in the pull request, leaves the pull request unmerged, and asks for QA.
-- QA tests the build by section QA, and sends its verdict to the architect and the implementer.
+- QA tests the build by [quality-assurance.md](quality-assurance.md), and sends its verdict to the architect and the implementer.
 - When QA sends the work back: the implementer fixes it and asks QA again.
 - When QA passes the build: the implementer merges it.
 - After the merge: the architect checks that every test scenario of the hand-off has a row with its proof in QA's report, reads the result on the default branch, ticks the step and reports what QA saw.

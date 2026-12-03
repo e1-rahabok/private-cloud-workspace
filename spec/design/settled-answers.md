@@ -71,7 +71,7 @@ Every answer the author gave on 2026-11-28 to 2026-12-01, and the file that hold
   - Kept in: [interview round 7](../author-input/interview-round-7.md)
 - **Resolving finished threads**
   - Answer: The project chat resolves a finished thread by itself, with no announcement and no housekeeping post
-  - Kept in: [CLAUDE-PROJECT.md](../../CLAUDE-PROJECT.md), section Sessions, and [interview round 8](../author-input/interview-round-8.md)
+  - Kept in: [project-chat-and-threads.md](../../method/project-chat-and-threads.md), and [interview round 8](../author-input/interview-round-8.md)
 
 ## Runbook of the book store
 

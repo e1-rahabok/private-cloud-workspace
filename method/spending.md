@@ -18,7 +18,7 @@ Read when the task matches. The mandatory core is in [CLAUDE.md](../CLAUDE.md). 
 
 ## In this project
 
-- When the step costs under US$10: start it without asking, under the standing-rule bullet of [CLAUDE.md](../CLAUDE.md), section Spending. The author's words are in the record (round 8, section Quotes moved out of the rule files) (CONSTRAINT-1 in [spec/brief.md](../spec/brief.md)).
+- When the step costs under US$10: start it without asking, under the standing rule of this file. The author's words are in the record (round 8, section Quotes moved out of the rule files) (CONSTRAINT-1 in [spec/brief.md](../spec/brief.md)).
 - Give such a step a spending limit below US$10. When several runs make one step, split the limit so their sum stays below US$10.
 - When the step costs US$10 or more: wait for the author's go, given after its need, its cost and its time.
 - The full benchmark round never runs, whatever it costs (DESIGN-31).

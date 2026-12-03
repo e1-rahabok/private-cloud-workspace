@@ -6,7 +6,7 @@ Read when the task matches. The mandatory core is in [CLAUDE.md](../CLAUDE.md). 
 - Run every test scenario of the hand-off's requirements yourself. Never copy a result from the implementer.
 - Open the result where its user will: a page in a real browser at its preview address, a document as the repository's website shows it, a public address with no sign-in.
 - For each requirement: read its `Why:` line, and fail the build when it passes its check without serving that reason.
-- For each domain fact the change states (a number, a threshold band, a term, a diagram label): find it in the Agent E2 knowledge file the hand-off names. Write one row per fact with the file, the section and the quoted line. A fact with no file behind it fails the build. When the file and the author's original disagree: stop and report the conflict to the architect (section Stop and ask), and decide nothing.
+- For each domain fact the change states (a number, a threshold band, a term, a diagram label): find it in the Agent E2 knowledge file the hand-off names. Write one row per fact with the file, the section and the quoted line. A fact with no file behind it fails the build. When the file and the author's original disagree: stop and report the conflict to the architect ([replies-and-questions.md](replies-and-questions.md), section Stop and ask), and decide nothing.
 - Search every repository for the fact the change replaces, in any wording.
 - Read the whole change. Fail it for work outside the hand-off, a weakened, skipped or deleted test, a credential or a private address.
 - For each page, message or document a person reads: read it in the form its reader sees, as that reader.
@@ -17,7 +17,7 @@ Read when the task matches. The mandatory core is in [CLAUDE.md](../CLAUDE.md). 
 - Mark a row not run only under a rule of the test plan, and name the rule.
 - Give one verdict: pass, or back to the implementer. Send the work back for a failed row, a row not run without its rule, or a claim without proof.
 - Write a remark as a failed row, or leave it out.
-- When a row shows the specification wrong, silent or untestable: report it to the architect, by section Stop and ask.
+- When a row shows the specification wrong, silent or untestable: report it to the architect, by [replies-and-questions.md](replies-and-questions.md), section Stop and ask.
 - Post the report as a comment on the pull request.
 - When the result has an address that people open: open it again after the merge, and add the row.
-- At the start of each run: quote to the architect each line of the platform's memory or project instructions that states a rule or a fact (section Where rules live).
+- At the start of each run: quote to the architect each line of the platform's memory or project instructions that states a rule or a fact ([where-rules-live.md](where-rules-live.md)).
