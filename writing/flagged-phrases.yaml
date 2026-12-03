@@ -50,6 +50,7 @@ page_phrases:
   '(?i)\bone body of knowledge\b': 'tagline found on 2026-12-03; say what holds the knowledge and what reads it'
   '(?i)\b(two|three|four|five|six) ways in\b': 'tagline found on 2026-12-03; name the ways'
   '(?i)\bto the table\b': 'idiom; say what the person does'
+  '(?i)\brun it well\b': 'slogan found on 2026-12-03; say what the page holds'
 # Patterns of internal IDs, for the same check. A bare "M3" or "C2" also matches ordinary text, so only the forms below are read.
 page_id_patterns:
   - '\b(R|T|Q)-[A-Z0-9]+-\d+[a-z]?\b'
