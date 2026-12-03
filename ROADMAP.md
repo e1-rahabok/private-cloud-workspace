@@ -10,7 +10,7 @@ VMware administrators have the author's knowledge inside their own private cloud
 
 What release 1.0 holds and why is in the [brief](spec/brief.md): its goals and success (GOAL-4, GOAL-5), its scope (SCOPE-1 to SCOPE-11, and SCOPE-20) and what waits until after it (SCOPE-12 to SCOPE-19). How it is built is in the [system design](spec/design/system.md), and how it is proven in the [test plan](spec/test-plan.md). isvara.io's rebuild comes first and is most of the work (M4 to M7); PCM's live demo (M8) needs the lab, and Your own vCenter (M9), a standalone web application that isvara.io hosts and links to, comes last because it is not urgent. It needs only M2, never M7.
 
-![Release 1.0 milestones and what each depends on: Claude's method done before them; M1 to M3.5 done; M3.6 in review; M4 in progress; M4.5 in review; M5 to M9 not started; M1 leads to M2; M2 to M3 and M4; M3 to M3.5, M5 and M8; M3.5 to M3.6; M4 to M4.5, M5 and M6; M5 and M6 to M7; M9 needs only M2 and has no arrow](images/roadmap.svg)
+![Release 1.0 milestones and what each depends on: Claude's method done before them; M1 to M3.5 done; M3.6 in review; M4 in progress; M4.5 to M9 not started; M1 leads to M2; M2 to M3 and M4; M3 to M3.5, M5 and M8; M3.5 to M3.6; M4 to M4.5, M5 and M6; M5 and M6 to M7; M9 needs only M2 and has no arrow](images/roadmap.svg)
 
 <details>
 <summary>Text of the diagram, for readers that cannot see it</summary>
@@ -29,7 +29,7 @@ Boxes, nested as drawn:
 - **M7 isvara.io switch-over** (Not started): Home, What's New, manual; old links redirected
 - **Tutorial online** (In review): The method tutorial on the parallel isvara.io
 - **M6 isvara.io practice** (Not started): Quiz, daily question; catalog calculators
-- **Interactive diagrams** (In review): The Book's doors as text-bearing drawings
+- **Interactive diagrams** (Not started): The Book's doors as text-bearing drawings
 - **M9 Your own vCenter** (Not started): Standalone app, hosted on isvara.io; needs only M2
 
 Arrows (from, to, label):
@@ -257,7 +257,7 @@ The blockers of M5 to M9, who clears each, the author's one list of steps and th
 - [x] Scanners that read the code on every pull request (R-WS-036): the dependency audit and bandit run in every repository, and a planted break fails them. QA: [report](https://github.com/e1-rahabok/agent-e2/pull/544#issuecomment-7308669262), [report](https://github.com/e1-rahabok/private-cloud-manager/pull/138#issuecomment-7308889810) and [report](https://github.com/e1-rahabok/private-cloud-workspace/pull/217#issuecomment-7308669996). Need: the author asked whether the code has security loopholes and would pass a compliance check.
 - [x] The code security review of 2026-12-01 ([security-review.md](spec/design/security-review.md)): each of its sixteen findings fixed, specified in its repository, or accepted in writing (R-WS-037); SEC-11 and SEC-13 point to their requirements ([workspace#216](https://github.com/e1-rahabok/private-cloud-workspace/pull/216), QA: [report](https://github.com/e1-rahabok/private-cloud-workspace/pull/216#issuecomment-7308565797)). Need: the author asked whether the code has security loopholes and would pass a compliance check. QA: [report](https://github.com/e1-rahabok/private-cloud-workspace/pull/223#issuecomment-7309786478)
 
-### M4.5 Interactive diagrams: in review
+### M4.5 Interactive diagrams: in progress
 
 - **Approved:** by the author on 2026-11-30.
 - **Outcome:** the Book's doors on the parallel site are interactive drawings: the SP5 framework, the proactive operations map, the cadence map, the finding and alert flow, the pillar relations and the consumer and provider view. Each box opens a section of the Book, each drawing has its text under it, and the Book's own text is unchanged. It is one site, not a second website.
@@ -265,9 +265,11 @@ The blockers of M5 to M9, who clears each, the author's one list of steps and th
 - **Runs:** in a cloud session. No paid step, no model call, no lab.
 - **In plain words:** your repository of live diagrams shows what isvara.io lacks today: pages that are plain text. M4.5 turns the best six drawings into entry doors for the Book, redrawn as text-bearing SVG so search and Agent E2 read them too.
 - **What I need from you:** nothing to start. The author agreed to the [proposal](spec/design/interactive-diagrams-proposal.md) on 2026-11-30. The differences between your drawings are settled from Agent E2's knowledge and the Word books, and listed in the proposal.
-- **Requirements:** R-DIAGRAM-001 to R-DIAGRAM-004 in isvara's [diagrams.md](https://github.com/e1-rahabok/isvara/blob/main/spec/requirements/diagrams.md).
+- **Requirements:** R-DIAGRAM-001 to R-DIAGRAM-005 in isvara's [diagrams.md](https://github.com/e1-rahabok/isvara/blob/main/spec/requirements/diagrams.md).
 - [x] The diagram component and its checks: one SVG component with the text under it, `diagram-map.json` and the check that every box opens a section (R-DIAGRAM-001, R-DIAGRAM-002). (isvara#156). QA: passed before the repository reset of 2026-12-01
 - [x] The six diagrams as drafts on the parallel site: the SP5 framework, the proactive operations map, the cadence map, the finding and alert flow, the pillar relations and the consumer and provider view, each read by the author once in the final batch (R-DIAGRAM-003, R-DIAGRAM-004). (isvara#156). QA: passed before the repository reset of 2026-12-01
+- [ ] Each of the six drawings keeps the layout of the author's original (R-DIAGRAM-001, R-DIAGRAM-003, R-DIAGRAM-005): the cadence map ported as HTML with its panels, the other five redrawn as SVG at the original's positions; the gallery of the author's page is figures for the SP5 Book pages, not a page. Need: the author, 2026-12-03, found the cadence map redesigned into a different diagram; the specification had not required the original layout. Rule: [Conversions](CLAUDE-PROJECT.md) and the proposal's section Adaptations for every diagram.
+- [ ] Agent E2 states the Live review time of the cadence map, 5 seconds, and its Monthly time of 1 day, and isvara's figures, Book pages and quiz data agree with it (R-DIAGRAM-003). Need: the author, 2026-12-03: "Live is 5 second. Monthly is 1 day. Update Agent E2 as appropriate. Ensure knowledge is sync".
 
 ### M5 Ask and reader messages: in progress
 
