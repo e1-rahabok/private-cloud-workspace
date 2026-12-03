@@ -113,3 +113,11 @@ The author, 2026-12-03, in the project chat, after seeing the heading "What Agen
 **The author's words:** "The site has many instances of "What Agent E2 says about ". Agent E2 is just an AI Agent. It answers questions, that's all. It is not an influencer or guru that gives unsolicited advice. Even if it does, visitors don't care. What they care is the content. The overall website is already full of text and not enough infographic."
 
 **Result:** R-CONTENT-027 in isvara's content.md, a bullet in [writing/README.md](../../writing/README.md) and three `page_phrases` in [flagged-phrases.yaml](../../writing/flagged-phrases.yaml). The infographic remark is a proposal list for the author, not yet a requirement.
+
+## The home page's answer card, the "For leaders" label and the question's code block
+
+The author, 2026-12-03, in the project chat, with two screenshots of the new site's home page and of the quiz of the week.
+
+**The author's words:** "Why does the title say "The Answer"? Nothing is clickable. What is site functionality or feature you're trying to show off here? Misconception? Show me the spec that resulted in this nonsensical design. BTW, it's placed next to a quote, but unrelated to it. The title "For Leader" is way too obscure. CIO won't have time to search. Bad formatting on the question. That's supposed to be esxtop. So it should be monospace font."
+
+**Result:** [R-SITE-002](https://github.com/e1-rahabok/isvara/blob/main/spec/requirements/site.md) in isvara: the author's answer is a line under the home page's title, the quote of the week stands in a box of its own, titled by itself, and the link to the page for CIOs reads "CIO brief: the eleven corrections on one page"; the menu and the page carry the name "CIO brief". [R-PRACTICE-013](https://github.com/e1-rahabok/isvara/blob/main/spec/requirements/practice.md) in isvara: a question's fenced block shows in monospace on the quiz, the quiz of the week and the daily question.
