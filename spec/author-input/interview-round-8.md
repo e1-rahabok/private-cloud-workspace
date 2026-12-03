@@ -14,7 +14,7 @@ The author, 2026-12-03, in the project chat, on how Claude loads VMware knowledg
 
 The author wrote on the sources: "Yes. why do you need more? That's 2000 pages. I thought it's too much? Remember I do not want Fable."
 
-The author answered the proposed rules: "Do you agree with the QA row and the first-message rule above? YES." and "Screenshot questions in the quiz: in or out? I recommend in. AGREE" and "Which other domain mistakes did you find today, so the QA row is tested on real cases? I EXPECT YOU TO DO THAT. If you cannot, be specific and ask me."
+The author answered the proposed rules: "Do you agree with the QA row and the first-message rule above? YES." and "Screenshot questions in the quiz: in or out? I recommend in. AGREE" and "Which other domain mistakes did you find today, so the QA row is tested on real cases? I EXPECT YOU TO DO THAT. If you cannot, be specific and ask me." (Superseded 2026-12-03, see the section Screenshot questions after release 1.0.)
 
 On the fifth pillar names, the author wrote: "A: Security and Value everywhere. The overview image text is fixed."
 
@@ -24,7 +24,7 @@ On the fifth pillar names, the author wrote: "A: Security and Value everywhere. 
 - Section QA: one row per domain fact with the file, section and quoted line; a fact with no file behind it fails the build; a conflict between the file and the author's original goes to the architect.
 - [CLAUDE-PROJECT.md](../../CLAUDE-PROJECT.md), section Domain: the Agent E2 file is read before a build and a QA row too, not only before a requirement.
 - The pillar names are Security and Value everywhere.
-- The quiz includes the screenshot questions; the architect thread writes that requirement.
+- The quiz includes the screenshot questions; the architect thread writes that requirement. (Superseded 2026-12-03, see the section Screenshot questions after release 1.0.)
 
 **2026-12-03, how to show a conflict between two sources.** On a plan to have the builder put two conflicting sources side by side with the exact lines quoted, the author wrote: "In future, no need to build. The builder does a poor job as it chops the context. Just show me links to both files, with text to search. Write down in your spec"
 
@@ -96,3 +96,12 @@ The author, 2026-12-03, in the project chat, on threads that kept asking infrast
 **Why the specification missed it:** the earlier ruling was given in chat and no rule in the core or the roadmap held it, so a thread that did not remember it asked.
 
 **Result:** rule 9 of the mandatory core in [CLAUDE.md](../../CLAUDE.md), and the milestone M4.6 line in [ROADMAP.md](../../ROADMAP.md): until release 1.0 is out, no thread asks the author about infrastructure, CI, repository settings, emails or tooling. It decides, or records the point for after release 1.0.
+
+## Screenshot questions after release 1.0
+
+The author, 2026-12-03, in the project chat, after being told that a quiz play is 10 questions drawn from the pool of 36 (R-PRACTICE-002).
+
+**The author's words:** "If yes defer screenshot question to after release 1. Focus on delivering the new isvara site for my manual side by side comparison. I need to see the whole thing first. Details can follow later"
+
+**Result:** the quiz and the daily question of release 1.0 hold the pool of 36 text questions of R-PRACTICE-009 and no question with an attachment. Showing the screenshot, chart or table of a question on isvara.io, the Agent E2 export step that carries a question's images, and the specification of both move to the list After release 1.0 in [ROADMAP.md](../../ROADMAP.md). No release 1.0 gate reads them. The rule that leaves attachment questions out of the pool (SCOPE-10, R-PRACTICE-009) stays as it is.
+
