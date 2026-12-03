@@ -17,6 +17,7 @@ The general writing rules of every repository of Private Cloud Manager, held onc
 - No adjective where a number or a mechanism can stand. Name the thing before saying what it does: verbs such as covers, serves and uses with nothing named read as generated text.
 - Full sentences. No slogans, no aphorism in place of the mechanism, no "X, not Y" where a plain statement says it. Judge a line with the lines around it.
 - Quotation marks only for verbatim text.
+- No tagline: a short line that sets one counted group beside another, such as "Six parts, one body of knowledge", "Many questions, one answer" or "One book. Three paths.", and no two verbs joined by "&" or chained with arrows ("Measure & operate"), reads as a poster. Write the fact: what the thing is, what it holds or what the reader does with it.
 - Every file reference is a link, and every ID is given its meaning or a glossary link on first use.
 - The flagged phrases of generated text, each with its plain replacement: [flagged-phrases.yaml](flagged-phrases.yaml).
 
@@ -31,4 +32,5 @@ The general writing rules of every repository of Private Cloud Manager, held onc
 ## The check
 
 - [tools/style.py](../tools/style.py) checks the flagged phrases in every document, and the headings and tables in documents for people. With `--repo` it checks a child repository's clone.
+- [isvara's check:page-taglines](https://github.com/e1-rahabok/isvara/blob/main/website/tests/check-page-taglines.mjs) reads the tagline rule and the phrase lists on every built page outside the Book's text, and fails the build with the page and the line.
 - What no pattern finds, slogans, "X, not Y", hedging and praise, is left to review: read each changed line with the lines around it.
