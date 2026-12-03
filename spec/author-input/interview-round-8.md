@@ -39,3 +39,7 @@ The author, 2026-12-03, on the pillars drawing (reported by the project chat): t
 
 **Result:** the items are Part B of isvara's [book-vs-agent-e2.md](https://github.com/e1-rahabok/isvara/blob/main/spec/book-vs-agent-e2.md), each with its page link and the source file with text to search. Q-ISVARA-19 is answered by that list. No build waits for them; each drawing stays a draft until the author's review.
 
+**2026-12-03, the five pillars and the boxes under them.** On the rule that the pillars drawing shows no Compliance box, the author wrote: "No box title compliance is a wrong rule. There only 5 pillars of operations. Obviously, as the diagram gets details, additional boxes will appear. This thing is a logical drilling down of typical diagrams."
+
+**Result:** the pillars of operations are five. The drawing drills down: the other boxes of `Ops Management.drawio`, Compliance among them, are the detail that appears as the drawing gets more detailed. No rule forbids a Compliance box. Recorded in isvara's [diagrams.md](https://github.com/e1-rahabok/isvara/blob/main/spec/requirements/diagrams.md), R-DIAGRAM-003.
+
