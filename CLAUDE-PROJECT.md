@@ -78,6 +78,7 @@ Rules, tools and paths of this project: Private Cloud Manager and its repositori
 - When the author supplies a drawing, a page or a document to put on a site: the original is the reference. Keep its layout, order, grouping, colours, labels, arrows and panels.
 - A page already in HTML is ported as HTML. A bitmap is redrawn as SVG with each element at the original's position. No new design replaces the original.
 - The only differences are facts that a requirement names as corrected, each with its reason (the author, 2026-12-03: "you butchered the cadence map. It was ALREADY in HTML, why did you need to redesign it?").
+- A port or redraw follows the original closely: one that looks cruder or less tidy than the original fails QA (the author, 2026-12-03: "ensure you follow the original. Do not create ugly diagram.").
 - Before the build: the architect writes the original's address and its elements into the requirement. QA compares the built page with the original side by side, and fails any element that moved, vanished or was invented.
 
 ## Spending

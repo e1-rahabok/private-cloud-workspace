@@ -41,7 +41,7 @@ Need: SCOPE-9 in the [brief](../brief.md) makes infographics a core feature of r
 - Hover is not enough. Phones and keyboards need tap and focus.
 - Every diagram ships with its text under it, as R-CONTENT-014 already requires, so search and Agent E2 read the same content.
 - Every box links to a section of the Book (R-CONTENT-014 rule: every fact cites a section as a link).
-- Each drawing keeps the layout of the author's original (CLAUDE-PROJECT.md, section Conversions). "Adapt" in the table above means a link per box, text under the drawing and the corrected facts listed below, never a new design. The cadence map is already HTML: it is ported as HTML with its panels and its Technical details gallery.
+- Each drawing keeps the layout of the author's original (CLAUDE-PROJECT.md, section Conversions). "Adapt" in the table above means a link per box, text under the drawing and the corrected facts listed below, never a new design. The cadence map is already HTML: it is ported as HTML with its panels. Its Technical details gallery is not a page: the drawings are figures that Book pages of the SP5 framework part may use (the author, 2026-12-03).
 - Bitmaps (PNG) are redrawn as SVG: their words cannot be searched or enlarged without blur.
 - The Book text stays unchanged (CONSTRAINT-11). Diagrams sit beside it; they replace none of it.
 
