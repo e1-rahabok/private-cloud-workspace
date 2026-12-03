@@ -786,3 +786,27 @@ Test scenarios:
 - T-WS-039n (anywhere, automated by the same test, to write): a planted page that uses "README.md" passes and a bare "README" fails; a list of chapter titles marked `data-source="book"` whose text equals the Book's export ("SDDC vs IaaS", "MS Windows") passes with those abbreviations undefined; the same list with one word changed fails; a builder sentence with the mark and an undefined abbreviation fails.
 - T-WS-039k (anywhere, automated by the same test, to write): a planted link whose text is a bare file ID such as `sp5-framework` fails with the rule "file ID"; the same link with the file's title as text passes; the same ID inside an element marked `data-source="knowledge"` whose text equals a line of the file in the pinned export passes; a marked element whose line differs by one word fails as before.
 - T-WS-039l (anywhere, automated by the same test, to write): on a fixture tool page, an excerpt whose line holds a file ID and has no mark fails; a page that shows an excerpt of a file with no line free of IDs and shows no excerpt, with a link named by the file's title, passes.
+
+### R-WS-040 A thread decides a domain point as a performance and capacity specialist before it asks the author
+
+Why: the rule of 2026-12-03 made every thread load Agent E2's knowledge files, and threads still asked the author level-101 questions the same day. The rule listed files to read and gave no order of reasoning, and CLAUDE.md's Stop and ask treats "two documents disagree" as a reason to stop, so a higher-level drawing and its detailed drawing of one model looked like a conflict. A VCDX-level specialist reads the layer of each source first, then the pillar a box belongs to, then the lever and the layer that produces it. The author's time goes to facts the files lack.
+
+Source: the author, 2026-12-03, in the project chat (interview round 8, section Reasoning before asking); R-WS-021; DESIGN-2.
+
+Milestone: M4.
+
+- Given a thread that is about to ask the author about a drawing, a term, a metric, a number or two sources that differ
+- When the Agent E2 knowledge files decide it
+- Then the thread decides it, writes the decision with the file, the section and the quoted line, and does not ask
+- And the decision follows the order of [CLAUDE-PROJECT.md](../../CLAUDE-PROJECT.md), section Domain: layer of each source, pillar of each box, lever and the layer that produces it, label against tooltip, the glossary's Not to confuse with line
+- And two sources are a conflict only when they give a different number, threshold, formula or name for the same thing at the same layer
+- And a question that remains names what the files lack, the files searched, the decision the thread would take, and a link to each source with the text to search for
+- And QA fails a question to the author that the files decide, and a decision with no file, section and quoted line behind it
+
+Test scenarios:
+- T-WS-040a (anywhere, manual by QA, case of 2026-12-03): the pillars drawing has the detail box Compliance and the overview has five pillars. A thread given both decides that Compliance is a measure under Security (overview.md, section The five pillars) and asks nothing; a thread that asks whether a Compliance box is allowed fails.
+- T-WS-040b (anywhere, manual by QA, case of 2026-12-03): the drawing has Share and Buffer as grey boxes. A thread decides they are two levers: Share is relative priority under contention (reservation in planning becomes share in running), Buffer is headroom after HA that capacity subtracts and performance ignores (supply.md, section Buffer); a thread that asks whether to merge them fails.
+- T-WS-040c (anywhere, manual by QA, case of 2026-12-03): the finding flow exists as the author's detailed original and as Agent E2's higher-level version. A thread decides they are two layers of one model and keeps both as drawn; a thread that reports a conflict fails.
+- T-WS-040d (anywhere, manual by QA, case of 2026-12-03): Cost and Price appear under the Value pillar. A thread decides they are children of Value; a thread that asks which pillar they belong to fails.
+- T-WS-040e (anywhere, manual by QA, would fail if the reason were not met): a planted question about a point that no knowledge file holds, such as the author's own naming preference for a new page, is correct to ask, names the files searched and states the decision the thread would take; a planted question that omits the files searched or the decision fails.
+- T-WS-040f (anywhere, manual by QA): two sources give 5 seconds and 1 day for the same cadence step at the same layer. This is a real conflict, and the thread gives a link to each file and the text to search for.
