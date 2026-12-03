@@ -58,3 +58,7 @@ The author, 2026-12-01, on the laptop and token steps of a store write: "That to
 The author, 2026-12-03, on the cadence map of the parallel site: "you butchered the cadence map. It was ALREADY in HTML, why did you need to redesign it? Where in the spec did you write down you need to overhaul HTML input to a totally different diagram?"
 
 **Result:** the specification never said to keep the original layout, and requirement R-DIAGRAM-001 forced every drawing into one grid of boxes. Each drawing now keeps the layout of the author's original (R-DIAGRAM-005 in isvara's diagrams.md), and the rule for every conversion of the author's input is in CLAUDE-PROJECT.md, section Conversions.
+
+The author, 2026-12-03, on the cadence map's Technical details gallery: "The gallery is for you to use in the book pages. It's not meant to go together as 1 set in a page by itself. It's part of The SP5 Framework. I supplied the page to override the book as it's in HTML format."
+
+**Result:** the gallery's drawings are figures for pages of the Book's SP5 framework part and not a page set of their own; the author's HTML page overrides the Book where they differ. Q-ISVARA-16 keeps its question on the four information panels, and Q-ISVARA-15 and 17 on which source wins are asked again with this answer in view.
