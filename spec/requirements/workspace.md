@@ -749,7 +749,7 @@ Test scenarios:
 
 Why: on 2026-12-02 the author found AI-written pages for people that still held generated wording, although the writing rules already forbade it. The word list reads only Markdown documents and finds only listed words, so the live pages passed every check while they showed internal milestone, question and contract IDs, a "Does, Sends, Reads" template, a sentence that talks about itself ("in plain words") and the slogan "Until you've defined good, every complaint is a crisis".
 
-Source: the author's answer to Q-WS-45 ("Tell him the source is not designed for human, but for LLM"); CONSTRAINT-11; the author, 2026-12-02: "Why didn't you remove AI-Speak, LLM-ese from AI-written page? Isn't the instruction already in your instruction? What does it take so you write for Human when a page is for human?"; R-WS-006; DESIGN-7.
+Source: the author's answer to Q-WS-45 ("Tell him the source is not designed for human, but for LLM"); CONSTRAINT-11; the author, 2026-12-02: "Why didn't you remove AI-Speak, LLM-ese from AI-written page? Isn't the instruction already in your instruction? What does it take so you write for Human when a page is for human?"; R-WS-006; DESIGN-7; for the quote clause, CONSTRAINT-11 (the Book holds only the author's text), the author's 2026-11-29 ruling on the 2am incident text (leave it as it is) and the architect's ruling of 2026-12-02 that the author's quotes stay verbatim. No message of the author about quotes in general is recorded in [spec/author-input/](../author-input), so this clause is a design call by the architect and is listed for the author's review.
 
 Milestone: M4.
 
