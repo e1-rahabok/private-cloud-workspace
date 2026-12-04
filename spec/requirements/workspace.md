@@ -195,12 +195,12 @@ Test scenarios:
 
 Why: a cloud session cannot delete a branch (CONSTRAINT-9), and the author reads only `main` and has no time to review a list of leftover branches (CONSTRAINT-8).
 
-Source: DESIGN-28; the author's corrections of 2026-11-28 ([round 6](../author-input/interview-round-6.md), section Branches).
+Source: DESIGN-28; the author's corrections of 2026-11-28 ([round 6](../author-input/interview-round-6.md), section Branches); changed by R-WS-043.
 
 - Given a branch other than `main` in any of the five repositories
 - When the branch cleanup runs, every day, on every push to `main` and on demand
 - Then the branch is deleted when it is not ahead of `main`
-- And it is kept, with its reason, when it is protected, on the repository's keep list, the head of an open pull request, ahead of `main`, or without history in common with `main`
+- And it is kept, with its reason, when it is protected, on the repository's keep list, the head of an open pull request, ahead of `main` with no closed pull request that holds its commits (R-WS-043), or without history in common with `main`
 - And the run lists each deleted branch with its last commit, and each kept branch ahead of `main` with its number of commits ahead
 - And on a pull request the run deletes nothing and lists what it would delete
 - And a deletion GitHub refuses fails the run
@@ -880,3 +880,35 @@ Test scenarios:
   - Why: no pattern finds a slogan or a paragraph that teaches nothing, so a reader has to.
 - T-WS-042e (anywhere, page test in isvara; the same test as T-CONTENT-022e in isvara's content.md, written once there): `/how-its-built` shows the infographic with a link from each step to its chapter, holds no ordered list of the chapters in its main text, and is no wider than the screen at 375 pixels.
   - Why: the author asked for an infographic in place of the second list.
+
+### R-WS-043 A branch ends with its pull request
+
+Why: the branch cleanup deleted only branches that `main` holds, so a branch whose pull request was closed unmerged, and a test branch that never had one, stayed for ever, and a thread asked the author which to delete. Branches are Claude's own work (the author, [round 8](../author-input/interview-round-8.md), section Branches are Claude's responsibility).
+
+Source: DESIGN-28; the author, 2026-12-04 ([round 8](../author-input/interview-round-8.md), section Branches left behind by closed pull requests and test branches): "How to prevent you from creating branches you don't clean up?" and "You're The Architect. Do what you think makes sense". It changes the author's earlier line of 2026-11-28, "Normally we delete only if they are not ahead.", for the branch whose commits a closed pull request holds.
+
+Milestone: M4.6.
+
+- Given a branch other than `main` in any of the five repositories
+- When its last commit is the last commit of a closed pull request of the same repository, merged or not, and no open pull request has the branch as its head
+- Then the branch cleanup deletes it, and the run lists it with its last commit and the pull request's number
+- And the commits stay in the closed pull request, which GitHub keeps as `refs/pull/<number>/head`, so the branch is made again with `git push origin refs/pull/<number>/head:refs/heads/<branch>`
+- And a commit pushed to the branch after its pull request closed is on no pull request, so the branch stays and counts as a branch with no pull request
+- Given a branch ahead of `main` that no pull request holds
+- When its last commit is more than 24 hours old
+- Then the run of the daily schedule, of a push to `main` and of a manual start fails, and names the branch, its last commit, its age and the pull request to open
+- And a branch with a recent last commit is listed as waiting
+- And a run on a pull request lists such branches and fails nothing, so one stale branch blocks no merge
+- And the cleanup deletes no branch that no pull request holds, because its commits would be lost
+- Given a session of any role pushes a branch, a test branch included
+- Then it opens the branch's pull request in the same turn, and closes the pull request when the work ends without a merge, and so the cleanup deletes the branch ([git-and-merging.md](../../method/git-and-merging.md), rule 16 of CLAUDE.md)
+
+Test scenarios:
+- T-WS-043a (anywhere, automated by [tools/test_branch_cleanup.py](../../tools/test_branch_cleanup.py), against a fake GitHub): a branch ahead of `main` whose last commit is the head of a closed unmerged pull request is deleted and listed with the pull request's number; the same with a merged pull request whose merge left the branch ahead; a branch with an open pull request is kept; a branch whose pull request closed and which holds a later commit is kept.
+  - Why: the case the author reported, a branch left by a closed pull request, must go, and a branch with an unsaved commit must not.
+- T-WS-043b (anywhere, automated by the same file): a branch ahead of `main` with no pull request and a last commit 25 hours old makes a run fail and names it; with a last commit 2 hours old the run lists it as waiting and passes; on a pull request run neither fails; the branch is deleted in none of these cases.
+  - Why: a test branch with no pull request is found and named, and never deleted with its only copy of the commits.
+- T-WS-043c (anywhere, manual, once after the first run in each repository): open a pull request from a test branch with one commit, close it unmerged, start the cleanup by hand; expect the branch gone and the run to name the pull request. Then run `git push origin refs/pull/<number>/head:refs/heads/<branch>` and expect the branch back with the same commit.
+  - Why: the promise that a deleted branch is restorable holds only if GitHub keeps the closed pull request's commits.
+- T-WS-043d (anywhere, manual by QA): read the instructions that session roles read and find the line that tells a session to open a pull request for every pushed branch and to close it when the work ends.
+  - Why: the prevention is the session's own habit, and the check only catches a miss.

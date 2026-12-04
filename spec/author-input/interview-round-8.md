@@ -142,6 +142,15 @@ The author, 2026-12-04, in the project chat, after a thread asked the author to 
 
 **Result:** a line in [git-and-merging.md](../../method/git-and-merging.md): no thread asks the author to keep, delete or judge a branch.
 
+## Branches left behind by closed pull requests and test branches
+
+The author, 2026-12-04, in the project chat, after a thread listed branches to keep and then asked which to delete. The author wrote (ruling above): "delete both." and asked: "How to prevent you from creating branches you don't clean up?" Offered a proposal by the thread, the author wrote: "You're The Architect. Do what you think makes sense"
+
+**Result:**
+- R-WS-043 in [workspace.md](../requirements/workspace.md) and DESIGN-28 in the [system design](../design/system.md): the branch cleanup also deletes a branch whose pull request is closed, merged or not, because the pull request keeps the commits; a branch ahead of `main` with no pull request is never deleted, and a run fails and names it once its last commit is a day old.
+- This replaces the earlier line "Never delete a branch that is ahead of main" (the author's words of 2026-11-28, [round 6](interview-round-6.md): "Normally we delete only if they are not ahead."). A branch ahead of `main` is deleted only when a closed pull request holds its commits.
+- [git-and-merging.md](../../method/git-and-merging.md) and rule 16 of CLAUDE.md: a session opens the pull request of every branch it pushes, a test branch included, and closes the pull request when the work ends without a merge.
+
 ## The tutorial: pictures, no project history, plain language
 
 The author, 2026-12-04, in a project thread, on the tutorial's page at the parallel site, `/how-its-built`.

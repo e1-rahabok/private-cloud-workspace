@@ -284,10 +284,11 @@ The blockers of M5 to M9, who clears each, the author's one list of steps and th
 - **Runs:** in a cloud session. No paid step, no model call, no lab.
 - **In plain words:** the rule files were too long to tell mandatory rules from secondary ones. This milestone cuts what a thread reads first from about 5,900 words to about 900, and moves the rest into files it reads for a matching task.
 - **What I need from you:** nothing. The proposal is in [rules-trim-proposal.md](spec/design/rules-trim-proposal.md).
-- **Requirements:** R-WS-041 in [workspace.md](spec/requirements/workspace.md).
+- **Requirements:** R-WS-041 and R-WS-043 in [workspace.md](spec/requirements/workspace.md).
 - [ ] The workspace's CLAUDE.md, task files, hook and size check (R-WS-041).
 - [ ] The same CLAUDE.md and a trimmed CLAUDE-PROJECT.md in agent-e2, PCM-Adapter, private-cloud-manager, isvara and isvara-2 (R-WS-041).
 - [ ] QA's gaps and the ruling of 2026-12-03 on infrastructure questions: a test of the stale-section check, plain-form references, more promise phrases, rule 7 linking the domain file, and rule 9 asking the author nothing about infrastructure until release 1.0 is out (R-WS-041).
+- [ ] A branch ends with its pull request: the cleanup also deletes a branch whose pull request is closed, merged or not, and fails a run that finds a branch ahead of `main` with no pull request and a last commit over 24 hours old; rule 16 of the core and the git task file tell every session to open the pull request of each branch it pushes and to close it when the work ends unmerged (R-WS-043, DESIGN-28). The author, 2026-12-04: "How to prevent you from creating branches you don't clean up?" and "You're The Architect. Do what you think makes sense". The specification, the core rule and its copies in the five other repositories are written; the builder changes tools/branch_cleanup.py and its tests (T-WS-043a, T-WS-043b), and QA runs T-WS-043c by hand once in each repository.
 
 ### M5 Ask and reader messages: in progress
 
