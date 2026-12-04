@@ -81,3 +81,18 @@ speaker_phrases:
   '(?i)\bagent e2(''|’)s (numbers|kpi|files|catalog|dashboard|dashboards|planning|capacity)\b': 'name the thing: the catalog, the knowledge files, the numbers'
   '(?i)\bthe knowledge agent e2\b': 'the knowledge files'
   '(?i)\badvisor\b': 'Agent E2 answers questions; it is no advisor'
+
+# Phrases that only the tutorial rejects (R-WS-042, tools/tutorial_check.py): the filler of generated lessons.
+tutorial_phrases:
+  '(?i)\bfrom end to end\b': 'say which steps'
+  '(?i)\bswap in your own\b': 'use your own work in its place'
+  '(?i)\bthe example is invented for this chapter\b': 'say that the example is invented'
+  '(?i)\bit takes about\b': 'give the time in a table or drop it'
+  '(?i)\bthis chapter (teaches|shows|walks|takes) (you )?through\b': 'say what the reader can do afterwards'
+  '(?i)\blet.s (look|explore|dive)\b': 'drop it'
+  '(?i)\bthe (real|actual) (power|magic)\b': 'drop it'
+  '(?i)\bwhole (loop|method) ': 'name the steps'
+  '(?i)\bmore than just\b': 'say what it is'
+  '(?i)\bthe key (is|to)\b': 'say the thing itself'
+  '(?i)\b(in a nutshell|at the end of the day|when it comes to)\b': 'drop it'
+  '(?i)\bwhole story\b': 'drop it'
