@@ -180,3 +180,17 @@ The screenshot showed the contents page of the tutorial: a sidebar of the chapte
 The author, 2026-12-04, in the project chat, on the small "Ask E2" button that stays on every page of the parallel site: "Why do we need that floating  "Ask E2" small widget? The ask agent E2 feature is already accessible from the top menu. Why does it have to be floating on every single page?"
 
 **Result:** the question reads as a rejection of the button. [R-SITE-022](https://github.com/e1-rahabok/isvara/blob/main/spec/requirements/site.md) in isvara: no Ask button floats over any page; Ask stays in the header, on ⌘I, in the select-to-ask action and in the right column of a page of the Book. The button came from the first design of the site and no requirement asked for it; the only text that names it is one line of the visitor experience page.
+
+## The chapters of the Book
+
+The author, 2026-12-04, in the project chat, with four screenshots of the parallel site: the sidebar of Part 1, the panel "The Book, in its own order" for Part 1, the same panel for Part 3 and the sidebar of Part 3.
+
+> You did not update the headings properly. The old isvara.io got the hierarchy wrong. It treats subchapter as a chapter, so it ended up with many chapters. Performance is Part 1 Chapter 2, not 1.9.
+>
+> See Part 3 is also wrong.
+>
+> Are you able to fix? Use the MS word files as the authority and fix.
+
+The screenshots showed Part 1 numbered 1.1 to 1.12, with Performance Management as 1.9, and Part 3 numbered 3.1 to 3.12, with Performance as 3.8; the panel listed the same pages in one flat list.
+
+**Result:** [R-CONTENT-028](https://github.com/e1-rahabok/isvara/blob/main/spec/requirements/content.md) in isvara and [book-numbering.md](https://github.com/e1-rahabok/isvara/blob/main/spec/book-numbering.md): a chapter is numbered by its place in its Part and a section by its chapter, as the Word books' heading styles set them. 41 differences are listed, in Parts 1, 2, 3 and 4 and the Executive Summary. The Word files were not readable in the cloud session, so the outline is read from the author's five PDF files, whose bookmarks are the Word heading styles.
