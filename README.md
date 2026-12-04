@@ -55,7 +55,7 @@ Arrows: `-->` solid, `..>` dashed.
 | [spec/README.md](spec/README.md) | How the specification works: the chain, who writes what, the IDs |
 | [spec/brief.md](spec/brief.md) | Goals, users, scope, principles, constraints, assumptions, risks, dependencies |
 | [spec/requirements/](spec/requirements) | Requirements on the contracts; each repository keeps its own |
-| [spec/design/system.md](spec/design/system.md) | Parts, contracts C1 to C5, quality attributes, design choices |
+| [spec/design/system.md](spec/design/system.md) | Parts, the contracts between repositories, quality attributes, design choices |
 | [spec/test-plan.md](spec/test-plan.md) | Test levels, environments, data, criteria, traceability |
 | [spec/author-input/](spec/author-input) | The author's answers, word for word |
 | [`contract-checks/`](contract-checks) | The contract checks, and `run_all.py`, which runs every cross-repo check |

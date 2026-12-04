@@ -56,7 +56,7 @@ page_id_patterns:
   - '\b(R|T|Q)-[A-Z0-9]+-\d+[a-z]?\b'
   - '\b(DESIGN|SCOPE|CONSTRAINT|PRINCIPLE|DEPENDENCY|GOAL|ASSUMPTION|RISK|SEC)-\d+\b'
   - '\bM\d+\.\d+\b'
-  - '\b(milestone|contract|scenario) (M|C)?\d+\b'
+  - '\b(milestone|contract|scenario)s? (M|C)?\d+\b'
   - '\bn[1-6]\b'    # node tag of a drawing (R-WS-039)
 # Abbreviations a page may use (R-WS-039). `allowed_abbreviations` holds the terms the audience uses daily; add one only with its reason in the pull request.
 # `page_abbreviations` holds the Book's terms. Each key is the abbreviation; `first_use` is the wording
