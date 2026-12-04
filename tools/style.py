@@ -37,10 +37,10 @@ PHRASES = ROOT / "writing" / "flagged-phrases.yaml"
 BASELINE = "style-baseline.yaml"  # at the root of each repository
 WORKSPACE = "private-cloud-workspace"
 
-COMMON_MACHINE = ["CLAUDE.md", "*/CLAUDE.md", "CLAUDE-PROJECT.md", "spec/requirements/*", "project/requirements/*"]
+COMMON_MACHINE = ["CLAUDE.md", "*/CLAUDE.md", "CLAUDE-PROJECT.md", "CLAUDE-ARCHITECTURE.md", "spec/requirements/*", "project/requirements/*"]
 # Per repository: (documents for machines, records kept verbatim), as fnmatch patterns on the repository path.
 GROUPS = {
-    WORKSPACE: (["tutorial/templates/*"], ["spec/author-input/*"]),
+    WORKSPACE: (["tutorial/templates/*", "method/*"], ["spec/author-input/*"]),
     "agent-e2": (["ai-knowledge/*", "benchmark/questions/*", "benchmark/_templates/*", "project/templates/*"],
                  ["project/author-questions-resolved.md", "benchmark/results/*", "project/sources/*", "human-knowledge/*",
                   "project/*-20[0-9][0-9]-[0-9][0-9]-[0-9][0-9].md"]),  # dated records

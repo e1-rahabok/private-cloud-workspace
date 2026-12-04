@@ -1,6 +1,6 @@
 # The whole concept
 
-Private Cloud Manager is five parts built as one design, beside the Book and the workshop that people write. People who run a VMware private cloud can learn it, measure it and ask about it from one body of knowledge. This page is the overview that isvara.io shows at `/concept`. It names no code and needs no programming knowledge.
+The product has five parts: Agent E2, the VCF vCommunity Adapter, Private Cloud Manager (PCM), isvara.io and the Private Cloud Workspace. They sit beside the Book and the workshop, which people write. Agent E2 holds the knowledge of how to run a VMware private cloud, and the other parts read it.
 
 ## The idea
 

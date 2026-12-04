@@ -8,7 +8,7 @@ Written on 2026-12-01 by the architect. It orders the work left in [ROADMAP.md](
 - The switch-over of M7, the reconnection of the live project's Git source to e1-rahabok/isvara (R-DEPLOY-004), is not made. Everything else in M7 is built on the parallel site.
 - No upload to the live store before the author's go. On 2026-12-01 the author said "Not yet".
 - A repository's visibility never changes in a build task.
-- Builds use Sonnet 5.5 (CLAUDE-PROJECT.md, section Sessions). QA is a separate thread for each pull request.
+- Builds use Sonnet 5.5 (method/project-chat-and-threads.md). QA is a separate thread for each pull request.
 - The security fixes of [security-review.md](security-review.md) run in their own threads from the hand-off `2026-12-01-build-security-fixes.md`. This plan does not repeat them.
 
 ## State of the milestones
