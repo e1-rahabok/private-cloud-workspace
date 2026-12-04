@@ -205,7 +205,7 @@ def tutorial_steps() -> None:
     k.t(20, 224, "Repeat for each piece of work", 13, "bold", "#333")
     row2 = [("Your input", ["A goal, an answer,", "a correction"], "prod"),
             ("Architect", ["Changes the", "specification first"], "method"),
-            ("Hand-offs", ["One for the", "implementer, one", "for QA"], "method"),
+            ("Hand-offs", ["The implementer and", "QA each get a", "written hand-off"], "method"),
             ("Build", ["The implementer", "builds on a branch"], "data"),
             ("QA", ["Runs every test;", "proof in each row"], "guest"),
             ("Merge", ["After QA passes,", "when checks pass"], "data"),
