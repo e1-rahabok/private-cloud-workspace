@@ -17,6 +17,7 @@ The general writing rules of every repository of Private Cloud Manager, held onc
 - No adjective where a number or a mechanism can stand. Name the thing before saying what it does: verbs such as covers, serves and uses with nothing named read as generated text.
 - Full sentences. No slogans, no aphorism in place of the mechanism, no "X, not Y" where a plain statement says it. Judge a line with the lines around it.
 - Quotation marks only for verbatim text.
+- No tagline: a short line that sets one counted group beside another, such as "Six parts, one body of knowledge", "Many questions, one answer" or "One book. Three paths.", and no two verbs joined by "&" or chained with arrows ("Measure & operate"), reads as a poster. Write the fact: what the thing is, what it holds or what the reader does with it.
 - Every file reference is a link, and every ID is given its meaning or a glossary link on first use.
 - The flagged phrases of generated text, each with its plain replacement: [flagged-phrases.yaml](flagged-phrases.yaml).
 
@@ -24,10 +25,12 @@ The general writing rules of every repository of Private Cloud Manager, held onc
 
 - Titles and headings are noun phrases that name the topic, as in a reference book: "Sub-metric formulas" names a topic, where "How each sub-metric is calculated" asks a question.
 - No questions, no openers How, Why, What, When, Where, Which or Who, no commands and no claims in a heading. A claim is a fact: it goes in a bullet under the heading.
+- Agent E2 is named as the assistant that answers a visitor's question, and nowhere as the speaker of content. No heading, label or sentence says that Agent E2 says, thinks, knows, recommends or advises; a source is a link titled by the file (E1, 2026-12-03, R-CONTENT-027 in isvara). The phrases are the list `speaker_phrases` in [flagged-phrases.yaml](flagged-phrases.yaml), read by isvara's `check:agent-labels` in the page code and in the built pages.
 - At most 8 words in a title and 9 in a heading; words in parentheses do not count.
 - Tables have short cells, about 12 words and at most 16, and at most 4 columns when cells hold text; a table of numbers can have more. A row with a long explanation becomes one bullet block: a bold item, one sub-bullet per field.
 
 ## The check
 
 - [tools/style.py](../tools/style.py) checks the flagged phrases in every document, and the headings and tables in documents for people. With `--repo` it checks a child repository's clone.
+- [isvara's check:page-taglines](https://github.com/e1-rahabok/isvara/blob/main/website/tests/check-page-taglines.mjs) reads the tagline rule and the phrase lists on every built page outside the Book's text, and fails the build with the page and the line.
 - What no pattern finds, slogans, "X, not Y", hedging and praise, is left to review: read each changed line with the lines around it.

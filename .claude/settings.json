@@ -6,6 +6,10 @@
           {
             "type": "command",
             "command": "python \"$CLAUDE_PROJECT_DIR/tools/milestone_gate.py\" --hook"
+          },
+          {
+            "type": "command",
+            "command": "python \"$CLAUDE_PROJECT_DIR/tools/core_rules.py\" --print"
           }
         ]
       }

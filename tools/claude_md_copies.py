@@ -10,16 +10,46 @@ Exit 0 when every copy is equal, 1 when one differs or a file is missing, 2 when
 """
 from __future__ import annotations
 
+import re
 import sys
 from pathlib import Path
+
+import core_rules
 
 ROOT = Path(__file__).resolve().parents[1]
 REPOS = ["agent-e2", "PCM-Adapter", "private-cloud-manager", "isvara"]
 
 
+SECTION_REF = re.compile(r"(CLAUDE(?:-PROJECT)?\.md)(?:\]\((?!http)[^)]*\))?`?,? section ([A-Z][A-Za-z ]+?)(?=[ ,.;:)]| and |$)")
+SCANNED = ["method", "spec/requirements", "spec/design", "tutorial"]
+SKIPPED = {"rules-trim-proposal.md", "rules-trim-map.md", "16-case-study.md"}  # records of the trim itself
+
+
+def stale_sections(root: Path = ROOT) -> list[str]:
+    """Section references to CLAUDE.md or CLAUDE-PROJECT.md whose heading no longer exists."""
+    heads = {n: set(re.findall(r"^#+ (.+?)\s*$", (root / n).read_text(encoding="utf-8"), re.M))
+             for n in ("CLAUDE.md", "CLAUDE-PROJECT.md")}
+    out = []
+    for d in SCANNED:
+        for f in sorted((root / d).rglob("*.md")):
+            if f.name in SKIPPED:
+                continue
+            for i, line in enumerate(f.read_text(encoding="utf-8").splitlines(), 1):
+                for m in SECTION_REF.finditer(line):
+                    if m.group(2).strip() not in heads[m.group(1)]:
+                        out.append(f"{f.relative_to(root)}:{i} cites section {m.group(2).strip()} of {m.group(1)}, which has no such heading")
+    return out
+
+
 def main(names: list[str]) -> int:
     method = (ROOT / "CLAUDE.md").read_bytes()
     problems = missing = 0
+    for p in core_rules.problems(method.decode("utf-8")):  # the core stays short and names its checks (R-WS-041)
+        print(f"FAIL {p}")
+        problems += 1
+    for p in stale_sections():
+        print(f"FAIL {p}")
+        problems += 1
     for name in names or REPOS:
         repo = ROOT.parent / name
         if not repo.is_dir():

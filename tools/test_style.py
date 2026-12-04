@@ -1,4 +1,5 @@
 """Planted breaks for tools/style.py: isvara's unchanged copy of the tutorial is read as verbatim, other isvara files are not (R-WS-006). Run: python -m unittest discover -s tools -p "test_*.py"."""
+import re
 import tempfile
 import unittest
 from pathlib import Path
@@ -32,3 +33,21 @@ class TutorialCopyOnTheWebsite(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class PromisesOfChange(unittest.TestCase):
+    """T-WS-041b: a promise of a future change is a flagged phrase, unless it is quoted."""
+
+    def run_text(self, text: str) -> list[str]:
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "README.md"
+            path.write_text(text, encoding="utf-8")
+            flagged = {re.compile(p): use for p, use in style.phrases().items()}
+            return style.problems_of("private-cloud-workspace", Path(tmp), "README.md", flagged)
+
+    def test_a_promise_fails(self):
+        for text in ["# Notes\n\nFrom now on the thread checks it.\n", "# Notes\n\nIn future we merge first.\n", "# Notes\n\nI will make sure it ships.\n", "# Notes\n\nFrom now on, QA reads it.\n", "# Notes\n\nI'll check it next time.\n"]:
+            self.assertTrue(self.run_text(text), text)
+
+    def test_the_quoted_words_pass(self):
+        self.assertEqual(self.run_text('# Notes\n\nWrite no "from now on" and no "I will make sure".\n'), [])
