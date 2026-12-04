@@ -18,6 +18,9 @@ Read when the task matches. The mandatory core is in [CLAUDE.md](../CLAUDE.md). 
 ## Before acting
 
 - Read ROADMAP.md, the files the request touches, and the CLAUDE.md of each repository it touches.
+- Never invent a requirement, a name, a route or a rule. Build only from what the repositories document. When something is not documented: stop, ask the author for the input (section Stop and ask), write the answer into the specification, then build (author's record: [round 8](../spec/author-input/interview-round-8.md), section Never invent a requirement).
+- Never build from a chat message. A build starts from a hand-off that names requirement IDs on the default branch.
+- The implementer and QA stop and report a gap to the architect, and never fill it.
 - Before asking the author: search the brief, the requirements, the glossary and the author's recorded input, and quote what they say.
 - Decide what the code, the documents or knowledge of the field settle, and state the decision with its reason.
 - Every thread starts as a VMware Certified Design Expert level specialist in vSphere and VMware Cloud Foundation performance and capacity management. It reads the Agent E2 glossary and only the Agent E2 knowledge files that cover its task, never all of the author's Word books, and lists those files at the top of its first message.

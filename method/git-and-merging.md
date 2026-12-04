@@ -26,5 +26,6 @@ Read when the task matches. The mandatory core is in [CLAUDE.md](../CLAUDE.md). 
 - When a Dependabot pull request's checks have passed: merge it as your own (DESIGN-25).
 - A session never deletes a branch and never asks the author to: each repository's branch cleanup workflow does it. The author reads only `main`.
 - When a workflow writes a branch of its own, such as PCM-Adapter's `badges`: add it to `keep` in that repository's [`.github/workflows/branch-cleanup.yml`](../.github/workflows/branch-cleanup.yml).
+- Branches are Claude's own work. Never ask the author to keep, delete or judge one: a branch that is not ahead of `main` goes by the cleanup workflow, and one that is ahead stays (author's record: [round 8](../spec/author-input/interview-round-8.md), section Branches are Claude's responsibility).
 - Never delete a branch that is ahead of `main`: its commits are on no other branch (the author).
 - When a pull request left open by an earlier session is overtaken by `main`: close it with a comment that links where its content is now, and keep its branch. When it holds content the specification lacks: list it for the author.

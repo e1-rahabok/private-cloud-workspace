@@ -121,3 +121,23 @@ The author, 2026-12-03, in the project chat, with two screenshots of the new sit
 **The author's words:** "Why does the title say "The Answer"? Nothing is clickable. What is site functionality or feature you're trying to show off here? Misconception? Show me the spec that resulted in this nonsensical design. BTW, it's placed next to a quote, but unrelated to it. The title "For Leader" is way too obscure. CIO won't have time to search. Bad formatting on the question. That's supposed to be esxtop. So it should be monospace font."
 
 **Result:** [R-SITE-002](https://github.com/e1-rahabok/isvara/blob/main/spec/requirements/site.md) in isvara: the author's answer is a line under the home page's title, the quote of the week stands in a box of its own, titled by itself, and the link to the page for CIOs reads "CIO brief: the eleven corrections on one page"; the menu and the page carry the name "CIO brief". [R-PRACTICE-013](https://github.com/e1-rahabok/isvara/blob/main/spec/requirements/practice.md) in isvara: a question's fenced block shows in monospace on the quiz, the quiz of the week and the daily question.
+
+## Never invent a requirement
+
+The author, 2026-12-02, in a project thread, as quoted in the closed [pull request 286](https://github.com/e1-rahabok/private-cloud-workspace/pull/286).
+
+**The author's words:** "DO NOT EVER COOK UP YOUR OWN REQUIREMENTS. EVERYTHING HAS BEEN DOCUMENTED IN THE REPOSITORIES. IF NOT, THEN ASK ME, THEN DOCUMENT, THEN BUILD. NEVER BUILD FROM CHAT"
+
+**Result:** three lines in [replies-and-questions.md](../../method/replies-and-questions.md), section Before acting.
+
+## Branches are Claude's responsibility
+
+The author, 2026-12-04, in the project chat, after a thread asked the author to name which branches to delete.
+
+**The author's words:**
+
+> You broke your own rule. It is SDD. You ask me for requirements and scope. You design and build. So branches are 100% your creation and responsibility. Makes sense?
+>
+> Why you keep breaking your own rule? Didn't you trim it down? Is it still too much for Sonnet?
+
+**Result:** a line in [git-and-merging.md](../../method/git-and-merging.md): no thread asks the author to keep, delete or judge a branch.
