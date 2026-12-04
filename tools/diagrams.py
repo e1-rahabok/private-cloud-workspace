@@ -191,13 +191,13 @@ def tutorial_steps() -> None:
     k.t(20, 84, "Write the specification, and keep it true", 13, "bold", "#333")
     w, h = 128, 84
     xs = [20 + n * 140 for n in range(7)]
-    row1 = [("3 Map", ["What exists today;", "architect drafts,", "you correct"], "method"),
-            ("4 Goals, scope", ["Outcomes, users,", "what is out"], "prod"),
-            ("5 Interview", ["The architect asks;", "you answer"], "shared"),
-            ("6 Conditions", ["Constraints,", "assumptions, risks,", "dependencies"], "shared"),
-            ("7 Requirements", ["What each part", "must do, and how", "it is accepted"], "shared"),
-            ("8 Design", ["How the parts do it,", "and why this way"], "method"),
-            ("10 Test plan", ["How each is proven,", "and where"], "shared")]
+    row1 = [("1 Map", ["What exists today;", "architect drafts,", "you correct"], "method"),
+            ("2 Goals, scope", ["Outcomes, users,", "what is out"], "prod"),
+            ("3 Interview", ["The architect asks;", "you answer"], "shared"),
+            ("4 Conditions", ["Constraints,", "assumptions, risks,", "dependencies"], "shared"),
+            ("5 Requirements", ["What each part", "must do, and how", "it is accepted"], "shared"),
+            ("6 Design", ["How the parts do it,", "and why this way"], "method"),
+            ("7 Test plan", ["How each is proven,", "and where"], "shared")]
     for x, (title, lines, kind) in zip(xs, row1):
         k.box(x, 94, w, title, lines, kind, h=h)
     for a in xs[:6]:
@@ -333,7 +333,7 @@ def tutorial_routing() -> None:
     """tutorial/02: where each kind of statement goes in the specification."""
     k.begin(1000, 330)
     k.t(20, 26, "Where each kind of statement goes", 16, "bold")
-    k.legend(20, 40, [("Given by the person", "prod"), ("Decided by the architect", "method"), ("The file it goes in", "white")])
+    k.legend(20, 40, [("Given by the person", "prod"), ("Decided by the architect", "method"), ("Person and architect together", "shared"), ("The file it goes in", "white")])
     top = [("An outcome", ["the product must", "bring about"], "prod", "Brief"),
            ("A limit from outside", ["budget, platform,", "policy, law"], "prod", "Brief"),
            ("A behaviour", ["a user can see", "and check"], "shared", "Requirements"),
@@ -434,7 +434,7 @@ def tutorial_seams() -> None:
     k.arrow([(220, 110), (380, 110)], "seam 1: the CSV", 300, 103)
     k.arrow([(740, 110), (580, 110)], "seam 2: the limits", 660, 103)
     k.box(20, 200, 430, "Contract of seam 1", ["Owner: the export script", "Consumer: the dashboard", "Shape: the column list in the design", "Check: the two column lists are equal", "Status: running"], "guest", h=128)
-    k.box(500, 200, 440, "Contract of seam 2", ["Owner: the limits sheet", "Consumers: the dashboard and the alert rules", "Shape: names and values in the sheet", "Check: each copy equals the sheet", "Status: planned for the next slice"], "guest", h=128)
+    k.box(500, 200, 440, "Contract of seam 2", ["Owner: the limits sheet", "Consumers: the dashboard, later the alert mail", "Shape: names and values in the sheet", "Check: each copy equals the sheet", "Status: planned for the next slice"], "guest", h=128)
     k.t(20, 360, "A line between two parts with no owner is a decision not yet made. A listed field that no consumer fills is a promise nobody tests.", 11.5, "normal", "#555")
     k.finish(str(ROOT / "images" / "tutorial-seams.svg"))
 
@@ -525,15 +525,13 @@ def tutorial_rules_home() -> None:
 
 def tutorial_risks() -> None:
     """tutorial/15: the two risks of published AI-written content and the measure for each."""
-    k.begin(960, 360)
+    k.begin(960, 300)
     k.t(20, 26, "Two risks of AI-written content", 16, "bold")
     k.legend(20, 40, [("Risk", "guest"), ("Measure", "prod")])
-    k.box(20, 80, 430, "The source is wrong", ["A fact in the knowledge base is false"], "guest", h=56)
-    k.box(510, 80, 430, "The derivation is wrong", ["A correct fact is changed on its way into a page or a quiz"], "guest", h=56)
-    for n, t in enumerate(["Expert review of the exposed pages", "Citations to vendor documents", "Reader reports, with evidence"]):
-        k.box(20, 170 + n * 56, 430, t, [], "prod", h=44)
-    for n, t in enumerate(["Test each rewrite against its source file", "Numbers in one catalog, checked by script", "Examples every build must reproduce"]):
-        k.box(510, 170 + n * 56, 430, t, [], "prod", h=44)
+    k.box(20, 80, 430, "The source is wrong", ["A fact in your notes is false"], "guest", h=56)
+    k.box(510, 80, 430, "The derivation is wrong", ["A correct fact is changed on its way into a page or a summary"], "guest", h=56)
+    k.box(20, 170, 430, "Measures", ["Expert review of the exposed pages", "Citations to vendor documents", "Reader reports, with evidence"], "prod", h=100)
+    k.box(510, 170, 430, "Measures", ["Test each rewrite against its source file", "Numbers in one list, checked by script", "Examples every build must reproduce"], "prod", h=100)
     k.arrow([(235, 136), (235, 170)])
     k.arrow([(725, 136), (725, 170)])
     k.finish(str(ROOT / "images" / "tutorial-risks.svg"))
@@ -543,7 +541,7 @@ def tutorial_week() -> None:
     """tutorial/17: the seven days of the first project."""
     k.begin(1000, 330)
     k.t(20, 26, "The first project in seven days", 16, "bold")
-    k.legend(20, 40, [("You lead", "prod"), ("Architect leads", "method"), ("Implementer and QA", "data")])
+    k.legend(20, 40, [("You lead", "prod"), ("Architect leads", "method"), ("Together", "shared"), ("Implementer and QA", "data")])
     days = [("Day 1", ["Set up the agent", "Map and brief"], "prod"),
             ("Day 2", ["Interview", "Conditions"], "shared"),
             ("Day 3", ["Three requirements,", "one worked in full"], "method"),

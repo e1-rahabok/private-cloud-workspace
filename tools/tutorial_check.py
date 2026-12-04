@@ -63,6 +63,8 @@ HISTORY = [
     (re.compile(r"US\$|\$\d"), "a money amount"),
     (re.compile(r"\bthe author\b", re.I), "'the author'"),
     (re.compile(r"\bthis (project|workspace)\b", re.I), "'this project'"),
+    (re.compile(r"\b(Agent E2|isvara|benchmark|knowledge base|parallel site|PCM)\b", re.I), "a project noun"),
+    (re.compile(r"\bD-\d+\b"), "a decision ID"),
     (re.compile(r"\b(R|T|Q)-[A-Z]+-\d+[a-z]?\b|\b(GOAL|SCOPE|DESIGN|CONSTRAINT|ASSUMPTION|RISK|DEPENDENCY)-\d+\b"), "a project ID"),
 ]
 MAX_AVERAGE = 22
@@ -103,6 +105,8 @@ def history_problems(name: str, text: str) -> list[str]:
     body = DETAILS.sub(blank, FENCE.sub(blank, text))
     out = []
     for n, line in enumerate(body.splitlines(), 1):
+        if line.lstrip().startswith("|"):
+            continue  # a table row names the worked-example repositories
         line = re.sub(r"\]\([^)]*\)", "]", line)  # a link target is no text
         for pattern, what in HISTORY:
             if pattern.search(line):

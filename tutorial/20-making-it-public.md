@@ -61,8 +61,8 @@ Strangers read a public repository to judge the work. Anyone can fork it, open a
 
 A public repository lets someone else run a copy.
 
-- **The live site changes only at the switch-over.** Work happens in a fork that is served as a parallel site on its own hosting project, with a preview for each pull request. The parallel site is live but not advertised, and it tells search engines not to index it.
-- **Its own keys and stores.** The parallel site holds none of the live site's stores or keys. Its telemetry runs without a store, as in local development, and it reaches the model gateway with its own key.
+- **The live site changes only at the switch-over.** Work happens in a fork that is served as a staging site on its own hosting project, with a preview for each pull request. The staging site is live but not advertised, and it tells search engines not to index it.
+- **Its own keys and stores.** The staging site holds none of the live site's stores or keys. Its telemetry runs without a store, as in local development, and it reaches the model gateway with its own key.
 - **A fork follows the original.** A workflow merges the original's main into the fork every week, so the switch-over is a pull request with no surprise.
 - **A reader's own copy:** a reader forks the public repository, connects the fork to a hosting project of their own, and sets their own keys. Nothing in the fork needs your secrets to build.
 - **Rollback:** the hosting platform's instant rollback, then a revert.

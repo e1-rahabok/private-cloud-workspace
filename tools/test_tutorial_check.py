@@ -66,6 +66,12 @@ class History(unittest.TestCase):
     def test_the_author_and_this_project_fail(self):
         self.assertEqual(len(tc.history_problems("tutorial/03-map.md", "The author said so.\nIn this project it broke.")), 2)
 
+    def test_a_project_noun_and_a_decision_id_fail(self):
+        self.assertEqual(len(tc.history_problems("tutorial/03-map.md", "Agent E2 holds it.\nSee D-133.")), 2)
+
+    def test_a_table_row_may_name_a_repository(self):
+        self.assertEqual(tc.history_problems("tutorial/17-x.md", "| A site | [x](y) | isvara |"), [])
+
     def test_a_project_id_fails(self):
         self.assertEqual(len(tc.history_problems("tutorial/03-map.md", "See R-WS-042 and DESIGN-7.")), 1)
 
