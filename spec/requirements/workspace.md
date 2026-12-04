@@ -878,5 +878,5 @@ Test scenarios:
   - Why: the picture is the point of the change, and a chapter that loses it fails.
 - T-WS-042d (anywhere, manual by QA, would fail if the reason were not met): QA reads each chapter as a VMware administrator who is no developer, and marks each paragraph that is history, does not teach a step, or reads as generated text; the list is empty. QA reads the tutorial's contents page at 1,280 and 375 pixels.
   - Why: no pattern finds a slogan or a paragraph that teaches nothing, so a reader has to.
-- T-WS-042e (anywhere, page test in isvara, to write): `/how-its-built` shows the infographic with a link from each step to its chapter, holds no ordered list of the chapters in its main text, and is no wider than the screen at 375 pixels.
+- T-WS-042e (anywhere, page test in isvara; the same test as T-CONTENT-022e in isvara's content.md, written once there): `/how-its-built` shows the infographic with a link from each step to its chapter, holds no ordered list of the chapters in its main text, and is no wider than the screen at 375 pixels.
   - Why: the author asked for an infographic in place of the second list.

@@ -35,7 +35,7 @@ The author found that the tutorial holds project history, repeats a list on its 
 | 7 Requirements | A project requirement, counts, review-page history | The example requirement; add the anatomy drawing |
 | 8 Design | Project designs, numbers, visitor-view and look stories | One design choice for the example; the attributes as a table |
 | 9 Seams and owners | Project seams and decisions | The example's seam; add the seams drawing |
-| 10 Test plan | Project plans, counts, oracle story | Levels, environments, data, entry and exit; add two drawings |
+| 10 Test plan | Project plans, counts, oracle story | Levels, environments, data, entry and exit; add one drawing, the levels |
 | 11 Checks | Project checks, counts, incident stories | The example check; add the check flow drawing |
 | 12 Slices and sessions | Project incidents in every rule; mixed topics | The rules without stories; add slices and states drawings |
 | 13 Working with the agent | Ten topics in 5,300 words; stories and quotes throughout | Cut to the setup, roles, replies, spending, models, writing; add a rules-home drawing |
@@ -76,3 +76,11 @@ Existing drawings stay where they are: the three sessions and approval and revie
 - [`tools/tutorial_check.py`](../../tools/tutorial_check.py) fails project history outside chapter 16, sentences over the length limits, the patterns of `tutorial_phrases` in [flagged-phrases.yaml](../../writing/flagged-phrases.yaml), and a marked chapter without its drawing.
 - [`tools/style.py`](../../tools/style.py) and [`tools/docs.py`](../../tools/docs.py) keep checking the headings, the tables and the text under each drawing.
 - QA reads every chapter as its reader; no pattern finds a slogan.
+
+## Chapters without a drawing
+
+Chapters 4, 8, 14, 16 and 18 hold no drawing: each is a list or a table that a picture would only repeat. The chapters that must hold a drawing are listed in `DRAWN` of [`tools/tutorial_check.py`](../../tools/tutorial_check.py), which fails a listed chapter with no image. The same file holds the length limits and reads the `tutorial_phrases` list of [`writing/flagged-phrases.yaml`](../../writing/flagged-phrases.yaml), which seeds with filler such as "from end to end", "swap in your own" and "it takes about". [`tools/docs.py`](../../tools/docs.py) runs the check on every pull request, and so does the workspace's CI.
+
+## One example
+
+The invented inventory export is a design choice of this rework, not a requirement of its own: it gives every chapter the same small system, so a reader learns the method and not a new subject in each chapter.
