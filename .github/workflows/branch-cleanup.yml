@@ -1,6 +1,6 @@
 name: Branch cleanup
 
-# Deletes every branch that is not ahead of main, inside GitHub with the repository's own token (R-WS-014, DESIGN-28):
+# Deletes every branch that main or a closed pull request holds, inside GitHub with the repository's own token (R-WS-014, R-WS-043, DESIGN-28):
 # a cloud session gets HTTP 403 when it deletes a branch (CONSTRAINT-9). On a pull request it deletes nothing and
 # lists what it would delete. The rules, and how to make a deleted branch again, are in tools/branch_cleanup.py.
 #
