@@ -12,7 +12,7 @@ How the parts of release 1.0 are built and why: where each part runs, how data f
 Colour key: grey = PCM; blue = Agent E2; green = VCF vCommunity Adapter; purple = isvara.io; orange = Model.
 
 Boxes, nested as drawn:
-- **PCM** (PCM): Web app for operations roles; synthetic ACME or live data; the lab VM
+- **PCM** (PCM): Web app for operations roles; synthetic Acme Corp data or live data; the lab VM
 - **Agent E2 for PCM** (Agent E2): Knowledge service over HTTP; owns all domain knowledge; same lab VM, port 8090
 - **isvara.io** (isvara.io): Public learning site; on Vercel; no live system
 - **Agent E2 for isvara.io** (Agent E2): Where it runs: measured and chosen with the public demo

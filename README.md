@@ -8,7 +8,7 @@ The parent repository of four repositories that are built and tested as one inte
 |---|---|---|
 | [agent-e2](https://github.com/e1-rahabok/agent-e2) | The knowledge service. No UI. Answers like a VMware expert, over HTTP. | All domain knowledge: KPI definitions, thresholds, flows, explanations |
 | [PCM-Adapter](https://github.com/e1-rahabok/PCM-Adapter) | The VCF vCommunity Adapter, a VCF Operations management pack. Computes the KPIs inside VCF Operations. | The KPIs Agent E2 defines; the objects and metrics it needs |
-| [private-cloud-manager](https://github.com/e1-rahabok/private-cloud-manager) | PCM, a private web app for operations roles. Runs in the lab.    | Screens, roles, data connections, actions |
+| [private-cloud-manager](https://github.com/e1-rahabok/private-cloud-manager) | Private Cloud Manager (PCM), a private web app for operations roles. Runs in the lab.    | Screens, roles, data connections, actions |
 | [isvara](https://github.com/e1-rahabok/isvara) | isvara.io, a public web app for learning the domain. Public repository. | Articles from Agent E2, Ask, practice, tools, contributions, the Book to download |
 
 PCM and isvara.io are two web apps. Both get their knowledge from Agent E2. The [system design](spec/design/system.md) has the whole picture.
@@ -55,7 +55,7 @@ Arrows: `-->` solid, `..>` dashed.
 | [spec/README.md](spec/README.md) | How the specification works: the chain, who writes what, the IDs |
 | [spec/brief.md](spec/brief.md) | Goals, users, scope, principles, constraints, assumptions, risks, dependencies |
 | [spec/requirements/](spec/requirements) | Requirements on the contracts; each repository keeps its own |
-| [spec/design/system.md](spec/design/system.md) | Parts, contracts C1 to C5, quality attributes, design choices |
+| [spec/design/system.md](spec/design/system.md) | Parts, the contracts between repositories, quality attributes, design choices |
 | [spec/test-plan.md](spec/test-plan.md) | Test levels, environments, data, criteria, traceability |
 | [spec/author-input/](spec/author-input) | The author's answers, word for word |
 | [`contract-checks/`](contract-checks) | The contract checks, and `run_all.py`, which runs every cross-repo check |
