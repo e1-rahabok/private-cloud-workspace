@@ -304,7 +304,7 @@ Milestone: M3.6.
 - And the tutorial names three roles, in order: architect, implementer and QA (quality assurance); chapters 2, 13 and 18 each say what QA is and does, and the setup gives QA's hand-off beside the implementer's: the requirement IDs, their test scenario IDs, the specification commit, the checks to pass, what the person will open, and how to report
 - And wherever the tutorial says who acts with the person, it names the role: the person talks only to the architect, and the implementer and QA reach the person only through the architect's report
 - And a chapter shows how to grow from two sessions to many agents, each in one role: what the person keeps, the conditions that must hold before the person steps back, the order in which to add agents, and the signs that the person stepped back too early; a report of many agents is input to it, and the chapter states no number of agents as a goal
-- And four drawings show what text shows poorly: the steps in order, the three sessions joined by their hand-offs, approval and review around one step with QA between the build and the merge, and many agents around one specification; each is drawn by [`tools/diagrams.py`](../../tools/diagrams.py) with its text underneath (R-WS-004), and names nothing of this project
+- And four drawings show what text shows poorly: the steps in order, the three sessions joined by their hand-offs, approval and review around one step with QA between the build and the merge, and many agents around one specification; each is drawn by [`tools/diagrams.py`](../../tools/diagrams.py) with its text underneath (R-WS-004), and names nothing of this project; [R-WS-042](#r-ws-042-the-tutorial-teaches-the-method-in-plain-words-with-pictures-and-holds-no-project-history) adds the drawings of the other chapters
 
 Test scenarios:
 - T-WS-017a (anywhere, a fresh reviewer in a new session given only the tutorial): sets up a new project from the README's steps and the setup section alone, and lists every step that needed this project's files; the list is empty.
@@ -851,3 +851,32 @@ Test scenarios:
   - Why: five rounds of judge work were wasted because the ruling stayed in chat.
 - T-WS-041e (anywhere, automated by tools/test_claude_md_copies.py): a section reference to CLAUDE.md or CLAUDE-PROJECT.md, in link form or plain form, whose heading does not exist fails; an existing heading passes.
   - Why: rules moved to task files and references to the old sections went stale unnoticed.
+
+### R-WS-042 The tutorial teaches the method in plain words, with pictures, and holds no project history
+
+Why: the author read the tutorial on the parallel site and found three faults. It is mostly text where a drawing teaches faster. Its contents page repeats the list the sidebar already shows. Many paragraphs tell this project's history, with dates, counts and amounts of money, and are no tutorial. The wording still reads as generated text, in sentences that name a plan or a chapter before saying what it does. An earlier pass fixed only the lines the author had quoted, and the pattern stayed. So the whole tutorial is reviewed chapter by chapter ([tutorial-rework.md](../design/tutorial-rework.md)), rewritten, and checked by a script that reads every chapter, so a quoted line is no longer the only fix.
+
+Source: the author, 2026-12-04 ([round 8](../author-input/interview-round-8.md), section The tutorial: pictures, no project history, plain language): "The Spec-Driven Development tutorial lacks infographic."; "The list of 20 steps are duplicated on the home page. I think the home page should be infographic, instead of yet another list."; "Many texts are not even tutorial. It contains irrelevant information."; "The AI-Speak and LLM-lese is still very strong."; "If you agree, review them all, and improve. You're in SDD mode."; R-WS-017; R-WS-039; GOAL-6; DESIGN-7.
+
+Milestone: M4.
+
+- Given the tutorial in [tutorial/](../../tutorial) and its copy on the parallel site
+- When a reader opens any chapter
+- Then the chapter teaches the method for any project, and its example is the invented inventory export of chapter 17, shown in the same way in every chapter
+- And no chapter but the case log, chapter 16, holds a date, an amount of money, a count from this project's work, a quotation from the author or a story of what this project did; the case log says in its first lines that it is history and no step of the method needs it
+- And each chapter that [tutorial-rework.md](../design/tutorial-rework.md) marks for a drawing has it, drawn by [`tools/diagrams.py`](../../tools/diagrams.py) with its text underneath (R-WS-004), and no drawing names this project
+- And the tutorial's contents page on the parallel site shows the method as an infographic whose steps link to the chapters, and shows no list of chapters, which the sidebar holds
+- And every sentence says the fact: a chapter averages at most 22 words a sentence, no sentence has more than 40 words, and none opens with a pattern of the list `tutorial_phrases` in [flagged-phrases.yaml](../../writing/flagged-phrases.yaml)
+- And the chapters hold no ID, code name or abbreviation that the tutorial does not explain, outside the link text of the worked-examples table in chapter 17
+
+Test scenarios:
+- T-WS-042a (anywhere, automated by [`tools/tutorial_check.py`](../../tools/tutorial_check.py)): a chapter other than 16 with a date such as 2026-12-01, a "US$" amount, the words "the author" or "this project", or an ID such as R-WS-017 fails; a planted line of each kind fails the check, and the real chapters pass.
+  - Why: project history cannot come back into a chapter unnoticed.
+- T-WS-042b (anywhere, automated by [`tools/tutorial_check.py`](../../tools/tutorial_check.py)): a chapter whose sentences average more than 22 words, a sentence over 40 words, and a sentence that matches a pattern of `tutorial_phrases` each fail, with the line named; a planted chapter of long sentences fails.
+  - Why: the generated rhythm of long sentences and opening phrases that name a thing before saying what it does is the fault the author found, and a pattern list per quoted line did not stop it.
+- T-WS-042c (anywhere, automated by [`tools/tutorial_check.py`](../../tools/tutorial_check.py) and [`tools/docs.py`](../../tools/docs.py)): every chapter that the findings list marks for a drawing holds an image, and the text under each drawing equals the drawing.
+  - Why: the picture is the point of the change, and a chapter that loses it fails.
+- T-WS-042d (anywhere, manual by QA, would fail if the reason were not met): QA reads each chapter as a VMware administrator who is no developer, and marks each paragraph that is history, does not teach a step, or reads as generated text; the list is empty. QA reads the tutorial's contents page at 1,280 and 375 pixels.
+  - Why: no pattern finds a slogan or a paragraph that teaches nothing, so a reader has to.
+- T-WS-042e (anywhere, page test in isvara, to write): `/how-its-built` shows the infographic with a link from each step to its chapter, holds no ordered list of the chapters in its main text, and is no wider than the screen at 375 pixels.
+  - Why: the author asked for an infographic in place of the second list.
