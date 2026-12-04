@@ -165,3 +165,9 @@ The author, 2026-12-04, in a project thread, on the tutorial's page at the paral
 The screenshot showed the contents page of the tutorial: a sidebar of the chapters and, beside it, the same chapters as a list.
 
 **Result:** [R-WS-042](../requirements/workspace.md) and the findings of [tutorial-rework.md](../design/tutorial-rework.md). The tutorial gets pictures where a picture teaches better, the contents page shows the method as an infographic in place of a second list, project history leaves every chapter but the case log, and every chapter is rewritten in plain, direct language, with a check on the new text. The earlier pass fixed only the lines the author quoted; this one reviews and rewrites every chapter.
+
+## The floating Ask button
+
+The author, 2026-12-04, in the project chat, on the small "Ask E2" button that stays on every page of the parallel site: "Why do we need that floating  "Ask E2" small widget? The ask agent E2 feature is already accessible from the top menu. Why does it have to be floating on every single page?"
+
+**Result:** the question reads as a rejection of the button. [R-SITE-022](https://github.com/e1-rahabok/isvara/blob/main/spec/requirements/site.md) in isvara: no Ask button floats over any page; Ask stays in the header, on ⌘I, in the select-to-ask action and in the right column of a page of the Book. The button came from the first design of the site and no requirement asked for it; the only text that names it is one line of the visitor experience page.
