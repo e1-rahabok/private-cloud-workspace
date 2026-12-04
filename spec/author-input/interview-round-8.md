@@ -141,3 +141,27 @@ The author, 2026-12-04, in the project chat, after a thread asked the author to 
 > Why you keep breaking your own rule? Didn't you trim it down? Is it still too much for Sonnet?
 
 **Result:** a line in [git-and-merging.md](../../method/git-and-merging.md): no thread asks the author to keep, delete or judge a branch.
+
+## The tutorial: pictures, no project history, plain language
+
+The author, 2026-12-04, in a project thread, on the tutorial's page at the parallel site, `/how-its-built`.
+
+**The author's words:**
+
+> The Spec-Driven Development tutorial lacks infographic. https://isvara-next.vercel.app/how-its-built. It is a lot of text.
+>
+> See attached. The list of 20 steps are duplicated on the home page. I think the home page should be infographic, instead of yet another list.
+>
+> Many texts are not even tutorial. It contains irrelevant information.
+> For example:
+> "A repository or a site that strangers can open needs rules that a private one does not. This chapter teaches the rules this project added after it found, on 2026-12-01, that four of its five repositories were public with no audit on record. Each section says what the rule is, why, and which check or prompt enforces it."
+>
+> The AI-Speak and LLM-lese is still very strong.
+> For example:
+> "A plan for a VMware administrator who has read this tutorial and wants to run the whole method once on their own work. It takes about a week of evenings. The plan runs the loop from end to end: your input, the architect's specification change, the hand-offs, the build, QA's report, the merge and the architect's report. The example is invented for this chapter; swap in your own."
+>
+> Thoughts? If you agree, review them all, and improve. You're in SDD mode.
+
+The screenshot showed the contents page of the tutorial: a sidebar of the chapters and, beside it, the same chapters as a list.
+
+**Result:** [R-WS-042](../requirements/workspace.md) and the findings of [tutorial-rework.md](../design/tutorial-rework.md). The tutorial gets pictures where a picture teaches better, the contents page shows the method as an infographic in place of a second list, project history leaves every chapter but the case log, and every chapter is rewritten in plain, direct language, with a check on the new text. The earlier pass fixed only the lines the author quoted; this one reviews and rewrites every chapter.
