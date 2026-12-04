@@ -4,10 +4,6 @@ At the heart is The Book. It's a 4-part book, supported by spreadsheets and diag
 A website is created to show and explain the above.
 A workshop is created to deliver the above. 
 
-## The parts and how they fit
-
-The workshop, Operationalize Your World, is built on the SP5 Framework, the IT business strategy supported by five components: Policy, Pillars, Process, People, Platform.
-
 ![The six parts and what flows between them: the Book to the workshop, isvara.io and Agent E2; the workshop to isvara.io; Agent E2 to isvara.io, PCM and the adapter; the adapter to PCM](../images/parts.svg)
 
 <details>
@@ -80,6 +76,9 @@ The repository  holds the specification of the whole product, the roadmap, and t
 It sends nothing at run time. A check fails a change that breaks the agreement between two parts.
 
 It reads the specification and the code of Agent E2, the adapter, PCM and isvara.io, to compare each with what the specification says.
+
+### The Workshop
+The workshop, named Operationalize Your World, explains the whole concept above in a small focused group among VMware practitioners. It is a 1-day session with ample time of group sharing and discussion. 
 
 ## The places the parts run
 
