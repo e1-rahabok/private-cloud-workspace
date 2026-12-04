@@ -217,3 +217,9 @@ The author, 2026-12-04, in the project chat, on the page of week 50 of isvara-ne
 > Make sense?
 
 **Result:** R-SITE-012 in isvara's [site.md](https://github.com/e1-rahabok/isvara/blob/main/spec/requirements/site.md) and its test T-SITE-012c. Each week's page and the home page's box show the wrong line struck through, then the label "Wrong", then the quote. A week that states a method has no wrong line and shows the quote alone. The author's request accepts the wrong lines of the schedule for these two places; the CIO brief keeps its own rule (R-SITE-014).
+
+## A short spec for each page
+
+The author, 2026-12-04, in the project chat, on how the isvara.io build is specified: "My view: yes, but short. One spec per page: purpose, sections in order, exact key wording, and rules. No pixel detail." and "No need the rule. Just the functionality so I know what to expect roughly. Right now, the whole build feels like magic. It's far from SDD that you promised me." The earlier line the coordinator quoted: "Shouldn't there be a spec for each page? Otherwise a regeneration of the whole isvara.io site can result in a vastly different layout and content."
+
+**Result:** one short file for each page of isvara.io in isvara's [spec/pages](https://github.com/e1-rahabok/isvara/tree/main/spec/pages), with a coverage table in its README: purpose, sections in order, what the visitor can do, and where the content comes from. No new rule and no check, as the author said. The roadmap line is in M4.
