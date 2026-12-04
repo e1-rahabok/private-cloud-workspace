@@ -201,4 +201,8 @@ The author, 2026-12-04, in the project chat:
 
 > The books will keep on changing in the future. To make it easier for your, you can assume vercel will have 1 small file that only has the headings. So it's tiny table of contents files. You can use it to save your time in the future. What should you do so you're aware of this facility?
 
-**Result:** [R-CONTENT-029](https://github.com/e1-rahabok/isvara/blob/main/spec/requirements/content.md) in isvara. On 2026-12-04 no file of the Book's headings was served. The outline file `book-outline.json`, with the Word numbers, exists in isvara's pull request 135 but is not served; the generated chapter index is about 120 KB and has no Word numbers. The requirement serves that one file at `/book-outline.json`, from one path, `website/public/book-outline.json`. It is the authority for heading hierarchy and numbering, derived from the Word books. A rule in this repository's [CLAUDE-PROJECT.md](../../CLAUDE-PROJECT.md) and in isvara's makes every thread read it first.
+The author, 2026-12-04, in the project chat, with a screenshot of the media store (folder `downloads/toc`, five Word files of 18 to 54 KB):
+
+> The TOC is under a subfolder
+
+**Result:** [R-CONTENT-029](https://github.com/e1-rahabok/isvara/blob/main/spec/requirements/content.md) in isvara. The files are five table-of-contents Word files the author keeps in the media store at `downloads/toc/`, one for each book, with only the headings. They are the authority for heading hierarchy and numbering. A thread that touches a Book heading reads them before any full Word file or PDF, and the numbering check compares the site's outline with them. The repository generates no second table of contents. A rule in this repository's [CLAUDE-PROJECT.md](../../CLAUDE-PROJECT.md) makes every thread read them first.
