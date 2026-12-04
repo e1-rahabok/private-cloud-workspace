@@ -10,7 +10,7 @@ Rules, tools and paths of this project: Private Cloud Manager and its repositori
 - Requirements: [spec/requirements](spec/requirements). Review pages: [spec/review](spec/review)`/M<n>.md`.
 - System design, contracts C1 to C5 and design choices: [spec/design/system.md](spec/design/system.md). Test plan: [spec/test-plan.md](spec/test-plan.md).
 - Before acting, also read [spec/brief.md](spec/brief.md) and [spec/design/system.md](spec/design/system.md).
-- The Book's outline: isvara's `website/public/book-headings.json`, served at `/book-headings.json` on the site, is the authority for heading hierarchy and numbering after the Word books (R-CONTENT-029 in isvara's [content.md](https://github.com/e1-rahabok/isvara/blob/main/spec/requirements/content.md)). Any thread that touches a Book heading reads it before any Word file or PDF.
+- The Book's outline: isvara's `website/public/book-headings.json`, served at `/book-headings.json` on the site, is the authority for heading hierarchy and numbering after the Word books (R-CONTENT-029 in isvara's [content.md](https://github.com/e1-rahabok/isvara/blob/main/spec/requirements/content.md)). Any thread that touches a Book heading reads it before any Word file or PDF. Until the build writes it, read isvara's [book-numbering.md](https://github.com/e1-rahabok/isvara/blob/main/spec/book-numbering.md).
 - Writing rules: [writing/README.md](writing/README.md), checked by [tools/style.py](tools/style.py).
 
 ## Checks before each commit
