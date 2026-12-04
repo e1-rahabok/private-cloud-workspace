@@ -54,6 +54,65 @@ class StaleTitles(unittest.TestCase):
     def test_body_text_is_not_a_title(self):
         self.assertEqual(tc.title_problems("c.md", "# T\n\n- Two agents change the same file.\n"), [])
 
+class History(unittest.TestCase):
+    """T-WS-042a: planted project history outside chapter 16."""
+
+    def test_a_date_fails(self):
+        self.assertEqual(len(tc.history_problems("tutorial/03-map.md", "It broke on 2026-12-01.")), 1)
+
+    def test_a_money_amount_fails(self):
+        self.assertEqual(len(tc.history_problems("tutorial/03-map.md", "It cost US$350.")), 1)
+
+    def test_the_author_and_this_project_fail(self):
+        self.assertEqual(len(tc.history_problems("tutorial/03-map.md", "The author said so.\nIn this project it broke.")), 2)
+
+    def test_a_project_id_fails(self):
+        self.assertEqual(len(tc.history_problems("tutorial/03-map.md", "See R-WS-042 and DESIGN-7.")), 1)
+
+    def test_the_form_of_an_id_passes(self):
+        self.assertEqual(tc.history_problems("tutorial/14-names-and-vocabulary.md", "IDs look like GOAL-n and Q-repository-n."), [])
+
+    def test_a_link_target_and_a_code_fence_pass(self):
+        text = "See [file](../spec/author-input/x.md).\n\n```\n2026-12-01\n```\n"
+        self.assertEqual(tc.history_problems("tutorial/03-map.md", text), [])
+
+    def test_the_case_log_may_hold_history(self):
+        self.assertEqual(tc.history_problems("tutorial/16-case-study.md", "On 2026-12-01 it cost US$350."), [])
+
+
+class Sentences(unittest.TestCase):
+    """T-WS-042b: sentence length and the tutorial phrases."""
+
+    phrases = [__import__("re").compile(r"(?i)\bfrom end to end\b")]
+
+    def test_a_long_sentence_fails(self):
+        text = "One " + "word " * 45 + "end."
+        self.assertEqual(len(tc.sentence_problems("c.md", text, [])), 2)  # too long, and the average is over the limit
+
+    def test_short_sentences_pass(self):
+        self.assertEqual(tc.sentence_problems("c.md", "A short one. Another short one.", []), [])
+
+    def test_a_phrase_fails(self):
+        self.assertEqual(len(tc.sentence_problems("c.md", "It runs from end to end.", self.phrases)), 1)
+
+    def test_tables_code_and_details_are_not_prose(self):
+        text = "| " + "word " * 60 + "|\n\n```\n" + "word " * 60 + "\n```\n\n<details>\n" + "word " * 60 + "\n</details>\n"
+        self.assertEqual(tc.sentence_problems("c.md", text, []), [])
+
+
+class Drawings(unittest.TestCase):
+    """T-WS-042c: a chapter that needs a drawing holds one."""
+
+    def test_the_real_tutorial_has_them(self):
+        self.assertEqual(tc.drawing_problems(tc.ROOT), [])
+
+    def test_a_chapter_without_one_fails(self):
+        import tempfile, pathlib
+        with tempfile.TemporaryDirectory() as d:
+            (pathlib.Path(d) / "tutorial").mkdir()
+            (pathlib.Path(d) / "tutorial" / "03-map.md").write_text("# 3. Map\n\nText only.\n", encoding="utf-8")
+            self.assertEqual(len(tc.drawing_problems(pathlib.Path(d))), 1)
+
 
 if __name__ == "__main__":
     unittest.main()
