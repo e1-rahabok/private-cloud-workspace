@@ -92,3 +92,7 @@ tutorial_phrases:
   '(?i)\blet.s (look|explore|dive)\b': 'drop it'
   '(?i)\bthe (real|actual) (power|magic)\b': 'drop it'
   '(?i)\bwhole (loop|method) ': 'name the steps'
+  '(?i)\bmore than just\b': 'say what it is'
+  '(?i)\bthe key (is|to)\b': 'say the thing itself'
+  '(?i)\b(in a nutshell|at the end of the day|when it comes to)\b': 'drop it'
+  '(?i)\bwhole story\b': 'drop it'

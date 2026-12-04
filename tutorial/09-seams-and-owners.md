@@ -54,7 +54,7 @@ Once a master is chosen, check it first when two copies disagree. A new design d
 
 ## Seams across repositories
 
-When several repositories make one product, one parent repository specifies the seams and nothing inside the parts. It says that two sides are equal and names the check that compares them. It does not restate a formula, which belongs to the part that owns the knowledge, and it does not hold the code that applies the formula, which belongs to the part that runs it.
+Skip this section until your product spans several repositories. Then one repository, the parent, specifies the seams and nothing inside the parts. It says that two sides are equal and names the check that compares them. It does not restate a formula, which belongs to the part that owns the knowledge, and it does not hold the code that applies the formula, which belongs to the part that runs it.
 
 ## Changing a seam safely
 

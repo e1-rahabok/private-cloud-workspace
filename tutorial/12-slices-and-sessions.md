@@ -74,7 +74,7 @@ Each slice runs in three sessions, one for each role of [chapter 13](13-working-
 **The architect, after the merge:**
 
 8. Marks the finished requirements in the roadmap with their pull request, links QA's report, and writes corrections back into the brief, the requirements and the design.
-9. Adds the lessons of the slice to the case log and to the chapter of the method each belongs to.
+9. Adds the lessons of the slice to the project's own log, and to the rules file when a lesson is a rule.
 10. When work remains, writes a prompt you can paste into the next session: the files to read, the scope already settled, the tasks, and how to report.
 
 Before the architect asks you to review a milestone, it checks that every other item of the milestone is done. An open item can still change what you review.
