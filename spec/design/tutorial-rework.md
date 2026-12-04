@@ -2,7 +2,7 @@
 
 The review of every chapter of the [tutorial](../../tutorial), the rules for the rewrite and the placement of the drawings. It serves [R-WS-042](../requirements/workspace.md). IDs are explained in the [glossary](../glossary.md).
 
-## Why a review
+## Reasons for the review
 
 The author found that the tutorial holds project history, repeats a list on its contents page, shows few drawings and still reads as generated text ([record](../author-input/interview-round-8.md), section The tutorial: pictures, no project history, plain language). A pass that fixes only the quoted lines leaves the pattern. This review reads all 20 chapters, the README and the teaching guide, and sets one rule for each fault.
 
