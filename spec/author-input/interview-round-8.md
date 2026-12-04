@@ -194,3 +194,11 @@ The author, 2026-12-04, in the project chat, with four screenshots of the parall
 The screenshots showed Part 1 numbered 1.1 to 1.12, with Performance Management as 1.9, and Part 3 numbered 3.1 to 3.12, with Performance as 3.8; the panel listed the same pages in one flat list.
 
 **Result:** [R-CONTENT-028](https://github.com/e1-rahabok/isvara/blob/main/spec/requirements/content.md) in isvara and [book-numbering.md](https://github.com/e1-rahabok/isvara/blob/main/spec/book-numbering.md): a chapter is numbered by its place in its Part and a section by its chapter, as the Word books' heading styles set them. 41 differences are listed, in Parts 1, 2, 3 and 4 and the Executive Summary. The Word files were not readable in the cloud session, so the outline is read from the author's five PDF files, whose bookmarks are the Word heading styles.
+
+## A small headings file for the Book
+
+The author, 2026-12-04, in the project chat:
+
+> The books will keep on changing in the future. To make it easier for your, you can assume vercel will have 1 small file that only has the headings. So it's tiny table of contents files. You can use it to save your time in the future. What should you do so you're aware of this facility?
+
+**Result:** [R-CONTENT-029](https://github.com/e1-rahabok/isvara/blob/main/spec/requirements/content.md) in isvara. No such file existed on 2026-12-04: the generated chapter index is about 120 KB, has no Word numbers and is not published. The requirement adds `book-headings.json`, written by the index generator and served at `/book-headings.json`. It is the authority for heading hierarchy and numbering after the Word books. A rule in this repository's [CLAUDE-PROJECT.md](../../CLAUDE-PROJECT.md) and in isvara's makes every thread read it first.
