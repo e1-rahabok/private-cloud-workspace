@@ -206,3 +206,14 @@ The author, 2026-12-04, in the project chat, with a screenshot of the media stor
 > The TOC is under a subfolder
 
 **Result:** [R-CONTENT-029](https://github.com/e1-rahabok/isvara/blob/main/spec/requirements/content.md) in isvara. The files are five table-of-contents Word files the author keeps in the media store at `downloads/toc/`, one for each book, with only the headings. They are the authority for heading hierarchy and numbering. A thread that touches a Book heading reads them before any full Word file or PDF, and the numbering check compares the site's outline with them. The repository generates no second table of contents. A rule in this repository's [CLAUDE-PROJECT.md](../../CLAUDE-PROJECT.md) makes every thread read them first.
+
+## Quote of the week opens with the wrong line
+
+The author, 2026-12-04, in the project chat, on the page of week 50 of isvara-next (screenshot):
+
+> Shouldn't the quote start with the mistake? It should begin with the incorrect or wrong quote first to set the context properly.
+> Then it should say "Wrong", then starts the correction.
+>
+> Make sense?
+
+**Result:** R-SITE-012 in isvara's [site.md](https://github.com/e1-rahabok/isvara/blob/main/spec/requirements/site.md) and its test T-SITE-012c. Each week's page and the home page's box show the wrong line struck through, then the label "Wrong", then the quote. A week that states a method has no wrong line and shows the quote alone. The author's request accepts the wrong lines of the schedule for these two places; the CIO brief keeps its own rule (R-SITE-014).
