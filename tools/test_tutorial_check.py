@@ -120,5 +120,29 @@ class Drawings(unittest.TestCase):
             self.assertEqual(len(tc.drawing_problems(pathlib.Path(d))), 1)
 
 
+
+class Abbreviations(unittest.TestCase):
+    def test_an_undefined_first_use_fails(self):
+        got = tc.abbreviation_problems("c.md", "Line one.\nAsk QA for a verdict.\n")
+        self.assertEqual(got, ["c.md:2: uses QA before defining it on the page"])
+
+    def test_a_definition_at_the_first_use_passes(self):
+        self.assertEqual(tc.abbreviation_problems("c.md", "Ask quality assurance (QA) now. QA answers.\n"), [])
+
+    def test_a_use_before_the_definition_fails(self):
+        got = tc.abbreviation_problems("c.md", "QA first. Later quality assurance (QA).\n")
+        self.assertEqual(len(got), 1)
+
+    def test_ci_and_sdd_follow_the_same_rule(self):
+        self.assertEqual(len(tc.abbreviation_problems("c.md", "It runs in CI. Stay in SDD mode.\n")), 2)
+        self.assertEqual(tc.abbreviation_problems("c.md", "continuous integration (CI) runs. SDD stands for spec-driven development: use SDD.\n"), [])
+
+    def test_a_bare_readme_fails_and_readme_md_passes(self):
+        self.assertEqual(len(tc.abbreviation_problems("c.md", "Read the README first.\n")), 1)
+        self.assertEqual(tc.abbreviation_problems("c.md", "Read README.md first.\n"), [])
+
+    def test_a_code_fence_is_skipped(self):
+        self.assertEqual(tc.abbreviation_problems("c.md", "```\nQA README\n```\n"), [])
+
 if __name__ == "__main__":
     unittest.main()

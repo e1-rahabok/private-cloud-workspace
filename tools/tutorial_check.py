@@ -7,6 +7,7 @@
 - Prose averages at most 22 words a sentence, no sentence runs past 40, and no sentence matches the tutorial_phrases
   list of writing/flagged-phrases.yaml (T-WS-042b).
 - The chapters that need a drawing hold one (T-WS-042c).
+- Each tutorial page, the README and the concept page define QA, CI and SDD at the first use, and none says a bare "README" (R-WS-039).
 
     python tools/tutorial_check.py     # exit 1 on any problem; docs.py runs the same checks
 """
@@ -139,6 +140,33 @@ def drawing_problems(root: Path) -> list[str]:
     return out
 
 
+TERMS = {
+    "QA": [r"quality assurance \(QA\)", r"QA \(quality assurance\)"],
+    "CI": [r"continuous integration \(CI\)", r"CI \(continuous integration\)"],
+    "SDD": [r"spec-driven development \(SDD\)", r"SDD stands for spec-driven development"],
+}
+BARE_README = re.compile(r"\bREADME\b(?!\.md)")
+
+
+def abbreviation_problems(name: str, text: str) -> list[str]:
+    """The first use of each listed term sits inside its definition; a bare README is a file with no extension."""
+    blank = lambda m: "\n" * m.group(0).count("\n")
+    body = FENCE.sub(blank, text)
+    body = re.sub(r"\]\([^)]*\)", "]", body)  # a link target is no text
+    out = []
+    for term, definitions in TERMS.items():
+        first = re.search(rf"\b{term}\b", body)
+        if not first:
+            continue
+        defined = any(m.start() <= first.start() < m.end() for d in definitions for m in re.finditer(d, body, re.I))
+        if not defined:
+            out.append(f"{name}:{body.count(chr(10), 0, first.start()) + 1}: uses {term} before defining it on the page")
+    for n, line in enumerate(body.splitlines(), 1):
+        if BARE_README.search(line):
+            out.append(f"{name}:{n}: says README with no file extension; write README.md")
+    return out
+
+
 def problems(root: Path = ROOT) -> list[str]:
     out = template_problems((root / "CLAUDE.md").read_text(encoding="utf-8"),
                             (root / "tutorial" / "templates" / "CLAUDE.md").read_text(encoding="utf-8"))
@@ -147,7 +175,9 @@ def problems(root: Path = ROOT) -> list[str]:
         text = chapter.read_text(encoding="utf-8")
         name = f"tutorial/{chapter.name}"
         out += stale_problems(name, text) + title_problems(name, text) + history_problems(name, text)
-        out += sentence_problems(name, text, phrases)
+        out += sentence_problems(name, text, phrases) + abbreviation_problems(name, text)
+    for other in ("README.md", "spec/concept.md"):
+        out += abbreviation_problems(other, (root / other).read_text(encoding="utf-8"))
     return out + drawing_problems(root)
 
 

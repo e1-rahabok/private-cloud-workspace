@@ -28,7 +28,7 @@ def system() -> None:
                       ("isvara.io", "shared"), ("Model", "guest")])
     k.t(560, 56, "Dashed: planned, or files with no call at run time", 11.5, "normal", "#555")
 
-    k.box(20, 90, 250, "PCM", ["Web app for operations roles;", "synthetic ACME or live data;", "the lab VM"], "data")
+    k.box(20, 90, 250, "PCM", ["Web app for operations roles;", "synthetic Acme Corp data or live data;", "the lab VM"], "data")
     k.box(350, 90, 250, "Agent E2 for PCM", ["Knowledge service over HTTP;", "owns all domain knowledge;", "same lab VM, port 8090"], "method")
     k.box(20, 300, 300, "VCF Operations", ["the lab's VCF Operations"], "white", h=180)
     k.box(40, 370, 260, "VCF vCommunity Adapter", ["Computes the KPIs inside VCF", "Operations, under vCommunity|"], "prod")
@@ -186,7 +186,7 @@ def tutorial_steps() -> None:
     """tutorial/README.md: the method on one page: the specification written once, then the loop of each piece of work."""
     k.begin(1000, 400)
     k.t(20, 26, "The method: write the specification once, then repeat the loop", 16, "bold")
-    k.legend(20, 40, [("The person", "prod"), ("Architect", "method"), ("Implementer", "data"), ("QA", "guest"),
+    k.legend(20, 40, [("The person", "prod"), ("Architect", "method"), ("Implementer", "data"), ("QA (quality assurance)", "guest"),
                       ("Person and architect together", "shared")])
     k.t(20, 84, "Write the specification, and keep it true", 13, "bold", "#333")
     w, h = 128, 84
@@ -318,7 +318,7 @@ def tutorial_problems() -> None:
     k.legend(20, 40, [("Problem", "guest"), ("What fixes it", "prod")])
     rows = [("Each chat starts empty", ["The agent forgets yesterday"], "Rules and facts in files", ["the agent reads first"]),
             ("Gaps are filled silently", ["Guesses get built upon"], "An interview first", ["Questions before the build"]),
-            ("The agent judges its own work", ["\"Done\" is its opinion"], "A separate QA session", ["Runs every test, shows proof"]),
+            ("The agent judges its own work", ["\"Done\" is its opinion"], "A separate QA (quality assurance) session", ["Runs every test, shows proof"]),
             ("Facts get copied", ["Copies drift apart"], "One master copy", ["The rest are checked against it"]),
             ("Nobody tests where parts meet", ["Each side passes alone"], "A check on every seam", ["It fails when the sides differ"])]
     for n, (p, pl, f, fl) in enumerate(rows):
@@ -541,7 +541,7 @@ def tutorial_week() -> None:
     """tutorial/17: the seven days of the first project."""
     k.begin(1000, 330)
     k.t(20, 26, "The first project in seven days", 16, "bold")
-    k.legend(20, 40, [("You lead", "prod"), ("Architect leads", "method"), ("Together", "shared"), ("Implementer and QA", "data")])
+    k.legend(20, 40, [("You lead", "prod"), ("Architect leads", "method"), ("Together", "shared"), ("Implementer and QA (quality assurance)", "data")])
     days = [("Day 1", ["Set up the agent", "Map and brief"], "prod"),
             ("Day 2", ["Interview", "Conditions"], "shared"),
             ("Day 3", ["Three requirements,", "one worked in full"], "method"),
