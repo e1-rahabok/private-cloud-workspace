@@ -3,7 +3,7 @@
     python tools/core_rules.py            # exit 1 when the core is too long or a rule has no check
     python tools/core_rules.py --print    # print the rules; the hook runs it at every prompt
 
-Limits: at most 40 lines that are not blank, at most 820 words, and every numbered rule holds "Checked by:".
+Limits: at most 12 numbered rules, 28 lines that are not blank and 658 words, and 12 rules (the size of the core on 2026-12-05: a new rule means merging or removing one), and every numbered rule holds "Checked by:".
 The limits are here so the core cannot grow back without a visible change to this file.
 """
 from __future__ import annotations
@@ -13,8 +13,10 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-MAX_LINES = 40
-MAX_WORDS = 820
+MAX_LINES = 28
+MAX_WORDS = 658
+MAX_RULES = 12
+MAX_TOTAL_WORDS = 7227  # CLAUDE.md, CLAUDE-PROJECT.md and method/*.md together, so text cannot move out of the core to grow unseen
 RULE = re.compile(r"^\d+\. ")
 
 
@@ -29,8 +31,15 @@ def problems(text: str) -> list[str]:
     rules = [l for l in lines if RULE.match(l)]
     if not rules:
         out.append("CLAUDE.md has no numbered rule")
+    if len([l for l in lines if RULE.match(l)]) > MAX_RULES:
+        out.append(f"CLAUDE.md has more than {MAX_RULES} numbered rules; merge or remove one before adding one")
     out += [f"rule without 'Checked by:': {l[:60]}" for l in rules if "Checked by:" not in l]
     return out
+
+
+def total_words(root: Path = ROOT) -> int:
+    files = [root / "CLAUDE.md", root / "CLAUDE-PROJECT.md", *sorted((root / "method").glob("*.md"))]
+    return sum(len(f.read_text(encoding="utf-8").split()) for f in files)
 
 
 def rules_text(text: str) -> str:
@@ -43,6 +52,8 @@ def main(argv: list[str]) -> int:
         print("Mandatory rules of CLAUDE.md, read again at every prompt:\n" + rules_text(text))
         return 0
     found = problems(text)
+    if total_words() > MAX_TOTAL_WORDS:
+        found.append(f"core and method files hold {total_words()} words; the budget is {MAX_TOTAL_WORDS}: shorten one before adding")
     for p in found:
         print(f"FAIL {p}")
     print(f"core: {len(found)} problem(s)")

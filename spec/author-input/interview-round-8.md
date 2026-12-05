@@ -255,3 +255,13 @@ The author, 2026-12-05, in the project chat: "How should website development fol
 
 **Result:** R-REPO-014 in isvara's [clean-up.md](https://github.com/e1-rahabok/isvara/blob/main/requirements/clean-up.md) replaces R-REPO-013: the top level holds five folders in the order of the work: requirements, architecture, design, build and qa. The move is three small pull requests, moves only, each with QA's report.
 
+
+## Try every tool before asking
+
+The author, 2026-12-05, in the project chat, on being asked to set a Vercel setting that a builder later set with the connector: "So why did you ask me? How to prevent unnecessary ask to me? It's unnecessary since you can do yourself."
+
+Then: "You keep on adding rules. It becomes bloated and you eventually follow none. How to prevent?"
+
+Then: "That's not what I meant. You're doing Spec Driven Development. You decide. I'm merely trying to help you by telling you that you can't follow too many rules. What's your limit as Sonnet with Medium effort?"
+
+**Result:** the decision is the architect's: 12 always-loaded rules at most, each short and testable. The core went from 22 rules to 12 (rule 4 holds the try-every-tool rule). tools/core_rules.py caps it at 12 rules, 28 lines and 658 words, with 7227 words for the core and the task files together, so a new rule means merging or removing one. Every rule merged, moved or dropped is listed in [core-cut-2026-12-05.md](../design/core-cut-2026-12-05.md). The detail is in method/replies-and-questions.md, section Before asking the author to act.

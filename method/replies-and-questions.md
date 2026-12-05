@@ -15,6 +15,13 @@ Read when the task matches. The mandatory core is in [CLAUDE.md](../CLAUDE.md). 
 - Answer a question about the plan with the rule of the specification that decides it. When no rule decides it: say so, and follow Stop and ask.
 - When a reply says that something will be done: do it in the same session, or first add it as a line of ROADMAP.md or a question in OPEN-QUESTIONS.md.
 
+## Before asking the author to act
+
+- An action is a setting, a click or a command (author's record: [round 8](../spec/author-input/interview-round-8.md), section Try every tool before asking). Do it yourself with every tool the session has: connectors such as Vercel and GitHub, `gh` and API calls, the linked device.
+- A tool that cannot read a value back may still write it. Try the write before deciding it cannot be done.
+- Ask only after a real attempt failed. The ask names each tool tried and its error.
+- The author is often on a phone. An ask that blocks work costs hours.
+
 ## Before acting
 
 - Read ROADMAP.md, the files the request touches, and the CLAUDE.md of each repository it touches.
