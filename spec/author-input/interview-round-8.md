@@ -265,3 +265,9 @@ Then: "You keep on adding rules. It becomes bloated and you eventually follow no
 Then: "That's not what I meant. You're doing Spec Driven Development. You decide. I'm merely trying to help you by telling you that you can't follow too many rules. What's your limit as Sonnet with Medium effort?"
 
 **Result:** the decision is the architect's: 12 always-loaded rules at most, each short and testable. The core went from 22 rules to 12 (rule 4 holds the try-every-tool rule). tools/core_rules.py caps it at 12 rules, 28 lines and 658 words, with 7227 words for the core and the task files together, so a new rule means merging or removing one. Every rule merged, moved or dropped is listed in [core-cut-2026-12-05.md](../design/core-cut-2026-12-05.md). The detail is in method/replies-and-questions.md, section Before asking the author to act.
+
+## No reports for the author
+
+The author, 2026-12-05, in the project thread: "I don't want any report. Why do you think I need reports? I give requirements only, you do the architecture and design and build and test. At the end, there is a website, which I will verify manually. So where does the report come in this SDD software development cycle?"
+
+**Result:** the author gives requirements and verifies the finished website by hand. Claude writes no report, audit or plan for the author. A QA verdict is a comment on its pull request, for the architect and the builder, and is not sent to the author. Project files hold no document written for the author.

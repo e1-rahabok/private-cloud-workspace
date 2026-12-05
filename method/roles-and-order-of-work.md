@@ -26,7 +26,7 @@ Read when the task matches. The mandatory core is in [CLAUDE.md](../CLAUDE.md). 
 - The builder and QA are separate threads. QA is never the builder. No role checks its own work.
 - For hard design work the architect starts a design thread on a stronger model only when the author allows it, then reviews the result against the requirements.
 - The project chat runs at low effort, cannot edit repositories, and starts nothing without a thread.
-- Before a build starts: the architect merges the specification change, then writes a hand-off for the implementer and one for QA: the requirement IDs, their test scenario IDs, the specification commit on the default branch, the checks to pass, the Agent E2 knowledge files the task covers (full paths), what the author will open, and how to report.
+- Before a build starts: the architect merges the specification change, then writes a hand-off for the implementer and one for QA: the requirement IDs, their test scenario IDs, the specification commit on the default branch, the checks to pass, the Agent E2 knowledge files the task covers (full paths), what the author will open, and how to report. The hand-off lives in the thread's first message and the pull request description only.
 - The implementer reads the hand-off and the files it names, changes no specification file, and reports only to the architect.
 - When the implementer finds the specification wrong or silent: it stops and reports to the architect.
 - When the build is ready: the implementer lists each test scenario of the hand-off with its result and its proof in the pull request, leaves the pull request unmerged, and asks for QA.
