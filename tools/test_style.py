@@ -27,7 +27,18 @@ class TutorialCopyOnTheWebsite(unittest.TestCase):
             self.assertEqual(problems("isvara", rel), [], rel)
 
     def test_another_isvara_file_still_fails(self):
-        for rel in ["README.md", "public/other/a.md", "spec/visitor-experience.md"]:
+        for rel in ["README.md", "public/other/a.md", "spec/visitor-experience.md", "design/visitor-experience.md"]:
+            self.assertEqual(len(problems("isvara", rel)), 1, rel)
+
+
+class RequirementFolderOfIsvara(unittest.TestCase):
+    """R-REPO-014: requirements/ holds machine files, and the pages people read beside them keep the rules for people."""
+
+    def test_a_requirement_file_is_a_machine_file(self):
+        self.assertEqual(problems("isvara", "requirements/ask.md"), [])
+
+    def test_the_documents_beside_the_requirements_fail_as_before(self):
+        for rel in ["requirements/site-map.md", "requirements/book-structure.md", "requirements/pages/home.md"]:
             self.assertEqual(len(problems("isvara", rel)), 1, rel)
 
 

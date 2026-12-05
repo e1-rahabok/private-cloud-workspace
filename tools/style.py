@@ -46,7 +46,13 @@ GROUPS = {
                   "project/*-20[0-9][0-9]-[0-9][0-9]-[0-9][0-9].md"]),  # dated records
     "PCM-Adapter": (["Management Pack/content/*"], ["docs/development-guide/engineering-review/*"]),
     "private-cloud-manager": ([], ["author-papers/*"]),
-    "isvara": ([], ["content/*", "website/book/*", "public/tutorial/*", "website/public/tutorial/*", "node_modules/*", "website/node_modules/*"]),
+    "isvara": (["requirements/*"], ["content/*", "website/book/*", "public/tutorial/*", "website/public/tutorial/*", "node_modules/*", "website/node_modules/*"]),
+}
+# Files in a machine folder that people read, so the rules for people hold: isvara keeps the page specifications, the site map, the
+# structure of the Book and the review of the tools beside its requirement files (R-REPO-014).
+PEOPLE_IN_MACHINE_FOLDER = {
+    "isvara": ["requirements/pages/*", "requirements/site-map.md", "requirements/book-*.md", "requirements/quote-of-the-week.md",
+               "requirements/tools-review.md"],
 }
 OPENER = re.compile(r"(How|Why|What|When|Where|Which|Who)\b")
 HEADING = re.compile(r"^(#{1,4}) (.+)$")
@@ -58,6 +64,8 @@ def group(repo: str, rel: str) -> str:
     machine, verbatim = GROUPS.get(repo, ([], []))
     if any(fnmatch(rel, g) for g in verbatim):
         return "verbatim"
+    if any(fnmatch(rel, g) for g in PEOPLE_IN_MACHINE_FOLDER.get(repo, [])):
+        return "people"
     if any(fnmatch(rel, g) for g in COMMON_MACHINE + machine):
         return "machine"
     return "people"
