@@ -48,6 +48,7 @@ class PlantedSecrets(unittest.TestCase):
     def test_a_test_file_that_plants_a_name_is_not_read(self):
         self.assertEqual(self.missing({"tools/test_x.py": "os.getenv('PLANTED_API_KEY')\n"}, ""), [])
         self.assertEqual(self.missing({"a/x.test.mjs": "process.env.PLANTED_API_KEY\n"}, ""), [])
+        self.assertEqual(self.missing({"qa/protection-burst.mjs": "process.env.PLANTED_API_KEY\n"}, ""), [])
 
     def test_this_repository_passes_with_its_own_register(self):
         here = Path(__file__).resolve().parents[1]
