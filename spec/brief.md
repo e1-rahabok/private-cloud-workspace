@@ -103,6 +103,11 @@ The material began as the first edition of the author's book in 2014. Each year 
   - PCM as a Linux container, with VKS integration (Q-WS-139).
   - A code review of the VCF vCommunity Adapter: the next page of its [engineering review](https://github.com/e1-rahabok/PCM-Adapter/tree/main/docs/development-guide/engineering-review).
   - A Guest OS Uptime (%) metric in the VCF vCommunity Adapter: its logic per VM per cycle, its open points and its limits are in the closed [PCM-Adapter#50](https://github.com/e1-rahabok/PCM-Adapter/pull/50) (the author, 2026-10-29).
+  - A separate home for Your own vCenter, so an administrator finds, copies and forks the application without the rest of isvara (the author, 2026-12-05: "Keep as it is. Document as future enhancement after release 1"). Until then the source stays in isvara's [`build/your-own-vcenter/`](https://github.com/e1-rahabok/isvara/tree/main/build/your-own-vcenter).
+    - Goal: an administrator who values the application over the Book copies only the application.
+    - Options: (a) keep the folder and add a read-only copy in a GitHub template repository, pushed by the pipeline on each merge, about one day; (b) a true separate repository that isvara pulls in at a pinned version, two to three days and two sets of checks; (c) a release zip, which the 2026-12-01 ruling rules out; (d) the hosted copy only, which is today's state.
+    - Risks: the push needs a token, which the rule of no new tokens before release 1.0 forbids; the repositories carry no licence file, so a public template invites copying nobody granted; the copy can drift from its source; issues split across two repositories; if an application ever points at an administrator's vCenter, it needs a requirement that keeps credentials out of the browser and uses a read-only account.
+    - Revisit when outside contributors appear or issues on the application grow. Any change starts with the specification of the application's source location and the test that now fails if a mirror exists.
 
 ## Principles
 
