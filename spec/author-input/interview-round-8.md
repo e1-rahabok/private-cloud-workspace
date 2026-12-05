@@ -287,3 +287,13 @@ The author, 2026-12-05, in the project thread, asked whether Your own vCenter sh
 After the analysis the author ruled: "Keep as it is. Document as future enhancement after release 1"
 
 **Result:** the 2026-12-01 ruling stands (R-VCENTER-011, R-VCENTER-014, DESIGN-35, SCOPE-20 do not change). The idea of a separate or mirrored repository is recorded as a later item in SCOPE-19 and in the roadmap's list after release 1.0.
+
+## Home page: order of the sections
+
+The author, 2026-12-05, in the project thread, after editing [requirements/pages/home.md](https://github.com/e1-rahabok/isvara/blob/main/requirements/pages/home.md) in isvara: "I updated the https://github.com/e1-rahabok/isvara/blob/main/requirements/pages/home.md. Just rearranging the section. Is it clear to you? If yes, execute."
+
+The edit set this order: the title, sentence, search and Ask as a two-column split; the big picture ("Parts of the product, with a link to the whole concept") as the second column; the two applications; the quote of the week "with the mistake it corrects shown in red above it" (before, "struck above it"); this week; the quiz of the week; the Book; Download and How it is built; the footer.
+
+On a card asking whether the wrong line should be red only or red and struck through, the author chose "Red only, no strike".
+
+**Result:** isvara's [R-SITE-002](https://github.com/e1-rahabok/isvara/blob/main/requirements/site.md) takes the order of home.md; R-SITE-012 shows the home page's wrong line in red with no line through it, and keeps the strike on the page of each week. The columns of each row are Claude's design: first part 7 and 5 of 12 columns, applications and quote 7 and 5, quiz and Book 4 and 8. "This week" stays on the phone's home page only, as before.
