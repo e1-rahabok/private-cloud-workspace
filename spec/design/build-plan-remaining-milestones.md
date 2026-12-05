@@ -35,7 +35,7 @@ Question for the author, one only: see the end of this file.
 
 Each task is one build thread and one QA thread, started through the project chat. Tasks of one lane never run together, because they touch the same folders. Lanes A, B and C may run together.
 
-### Lane A: isvara, [`website/`](https://github.com/e1-rahabok/isvara/tree/main/website) (one at a time)
+### Lane A: isvara, [`build/website/`](https://github.com/e1-rahabok/isvara/tree/main/build/website) (one at a time)
 
 - **B1** (isvara): The page `/learn`: the grid and the CPU course, then the redirects of the Guide and the map.
   - Requirements: R-CONTENT-009 to R-CONTENT-012, R-CONTENT-018.

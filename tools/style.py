@@ -46,7 +46,7 @@ GROUPS = {
                   "project/*-20[0-9][0-9]-[0-9][0-9]-[0-9][0-9].md"]),  # dated records
     "PCM-Adapter": (["Management Pack/content/*"], ["docs/development-guide/engineering-review/*"]),
     "private-cloud-manager": ([], ["author-papers/*"]),
-    "isvara": (["requirements/*"], ["content/*", "website/book/*", "public/tutorial/*", "website/public/tutorial/*", "node_modules/*", "website/node_modules/*"]),
+    "isvara": (["requirements/*"], ["content/*", "build/website/book/*", "public/tutorial/*", "build/website/public/tutorial/*", "node_modules/*", "build/website/node_modules/*"]),
 }
 # Files in a machine folder that people read, so the rules for people hold: isvara keeps the page specifications, the site map, the
 # structure of the Book and the review of the tools beside its requirement files (R-REPO-014).

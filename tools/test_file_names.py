@@ -24,10 +24,10 @@ class PlantedNames(unittest.TestCase):
         self.assertEqual(len(names.problems_in("isvara", ["ai-knowledge/old-notes.md"])), 1)
 
     def test_a_public_address_folder_passes_only_in_isvara_and_its_files_are_still_checked(self):
-        self.assertEqual(names.problems_in("isvara", ["website/app/(about)/whats-new/page.tsx"]), [])
-        self.assertEqual(len(names.problems_in("agent-e2", ["website/app/(about)/whats-new/page.tsx"])), 1)
-        self.assertEqual(len(names.problems_in("isvara", ["website/app/(about)/whats-new/page_v2.tsx"])), 1)
-        self.assertEqual(len(names.problems_in("isvara", ["website/components/whats-new/card.tsx"])), 1)
+        self.assertEqual(names.problems_in("isvara", ["build/website/app/(about)/whats-new/page.tsx"]), [])
+        self.assertEqual(len(names.problems_in("agent-e2", ["build/website/app/(about)/whats-new/page.tsx"])), 1)
+        self.assertEqual(len(names.problems_in("isvara", ["build/website/app/(about)/whats-new/page_v2.tsx"])), 1)
+        self.assertEqual(len(names.problems_in("isvara", ["build/website/components/whats-new/card.tsx"])), 1)
 
     def test_the_old_folder_name_is_no_longer_exempt(self):
         self.assertEqual(len(names.problems_in("agent-e2", ["knowledge/old-notes.md"])), 1)

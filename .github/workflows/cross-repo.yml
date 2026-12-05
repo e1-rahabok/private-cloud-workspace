@@ -75,7 +75,7 @@ jobs:
         working-directory: ${{ github.event.repository.name }}
         run: |
           ran=0
-          for d in . website; do
+          for d in . build/website; do
             if [ -f "$d/package-lock.json" ]; then ran=1; (cd "$d" && npm audit --omit=dev --audit-level=high) || exit 1; fi
           done
           if [ "$ran" = 0 ]; then echo "no package-lock.json: not run"; fi
