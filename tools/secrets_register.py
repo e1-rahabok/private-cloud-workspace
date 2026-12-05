@@ -31,8 +31,8 @@ PATTERNS = [
     re.compile(r"(?:environ\.get|getenv)\(\s*['\"](" + SECRET_NAME + r")['\"]"),
     re.compile(r"environ\[\s*['\"](" + SECRET_NAME + r")['\"]"),
 ]
-# Test files plant fake names on purpose, so they are not read.
-PLANTED = re.compile(r"(^|/)(test_[^/]*\.py|[^/]*\.test\.[mc]?[jt]sx?|tests?/)")
+# Test files plant fake names on purpose, so they are not read. isvara keeps its tests in qa/.
+PLANTED = re.compile(r"(^|/)(test_[^/]*\.py|[^/]*\.test\.[mc]?[jt]sx?|tests?/|qa/)")
 SCANNED = re.compile(r"(\.ya?ml|\.py|\.mjs|\.js|\.ts|\.tsx|\.sh|\.service|\.example|\.env)$")
 
 
