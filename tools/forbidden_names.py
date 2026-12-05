@@ -7,7 +7,7 @@ Each rule searches the tracked text files of every clone and fails on a line tha
 that name the old names to forbid them, give them as examples, or record them as they were (OUTSIDE below):
 - R-REPO-006 (Q-WS-3, CONSTRAINT-2, CONSTRAINT-3): the old repository names "VCF-vCommunity-Adapter" and
   "private-cloud-management", in any case. Outside this rule also: the author's books as isvara.io serves them, isvara's
-  `website/book/books/`, and as Agent E2 converts them, `human-knowledge/books/`, whose text stays the author's own (CONSTRAINT-11); a link in them to the old name is the author's.
+  `build/website/book/books/`, and as Agent E2 converts them, `human-knowledge/books/`, whose text stays the author's own (CONSTRAINT-11); a link in them to the old name is the author's.
 - R-REPO-007 and R-REPO-008 (T-REPO-007b, T-REPO-008e): PCM's old package and file names `pcm_proto` and `story_m5`,
   links to PCM's old folders `build/` and `sources/` on its main branch, and PCM's old paths written out
   (`build/tests`, `build/pcm_proto`, and `spec/<folder>/` for the specification folders that moved into each
@@ -16,7 +16,7 @@ that name the old names to forbid them, give them as examples, or record them as
   as `pcm/core/spec/catalog/`, is a new path.
 
 Outside every rule: decision logs, the interview records, agent-e2's record of the author's answers, the adapter's
-dated engineering reviews, the workspace's tutorial and isvara's unchanged copy of it in `content/tutorial/`, now `website/book/tutorial/` (it gives the old names as examples) and these checks' own planted
+dated engineering reviews, the workspace's tutorial and isvara's unchanged copy of it in `content/tutorial/`, now `build/website/book/tutorial/` (it gives the old names as examples) and these checks' own planted
 breaks. Outside R-REPO-006 also: every requirement file and review page, which name the old repository names to forbid
 them. Outside R-REPO-007 and R-REPO-008 also: only the requirement files that forbid PCM's old paths; any other
 requirement file that links an old path fails, as T-REPO-008e asks.
@@ -38,7 +38,7 @@ REPOS = ["private-cloud-workspace", "agent-e2", "PCM-Adapter", "private-cloud-ma
 RECORDS = {
     "private-cloud-workspace": ["DECISIONS.md", "spec/author-input/", "tutorial/", "tools/forbidden_names.py",
                                 "tools/test_forbidden_names.py", "tools/test_file_names.py"],
-    "isvara": ["content/tutorial/", "website/book/tutorial/"],
+    "isvara": ["content/tutorial/", "build/website/book/tutorial/"],
     "agent-e2": ["project/author-questions-resolved.md"],
     "PCM-Adapter": ["docs/development-guide/engineering-review/"],
     "private-cloud-manager": ["decisions.md"],
@@ -46,7 +46,7 @@ RECORDS = {
 RULES = [
     ("R-REPO-006", re.compile(r"VCF-vCommunity-Adapter|private-cloud-management", re.IGNORECASE),
      {"*": ["spec/requirements/", "project/requirements/"], "private-cloud-workspace": ["spec/review/"],
-      "isvara": ["website/book/books/"], "agent-e2": ["human-knowledge/books/"]}),
+      "isvara": ["build/website/book/books/"], "agent-e2": ["human-knowledge/books/"]}),
     ("R-REPO-007", re.compile(r"pcm_proto|story_m5"),
      {"private-cloud-workspace": ["spec/requirements/workspace.md", "spec/review/"],
       "private-cloud-manager": ["spec/requirements/clean-up.md"]}),

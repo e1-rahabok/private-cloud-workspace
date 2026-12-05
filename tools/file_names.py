@@ -31,7 +31,7 @@ EXEMPT = {
     "PCM-Adapter": ["Management Pack/content/"],
 }
 # Route folders named for a public address that visitors and links already use (R-WS-007): the folder keeps the address.
-PUBLIC_ADDRESS = {"isvara": re.compile(r"website/app/(\([a-z]+\)/)?whats-new")}
+PUBLIC_ADDRESS = {"isvara": re.compile(r"build/website/app/(\([a-z]+\)/)?whats-new")}
 REVIEW_PAGE = re.compile(r"^spec/review/M\d+(?:\.\d+)?\.md$")
 
 

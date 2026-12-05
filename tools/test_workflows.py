@@ -199,7 +199,7 @@ class PlantedScanners(unittest.TestCase):
             return [p for p in wf.problems_in("agent-e2", Path(tmp)) if "R-WS-036" in p]
 
     PIP = ({"requirements.txt": "pyyaml==6.0.4\n"}, "  - package-ecosystem: pip\n    directory: /\n    schedule: {interval: weekly}\n")
-    NPM = ({"website/package-lock.json": "{}"}, "  - package-ecosystem: npm\n    directory: /website\n    schedule: {interval: weekly}\n")
+    NPM = ({"build/website/package-lock.json": "{}"}, "  - package-ecosystem: npm\n    directory: /build/website\n    schedule: {interval: weekly}\n")
 
     def test_python_with_both_scanners_passes(self):
         run = "  scan:\n    runs-on: x\n    steps:\n      - run: pip-audit -r requirements.txt && bandit -r . -ll\n"

@@ -43,7 +43,7 @@ class PlantedLabAddresses(unittest.TestCase):
         self.assertEqual([p.split(":")[1].strip() for p in problems], ["a.md"])
 
     def test_the_books_are_outside_the_rule(self):
-        with clone_with({"website/book/books/part-3.md": "subnet 10.0.3.0\n", "spec/a.md": "subnet 10.0.3.0\n"}) as tmp:
+        with clone_with({"build/website/book/books/part-3.md": "subnet 10.0.3.0\n", "spec/a.md": "subnet 10.0.3.0\n"}) as tmp:
             problems = lab.problems_in("isvara", Path(tmp), [])
         self.assertEqual([p.split(":")[1].strip() for p in problems], ["spec/a.md"])
 
