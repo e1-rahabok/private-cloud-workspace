@@ -271,3 +271,11 @@ Then: "That's not what I meant. You're doing Spec Driven Development. You decide
 The author, 2026-12-05, in the project thread: "I don't want any report. Why do you think I need reports? I give requirements only, you do the architecture and design and build and test. At the end, there is a website, which I will verify manually. So where does the report come in this SDD software development cycle?"
 
 **Result:** the author gives requirements and verifies the finished website by hand. Claude writes no report, audit or plan for the author. A QA verdict is a comment on its pull request, for the architect and the builder, and is not sent to the author. Project files hold no document written for the author.
+
+## Software practice in the tutorial
+
+The author, 2026-12-05, in the project thread: "Add knowledge like this to the SDD software development tutorial. VMware admin unlikely to know as they are not application developers."
+
+"Like this" refers to the explanations the author had just been given in the project chat of journeys, Lighthouse and the checks that run on a pull request.
+
+**Result:** R-WS-044 in [workspace.md](../requirements/workspace.md): the tutorial teaches the software terms an agent's reports use, each with a VMware analogy, in the chapter that holds the matching topic.

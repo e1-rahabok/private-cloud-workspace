@@ -886,6 +886,29 @@ Test scenarios:
 - T-WS-042e (anywhere, page test in isvara; the same test as T-CONTENT-022e in isvara's content.md, written once there): `/how-its-built` shows the infographic with a link from each step to its chapter, holds no ordered list of the chapters in its main text, and is no wider than the screen at 375 pixels.
   - Why: the author asked for an infographic in place of the second list.
 
+### R-WS-044 The tutorial explains the software practice that an agent's reports name
+
+Why: the agent's reports and pull requests use words of application teams: journeys, Lighthouse, continuous integration, linters, scanners, previews. A VMware administrator is no application developer and cannot judge a report in words never explained. The tutorial teaches the method but explained none of these words, and the words "branch" and "pull request" had no explanation either.
+
+Source: the author, 2026-12-05 ([round 8](../author-input/interview-round-8.md), section Software practice in the tutorial): "Add knowledge like this to the SDD software development tutorial. VMware admin unlikely to know as they are not application developers."; R-WS-017; R-WS-035; R-WS-042; DESIGN-7.
+
+Milestone: M4.
+
+- Given the tutorial in [tutorial/](../../tutorial)
+- When a VMware administrator who is no developer reads the chapter that holds each topic
+- Then chapter 10 explains the journey test and Lighthouse with the limits a requirement may set
+- And chapter 11 explains continuous integration, the linter, the type check, the build, the build gate, the dependency audit, Dependabot and CodeQL, and says that a clean scan proves nothing is safe
+- And chapter 12 explains the branch, the pull request and the merge
+- And chapter 20 explains the preview deployment and the root directory
+- And each term has one analogy from infrastructure work, and the contents page of the tutorial holds a table that links each term to its chapter
+- And the text holds no ID, no project name and no history, and passes the checks of R-WS-042
+
+Test scenarios:
+- T-WS-044a (anywhere, automated by [`tools/tutorial_check.py`](../../tools/tutorial_check.py)): each term of the list sits in bold or in a heading of its chapter; a planted chapter that lacks one fails and names it, and the real chapters pass.
+  - Why: a later rewrite cannot drop a term unnoticed.
+- T-WS-044b (anywhere, manual by QA, would fail if the reason were not met): QA reads the four sections as a VMware administrator and marks each term whose analogy does not help, each fact that is wrong, and each term used before it is explained; the list is empty.
+  - Why: no script judges whether an analogy teaches.
+
 ### R-WS-043 A branch ends with its pull request
 
 Why: the branch cleanup deleted only branches that `main` holds, so a branch whose pull request was closed unmerged, and a test branch that never had one, stayed for ever, and a thread asked the author which to delete. Branches are Claude's own work (the author, [round 8](../author-input/interview-round-8.md), section Branches are Claude's responsibility).
