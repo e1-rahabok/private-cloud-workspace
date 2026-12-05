@@ -22,7 +22,7 @@ Options for the guard:
 
 **Answer:** "Ok. Document the answers so human readers can learn from it."
 
-**Result:** option (a), with the two batteries rewritten as recommended (DESIGN-10 in the [system design](../design/system.md)). isvara.io gets a page for people that explains its guard and the two batteries, written in M5 with the guard it describes (R-ASK-012 in isvara's [ask.md](https://github.com/e1-rahabok/isvara/blob/main/spec/requirements/ask.md)). Until then, the question above is that explanation.
+**Result:** option (a), with the two batteries rewritten as recommended (DESIGN-10 in the [system design](../design/system.md)). isvara.io gets a page for people that explains its guard and the two batteries, written in M5 with the guard it describes (R-ASK-012 in isvara's [ask.md](https://github.com/e1-rahabok/isvara/blob/main/requirements/ask.md)). Until then, the question above is that explanation.
 
 ## Q-WS-137 The key of the 20-second peak of dropped TX packets
 
@@ -95,7 +95,7 @@ The author's corrections of the same day, given in the project chat, word for wo
 
 > Drop VMUG event
 
-**Result:** isvara.io has no feature for a VMUG event. The quiz has no event board or room code ([R-PRACTICE-005](https://github.com/e1-rahabok/isvara/blob/main/spec/requirements/practice.md#r-practice-005-scores-compare-as-percentiles-with-a-share-card)), and the contribution form has no request for a session at an event ([R-CONTRIB-001](https://github.com/e1-rahabok/isvara/blob/main/spec/requirements/contributions.md)). The weekly post still goes to VMUG channels, because those are where readers are (Q-WS-16). The answer to Q-WS-130 in [round 3](interview-round-3.md) had been read as a request for both.
+**Result:** isvara.io has no feature for a VMUG event. The quiz has no event board or room code ([R-PRACTICE-005](https://github.com/e1-rahabok/isvara/blob/main/requirements/practice.md#r-practice-005-scores-compare-as-percentiles-with-a-share-card)), and the contribution form has no request for a session at an event ([R-CONTRIB-001](https://github.com/e1-rahabok/isvara/blob/main/spec/requirements/contributions.md)). The weekly post still goes to VMUG channels, because those are where readers are (Q-WS-16). The answer to Q-WS-130 in [round 3](interview-round-3.md) had been read as a request for both.
 
 ### Readers' questions
 
@@ -133,7 +133,7 @@ The lab VM's address in the link is replaced by its role, by the rule this answe
 
 > Why did you wait for me for the security on the IP address and host name? Shouldn't this be part of your professional application development role as an experienced software architect? Is there anything else that you need to consider? Remember the SDD mode.
 
-**Result:** DESIGN-24 in the [system design](../design/system.md) reviews release 1.0 against four public baselines, mapped item by item in its section Security baseline; DESIGN-25 to DESIGN-27 add dependency updates, secret scanning, least rights in workflows, and recovery. R-WS-011 to R-WS-013 in [workspace.md](../requirements/workspace.md) and their checks enforce them in all five repositories. ASSUMPTION-9 and RISK-12 are in the [brief](../brief.md); R-PROTECT-007 and R-PROTECT-008 are in isvara's [protection.md](https://github.com/e1-rahabok/isvara/blob/main/spec/requirements/protection.md). R-LIVE-037 in private-cloud-manager's [live-demo.md](https://github.com/e1-rahabok/private-cloud-manager/blob/main/spec/requirements/live-demo.md) closes the lab VM to everything but TLS and SSH from the VPN, and keeps it patched; the author approved closing port 8080 ("Go ahead and close port 8080").
+**Result:** DESIGN-24 in the [system design](../design/system.md) reviews release 1.0 against four public baselines, mapped item by item in its section Security baseline; DESIGN-25 to DESIGN-27 add dependency updates, secret scanning, least rights in workflows, and recovery. R-WS-011 to R-WS-013 in [workspace.md](../requirements/workspace.md) and their checks enforce them in all five repositories. ASSUMPTION-9 and RISK-12 are in the [brief](../brief.md); R-PROTECT-007 and R-PROTECT-008 are in isvara's [protection.md](https://github.com/e1-rahabok/isvara/blob/main/requirements/protection.md). R-LIVE-037 in private-cloud-manager's [live-demo.md](https://github.com/e1-rahabok/private-cloud-manager/blob/main/spec/requirements/live-demo.md) closes the lab VM to everything but TLS and SSH from the VPN, and keeps it patched; the author approved closing port 8080 ("Go ahead and close port 8080").
 
 ### Branches
 
@@ -168,7 +168,7 @@ On four branches, none ahead of `main`, left for the author to delete by hand:
 
 The folders the author names are isvara's, the site that is rebuilt on Agent E2.
 
-**Result:** DESIGN-6 in the [system design](../design/system.md) now designs names for a reader who knows the field but not the framework, and T-WS-007b in [workspace.md](../requirements/workspace.md) reads the tree that way. R-REPO-010 in isvara's [clean-up.md](https://github.com/e1-rahabok/isvara/blob/main/spec/requirements/clean-up.md) sets isvara's layout, mapped in its README; R-REPO-011 removes Homelabs. isvara's [visitor-experience.md](https://github.com/e1-rahabok/isvara/blob/main/spec/visitor-experience.md) adds the first visit and the return, and the addresses to bookmark, with R-SITE-009 and R-SITE-010 in its [site.md](https://github.com/e1-rahabok/isvara/blob/main/spec/requirements/site.md); its text art is replaced by SVG wireframes drawn from one list of parts and checked in CI.
+**Result:** DESIGN-6 in the [system design](../design/system.md) now designs names for a reader who knows the field but not the framework, and T-WS-007b in [workspace.md](../requirements/workspace.md) reads the tree that way. R-REPO-010 in isvara's [clean-up.md](https://github.com/e1-rahabok/isvara/blob/main/requirements/clean-up.md) sets isvara's layout, mapped in its README; R-REPO-011 removes Homelabs. isvara's [visitor-experience.md](https://github.com/e1-rahabok/isvara/blob/main/design/visitor-experience.md) adds the first visit and the return, and the addresses to bookmark, with R-SITE-009 and R-SITE-010 in its [site.md](https://github.com/e1-rahabok/isvara/blob/main/requirements/site.md); its text art is replaced by SVG wireframes drawn from one list of parts and checked in CI.
 
 Two replies on the result, the same day:
 
@@ -180,7 +180,7 @@ Two replies on the result, the same day:
 >
 > if deleted, why redirect? That homelab serve no purpose anymore. Completely delete it
 
-**Result:** R-REPO-010 now refuses a folder named after a part the roadmap removes: AskIO's code is [`site-logic/answering/`](https://github.com/e1-rahabok/isvara/tree/main/site-logic/answering) and its tests are [`answer-tests/`](https://github.com/e1-rahabok/isvara/tree/main/answer-tests), and isvara's folder check fails on such a name. R-REPO-011 now has `/homelabs` answer 404, with no redirect; R-SITE-010 in isvara's [site.md](https://github.com/e1-rahabok/isvara/blob/main/spec/requirements/site.md) says a page removed with nothing to cover it answers 404.
+**Result:** R-REPO-010 now refuses a folder named after a part the roadmap removes: AskIO's code is [`site-logic/answering/`](https://github.com/e1-rahabok/isvara/tree/main/site-logic/answering) and its tests are [`answer-tests/`](https://github.com/e1-rahabok/isvara/tree/main/answer-tests), and isvara's folder check fails on such a name. R-REPO-011 now has `/homelabs` answer 404, with no redirect; R-SITE-010 in isvara's [site.md](https://github.com/e1-rahabok/isvara/blob/main/requirements/site.md) says a page removed with nothing to cover it answers 404.
 
 ### isvara.io's deployment
 
@@ -219,7 +219,7 @@ Once the parallel site was up, on whether it should ask visitors to sign in:
 
 > No need sign in. As The Architect, have you updated the spec?
 
-**Result:** CONSTRAINT-10 in the [brief](../brief.md) and DESIGN-29 in the [system design](../design/system.md): the parallel site `isvara-next` in the same Vercel team, not indexed and with its own stores, and a switch-over that merges the fork into the original after the author's approval. isvara's [deployment.md](https://github.com/e1-rahabok/isvara/blob/main/spec/requirements/deployment.md) holds R-DEPLOY-001 to R-DEPLOY-004; ROADMAP M2 sets the parallel site up and M7 switches over. The parallel site needs no sign-in, and the comparison with isvara.io starts when it holds new content, because until then it shows the old content.
+**Result:** CONSTRAINT-10 in the [brief](../brief.md) and DESIGN-29 in the [system design](../design/system.md): the parallel site `isvara-next` in the same Vercel team, not indexed and with its own stores, and a switch-over that merges the fork into the original after the author's approval. isvara's [deployment.md](https://github.com/e1-rahabok/isvara/blob/main/requirements/deployment.md) holds R-DEPLOY-001 to R-DEPLOY-004; ROADMAP M2 sets the parallel site up and M7 switches over. The parallel site needs no sign-in, and the comparison with isvara.io starts when it holds new content, because until then it shows the old content.
 
 ### Who speaks to the author
 
@@ -330,7 +330,7 @@ A minute later, in the project chat:
 
 > It should impress CIO and C level executive
 
-**Result:** the [brief](../brief.md), section Users: isvara.io's first visit must impress a CIO or another C-level executive. SCOPE-8: the rebuilt site gets a look of its own in place of the Signal design. isvara's [design-directions.md](https://github.com/e1-rahabok/isvara/blob/main/spec/design-directions.md) draws four directions and chooses one; the author's taste is asked in isvara's [OPEN-QUESTIONS.md](https://github.com/e1-rahabok/isvara/blob/main/OPEN-QUESTIONS.md), Q-ISVARA-4.
+**Result:** the [brief](../brief.md), section Users: isvara.io's first visit must impress a CIO or another C-level executive. SCOPE-8: the rebuilt site gets a look of its own in place of the Signal design. isvara's [design-directions.md](https://github.com/e1-rahabok/isvara/blob/main/design/design-directions.md) draws four directions and chooses one; the author's taste is asked in isvara's [OPEN-QUESTIONS.md](https://github.com/e1-rahabok/isvara/blob/main/OPEN-QUESTIONS.md), Q-ISVARA-4.
 
 Half an hour later, in the project chat, on what isvara.io has that nobody else has:
 
@@ -369,7 +369,7 @@ Half an hour later, in the project chat, on what isvara.io has that nobody else 
 > "Who is the real architect of an IT system? "
 > The owner of the hands on the keyboard figuring out the root cause when there is a massive problem that no one knows why. That's your real architect. The team who drew the architecture diagrams are not.
 
-**Result:** isvara's [design-directions.md](https://github.com/e1-rahabok/isvara/blob/main/spec/design-directions.md#the-sp5-corrections-from-the-author), section The SP5 corrections, from the author: the corrections lead the home page and the CIO brief, each with the mistake it corrects and its knowledge file. Three have no knowledge file yet.
+**Result:** isvara's [design-directions.md](https://github.com/e1-rahabok/isvara/blob/main/design/design-directions.md#the-sp5-corrections-from-the-author), section The SP5 corrections, from the author: the corrections lead the home page and the CIO brief, each with the mistake it corrects and its knowledge file. Three have no knowledge file yet.
 
 A few minutes later, in the project chat, answering two of the questions in isvara's Q-ISVARA-4:
 
@@ -379,13 +379,13 @@ A few minutes later, in the project chat, answering two of the questions in isva
 > > After three minutes, what should a CIO feel and do?
 > They should feel that there is hope. The world does have an answer. While my book is specific to VMware, the concept is applicable to private cloud.
 
-**Result:** the [brief](../brief.md), section Users: a CIO's first visit must leave hope. isvara's [design-directions.md](https://github.com/e1-rahabok/isvara/blob/main/spec/design-directions.md#the-goal-of-the-site-from-the-author): the site's goal, the test of hope applied to every direction, and the home page opening with the answer. Q-ISVARA-4 is answered.
+**Result:** the [brief](../brief.md), section Users: a CIO's first visit must leave hope. isvara's [design-directions.md](https://github.com/e1-rahabok/isvara/blob/main/design/design-directions.md#the-goal-of-the-site-from-the-author): the site's goal, the test of hope applied to every direction, and the home page opening with the answer. Q-ISVARA-4 is answered.
 
 Twenty minutes later, with a screenshot of GitHub showing "Error rendering embedded code. Invalid image source." for a sketch:
 
 > images don't render. https://github.com/e1-rahabok/isvara/blob/main/spec/directions/cross-section-home.svg is an example
 
-**Result:** three sketches repeated an attribute, which is not XML, so GitHub showed no image. isvara's R-REPO-012 in [specification-drawings.md](https://github.com/e1-rahabok/isvara/blob/main/spec/requirements/specification-drawings.md): every drawing under [`spec/`](..) is a standalone image GitHub shows, checked in CI.
+**Result:** three sketches repeated an attribute, which is not XML, so GitHub showed no image. isvara's R-REPO-012 in [specification-drawings.md](https://github.com/e1-rahabok/isvara/blob/main/requirements/specification-drawings.md): every drawing under [`spec/`](..) is a standalone image GitHub shows, checked in CI.
 
 The next morning, 2026-11-29, in this thread:
 
@@ -397,13 +397,13 @@ The next morning, 2026-11-29, in this thread:
 > Service-Centric Operations: Bridges the gap between technical SDDC architecture and business-level IaaS service delivery.
 > Proactive Management: Shifts IT operations away from reactive firefighting and alert fatigue toward proactive performance troubleshooting, while maximizing capacity utilisation.
 
-**Result:** isvara's [design-directions.md](https://github.com/e1-rahabok/isvara/blob/main/spec/design-directions.md#the-goal-of-the-site-from-the-author): the site stands on Operationalize Your World; the home page names it, and the CIO brief opens with its two purposes. The [brief](../brief.md), section Users, names it as the source of the CIO's hope.
+**Result:** isvara's [design-directions.md](https://github.com/e1-rahabok/isvara/blob/main/design/design-directions.md#the-goal-of-the-site-from-the-author): the site stands on Operationalize Your World; the home page names it, and the CIO brief opens with its two purposes. The [brief](../brief.md), section Users, names it as the source of the CIO's hope.
 
 Later that morning, in another thread:
 
 > Hi, the architect. Does it make sense to encourage daily visit or weekly visit is more practical? I'm thinking weekly because we don't have enough content to keep them coming that changes frequently. And for weekly visit, then how does the design look like? Should it have quote of the day for them to think through? Should it have questions of the day or quiz of the day that is fun? So the quote is deep and the quiz is fun.
 
-**Result:** the site is designed for a weekly visit. The home page carries the correction of the week (deep, the author's corrections first, with a question to take to the team) and a quiz of five questions on it (fun, a score to share). The daily question stays on the Practice page only. isvara's [design-directions.md](https://github.com/e1-rahabok/isvara/blob/main/spec/design-directions.md), section The rhythm of a visit, and R-PRACTICE-008.
+**Result:** the site is designed for a weekly visit. The home page carries the correction of the week (deep, the author's corrections first, with a question to take to the team) and a quiz of five questions on it (fun, a score to share). The daily question stays on the Practice page only. isvara's [design-directions.md](https://github.com/e1-rahabok/isvara/blob/main/design/design-directions.md), section The rhythm of a visit, and R-PRACTICE-008.
 
 Five hours later, in the project chat, a review of the whole experience:
 
@@ -449,7 +449,7 @@ Three minutes later:
 
 > The current health check and the 2 AM game are basically outdated. Leave them as they are. We will change them later on.
 
-**Result:** isvara's [visitor-experience.md](https://github.com/e1-rahabok/isvara/blob/main/spec/visitor-experience.md#philosophy-strategy-and-plan), section Philosophy, strategy and plan: search, Ask and Read first, Read the main content; the home page shows the two demos and the big picture; the quote of the week (renamed from the correction of the week) opens a page of detail (R-SITE-012); search returns figures (R-CONTENT-013); the header is Read, Ask, Demos, Practice, Tools, How it's built, Download, About us. The health check and the 2am game move to after release 1.0 (R-TOOL-006, R-PRACTICE-007). Infographics and the guest book are kept as ideas. Whether the Contribute page waits is asked in isvara's Q-ISVARA-5.
+**Result:** isvara's [visitor-experience.md](https://github.com/e1-rahabok/isvara/blob/main/design/visitor-experience.md#philosophy-strategy-and-plan), section Philosophy, strategy and plan: search, Ask and Read first, Read the main content; the home page shows the two demos and the big picture; the quote of the week (renamed from the correction of the week) opens a page of detail (R-SITE-012); search returns figures (R-CONTENT-013); the header is Read, Ask, Demos, Practice, Tools, How it's built, Download, About us. The health check and the 2am game move to after release 1.0 (R-TOOL-006, R-PRACTICE-007). Infographics and the guest book are kept as ideas. Whether the Contribute page waits is asked in isvara's Q-ISVARA-5.
 
 ### Your own vCenter
 
@@ -465,7 +465,7 @@ In a new thread, with four screenshots of isvara.io/fleet and isvara.io/estate:
 >
 > Is it clear? If yes, update the spec. This can be the last milestone as it's not urgent.
 
-**Result:** the [brief](../brief.md), SCOPE-20, and DESIGN-35 in the [system design](../design/system.md): a new demo page, "Your own vCenter", that copies the Fleet Console's features as its starting point. It is M9, the last milestone of [ROADMAP.md](../../ROADMAP.md). isvara's [your-own-vcenter.md](https://github.com/e1-rahabok/isvara/blob/main/spec/requirements/your-own-vcenter.md) holds R-VCENTER-001 to R-VCENTER-014 (009 to 014 added on 2026-12-01, when the demo became a standalone application). The health check stays as it is (R-VCENTER-007). The screenshots still show the retired "Ask iO" button: the copy leaves it out (R-VCENTER-005).
+**Result:** the [brief](../brief.md), SCOPE-20, and DESIGN-35 in the [system design](../design/system.md): a new demo page, "Your own vCenter", that copies the Fleet Console's features as its starting point. It is M9, the last milestone of [ROADMAP.md](../../ROADMAP.md). isvara's [your-own-vcenter.md](https://github.com/e1-rahabok/isvara/blob/main/requirements/your-own-vcenter.md) holds R-VCENTER-001 to R-VCENTER-014 (009 to 014 added on 2026-12-01, when the demo became a standalone application). The health check stays as it is (R-VCENTER-007). The screenshots still show the retired "Ask iO" button: the copy leaves it out (R-VCENTER-005).
 
 ### Engagement by email and LinkedIn
 
@@ -477,7 +477,7 @@ Answer to Q-ISVARA-5, whether the Contribute page stays in release 1.0, on 2026-
 >
 > Since isvara is a small team, can feedback simply come as email and LinkedIn message? I don't envisage a lot of feedback.
 
-**Result:** the [brief](../brief.md), SCOPE-11, and DESIGN-11 in the [system design](../design/system.md): every message comes by email or a LinkedIn message, and the site has no Contribute page, queue or form for it. isvara's [write-to-us.md](https://github.com/e1-rahabok/isvara/blob/main/spec/requirements/write-to-us.md) holds the requirements, with the address kept from address collectors.
+**Result:** the [brief](../brief.md), SCOPE-11, and DESIGN-11 in the [system design](../design/system.md): every message comes by email or a LinkedIn message, and the site has no Contribute page, queue or form for it. isvara's [write-to-us.md](https://github.com/e1-rahabok/isvara/blob/main/requirements/write-to-us.md) holds the requirements, with the address kept from address collectors.
 
 ### The Book is one guide
 
@@ -485,7 +485,7 @@ Reply to the explanation of the three paths and four lenses, 2026-11-29, quoting
 
 > No need to show this on the "The Book", as it's 1 coherent guide. It's not a collection of independent article. It is the Microsoft Word book, but fully taking advantage of online features. It's a "book" that is presented in multiple ways, with links everywhere so readers don't have to follow 1 path.
 
-**Result:** isvara's [visitor-experience.md](https://github.com/e1-rahabok/isvara/blob/main/spec/visitor-experience.md#the-book-the-framework-and-three-starts): Read is the Book, one guide, read in its order or entered by the three paths, with links between its pages and no Level labels. Where its text comes from is [Q-WS-142](../../OPEN-QUESTIONS.md).
+**Result:** isvara's [visitor-experience.md](https://github.com/e1-rahabok/isvara/blob/main/design/visitor-experience.md#the-book-the-framework-and-three-starts): Read is the Book, one guide, read in its order or entered by the three paths, with links between its pages and no Level labels. Where its text comes from is [Q-WS-142](../../OPEN-QUESTIONS.md).
 
 ### No counts on the screen
 
@@ -494,7 +494,7 @@ Two minutes later, with a screenshot of the Read sketch showing "CPU 42, Memory 
 > you told me that counts can get wrong. So minimize it.
 > Also, it's a guidebook. Count is not that relevant, and will only clutter the screen. Visitors are here to learn, not to count the number of articles.
 
-**Result:** isvara's [site.md](https://github.com/e1-rahabok/isvara/blob/main/spec/requirements/site.md), R-SITE-001: no page shows a count of visits, articles or pages; "Since your last visit" and This week show titles; the visit counts stay on the admin page.
+**Result:** isvara's [site.md](https://github.com/e1-rahabok/isvara/blob/main/requirements/site.md), R-SITE-001: no page shows a count of visits, articles or pages; "Since your last visit" and This week show titles; the visit counts stay on the admin page.
 
 ### Q-WS-142 The Book from the Word book
 
@@ -506,7 +506,7 @@ Then:
 
 > Since you take from the book, then update the spec. Where should I place the book? Google Drive?
 
-**Result:** SCOPE-9 in the [brief](../brief.md) and DESIGN-3 in the [system design](../design/system.md): the Book is the Word book, read in its order or as a course per topic, and no page is written from Agent E2's knowledge. The structure for review, with the CPU course: isvara's [book-structure.md](https://github.com/e1-rahabok/isvara/blob/main/spec/book-structure.md). The books stay in the site's media store on Vercel, where the weekly refresh reads them; no Google Drive copy.
+**Result:** SCOPE-9 in the [brief](../brief.md) and DESIGN-3 in the [system design](../design/system.md): the Book is the Word book, read in its order or as a course per topic, and no page is written from Agent E2's knowledge. The structure for review, with the CPU course: isvara's [book-structure.md](https://github.com/e1-rahabok/isvara/blob/main/requirements/book-structure.md). The books stay in the site's media store on Vercel, where the weekly refresh reads them; no Google Drive copy.
 
 ### The Book's structure: three starts and the SP5 framework
 
@@ -522,7 +522,7 @@ Then, on the reply that strategy, SLA and the operating model fit no point of th
 
 > Strategy SLA operating model is something outside. It's not the same with VM CPU performance. They are two different things. The strategy SLA belongs to the SP5 framework, which was probably best explained in just one way.
 
-**Result:** the [knowledge model](../design/knowledge-model.md), section Three learning paths, and SCOPE-9 in the [brief](../brief.md): the Book has two parts. The SP5 framework is read one way, in its order. The technical part is a grid of three paths, object, technology and operations: each path is a start that branches to the other two, three levels deep, and every route ends at the same pages. The map of every section: isvara's [book-structure.md](https://github.com/e1-rahabok/isvara/blob/main/spec/book-structure.md).
+**Result:** the [knowledge model](../design/knowledge-model.md), section Three learning paths, and SCOPE-9 in the [brief](../brief.md): the Book has two parts. The SP5 framework is read one way, in its order. The technical part is a grid of three paths, object, technology and operations: each path is a start that branches to the other two, three levels deep, and every route ends at the same pages. The map of every section: isvara's [book-structure.md](https://github.com/e1-rahabok/isvara/blob/main/requirements/book-structure.md).
 
 ### Super Metrics left out of the Book
 
@@ -530,7 +530,7 @@ On the map of the Book, 2026-11-29:
 
 > Drop supermetric.
 
-**Result:** isvara's [content.md](https://github.com/e1-rahabok/isvara/blob/main/spec/requirements/content.md), R-CONTENT-002: Part 4's Super Metrics chapter has no page on isvara.io, no place in the map and no search result; the downloaded Word book keeps it. The super metric builder among the tools is a separate thing and stays.
+**Result:** isvara's [content.md](https://github.com/e1-rahabok/isvara/blob/main/requirements/content.md), R-CONTENT-002: Part 4's Super Metrics chapter has no page on isvara.io, no place in the map and no search result; the downloaded Word book keeps it. The super metric builder among the tools is a separate thing and stays.
 
 ### Only the author's text in release 1.0
 
@@ -551,19 +551,19 @@ On the structure of the Book, 2026-11-30:
 >
 > Using these as resource, plan the overall isvara content again.
 
-**Result:** the structure had been mapped from the site's own text of the books, which was converted from older files of Parts 1 to 4, and not from the five Word files the author gave on 2026-11-29. isvara's [book-structure.md](https://github.com/e1-rahabok/isvara/blob/main/spec/book-structure.md) is redrawn from those five files and names them. The ten notes of the folder join the Book as technical notes, each at the section it deepens, and its spreadsheet as a download (R-CONTENT-025 in isvara's [content.md](https://github.com/e1-rahabok/isvara/blob/main/spec/requirements/content.md)); Automation and Super Metrics have no page (R-CONTENT-002). CONSTRAINT-11 in the [brief](../brief.md) names the folder, and the notes reach isvara.io through Agent E2's export (contract C4 in the [system design](../design/system.md)). It answers Q-ISVARA-9. How the new edition reaches the parallel site without changing the live site: the answer below.
+**Result:** the structure had been mapped from the site's own text of the books, which was converted from older files of Parts 1 to 4, and not from the five Word files the author gave on 2026-11-29. isvara's [book-structure.md](https://github.com/e1-rahabok/isvara/blob/main/requirements/book-structure.md) is redrawn from those five files and names them. The ten notes of the folder join the Book as technical notes, each at the section it deepens, and its spreadsheet as a download (R-CONTENT-025 in isvara's [content.md](https://github.com/e1-rahabok/isvara/blob/main/requirements/content.md)); Automation and Super Metrics have no page (R-CONTENT-002). CONSTRAINT-11 in the [brief](../brief.md) names the folder, and the notes reach isvara.io through Agent E2's export (contract C4 in the [system design](../design/system.md)). It answers Q-ISVARA-9. How the new edition reaches the parallel site without changing the live site: the answer below.
 
 Asked "Decide whether the live isvara.io takes the new books before the switch-over", 2026-11-30, the author chose:
 
 > Keep the live site as it is
 
-**Result:** the new edition is shown on the parallel site alone until the switch-over. Its Word files are converted in the fork, its figures sit in a store of the parallel site's own, and the live store is not written (R-DEPLOY-005 in isvara's [deployment.md](https://github.com/e1-rahabok/isvara/blob/main/spec/requirements/deployment.md); DESIGN-29 in the [system design](../design/system.md); DEPENDENCY-10 in the [brief](../brief.md)). It answers Q-ISVARA-10 in [isvara's OPEN-QUESTIONS.md](https://github.com/e1-rahabok/isvara/blob/main/OPEN-QUESTIONS.md). Checked the same day: the five Word file addresses the live site's Monday conversion reads all answered "not found", while the PDF files beside them answered, so that conversion cannot take a new edition today; why the Word files are missing is not known.
+**Result:** the new edition is shown on the parallel site alone until the switch-over. Its Word files are converted in the fork, its figures sit in a store of the parallel site's own, and the live store is not written (R-DEPLOY-005 in isvara's [deployment.md](https://github.com/e1-rahabok/isvara/blob/main/requirements/deployment.md); DESIGN-29 in the [system design](../design/system.md); DEPENDENCY-10 in the [brief](../brief.md)). It answers Q-ISVARA-10 in [isvara's OPEN-QUESTIONS.md](https://github.com/e1-rahabok/isvara/blob/main/OPEN-QUESTIONS.md). Checked the same day: the five Word file addresses the live site's Monday conversion reads all answered "not found", while the PDF files beside them answered, so that conversion cannot take a new edition today; why the Word files are missing is not known.
 
 2026-12-01, on a plan to give the parallel site a store of its own for the new edition's Word and PDF files, the author wrote:
 
 > The updated books can serve the present isvara.io only. It makes no sense to have 2 copies for the PDF and Word files
 
-**Result:** one store, the live one. The new edition's files sit beside the old under the prefix `next/`, and no existing file is overwritten (R-DEPLOY-005 in isvara's [deployment.md](https://github.com/e1-rahabok/isvara/blob/main/spec/requirements/deployment.md); DESIGN-29 in the [system design](../design/system.md); DEPENDENCY-10 in the [brief](../brief.md)).
+**Result:** one store, the live one. The new edition's files sit beside the old under the prefix `next/`, and no existing file is overwritten (R-DEPLOY-005 in isvara's [deployment.md](https://github.com/e1-rahabok/isvara/blob/main/requirements/deployment.md); DESIGN-29 in the [system design](../design/system.md); DEPENDENCY-10 in the [brief](../brief.md)).
 
 ### The author as the tester, and rules kept in memory
 
@@ -585,7 +585,7 @@ What the project chat showed, counted on 2026-11-30: in about 48 hours the autho
 
 **Cause, the conversation:** the author writes to the coordinator, which the method did not name, so no rule said what it may answer. Answers in the project chat came from memory of the chat, the author was asked to choose and to merge, and each message passed on brought a notice. Threads on one subject ran side by side: on 2026-11-28 two of them started the same paid check.
 
-**Result:** DESIGN-36 in the [system design](../design/system.md) and the [test plan](../test-plan.md), section QA of each build: a third role, QA, tests every build in a session of its own before it merges, runs every test scenario itself, opens the result as its user will, and shows proof for each row; work with a failed row goes back to the implementer. DESIGN-34 names the coordinator as a relay that decides nothing. DESIGN-22: rules and facts live in the repositories, and memory and the project instructions hold pointers. DESIGN-6: the top level of a repository is its table of contents, and a map is written only for a name a framework fixes. [CLAUDE.md](../../CLAUDE.md) of all five repositories, sections Roles, QA, Where rules live and Replies to the author; the workspace's [CLAUDE-PROJECT.md](../../CLAUDE-PROJECT.md), section Sessions. R-WS-018 and R-WS-019 in [workspace.md](../requirements/workspace.md). isvara's [clean-up.md](https://github.com/e1-rahabok/isvara/blob/main/spec/requirements/clean-up.md), R-REPO-013: the website moves one level down, so the top level reads as the plan, the website and the Fleet Console.
+**Result:** DESIGN-36 in the [system design](../design/system.md) and the [test plan](../test-plan.md), section QA of each build: a third role, QA, tests every build in a session of its own before it merges, runs every test scenario itself, opens the result as its user will, and shows proof for each row; work with a failed row goes back to the implementer. DESIGN-34 names the coordinator as a relay that decides nothing. DESIGN-22: rules and facts live in the repositories, and memory and the project instructions hold pointers. DESIGN-6: the top level of a repository is its table of contents, and a map is written only for a name a framework fixes. [CLAUDE.md](../../CLAUDE.md) of all five repositories, sections Roles, QA, Where rules live and Replies to the author; the workspace's [CLAUDE-PROJECT.md](../../CLAUDE-PROJECT.md), section Sessions. R-WS-018 and R-WS-019 in [workspace.md](../requirements/workspace.md). isvara's [clean-up.md](https://github.com/e1-rahabok/isvara/blob/main/requirements/clean-up.md), R-REPO-013: the website moves one level down, so the top level reads as the plan, the website and the Fleet Console.
 
 ### Two inputs kept only in the platform's memory
 
@@ -608,10 +608,10 @@ Found on 2026-11-30, when every line of the platform's memory was searched for i
 
 - **Q-ISVARA-2**, where first visits arrive ([OPEN-QUESTIONS.md](https://github.com/e1-rahabok/isvara/blob/main/OPEN-QUESTIONS.md)):
   - Answer: "Where do visitors land today is irrelevant. We should think of where we want them to land in the future."
-  - Result: the entry pages are a design choice, made for the rebuilt site in isvara's [visitor-experience.md](https://github.com/e1-rahabok/isvara/blob/main/spec/visitor-experience.md), section Entry pages.
+  - Result: the entry pages are a design choice, made for the rebuilt site in isvara's [visitor-experience.md](https://github.com/e1-rahabok/isvara/blob/main/design/visitor-experience.md), section Entry pages.
 - **Q-ISVARA-3**, which devices visitors use:
   - Answer: "Optimize for desktop not mobile. Mobile should be just to encourage them to try the full experience. It should have small screen relevant features and not cram for the sake of features."
-  - Result: PRINCIPLE-8 in the [brief](../brief.md); the phone's pages are in visitor-experience.md, section On a phone, and R-SITE-008 in isvara's [site.md](https://github.com/e1-rahabok/isvara/blob/main/spec/requirements/site.md).
+  - Result: PRINCIPLE-8 in the [brief](../brief.md); the phone's pages are in visitor-experience.md, section On a phone, and R-SITE-008 in isvara's [site.md](https://github.com/e1-rahabok/isvara/blob/main/requirements/site.md).
 - **Q-PCM-1**, the style baseline of private-cloud-manager ([OPEN-QUESTIONS.md](https://github.com/e1-rahabok/private-cloud-manager/blob/main/OPEN-QUESTIONS.md)):
   - Answer: "Agree".
   - Result: PCM's decisions.md becomes one block per decision in M2; the design notes keep their baseline and are fixed when next edited. Recorded in PCM's [decisions.md](https://github.com/e1-rahabok/private-cloud-manager/blob/main/decisions.md).

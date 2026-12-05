@@ -43,11 +43,11 @@ The author, 2026-12-03, in the project chat: "You've said "change from now on" a
 
 **2026-12-03, open drawing items go to the side-by-side review.** On the open questions about the drawings (the text of six pillar boxes, the arrows without a tooltip, the unlinked boxes of the consumer and provider view, the frame at 375 pixels), the author wrote: "Document as items to review for me as part of my manual side by side review. I'll review them as one integrated set as the big picture matters more than the details."
 
-**Result:** the items are Part B of isvara's [book-vs-agent-e2.md](https://github.com/e1-rahabok/isvara/blob/main/spec/book-vs-agent-e2.md), each with its page link and the source file with text to search. Q-ISVARA-19 is answered by that list. No build waits for them; each drawing stays a draft until the author's review.
+**Result:** the items are Part B of isvara's [book-vs-agent-e2.md](https://github.com/e1-rahabok/isvara/blob/main/requirements/book-vs-agent-e2.md), each with its page link and the source file with text to search. Q-ISVARA-19 is answered by that list. No build waits for them; each drawing stays a draft until the author's review.
 
 **2026-12-03, the five pillars and the boxes under them.** On the rule that the pillars drawing shows no Compliance box, the author wrote: "No box title compliance is a wrong rule. There only 5 pillars of operations. Obviously, as the diagram gets details, additional boxes will appear. This thing is a logical drilling down of typical diagrams."
 
-**Result:** the pillars of operations are five. The drawing drills down: the other boxes of `Ops Management.drawio`, Compliance among them, are the detail that appears as the drawing gets more detailed. No rule forbids a Compliance box. Recorded in isvara's [diagrams.md](https://github.com/e1-rahabok/isvara/blob/main/spec/requirements/diagrams.md), R-DIAGRAM-003.
+**Result:** the pillars of operations are five. The drawing drills down: the other boxes of `Ops Management.drawio`, Compliance among them, are the detail that appears as the drawing gets more detailed. No rule forbids a Compliance box. Recorded in isvara's [diagrams.md](https://github.com/e1-rahabok/isvara/blob/main/requirements/diagrams.md), R-DIAGRAM-003.
 
 ## Reasoning before asking
 
@@ -120,7 +120,7 @@ The author, 2026-12-03, in the project chat, with two screenshots of the new sit
 
 **The author's words:** "Why does the title say "The Answer"? Nothing is clickable. What is site functionality or feature you're trying to show off here? Misconception? Show me the spec that resulted in this nonsensical design. BTW, it's placed next to a quote, but unrelated to it. The title "For Leader" is way too obscure. CIO won't have time to search. Bad formatting on the question. That's supposed to be esxtop. So it should be monospace font."
 
-**Result:** [R-SITE-002](https://github.com/e1-rahabok/isvara/blob/main/spec/requirements/site.md) in isvara: the author's answer is a line under the home page's title, the quote of the week stands in a box of its own, titled by itself, and the link to the page for CIOs reads "CIO brief: the eleven corrections on one page"; the menu and the page carry the name "CIO brief". [R-PRACTICE-013](https://github.com/e1-rahabok/isvara/blob/main/spec/requirements/practice.md) in isvara: a question's fenced block shows in monospace on the quiz, the quiz of the week and the daily question.
+**Result:** [R-SITE-002](https://github.com/e1-rahabok/isvara/blob/main/requirements/site.md) in isvara: the author's answer is a line under the home page's title, the quote of the week stands in a box of its own, titled by itself, and the link to the page for CIOs reads "CIO brief: the eleven corrections on one page"; the menu and the page carry the name "CIO brief". [R-PRACTICE-013](https://github.com/e1-rahabok/isvara/blob/main/requirements/practice.md) in isvara: a question's fenced block shows in monospace on the quiz, the quiz of the week and the daily question.
 
 ## Never invent a requirement
 
@@ -179,7 +179,7 @@ The screenshot showed the contents page of the tutorial: a sidebar of the chapte
 
 The author, 2026-12-04, in the project chat, on the small "Ask E2" button that stays on every page of the parallel site: "Why do we need that floating  "Ask E2" small widget? The ask agent E2 feature is already accessible from the top menu. Why does it have to be floating on every single page?"
 
-**Result:** the question reads as a rejection of the button. [R-SITE-022](https://github.com/e1-rahabok/isvara/blob/main/spec/requirements/site.md) in isvara: no Ask button floats over any page; Ask stays in the header, on ⌘I, in the select-to-ask action and in the right column of a page of the Book. The button came from the first design of the site and no requirement asked for it; the only text that names it is one line of the visitor experience page.
+**Result:** the question reads as a rejection of the button. [R-SITE-022](https://github.com/e1-rahabok/isvara/blob/main/requirements/site.md) in isvara: no Ask button floats over any page; Ask stays in the header, on ⌘I, in the select-to-ask action and in the right column of a page of the Book. The button came from the first design of the site and no requirement asked for it; the only text that names it is one line of the visitor experience page.
 
 ## The chapters of the Book
 
@@ -193,7 +193,7 @@ The author, 2026-12-04, in the project chat, with four screenshots of the parall
 
 The screenshots showed Part 1 numbered 1.1 to 1.12, with Performance Management as 1.9, and Part 3 numbered 3.1 to 3.12, with Performance as 3.8; the panel listed the same pages in one flat list.
 
-**Result:** [R-CONTENT-028](https://github.com/e1-rahabok/isvara/blob/main/spec/requirements/content.md) in isvara and [book-numbering.md](https://github.com/e1-rahabok/isvara/blob/main/spec/book-numbering.md): a chapter is numbered by its place in its Part and a section by its chapter, as the Word books' heading styles set them. 41 differences are listed, in Parts 1, 2, 3 and 4 and the Executive Summary. The Word files were not readable in the cloud session, so the outline is read from the author's five PDF files, whose bookmarks are the Word heading styles.
+**Result:** [R-CONTENT-028](https://github.com/e1-rahabok/isvara/blob/main/requirements/content.md) in isvara and [book-numbering.md](https://github.com/e1-rahabok/isvara/blob/main/requirements/book-numbering.md): a chapter is numbered by its place in its Part and a section by its chapter, as the Word books' heading styles set them. 41 differences are listed, in Parts 1, 2, 3 and 4 and the Executive Summary. The Word files were not readable in the cloud session, so the outline is read from the author's five PDF files, whose bookmarks are the Word heading styles.
 
 ## A small headings file for the Book
 
@@ -205,7 +205,7 @@ The author, 2026-12-04, in the project chat, with a screenshot of the media stor
 
 > The TOC is under a subfolder
 
-**Result:** [R-CONTENT-029](https://github.com/e1-rahabok/isvara/blob/main/spec/requirements/content.md) in isvara. The files are five table-of-contents Word files the author keeps in the media store at `downloads/toc/`, one for each book, with only the headings. They are the authority for heading hierarchy and numbering. A thread that touches a Book heading reads them before any full Word file or PDF, and the numbering check compares the site's outline with them. The repository generates no second table of contents. A rule in this repository's [CLAUDE-PROJECT.md](../../CLAUDE-PROJECT.md) makes every thread read them first.
+**Result:** [R-CONTENT-029](https://github.com/e1-rahabok/isvara/blob/main/requirements/content.md) in isvara. The files are five table-of-contents Word files the author keeps in the media store at `downloads/toc/`, one for each book, with only the headings. They are the authority for heading hierarchy and numbering. A thread that touches a Book heading reads them before any full Word file or PDF, and the numbering check compares the site's outline with them. The repository generates no second table of contents. A rule in this repository's [CLAUDE-PROJECT.md](../../CLAUDE-PROJECT.md) makes every thread read them first.
 
 ## Quote of the week opens with the wrong line
 
@@ -216,13 +216,13 @@ The author, 2026-12-04, in the project chat, on the page of week 50 of isvara-ne
 >
 > Make sense?
 
-**Result:** R-SITE-012 in isvara's [site.md](https://github.com/e1-rahabok/isvara/blob/main/spec/requirements/site.md) and its test T-SITE-012c. Each week's page and the home page's box show the wrong line struck through, then the label "Wrong", then the quote. A week that states a method has no wrong line and shows the quote alone. The author's request accepts the wrong lines of the schedule for these two places; the CIO brief keeps its own rule (R-SITE-014).
+**Result:** R-SITE-012 in isvara's [site.md](https://github.com/e1-rahabok/isvara/blob/main/requirements/site.md) and its test T-SITE-012c. Each week's page and the home page's box show the wrong line struck through, then the label "Wrong", then the quote. A week that states a method has no wrong line and shows the quote alone. The author's request accepts the wrong lines of the schedule for these two places; the CIO brief keeps its own rule (R-SITE-014).
 
 ## A short spec for each page
 
 The author, 2026-12-04, in the project chat, on how the isvara.io build is specified: "My view: yes, but short. One spec per page: purpose, sections in order, exact key wording, and rules. No pixel detail." and "No need the rule. Just the functionality so I know what to expect roughly. Right now, the whole build feels like magic. It's far from SDD that you promised me." The earlier line the coordinator quoted: "Shouldn't there be a spec for each page? Otherwise a regeneration of the whole isvara.io site can result in a vastly different layout and content."
 
-**Result:** one short file for each page of isvara.io in isvara's [spec/pages](https://github.com/e1-rahabok/isvara/tree/main/spec/pages), with a coverage table in its README: purpose, sections in order, what the visitor can do, and where the content comes from. No new rule and no check, as the author said. The roadmap line is in M4.
+**Result:** one short file for each page of isvara.io in isvara's [requirements/pages](https://github.com/e1-rahabok/isvara/tree/main/requirements/pages), with a coverage table in its README: purpose, sections in order, what the visitor can do, and where the content comes from. No new rule and no check, as the author said. The roadmap line is in M4.
 
 ## Capacity planner spec and CIO brief paths
 
@@ -233,13 +233,13 @@ The author, 2026-12-05, in the project chat, on the page specs (isvara#143) afte
 >
 > fix. Use the same Sonnet Medium
 
-**Result:** the capacity planner's page spec states functionality only and matches the page (Ask, Copy as Markdown and Print report on a desktop; the invitation with Copy link and Share on a phone). R-SITE-014 and T-SITE-014b in isvara's [site.md](https://github.com/e1-rahabok/isvara/blob/main/spec/requirements/site.md): the CIO brief shows each link's section title on paper, never a path or an address, and the page test fails when a path shows as text.
+**Result:** the capacity planner's page spec states functionality only and matches the page (Ask, Copy as Markdown and Print report on a desktop; the invitation with Copy link and Share on a phone). R-SITE-014 and T-SITE-014b in isvara's [site.md](https://github.com/e1-rahabok/isvara/blob/main/requirements/site.md): the CIO brief shows each link's section title on paper, never a path or an address, and the page test fails when a path shows as text.
 
 ## Why the page specs came late
 
-The author, 2026-12-05, in the project chat: "The spec pages https://github.com/e1-rahabok/isvara/tree/main/spec/pages are useful. Do you agree? If yes, why were they omitted before since your rule says Spec-driven development? What are the lesson learned here so it does not happen again?"
+The author, 2026-12-05, in the project chat: "The spec pages https://github.com/e1-rahabok/isvara/tree/main/requirements/pages are useful. Do you agree? If yes, why were they omitted before since your rule says Spec-driven development? What are the lesson learned here so it does not happen again?"
 
-**Result:** the rule in method/requirements-and-tests.md names the page spec; R-SITE-023 and T-SITE-023a to 023c in isvara's [site.md](https://github.com/e1-rahabok/isvara/blob/main/spec/requirements/site.md) make `npm run check:site-map` fail when a page has no spec. The cause is in the case study, day eleven.
+**Result:** the rule in method/requirements-and-tests.md names the page spec; R-SITE-023 and T-SITE-023a to 023c in isvara's [site.md](https://github.com/e1-rahabok/isvara/blob/main/requirements/site.md) make `npm run check:site-map` fail when a page has no spec. The cause is in the case study, day eleven.
 
 ## The website folders follow the order of professional software development
 
@@ -253,5 +253,5 @@ The author, 2026-12-05, in the project chat: "How should website development fol
 
 "You're the website application architect. You know the best practice of web application development. Review and improve as you deem appropriate. You have my full approval."
 
-**Result:** R-REPO-014 in isvara's [clean-up.md](https://github.com/e1-rahabok/isvara/blob/main/spec/requirements/clean-up.md) replaces R-REPO-013: the top level holds five folders in the order of the work: requirements, architecture, design, build and qa. The move is three small pull requests, moves only, each with QA's report.
+**Result:** R-REPO-014 in isvara's [clean-up.md](https://github.com/e1-rahabok/isvara/blob/main/requirements/clean-up.md) replaces R-REPO-013: the top level holds five folders in the order of the work: requirements, architecture, design, build and qa. The move is three small pull requests, moves only, each with QA's report.
 

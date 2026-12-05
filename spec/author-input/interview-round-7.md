@@ -6,7 +6,7 @@ The author's input from 2026-12-01, word for word, with what Claude made of it. 
 
 The author, 2026-12-01, in the project chat: "Did you forget the MCP functionality? Looking at the new capabilities and functionalities of the new Isvara, redesign the MCP so that it is richer and providing greater functionality. Does it make sense?"
 
-**Result:** yes, with limits. The redesign is the requirements of isvara's [mcp.md](https://github.com/e1-rahabok/isvara/blob/main/spec/requirements/mcp.md), in milestone M7, where the MCP endpoint already is. The one choice that is the author's, whether the tool that asks Agent E2 stays open to anyone, is Q-ISVARA-13 in isvara's OPEN-QUESTIONS.md.
+**Result:** yes, with limits. The redesign is the requirements of isvara's [mcp.md](https://github.com/e1-rahabok/isvara/blob/main/requirements/mcp.md), in milestone M7, where the MCP endpoint already is. The one choice that is the author's, whether the tool that asks Agent E2 stays open to anyone, is Q-ISVARA-13 in isvara's OPEN-QUESTIONS.md.
 
 ## Your own vCenter: a standalone application that administrators fork
 
@@ -30,7 +30,7 @@ The author, 2026-12-01, on where the screenshots in the agent-e2 and PCM-Adapter
 
 The author, 2026-12-01, once the Word and Excel files were in the store: "all you have to do is convert to PDF, using the copy already in vercel, via the vercel API".
 
-**Result:** a session may write the store through the Vercel access the author gave, in memory only, never printed, logged or committed; R-DEPLOY-005 in isvara's [deployment.md](https://github.com/e1-rahabok/isvara/blob/main/spec/requirements/deployment.md) allows it beside the laptop run. R-WS-011 still holds: no repository holds a token. The author still gives the go for each upload.
+**Result:** a session may write the store through the Vercel access the author gave, in memory only, never printed, logged or committed; R-DEPLOY-005 in isvara's [deployment.md](https://github.com/e1-rahabok/isvara/blob/main/requirements/deployment.md) allows it beside the laptop run. R-WS-011 still holds: no repository holds a token. The author still gives the go for each upload.
 
 The author, 2026-12-01, on which copy the conversion reads: "Use the vercel copy only." And on the figures: "All the images are in Agent E2 repository, or embedded inside the MS Word files. There is no external image source."
 
@@ -38,7 +38,7 @@ The author, 2026-12-01, on which copy the conversion reads: "Use the vercel copy
 
 The author, 2026-12-01, asked why the reviews of the tutorial, the hosted copy of Your own vCenter and the infographic cannot wait: "Why can't this wait until the website is up so I can review side by side?"
 
-**Result:** one final batch of reviews on the whole parallel site, beside the live site; no build waits for a review. R-CONTENT-018 in isvara's [content.md](https://github.com/e1-rahabok/isvara/blob/main/spec/requirements/content.md) no longer holds the next course until the CPU course is read.
+**Result:** one final batch of reviews on the whole parallel site, beside the live site; no build waits for a review. R-CONTENT-018 in isvara's [content.md](https://github.com/e1-rahabok/isvara/blob/main/requirements/content.md) no longer holds the next course until the CPU course is read.
 The author, 2026-12-01, on the milestones not done (M3.6, M4, M4.5, M5, M6, M8, M9): "Go get roadmap M3.6, M4, M4.5, M5, M6, M8, M9 done. Is there any information needed from me?"
 
 **Result:** the order of work of [ROADMAP.md](../../ROADMAP.md) lets those builds run beside the open milestone, on the parallel site only; the exception is in section Rules of the milestones and in [the build plan](../design/build-plan-remaining-milestones.md).

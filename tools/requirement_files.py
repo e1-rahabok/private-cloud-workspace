@@ -21,7 +21,12 @@ FOLDERS = {
     "agent-e2": "project/requirements",
     "PCM-Adapter": "spec/requirements",
     "private-cloud-manager": "spec/requirements",
-    "isvara": "spec/requirements",
+    "isvara": "requirements",
+}
+# Files that sit in a repository's requirement folder and are no requirement file: isvara keeps the site map, the structure of the Book and
+# the review of the tools beside its requirements (R-REPO-014 in its clean-up.md).
+NOT_REQUIREMENTS = {
+    "isvara": {"site-map.md", "book-structure.md", "book-numbering.md", "book-vs-agent-e2.md", "quote-of-the-week.md", "tools-review.md"},
 }
 CHILDREN = [r for r in FOLDERS if r != WORKSPACE]
 
@@ -62,5 +67,6 @@ def files(repos: list[str]) -> tuple[list[ReqFile], list[str], list[str]]:
             missing.append(repo)
             continue
         folder = clone / FOLDERS[repo]
-        out += [ReqFile(repo, p) for p in sorted(folder.glob("*.md")) if p.name != "README.md"]
+        out += [ReqFile(repo, p) for p in sorted(folder.glob("*.md"))
+                if p.name != "README.md" and p.name not in NOT_REQUIREMENTS.get(repo, ())]
     return out, unread, missing

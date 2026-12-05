@@ -17,13 +17,13 @@ To review: write "Reviewed" under the heading Review at the end, or name a featu
 - **Before:** a reading site over the author's five books (the Executive Summary and Parts 1 to 4), converted from Word into HTML chapters. AskIO answers from the whole book in its context. Ten tools, an RVTools health check, the 2am game and downloads sit around it.
 - **After:** the Book, the author's Word book, read in its order or as a course per topic through the three learning paths. Agent E2 answers questions. Visitors contribute corrections and files, practise with a quiz, and see what changed each week. The books stay downloadable.
 - **Kept:** the two themes, light and dark; the 2am game, the RVTools health check, downloads, the MCP endpoint and Team.
-- **Changed look:** the Signal design gives way to a look drawn from the content, chosen in isvara's [design-directions.md](https://github.com/e1-rahabok/isvara/blob/main/spec/design-directions.md): a page opens with a common misreading, struck through, then what is true and the evidence (Author, SCOPE-8, 2026-11-28).
+- **Changed look:** the Signal design gives way to a look drawn from the content, chosen in isvara's [design-directions.md](https://github.com/e1-rahabok/isvara/blob/main/design/design-directions.md): a page opens with a common misreading, struck through, then what is true and the evidence (Author, SCOPE-8, 2026-11-28).
 - **Gone:** the book reader, AskIO, the Operations Score, the self-assessment, the cost calculator and the SLA builder (Author, SCOPE-9); Homelabs, removed already in M2 (Author, R-REPO-011).
-- **What a visitor sees:** who comes and why, how a first visit and a return differ, the addresses to bookmark, the site map, the header and menu, a wireframe of each page and the seven journeys through them are drawn in isvara's [visitor-experience.md](https://github.com/e1-rahabok/isvara/blob/main/spec/visitor-experience.md), and each journey is tested by [journeys.md](https://github.com/e1-rahabok/isvara/blob/main/spec/requirements/journeys.md). This document lists the features; that one shows how a visitor moves through them. Review both together (DEPENDENCY-3).
+- **What a visitor sees:** who comes and why, how a first visit and a return differ, the addresses to bookmark, the site map, the header and menu, a wireframe of each page and the seven journeys through them are drawn in isvara's [visitor-experience.md](https://github.com/e1-rahabok/isvara/blob/main/design/visitor-experience.md), and each journey is tested by [journeys.md](https://github.com/e1-rahabok/isvara/blob/main/requirements/journeys.md). This document lists the features; that one shows how a visitor moves through them. Review both together (DEPENDENCY-3).
 
 ## Knowledge presented for the web
 
-The author called this the hard part: the book as HTML pages wastes the web, and the site should offer several ways to slice the knowledge (answer to Q-WS-43). The Book stays the author's Word book, one coherent guide, and the web gives it four ways in, courses and links everywhere (Author, Q-WS-142; DESIGN-3). The structure, with the CPU course, is isvara's [book-structure.md](https://github.com/e1-rahabok/isvara/blob/main/spec/book-structure.md), reviewed by the author before any page is made.
+The author called this the hard part: the book as HTML pages wastes the web, and the site should offer several ways to slice the knowledge (answer to Q-WS-43). The Book stays the author's Word book, one coherent guide, and the web gives it four ways in, courses and links everywhere (Author, Q-WS-142; DESIGN-3). The structure, with the CPU course, is isvara's [book-structure.md](https://github.com/e1-rahabok/isvara/blob/main/requirements/book-structure.md), reviewed by the author before any page is made.
 
 ### Pages of the Book
 
@@ -178,7 +178,7 @@ Each tool stays only where Agent E2 holds its knowledge (Author, DESIGN-2; Q-WS-
 
 ### Team
 
-- Kept unchanged (the [plan](isvara-plan.md), SCOPE-9). Homelabs was removed in M2 at the author's request (R-REPO-011 in isvara's [clean-up.md](https://github.com/e1-rahabok/isvara/blob/main/spec/requirements/clean-up.md)).
+- Kept unchanged (the [plan](isvara-plan.md), SCOPE-9). Homelabs was removed in M2 at the author's request (R-REPO-011 in isvara's [clean-up.md](https://github.com/e1-rahabok/isvara/blob/main/requirements/clean-up.md)).
 
 ### Header and home page
 

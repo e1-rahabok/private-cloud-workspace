@@ -5,7 +5,7 @@ The list of what isvara.io does today, set against the specification of the rebu
 ## Method
 
 - **Read on 2026-12-01:** the fork's `main` (code, workflows, `.env.example`), the live isvara.io (public pages, `robots.txt`, `sitemap.xml`, `llms.txt`, response headers, the MCP tool and resource lists), and the settings of the Vercel project `isvara` (domains, routes, variable names, drains, firewall; no value read).
-- **Compared with:** the requirements of isvara and of the workspace, the [site map](https://github.com/e1-rahabok/isvara/blob/main/spec/site-map.md), the [before and after](isvara-before-and-after.md) and [ROADMAP.md](../../ROADMAP.md).
+- **Compared with:** the requirements of isvara and of the workspace, the [site map](https://github.com/e1-rahabok/isvara/blob/main/requirements/site-map.md), the [before and after](isvara-before-and-after.md) and [ROADMAP.md](../../ROADMAP.md).
 - **Live is behind the parallel site:** isvara.io still serves `/estate`, `/homelabs` and the Signal design; the parallel site serves `/health-check` and no Homelabs.
 - **Rows:** each row is a capability a visitor, an agent or the author has today. Statuses are those of the audit; a row becomes covered when its proposed requirement is merged and QA has passed its scenarios.
 
@@ -152,7 +152,7 @@ Impact: 1 breaks a visitor, an agent or the author's work on the first day; 2 lo
 - R-TOOL-009: each kept tool keeps its copy and print exports. Milestone M6.
 - R-PROTECT-010: the headers and the measurement scripts of today stay. Milestone M5.
 - R-ASK-013: Ask stops an answer that repeats itself. Milestone M5.
-- All are written, with Why, Source and test scenarios, in isvara's [requirements](https://github.com/e1-rahabok/isvara/tree/main/spec/requirements).
+- All are written, with Why, Source and test scenarios, in isvara's [requirements](https://github.com/e1-rahabok/isvara/tree/main/requirements).
 
 ## Questions for the author
 
