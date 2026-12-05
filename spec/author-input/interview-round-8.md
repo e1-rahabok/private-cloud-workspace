@@ -240,3 +240,18 @@ The author, 2026-12-05, in the project chat, on the page specs (isvara#143) afte
 The author, 2026-12-05, in the project chat: "The spec pages https://github.com/e1-rahabok/isvara/tree/main/spec/pages are useful. Do you agree? If yes, why were they omitted before since your rule says Spec-driven development? What are the lesson learned here so it does not happen again?"
 
 **Result:** the rule in method/requirements-and-tests.md names the page spec; R-SITE-023 and T-SITE-023a to 023c in isvara's [site.md](https://github.com/e1-rahabok/isvara/blob/main/spec/requirements/site.md) make `npm run check:site-map` fail when a page has no spec. The cause is in the case study, day eleven.
+
+## The website folders follow the order of professional software development
+
+The author, 2026-12-05, in the project chat: "How should website development folder be structured so it reflects professional software development methodology? Shouldn't be Requirements --> Architecture --> Design --> Build --> QA? This means 5 top level folders, not 2."
+
+"Is /spec meant to capture the requirements and design, that drives the implementation at /website? If yes, what is the flow? There are multiple subfolders under /spec so it's unclear to me. What's the dependency and relationship among them?"
+
+"The folder fleet-console exists 2x. One is at the root folder. Why does it exist at the root folder?"
+
+"https://github.com/e1-rahabok/isvara/tree/main/website has many subfolders. They don't seem logical to me."
+
+"You're the website application architect. You know the best practice of web application development. Review and improve as you deem appropriate. You have my full approval."
+
+**Result:** R-REPO-014 in isvara's [clean-up.md](https://github.com/e1-rahabok/isvara/blob/main/spec/requirements/clean-up.md) replaces R-REPO-013: the top level holds five folders in the order of the work: requirements, architecture, design, build and qa. The move is three small pull requests, moves only, each with QA's report.
+
