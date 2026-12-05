@@ -279,3 +279,11 @@ The author, 2026-12-05, in the project thread: "Add knowledge like this to the S
 "Like this" refers to the explanations the author had just been given in the project chat of journeys, Lighthouse and the checks that run on a pull request.
 
 **Result:** R-WS-044 in [workspace.md](../requirements/workspace.md): the tutorial teaches the software terms an agent's reports use, each with a VMware analogy, in the chapter that holds the matching topic.
+
+## Your own vCenter stays in the isvara repository
+
+The author, 2026-12-05, in the project thread, asked whether Your own vCenter should be a separate repository so administrators can download and copy it: "VMware admin who comes to the website will value applications more. So the Your vCenter, which is a demo application, is something that they will play more with their own environment. I think it should be a separate repository so it can be downloaded and copied. Do you think it makes sense? Don't implement yet. Just analyze"
+
+After the analysis the author ruled: "Keep as it is. Document as future enhancement after release 1"
+
+**Result:** the 2026-12-01 ruling stands (R-VCENTER-011, R-VCENTER-014, DESIGN-35, SCOPE-20 do not change). The idea of a separate or mirrored repository is recorded as a later item in SCOPE-19 and in the roadmap's list after release 1.0.
