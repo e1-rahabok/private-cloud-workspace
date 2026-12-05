@@ -832,7 +832,7 @@ Milestone: M4.6.
 
 - Given CLAUDE.md, the same in every repository
 - When a thread starts, and at every prompt
-- Then CLAUDE.md holds at most 38 lines that are not blank and 818 words, the size on 2026-12-05, so a new rule means merging or removing one (the author, 2026-12-05: "You keep on adding rules. It becomes bloated and you eventually follow none."), and every numbered rule in it names what checks it
+- Then CLAUDE.md holds at most 12 numbered rules, 28 lines that are not blank and 658 words, and the core, CLAUDE-PROJECT.md and the task files of [method/](../../method) together at most 7227 words, the size on 2026-12-05, so a new rule means merging or removing one (the author, 2026-12-05: "You keep on adding rules. It becomes bloated and you eventually follow none."), and every numbered rule in it names what checks it
 - And the rest of the method is in the task files of [method/](../../method), each read when the task matches the list in CLAUDE.md
 - And a thread reports only what is done and merged, and a correction by the author reaches a pull request that writes the rule or the check in the same turn
 - And the flagged phrases fail a promise of a change, such as "from now on" or "in future" followed by "I", "we" or a role, and "I will make sure", in committed text
@@ -840,11 +840,11 @@ Milestone: M4.6.
 - And every ruling of the author is written word for word into [spec/author-input](../author-input) and into the requirement or roadmap line it changes, in the same session and before any thread acts on it
 - And before each build hand-off the architect re-reads the author's input and the settled answers for rulings on the build's subject, and QA checks that the hand-off's requirements match them
 - And a thread that is told a ruling checks the specification first, and when the ruling is missing sends it to the architect to record and waits
-- And a thread asks the author to act (a setting, a click, a command) only after it tried the action with every tool it has, and the ask names each tool tried and its error; a tool that cannot read a value back may still write it (the author, 2026-12-05, section Try every tool before asking in interview round 8), in rule 8 of the core, which absorbed it with no new rule
+- And a thread asks the author to act (a setting, a click, a command) only after it tried the action with every tool it has, and the ask names each tool tried and its error; a tool that cannot read a value back may still write it (the author, 2026-12-05, section Try every tool before asking in interview round 8), in rule 4 of the core, which absorbed it with no new rule
 - And until release 1.0 is out, no thread asks the author about infrastructure, CI, repository settings, emails or tooling: it decides, or records the point for after release 1.0 (the author, 2026-12-03, interview round 8, section Infrastructure questions until release 1.0)
 
 Test scenarios:
-- T-WS-041a (anywhere, automated by tools/test_core_rules.py): a core with a rule that has no "Checked by:", one over 38 lines and one over 818 words each fail, and the real CLAUDE.md passes.
+- T-WS-041a (anywhere, automated by tools/test_core_rules.py): a core with a rule that has no "Checked by:", one over 28 lines, one over 658 words and one with a 13th rule each fail, and the real total of the core and method files stays within its budget each fail, and the real CLAUDE.md passes.
   - Why: the core cannot grow back to a list a thread cannot rank.
 - T-WS-041b (anywhere, automated by tools/test_style.py): a committed document that says "from now on" outside quotation marks fails the style check; the same words in quotation marks pass.
   - Why: a promise of a change is a flagged phrase, so it cannot enter a document or a pull request text unnoticed.

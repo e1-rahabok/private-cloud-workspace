@@ -2,6 +2,7 @@
 
 Read when the task matches. The mandatory core is in [CLAUDE.md](../CLAUDE.md). Read before testing a build.
 
+- A failing test or check is a bug or a question. Never weaken, skip or delete it.
 - Start from the architect's hand-off and the pull request alone. Change no file.
 - Run every test scenario of the hand-off's requirements yourself. Never copy a result from the implementer.
 - Open the result where its user will: a page in a real browser at its preview address, a document as the repository's website shows it, a public address with no sign-in.

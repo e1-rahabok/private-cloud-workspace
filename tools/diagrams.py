@@ -137,7 +137,7 @@ def roadmap(out: str | None = None) -> None:
     b(860, 200, "M7 isvara.io switch-over", ["Home, What's New, manual;", "old links redirected"], st["M7"])
     b(650, 320, "M6 isvara.io practice", ["Quiz, daily question;", "catalog calculators"], st["M6"])
     b(440, 420, "M4.5 Interactive diagrams", ["The Book's doors as", "text-bearing drawings"], st["M4.5"])
-    b(230, 420, "M4.6 Rules trimmed", ["Core of 22 rules; task", "files, hook, size check"], st["M4.6"])
+    b(230, 420, "M4.6 Rules trimmed", ["Core of 12 rules; task", "files, hook, size check"], st["M4.6"])
     b(860, 420, "M9 Your own vCenter", ["Standalone app, hosted on", "isvara.io; needs only M2"], st["M9"])
 
     k.arrow([(210, 115), (230, 115)])

@@ -21,6 +21,9 @@ class CoreRules(unittest.TestCase):
         text = GOOD + "3. " + "word " * 900 + "Checked by: x.\n"
         self.assertTrue(any("words" in p for p in core_rules.problems(text)))
 
+    def test_real_total_within_budget(self):
+        self.assertLessEqual(core_rules.total_words(), core_rules.MAX_TOTAL_WORDS)
+
     def test_real_core_passes(self):
         self.assertEqual(core_rules.problems((core_rules.ROOT / "CLAUDE.md").read_text(encoding="utf-8")), [])
 
