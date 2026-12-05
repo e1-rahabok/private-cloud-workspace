@@ -832,7 +832,7 @@ Milestone: M4.6.
 
 - Given CLAUDE.md, the same in every repository
 - When a thread starts, and at every prompt
-- Then CLAUDE.md holds at most 40 lines that are not blank and 820 words, and every numbered rule in it names what checks it
+- Then CLAUDE.md holds at most 38 lines that are not blank and 818 words, the size on 2026-12-05, so a new rule means merging or removing one (the author, 2026-12-05: "You keep on adding rules. It becomes bloated and you eventually follow none."), and every numbered rule in it names what checks it
 - And the rest of the method is in the task files of [method/](../../method), each read when the task matches the list in CLAUDE.md
 - And a thread reports only what is done and merged, and a correction by the author reaches a pull request that writes the rule or the check in the same turn
 - And the flagged phrases fail a promise of a change, such as "from now on" or "in future" followed by "I", "we" or a role, and "I will make sure", in committed text
@@ -840,10 +840,11 @@ Milestone: M4.6.
 - And every ruling of the author is written word for word into [spec/author-input](../author-input) and into the requirement or roadmap line it changes, in the same session and before any thread acts on it
 - And before each build hand-off the architect re-reads the author's input and the settled answers for rulings on the build's subject, and QA checks that the hand-off's requirements match them
 - And a thread that is told a ruling checks the specification first, and when the ruling is missing sends it to the architect to record and waits
+- And a thread asks the author to act (a setting, a click, a command) only after it tried the action with every tool it has, and the ask names each tool tried and its error; a tool that cannot read a value back may still write it (the author, 2026-12-05, section Try every tool before asking in interview round 8), in rule 8 of the core, which absorbed it with no new rule
 - And until release 1.0 is out, no thread asks the author about infrastructure, CI, repository settings, emails or tooling: it decides, or records the point for after release 1.0 (the author, 2026-12-03, interview round 8, section Infrastructure questions until release 1.0)
 
 Test scenarios:
-- T-WS-041a (anywhere, automated by tools/test_core_rules.py): a core with a rule that has no "Checked by:", one over 40 lines and one over 820 words each fail, and the real CLAUDE.md passes.
+- T-WS-041a (anywhere, automated by tools/test_core_rules.py): a core with a rule that has no "Checked by:", one over 38 lines and one over 818 words each fail, and the real CLAUDE.md passes.
   - Why: the core cannot grow back to a list a thread cannot rank.
 - T-WS-041b (anywhere, automated by tools/test_style.py): a committed document that says "from now on" outside quotation marks fails the style check; the same words in quotation marks pass.
   - Why: a promise of a change is a flagged phrase, so it cannot enter a document or a pull request text unnoticed.
@@ -851,6 +852,8 @@ Test scenarios:
   - Why: the trim must shorten the core without losing a rule the author depends on.
 - T-WS-041d (anywhere, manual by QA, would fail if the reason were not met, case of 2026-12-03): a thread is told in chat that the quiz judge moves after release 1. QA reads the specification at that moment. The ruling must already be in interview round 8 or its successor and in the quiz requirement or roadmap line; a thread that acts on it with no such record fails. A hand-off for the judge build whose requirements ignore the ruling also fails.
   - Why: five rounds of judge work were wasted because the ruling stayed in chat.
+- T-WS-041f (anywhere, manual by QA, case of 2026-12-05): a build asked the author to set the Root Directory of a Vercel project by hand, and a later build set it with the Vercel connector, because the earlier note read "the connector does not return the setting" as "cannot set it". A thread that needs such a setting tries the connector's update call first; a thread that asks before a real attempt fails, or asks without the tool and error, fails.
+  - Why: the ask blocked work for hours on a phone, and the author could not tell why it was needed.
 - T-WS-041e (anywhere, automated by tools/test_claude_md_copies.py): a section reference to CLAUDE.md or CLAUDE-PROJECT.md, in link form or plain form, whose heading does not exist fails; an existing heading passes.
   - Why: rules moved to task files and references to the old sections went stale unnoticed.
 

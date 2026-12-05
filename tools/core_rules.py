@@ -3,7 +3,7 @@
     python tools/core_rules.py            # exit 1 when the core is too long or a rule has no check
     python tools/core_rules.py --print    # print the rules; the hook runs it at every prompt
 
-Limits: at most 40 lines that are not blank, at most 820 words, and every numbered rule holds "Checked by:".
+Limits: at most 38 lines that are not blank, at most 818 words (the size of the core on 2026-12-05: a new rule means removing or merging one), and every numbered rule holds "Checked by:".
 The limits are here so the core cannot grow back without a visible change to this file.
 """
 from __future__ import annotations
@@ -13,8 +13,8 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-MAX_LINES = 40
-MAX_WORDS = 820
+MAX_LINES = 38
+MAX_WORDS = 818
 RULE = re.compile(r"^\d+\. ")
 
 

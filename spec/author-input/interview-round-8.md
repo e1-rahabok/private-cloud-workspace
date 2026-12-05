@@ -255,3 +255,11 @@ The author, 2026-12-05, in the project chat: "How should website development fol
 
 **Result:** R-REPO-014 in isvara's [clean-up.md](https://github.com/e1-rahabok/isvara/blob/main/requirements/clean-up.md) replaces R-REPO-013: the top level holds five folders in the order of the work: requirements, architecture, design, build and qa. The move is three small pull requests, moves only, each with QA's report.
 
+
+## Try every tool before asking
+
+The author, 2026-12-05, in the project chat, on being asked to set a Vercel setting that a builder later set with the connector: "So why did you ask me? How to prevent unnecessary ask to me? It's unnecessary since you can do yourself."
+
+Then: "You keep on adding rules. It becomes bloated and you eventually follow none. How to prevent?"
+
+**Result:** rule 8 of the core absorbed the rule, so the core gained no rule. The core now has a size ratchet at its current size (38 lines, 818 words, R-WS-041, tools/core_rules.py): a new rule means merging or removing one. Rule 7 gave its search sentence to rule 9, and rule 9 now opens with "Ask the author only for input no file holds". The detail is in method/replies-and-questions.md, section Before asking the author to act.
