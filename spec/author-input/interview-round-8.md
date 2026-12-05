@@ -234,3 +234,9 @@ The author, 2026-12-05, in the project chat, on the page specs (isvara#143) afte
 > fix. Use the same Sonnet Medium
 
 **Result:** the capacity planner's page spec states functionality only and matches the page (Ask, Copy as Markdown and Print report on a desktop; the invitation with Copy link and Share on a phone). R-SITE-014 and T-SITE-014b in isvara's [site.md](https://github.com/e1-rahabok/isvara/blob/main/spec/requirements/site.md): the CIO brief shows each link's section title on paper, never a path or an address, and the page test fails when a path shows as text.
+
+## Why the page specs came late
+
+The author, 2026-12-05, in the project chat: "The spec pages https://github.com/e1-rahabok/isvara/tree/main/spec/pages are useful. Do you agree? If yes, why were they omitted before since your rule says Spec-driven development? What are the lesson learned here so it does not happen again?"
+
+**Result:** the rule in method/requirements-and-tests.md names the page spec; R-SITE-023 and T-SITE-023a to 023c in isvara's [site.md](https://github.com/e1-rahabok/isvara/blob/main/spec/requirements/site.md) make `npm run check:site-map` fail when a page has no spec. The cause is in the case study, day eleven.
