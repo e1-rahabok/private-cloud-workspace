@@ -223,3 +223,14 @@ The author, 2026-12-04, in the project chat, on the page of week 50 of isvara-ne
 The author, 2026-12-04, in the project chat, on how the isvara.io build is specified: "My view: yes, but short. One spec per page: purpose, sections in order, exact key wording, and rules. No pixel detail." and "No need the rule. Just the functionality so I know what to expect roughly. Right now, the whole build feels like magic. It's far from SDD that you promised me." The earlier line the coordinator quoted: "Shouldn't there be a spec for each page? Otherwise a regeneration of the whole isvara.io site can result in a vastly different layout and content."
 
 **Result:** one short file for each page of isvara.io in isvara's [spec/pages](https://github.com/e1-rahabok/isvara/tree/main/spec/pages), with a coverage table in its README: purpose, sections in order, what the visitor can do, and where the content comes from. No new rule and no check, as the author said. The roadmap line is in M4.
+
+## Capacity planner spec and CIO brief paths
+
+The author, 2026-12-05, in the project chat, on the page specs (isvara#143) after QA:
+
+> Capacity planner spec has layout wording and says “copy or print” while the page shows Copy link and Share.
+> The CIO brief page shows raw paths like /read/part-1/... as visible text. That is a page defect.
+>
+> fix. Use the same Sonnet Medium
+
+**Result:** the capacity planner's page spec states functionality only and matches the page (Ask, Copy as Markdown and Print report on a desktop; the invitation with Copy link and Share on a phone). R-SITE-014 and T-SITE-014b in isvara's [site.md](https://github.com/e1-rahabok/isvara/blob/main/spec/requirements/site.md): the CIO brief shows each link's section title on paper, never a path or an address, and the page test fails when a path shows as text.
