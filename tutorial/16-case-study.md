@@ -135,4 +135,3 @@ Four connected repositories make one product. A knowledge service answers like a
 | 7 | Open the author's real files before writing their format into a requirement |
 | 7 | Name the unit of specification, and fail the build when a built thing has none |
 | 9 | Compare broken links with `main` before and after a move of files |
-| 9 | After a move one folder deeper, run every check at the new depth |
