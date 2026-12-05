@@ -7,6 +7,7 @@
 - Prose averages at most 22 words a sentence, no sentence runs past 40, and no sentence matches the tutorial_phrases
   list of writing/flagged-phrases.yaml (T-WS-042b).
 - The chapters that need a drawing hold one (T-WS-042c).
+- The software terms of R-WS-044 appear, in bold, in the chapter that teaches them (T-WS-044a).
 - Each tutorial page, the README and the concept page define QA, CI and SDD at the first use, and none says a bare "README" (R-WS-039).
 
     python tools/tutorial_check.py     # exit 1 on any problem; docs.py runs the same checks
@@ -167,6 +168,20 @@ def abbreviation_problems(name: str, text: str) -> list[str]:
     return out
 
 
+TAUGHT = {
+    "10-test-plan-and-traceability.md": ["journey test", "Lighthouse"],
+    "11-checks.md": ["Continuous integration", "linter", "type check", "build gate", "Dependabot", "CodeQL"],
+    "12-slices-and-sessions.md": ["branch", "pull request", "merge"],
+    "20-making-it-public.md": ["preview deployment", "root directory"],
+}
+
+
+def taught_problems(name: str, text: str, terms: list[str]) -> list[str]:
+    """Each software term that R-WS-044 names appears in the chapter that teaches it, in a bold span or a heading."""
+    spans = re.findall(r"\*\*([^*]+)\*\*", text) + re.findall(r"^#+ (.*)$", text, re.M)
+    return [f"{name}: does not teach '{t}' (R-WS-044)" for t in terms if not any(t.lower() in x.lower() for x in spans)]
+
+
 def problems(root: Path = ROOT) -> list[str]:
     out = template_problems((root / "CLAUDE.md").read_text(encoding="utf-8"),
                             (root / "tutorial" / "templates" / "CLAUDE.md").read_text(encoding="utf-8"))
@@ -176,6 +191,7 @@ def problems(root: Path = ROOT) -> list[str]:
         name = f"tutorial/{chapter.name}"
         out += stale_problems(name, text) + title_problems(name, text) + history_problems(name, text)
         out += sentence_problems(name, text, phrases) + abbreviation_problems(name, text)
+        out += taught_problems(name, text, TAUGHT.get(chapter.name, []))
     for other in ("README.md", "spec/concept.md"):
         out += abbreviation_problems(other, (root / other).read_text(encoding="utf-8"))
     return out + drawing_problems(root)

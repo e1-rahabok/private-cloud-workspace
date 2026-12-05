@@ -146,3 +146,18 @@ class Abbreviations(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TaughtTerms(unittest.TestCase):
+    def test_a_term_in_bold_passes(self):
+        self.assertEqual(tc.taught_problems("c.md", "- **A linter** reads code.", ["linter"]), [])
+
+    def test_a_term_in_a_heading_passes(self):
+        self.assertEqual(tc.taught_problems("c.md", "## Branch, pull request and merge\n", ["pull request"]), [])
+
+    def test_a_missing_term_fails_and_is_named(self):
+        got = tc.taught_problems("c.md", "A linter is mentioned but not taught.", ["linter"])
+        self.assertEqual(got, ["c.md: does not teach 'linter' (R-WS-044)"])
+
+    def test_the_real_chapters_teach_every_term(self):
+        self.assertEqual([p for p in tc.problems() if "R-WS-044" in p], [])
