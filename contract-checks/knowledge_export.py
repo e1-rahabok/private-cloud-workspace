@@ -12,7 +12,7 @@ contract-checks/knowledge_export_schema.json, then checks what a schema cannot:
   - every file of human-knowledge/ of the export has a record,
   - every question record of questions/records.json cites knowledge files that are records of the export, with their fingerprints, and `cites_no_file` agrees with the list, and a `main_knowledge` (optional, R-E2-036) is one of the files listed,
   - the manifest's counts equal the records written.
-When the isvara clone holds website/book/export-pin.json, it also checks that isvara's copy of the schema equals this one,
+When the isvara clone holds build/website/book/export-pin.json, it also checks that isvara's copy of the schema equals this one,
 so both sides check against the same file (R-EXPORT-001).
 
 A failure names the file and the record. contract-checks/test_knowledge_export.py plants a break of each kind.
@@ -34,8 +34,8 @@ import yaml
 
 HERE = Path(__file__).resolve().parent
 SCHEMA = HERE / "knowledge_export_schema.json"
-ISVARA_SCHEMA_COPY = "website/book/export/knowledge_export_schema.json"
-ISVARA_PIN = "website/book/export-pin.json"
+ISVARA_SCHEMA_COPY = "build/website/book/export/knowledge_export_schema.json"
+ISVARA_PIN = "build/website/book/export-pin.json"
 
 
 def load_schema() -> dict:

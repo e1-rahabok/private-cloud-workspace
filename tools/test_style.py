@@ -19,11 +19,11 @@ def problems(repo: str, rel: str) -> list[str]:
 
 class TutorialCopyOnTheWebsite(unittest.TestCase):
     def test_the_copied_templates_pass_at_the_old_and_the_new_path(self):
-        for rel in ["public/tutorial/templates/BRIEF.md", "website/public/tutorial/templates/BRIEF.md"]:
+        for rel in ["public/tutorial/templates/BRIEF.md", "build/website/public/tutorial/templates/BRIEF.md"]:
             self.assertEqual(problems("isvara", rel), [], rel)
 
     def test_the_copied_chapters_pass_at_the_old_and_the_new_path(self):
-        for rel in ["content/tutorial/01-a.md", "website/book/tutorial/01-a.md"]:
+        for rel in ["content/tutorial/01-a.md", "build/website/book/tutorial/01-a.md"]:
             self.assertEqual(problems("isvara", rel), [], rel)
 
     def test_another_isvara_file_still_fails(self):

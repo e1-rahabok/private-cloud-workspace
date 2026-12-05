@@ -65,20 +65,20 @@ class PlantedOldNames(unittest.TestCase):
 
     def test_the_authors_books_on_the_website_pass_and_every_other_path_fails(self):
         old = "See https://github.com/e1-rahabok/VCF-vCommunity-Adapter/tree/main\n"
-        with clone_with({"website/book/books/part-3.md": old, "website/book/chapter-index.json": old,
-                         "website/app/page.tsx": old, "website/book/books-extra/a.md": old}) as tmp:
+        with clone_with({"build/website/book/books/part-3.md": old, "build/website/book/chapter-index.json": old,
+                         "build/website/app/page.tsx": old, "build/website/book/books-extra/a.md": old}) as tmp:
             problems = names.problems_in("isvara", Path(tmp))
         self.assertEqual(sorted(p.split(":")[1].strip() for p in problems),
-                         ["website/app/page.tsx", "website/book/books-extra/a.md", "website/book/chapter-index.json"])
+                         ["build/website/app/page.tsx", "build/website/book/books-extra/a.md", "build/website/book/chapter-index.json"])
 
     def test_the_exemption_of_the_books_holds_for_isvara_only(self):
         old = "See VCF-vCommunity-Adapter\n"
-        with clone_with({"website/book/books/part-3.md": old}) as tmp:
+        with clone_with({"build/website/book/books/part-3.md": old}) as tmp:
             problems = names.problems_in("agent-e2", Path(tmp))
-        self.assertEqual([p.split(":")[1].strip() for p in problems], ["website/book/books/part-3.md"])
+        self.assertEqual([p.split(":")[1].strip() for p in problems], ["build/website/book/books/part-3.md"])
 
     def test_the_exemption_of_the_books_does_not_cover_the_other_rules(self):
-        with clone_with({"website/book/books/part-3.md": "run python3 -m build.pcm_proto.server\n"}) as tmp:
+        with clone_with({"build/website/book/books/part-3.md": "run python3 -m build.pcm_proto.server\n"}) as tmp:
             problems = names.problems_in("isvara", Path(tmp))
         self.assertEqual([p.rsplit("(", 1)[1] for p in problems], ["R-REPO-007)"])
 

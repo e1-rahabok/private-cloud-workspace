@@ -149,7 +149,7 @@ class PlantedBreaks(unittest.TestCase):
     def test_isvaras_copy_of_the_schema_must_equal_this_one(self):  # T-EXPORT-001a
         isvara = Path(tempfile.mkdtemp())
         try:
-            (isvara / "website/book/export").mkdir(parents=True)
+            (isvara / "build/website/book/export").mkdir(parents=True)
             (isvara / c4.ISVARA_PIN).write_text("{}", encoding="utf-8")
             (isvara / c4.ISVARA_SCHEMA_COPY).write_bytes(c4.SCHEMA.read_bytes())
             self.assertEqual(c4.check_isvara_copy(isvara), [])
