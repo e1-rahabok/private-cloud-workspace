@@ -8,7 +8,7 @@ Need: SCOPE-9 in the [brief](../brief.md) makes infographics a core feature of r
 
 - The live cadence map (`docs/cadence-map/index.html`, one 1 MB file) and the drawings in `media/`.
 - The cadence map embeds 8 more drawings in its "Technical details" gallery and in two panels.
-- Read against the plan: [isvara-plan.md](isvara-plan.md), [book-structure.md](https://github.com/e1-rahabok/isvara/blob/main/spec/book-structure.md), [visitor-experience.md](https://github.com/e1-rahabok/isvara/blob/main/spec/visitor-experience.md) and R-CONTENT-014 in [content.md](https://github.com/e1-rahabok/isvara/blob/main/spec/requirements/content.md).
+- Read against the plan: [isvara-plan.md](isvara-plan.md), [book-structure.md](https://github.com/e1-rahabok/isvara/blob/main/requirements/book-structure.md), [visitor-experience.md](https://github.com/e1-rahabok/isvara/blob/main/design/visitor-experience.md) and R-CONTENT-014 in [content.md](https://github.com/e1-rahabok/isvara/blob/main/requirements/content.md).
 - Checked afterwards against Agent E2's knowledge and Parts 1 and 2 of the Word books in the project folder `book`; see the section on differences.
 
 ## The cadence map

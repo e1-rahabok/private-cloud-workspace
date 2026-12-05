@@ -101,7 +101,7 @@ Dropped by DESIGN-4. The formula is domain knowledge in Agent E2's [cluster-cons
 
 Source: DESIGN-4.
 
-Dropped by DESIGN-4: it describes how isvara.io is built, so it moved to [R-CONTENT-001](https://github.com/e1-rahabok/isvara/blob/main/spec/requirements/content.md).
+Dropped by DESIGN-4: it describes how isvara.io is built, so it moved to [R-CONTENT-001](https://github.com/e1-rahabok/isvara/blob/main/requirements/content.md).
 
 ## Questions for round two
 

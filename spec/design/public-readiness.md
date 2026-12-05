@@ -84,7 +84,7 @@ Each check is read on the full history as well as on `main`. Status words: pass,
 ### isvara
 
 - 1 Secrets: pass (re-read 2026-12-01: pattern scan of files and all 195 commits finds no token value, key or credential file)
-- 2 Personal data: pass (re-read 2026-12-01): the bot address in `refresh-content.yml` is a Gmail account the project owns; the author's public email, which the author declared public on 2026-11-30, is in [`OPEN-QUESTIONS.md`](../../OPEN-QUESTIONS.md) and [`spec/requirements/write-to-us.md`](https://github.com/e1-rahabok/isvara/blob/main/spec/requirements/write-to-us.md)
+- 2 Personal data: pass (re-read 2026-12-01): the bot address in `refresh-content.yml` is a Gmail account the project owns; the author's public email, which the author declared public on 2026-11-30, is in [`OPEN-QUESTIONS.md`](../../OPEN-QUESTIONS.md) and [`requirements/write-to-us.md`](https://github.com/e1-rahabok/isvara/blob/main/requirements/write-to-us.md)
 - 3 Third-party material: pass (the author's own workbooks)
 - 4 Licence: none, by the author's decision (Q-WS-147)
 - 5 Security policy: pass (re-read 2026-12-01): [`SECURITY.md`](../../SECURITY.md) is present

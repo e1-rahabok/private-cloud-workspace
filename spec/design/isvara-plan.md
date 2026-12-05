@@ -61,7 +61,7 @@ The author's answer to what would bring an administrator back weekly (2026-11-26
 | Cost calculator, SLA builder | Drop | No source in Agent E2's knowledge |
 | Podcast | Drop | Agreed with the author, 2026-11-26 |
 | Team | Keep | Unchanged |
-| Homelabs | Drop | The author no longer needs it, 2026-11-28 (R-REPO-011 in isvara's [clean-up.md](https://github.com/e1-rahabok/isvara/blob/main/spec/requirements/clean-up.md)) |
+| Homelabs | Drop | The author no longer needs it, 2026-11-28 (R-REPO-011 in isvara's [clean-up.md](https://github.com/e1-rahabok/isvara/blob/main/requirements/clean-up.md)) |
 
 ## Ask Agent E2
 
@@ -87,9 +87,9 @@ From release 1.0 (DESIGN-11):
 - **Quiz:** short rounds of multiple-choice questions on one path or crossing, from a pool, so a visitor can come back. Each wrong answer links to the section that explains it.
 - **Mastery map:** the paths as a grid, filled in as the visitor proves each part, showing which lens is weak ("strong in how CPU works, weak in how it is measured"). Kept in the visitor's browser; no account.
 - **Comparing scores:** as anonymous percentiles ("you beat 78% of visitors on this round"), and a share card for LinkedIn. There is no global board and no board for an event (round 6), because an open-book quiz proves little at the top and an anonymous board attracts abuse.
-- **Quiz:** one set of questions, Agent E2's short Level 4 questions; a play of 10 drawn from the pool (SCOPE-10). Requirements: isvara's [practice.md](https://github.com/e1-rahabok/isvara/blob/main/spec/requirements/practice.md).
+- **Quiz:** one set of questions, Agent E2's short Level 4 questions; a play of 10 drawn from the pool (SCOPE-10). Requirements: isvara's [practice.md](https://github.com/e1-rahabok/isvara/blob/main/requirements/practice.md).
 - **Daily question:** one question a day, with how many visitors got it right, on the Practice page only.
-- **Quiz of the week:** five questions on the quote of the week, with a score to share; on the home page (isvara's [design-directions.md](https://github.com/e1-rahabok/isvara/blob/main/spec/design-directions.md), section The rhythm of a visit).
+- **Quiz of the week:** five questions on the quote of the week, with a score to share; on the home page (isvara's [design-directions.md](https://github.com/e1-rahabok/isvara/blob/main/design/design-directions.md), section The rhythm of a visit).
 
 ## Knowing what changed
 

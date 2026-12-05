@@ -119,7 +119,7 @@ M9 needs only M2. The author opened it beside M4 on 2026-12-01 (section Decision
 
 On 2026-12-01 the author chose option 1: M9 (lane C) may start beside M4, on the parallel site only. M4.5 to M6 waited until the author reviewed M4, until the later order of the same day (below) lifted that wait. The words are in the M9 section of [ROADMAP.md](../../ROADMAP.md). M9's files lie in isvara, which the workspace's gate does not read, so R-WS-022 and the gate stay as they are.
 
-The first task of lane C is C1: scribe S3 writes the two scenarios that read "to write" (T-VCENTER-002a, T-VCENTER-011f) in isvara's [your-own-vcenter.md](https://github.com/e1-rahabok/isvara/blob/main/spec/requirements/your-own-vcenter.md), then the build thread builds R-VCENTER-001 to R-VCENTER-014 from the Fleet Console's features.
+The first task of lane C is C1: scribe S3 writes the two scenarios that read "to write" (T-VCENTER-002a, T-VCENTER-011f) in isvara's [your-own-vcenter.md](https://github.com/e1-rahabok/isvara/blob/main/requirements/your-own-vcenter.md), then the build thread builds R-VCENTER-001 to R-VCENTER-014 from the Fleet Console's features.
 
 The author, 2026-12-01: "Why can't this wait until the website is up so I can review side by side?" Every review of the author (the tutorial, the courses, the infographic, Your own vCenter, the quiz questions) is one final batch on the whole parallel site, beside the live site. No build waits for a review.
 
