@@ -351,3 +351,9 @@ The author, 2026-12-06, in the project thread, on https://isvara-next.vercel.app
 No need the big overall frame, the rounded rectangle, as it's no longer a presentation. Simplify to be an infographic that visitors manually click each box to read more."
 
 **Result:** isvara's [R-TOOL-010](https://github.com/e1-rahabok/isvara/blob/main/requirements/tools.md) and the page's spec. The page shows its boxes in four regions; a click opens one box in place and shows its detail; one box is open at a time; no camera, timer, Present button, contents row or outer frame. Claude's design: the speaker notes of the talk, reachable only in presentation mode, stay as a short "From the talk" list inside each open box, so no content is lost; the address `#b2` still opens the premise box. Not in force until the pull requests merge.
+
+## Home page: a Tools row with two cards and a link to more tools
+
+The author, 2026-12-06, in the project thread: "Add tools to the home page. It should have its own row full width of the screen. Show only 2 cards so there is ample space without the need to show many lines: the capacity planner card, and the TCO calculator card, which is a renamed cost and price. And then add a link to more tools that will open up the tools homepage."
+
+**Result:** isvara's [home.md](https://github.com/e1-rahabok/isvara/blob/main/requirements/pages/home.md), R-SITE-002 and the wireframes of the home page. Claude's design: the row sits last on the desktop page, under the Download and Spec-driven Development boxes; each card has a name and one short line and opens its tool; a link "More tools" opens `/tools`. The row is part of the desktop set; the phone keeps its shorter set, because the tools are best on a desktop. The TCO calculator is the Cost and Price calculator under its new name, at `/tools/tco-calculator`; its card shows without a link until its page is in the build.
