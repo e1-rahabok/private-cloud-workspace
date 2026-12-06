@@ -668,7 +668,7 @@ Test scenarios:
 
 ### R-WS-034 The tutorial teaches every rule in force, and the parallel site shows the same text
 
-Why: the tutorial had to be checked for currency and completeness. The tutorial's last change is [25e98b0](https://github.com/e1-rahabok/private-cloud-workspace/commit/25e98b0) (2026-12-01); the copy on the parallel site is pinned to [0bf993a](https://github.com/e1-rahabok/private-cloud-workspace/commit/0bf993a) and differs in chapters 2, 13, 16, 18, 19, the README, the rules template and the four drawings. Chapters 16, 17 and 18 still say "two sessions" or "two kinds of session" after the method moved to three roles. The rules template has none of the sections Need, Order of work, QA, Where rules live, Best-practice review, Replies to the author and Spending that this project's CLAUDE.md has. Rules added since 2026-11-30 are not taught: the four roadmap states and the ledger, the capability-parity gate, the same-branch check, the public-readiness audit and the repository hygiene, the best-practice review, and fork-and-deploy.
+Why: the tutorial had to be checked for currency and completeness. The tutorial's last change is [25e98b0](https://github.com/e1-rahabok/private-cloud-workspace/commit/25e98b0); the copy on the parallel site is pinned to [0bf993a](https://github.com/e1-rahabok/private-cloud-workspace/commit/0bf993a) and differs in chapters 2, 13, 16, 18, 19, the README, the rules template and the four drawings. Chapters 16, 17 and 18 still say "two sessions" or "two kinds of session" after the method moved to three roles. The rules template has none of the sections Need, Order of work, QA, Where rules live, Best-practice review, Replies to the author and Spending that this project's CLAUDE.md has. Rules added after that change are not taught: the four roadmap states and the ledger, the capability-parity gate, the same-branch check, the public-readiness audit and the repository hygiene, the best-practice review, and fork-and-deploy.
 
 Source: the author, 2026-12-01: "Have you been updating the Tutorial? Is it completely done? Does it enable VMware admin to master SDD?"; R-WS-017; R-WS-021 to R-WS-029; DESIGN-34; DESIGN-36.
 
@@ -713,7 +713,7 @@ Test scenarios:
 
 ### R-WS-036 Scanners that read the code run on every pull request
 
-Why: a review by reading finds what the reader thinks of; on 2026-12-01 the first scan found a dependency gate that DESIGN-25 describes and the CI lacks (SEC-6), and an unpinned dependency set in Agent E2 (SEC-16). A scanner repeats the same check on every change.
+Why: a review by reading finds what the reader thinks of; the first scan found a dependency gate that DESIGN-25 describes and the CI lacks (SEC-6), and an unpinned dependency set in Agent E2 (SEC-16). A scanner repeats the same check on every change.
 
 Source: the author, 2026-12-01 ("Does it have security loop holes?"); DESIGN-24, DESIGN-25; [security-review.md](../design/security-review.md), SEC-6, SEC-7, SEC-16.
 
