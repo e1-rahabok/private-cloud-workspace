@@ -17,6 +17,7 @@ The general writing rules of every repository of Private Cloud Manager, held onc
 - No adjective where a number or a mechanism can stand. Name the thing before saying what it does: verbs such as covers, serves and uses with nothing named read as generated text.
 - Full sentences. No slogans, no aphorism in place of the mechanism, no "X, not Y" where a plain statement says it. Judge a line with the lines around it.
 - Quotation marks only for verbatim text.
+- A document states the rule and does not say who ruled it or when. No "the author decided on <date>", "said", "ordered" or "approved on <date>", and no dated quote of a ruling. The ruling, word for word with its date, lives in [spec/author-input/](../spec/author-input); a requirement names it by its ID in its Source line. Dated records keep their dates: author input, answered questions, a decision log, QA reports, and vendor document revisions.
 - No tagline: a short line that sets one counted group beside another, such as "Six parts, one body of knowledge", "Many questions, one answer" or "One book. Three paths.", and no two verbs joined by "&" or chained with arrows ("Measure & operate"), reads as a poster. Write the fact: what the thing is, what it holds or what the reader does with it.
 - Every file reference is a link, and every ID is given its meaning or a glossary link on first use.
 - The flagged phrases of generated text, each with its plain replacement: [flagged-phrases.yaml](flagged-phrases.yaml).

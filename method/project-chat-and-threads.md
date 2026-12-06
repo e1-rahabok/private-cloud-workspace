@@ -25,6 +25,6 @@ Read when the task matches. The mandatory core is in [CLAUDE.md](../CLAUDE.md). 
 - When a blocker stops all merges: tell the author at once, in its own message.
 - Settings work (repository, Vercel, secrets, rulesets) runs in a session on the author's laptop, never in a cloud session ([spec/design/one-time-setup.md](../spec/design/one-time-setup.md)).
 - QA's report on work that merged before QA tested it: a comment on its merged pull request.
-- Models, as the author approved on 2026-11-28: the default, mid-tier model for a build thread, a QA thread and routine work; the strongest model at extra-high effort only for a design thread the author allows.
+- Models: the default, mid-tier model for a build thread, a QA thread and routine work; the strongest model at extra-high effort only for a design thread the author allows.
 - Never use the model Fable 5.2 for any thread or session: the author is token-limited (author's record: [round 8](../spec/author-input/interview-round-8.md), section Quotes moved out of the rule files). Use Sonnet 5.5 or Haiku 5.5. Use Opus 5.5 only with the author's word.
 - The platform's memory and project instructions hold only what [where-rules-live.md](where-rules-live.md) allows: a pointer to these two files, the repositories' names, the author's permission to merge, the ID of the message that gave it, and the folder of the project files that holds the author's Word books.
