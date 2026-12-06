@@ -69,3 +69,13 @@ The author, 2026-12-06, looking at the home page, ruled: "The 2 applications sho
 - The quote's link "CIO brief:" showed no words after the colon; it shows "CIO brief: the eleven corrections on one page", as the requirement already said.
 - Changes: requirements/pages/home.md and requirements/site.md (R-SITE-002, R-SITE-021) in isvara; the home wireframes; wording home.md; the home page's layout.
 - Not in force until the isvara pull request merges.
+
+Later the same day the author ruled, on the same page: "Remove the tiny title \"Tools\". Replace the text \"Two tools to start with\" with just \"Tools\". Make 2.5 cards. The last card simply convey there are more tools, and it's a link to the Tools home page." Then: "Remove the download card altogether. It already appears 2x. BTW, is it download or downloads?" and, asked whether the label becomes Downloads, "yes". Then, on the footer: "\"Downloads  Manual  Spec-driven Development  Write to us  Team\" Add a divider or something so they are visually separated."
+
+**Result:**
+- Tools row: the heading is "Tools" with no small label; two cards and a third at half their width that says there are more tools and links to `/tools`. Claude's reading of "2.5 cards": the third card is half as wide as each of the other two.
+- The Download box leaves the home page. Spec-driven Development takes the rest of its row, or the full row when alone.
+- The label "Download" becomes "Downloads" in the menu, the palette, the page's breadcrumb data, requirements, wireframes and tests. The address `/download` stays. Verbs ("Download everything", "Download PDF") stay.
+- The footer links get a thin vertical line between them; below 600 pixels they stand in two columns with the line between the columns only.
+- Not in force until the isvara pull request merges.
+
