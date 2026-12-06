@@ -132,7 +132,7 @@ Four connected repositories make one product. A knowledge service answers like a
 
 ## Day fifteen: one page, six rulings in an hour
 
-- **The question.** The author looked at the Home page and ruled six times in an hour: two application cards on their own row, the Tools row moved up, quote and quiz on one row, the Book by itself, the Download box removed, and a line between the footer links.
+- **The question.** The author looked at the Home page and ruled six times in an hour. Two application cards on their own row. The Tools row moved up. Quote and quiz on one row. The Book by itself. The Download box removed. A line between the footer links.
 - **What the record shows.** QA failed the pull request twice. The first time, the roadmap line named a line that was not in the roadmap. A row stacked at one width where the requirement said one row. Gaps between rows differed. The second time, the old label "Download" was left in drawings and design text, and the last row had unequal heights. Two other pull requests changed the same page and merged first, so the branch needed two merges of main.
 - **The fix.** The builder wrote each ruling word for word before building, measured every row at four widths in both themes, searched all repositories for each old label, and merged main before asking QA again.
 - **Lesson.** When rulings come in a stream, keep them in one pull request, search for every old label before the first push, and measure what the requirement states.
