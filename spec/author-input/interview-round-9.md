@@ -23,6 +23,15 @@ The author, 2026-12-06, looking at the wording folder, asked: "I look at the wor
 - The first card's small line under its title goes. "Private Cloud Manager" is the card's only title. The second card gets no small line either, so both titles sit at the same height.
 - Changes: requirements/pages/home.md and requirements/site.md (R-SITE-021) in isvara; the home wireframes; home.md of the wording folder. The page `/applications` keeps its own heading: the ruling names the home page.
 
+## Moving the next pages into the wording folder
+
+Claude, 2026-12-06, in the project chat, asked: "Want me to start moving the next pages into the wording folder, one page per PR?" The author answered: "Yes"
+
+**Result:**
+- The move of R-WORDING-006 goes on with one page for each pull request, starting with the header, menu and footer (`frame.md`) and then the pages the author changes most often, in the order Claude proposed in the same thread: tools, the capacity planner, learn, practice.
+- Changes: no requirement changes; R-WORDING-006 in isvara already sets one pull request for each page. Each pull request leaves the page's visible text as it was.
+- Not in force until each pull request merges.
+
 ## Spec-driven Development page: a technical architecture infographic in place of "Powered by"
 
 The author, 2026-12-06: "https://isvara-next.vercel.app/how-its-built add a section of the website technical architecture. Replace the "powered by" section with an informative infographics showing how technical components work together."
