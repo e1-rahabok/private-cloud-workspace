@@ -125,3 +125,9 @@ The author, 2026-12-06, in the project thread: "You are right. Process is my dec
 - Answer: no check tied the tutorial to the method, and the tutorial missed rules the method already holds. The architect decides the fix, and no approval is asked.
 - Changes: R-WS-047 in workspace.md; the roadmap line in M4.6; [tools/method_tutorial_map.yaml](../../tools/method_tutorial_map.yaml) and [tools/tutorial_check.py](../../tools/tutorial_check.py); chapters 12 and 13 of the tutorial.
 - Not in force until the pull request merges.
+
+## The big picture's arrows are squeezed: widen it
+
+The author, 2026-12-06, in the project thread, with a screenshot that marks a green rectangle from the right edge of the main text to the right edge of the page: "The arrow in the diagram is squeezed. Widen the diagram. Use the green rectangle as a guidance".
+
+**Result:** T-SITE-002f in isvara's [site.md](https://github.com/e1-rahabok/isvara/blob/main/requirements/site.md) adds that, at 1,440 pixels, the big picture's card starts no more than 60 pixels right of the main text and ends at the right edge of the content, and that every gap between two boxes of the drawing is at least 40 drawing units wide. The home page's picture and its page test follow. Not in force until the pull requests merge.
