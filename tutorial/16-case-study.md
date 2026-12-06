@@ -130,12 +130,13 @@ Four connected repositories make one product. A knowledge service answers like a
 - **The fix.** The builder runs the local checks before the first push and lists a self-check in the pull request. Rulings on one page go in one pull request, and pull requests on the same files merge in turn. The dropped lines came back, and the word budget was met by shortening the opening line of each method file.
 - **Lesson.** A speed rule that weakens a gate is a defect, and a word budget is met by tightening wording, never by dropping a rule. Compare each changed line with `main` before asking for QA.
 
-## Day fifteen: one page, six rulings in an hour
+## Day fifteen: one page, seven rulings
 
-- **The question.** The author looked at the Home page and ruled six times in an hour. Two application cards on their own row. The Tools row moved up. Quote and quiz on one row. The Book by itself. The Download box removed. A line between the footer links.
-- **What the record shows.** QA failed the pull request twice. The first time, the roadmap line named a line that was not in the roadmap. A row stacked at one width where the requirement said one row. Gaps between rows differed. The second time, the old label "Download" was left in drawings and design text, and the last row had unequal heights. Two other pull requests changed the same page and merged first, so the branch needed two merges of main.
-- **The fix.** The builder wrote each ruling word for word before building, measured every row at four widths in both themes, searched all repositories for each old label, and merged main before asking QA again.
-- **Lesson.** When rulings come in a stream, keep them in one pull request, search for every old label before the first push, and measure what the requirement states.
+- **The question.** The author looked at the Home page and ruled in seven messages. Two application cards on their own row, and the quote and the quiz on another. The Tools row above the Book. The Book on a row of its own. A Tools heading with 2.5 cards. The Download card removed. The label Downloads, after the author answered "yes". A line between the footer links.
+- **What the record shows.** QA failed the pull request in its first two rounds and passed it in the third. In round one, the quote and the quiz stacked at 768 pixels, a requirement line still called Tools the last row, and the gutters of the rows differed. The roadmap-line check also failed on both pull requests. In round two, the last row had unequal heights, the old label "Download" was left in drawings and design text, and the gaps between rows differed.
+- **The merges of main.** The first merge of main answered a change to the home picture. The second answered three other pull requests that merged first. One of them removed the box "Since your last visit", so the builder dropped its code and its wording.
+- **The fix.** Each ruling went into the author-input record before the build. The builder's report lists a search of five repositories for each old label and row measurements at three widths. In round three, QA measured the rows again and passed.
+- **Lesson.** Search every repository for each old label before the first push, and measure each row the requirement describes at every width it names.
 
 ## Lessons by chapter
 
@@ -160,5 +161,5 @@ Four connected repositories make one product. A knowledge service answers like a
 | 7 | Check a new requirement ID against `main`: two threads took one number |
 | 12 | When a builder merges the same page first, drop your duplicate lines |
 | 12 | Meet a word budget by tightening, never by dropping a rule |
-| 12 | Search every repository for each old label before asking QA, and merge main first |
+| 12 | Search every repository for each old label before the first push |
 | 7 | Measure each row the requirement describes, at every width it names |
