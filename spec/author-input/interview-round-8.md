@@ -330,6 +330,20 @@ Change "How it is built" to "Spec-driven Development". Move "Powered by" inside 
 
 **Result:** isvara's R-SITE-001 and the footer of its design: the header loses About us and How it's built; the footer keeps Downloads, Manual, Spec-driven Development, Write to us and Team; the tutorial is named Spec-driven Development wherever its name shows, and "Powered by" becomes a section of its contents page. Claude's design: the address `/how-its-built` stays, so no link breaks. Not in force until the pull requests merge.
 
+## Home page: one-line title, the big picture as one infographic, full-width Search and Ask
+
+The author, 2026-12-06, in the project thread:
+
+"On the home page, the title "Private Cloud Management" should be 1 line, not 2. To make space, shift "The Big Picture" down, at the same vertical position with the text "Best practices for running a VMware-based private cloud for enterprises."
+
+Replace the entire section of "The Big Picture" with a single, simple infographic. Similar to the infographic at https://isvara-next.vercel.app/concept, but far less word. It should show minimal text, such as just "The Book", "The Site", "The Brain", etc. Clicking on it will open the https://isvara-next.vercel.app/concept.
+
+The Search bar and The Ask bar can then span the full width. This gives more space to type.
+
+Is it clear?"
+
+**Result:** isvara's [home.md](https://github.com/e1-rahabok/isvara/blob/main/requirements/pages/home.md), R-SITE-002 and the wireframes of the home page. Claude's design: the labels are the six names of the concept page's drawing (The Book, The Workshop, The Site, The AI Brain, The Data, The Demo), the whole drawing is one link to the site's own `/concept`, and on a phone the page keeps its short set with no infographic, as before. Not in force until the pull requests merge.
+
 ## Advanced troubleshooting: an infographic
 
 The author, 2026-12-06, in the project thread, on https://isvara-next.vercel.app/tools/advanced-troubleshooting#b2: "remove the presentation mode. So no need the "present" button and the timer. No need the "menu" at the bottom (see "premise", "incident", row).
