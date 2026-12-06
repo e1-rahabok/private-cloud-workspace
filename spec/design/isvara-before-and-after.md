@@ -72,9 +72,9 @@ The author called this the hard part: the book as HTML pages wastes the web, and
 | Self-assessment | `/assess`, `/result` | Gone; the mastery map replaces it | Author, SCOPE-9 |
 | Operations Score | `/tools/ops-score` dial | Gone | Author, SCOPE-9; Q-WS-49 |
 | SLA builder | `/tools/sla-builder` | Gone | Author, SCOPE-9 |
-| Cost calculator | `/tools/cost-calculator` | Back as a guided flow of six steps, rebuilt on Agent E2's capacity rows | Author, 2026-12-06 (round 8); R-TOOL-010 |
+| Cost calculator | `/tools/cost-calculator` | The TCO calculator, a guided flow at a new address | Author, 2026-12-06 (round 8); R-TOOL-010 |
 
-- **Redirects:** `/guide`, `/guide/<book>` and `/map` go to `/learn`; the `/read` addresses stay (Q-WS-142). Every redirect is permanent, so search engines move their links.
+- **Redirects:** `/tools/cost-calculator` goes to `/tools/tco-calculator`. `/guide`, `/guide/<book>` and `/map` go to `/learn`; the `/read` addresses stay (Q-WS-142). Every redirect is permanent, so search engines move their links.
 
 ### Ask
 

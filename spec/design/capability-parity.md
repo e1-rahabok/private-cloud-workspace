@@ -128,7 +128,7 @@ Impact: 1 breaks a visitor, an agent or the author's work on the first day; 2 lo
   - `/mcp`: CAP-02.
   - `/team`: CAP-24.
   - `/tools`: CAP-27.
-  - `/tools/advanced-troubleshooting, capacity-planner, cost-calculator, dashboard-blueprint, failover-capacity, super-metric`: CAP-15.
+  - `/tools/advanced-troubleshooting, capacity-planner, tco-calculator, dashboard-blueprint, failover-capacity, super-metric`: CAP-15.
   - `/tools/cluster-kpi, maturity, ops-score, sla-builder`: CAP-25.
 - Each Book page `/read/<book>/<page>` is on row CAP-22.
 
