@@ -4,7 +4,7 @@
 
 Rules written in a chat are forgotten when the chat ends. Put them where every new session reads them, before the first prompt that asks for work. Set up four things on day one.
 
-**1. The working rules, in the repository.** Copy [templates/CLAUDE.md](templates/CLAUDE.md) to the root of every repository and fill in its fields in angle brackets. It holds the mandatory rules, 22 one-line rules that each name the check that enforces them, and a list of task files that the agent reads only when its task matches. The sections below say what each rule teaches. Claude Code reads CLAUDE.md at the start of every session. Keep the core short, and let a check enforce it: cap the number of rules, the lines and the words, and fail the check when a new rule would pass the cap. A rule then has to merge with another or move to a task file. Cap the core and the task files together, so text cannot move out of the core and grow unseen. Keep the file the same in every repository, and put what differs into a second file that it loads ([template](templates/CLAUDE-PROJECT.md)): the commands of the checks, the models, the spending limit and who merges.
+**1. The working rules, in the repository.** Copy [templates/CLAUDE.md](templates/CLAUDE.md) to the root of every repository and fill in its fields in angle brackets. It holds the mandatory rules: 22 one-line rules, each naming the check that enforces it. Trim them to the few you need. It also holds a list of task files that the agent reads only when its task matches. The sections below say what each rule teaches. Claude Code reads CLAUDE.md at the start of every session. Keep the core short, and let a check enforce it: cap the number of rules, the lines and the words, and fail the check when a new rule would pass the cap. A rule then has to merge with another or move to a task file. Cap the core and the task files together, so text cannot move out of the core and grow unseen. Keep the file the same in every repository, and put what differs into a second file that it loads ([template](templates/CLAUDE-PROJECT.md)): the commands of the checks, the models, the spending limit and who merges.
 
 **2. The project instructions, if your tool has them.** A chat product with projects shows the same instructions to every chat in the project. Keep them short and point to the repository, so there is one copy of the rules:
 
@@ -132,6 +132,10 @@ Each question stands on its own: the files involved, what they say, what is bloc
 
 Corrections are the most valuable thing you give. Put each one into a file so the next session starts from it. Correct facts ("a template cannot run") and framing alike ("the dashboard is for the on-call team").
 
+### A correction becomes a rule in the same turn
+
+When you correct how the agent behaves, it opens a pull request in the same turn that writes the rule or the check, and gives you the link. Until that pull request merges, the agent says the correction is not in force. A promise to do better later has no trigger, so it is not accepted in place of the rule.
+
 ### The architect, then the implementer
 
 A wrong fact in a file usually means the specification does not hold the right one. A correction passes through the roles in order:
@@ -198,6 +202,7 @@ You are the expert in the field and may not be a software developer. The replies
 - **A question first says what its subject is, and why it is asked.** Then the options with what each does, then a recommendation. A question that names "the zip" without saying which zip costs a round trip.
 - **How two parts relate is described by mechanism:** what one sends to, reads from or needs from the other.
 - **Before the agent asks you to act, it tries.** An action is a setting, a click or a command. The agent first tries it with every tool the session has: connectors, the command line, API calls and your linked device. It asks only after a real attempt failed, and the ask names each tool tried and its error. You are often on a phone, and an ask that blocks work costs hours.
+- **Before the first release, no questions about infrastructure.** The agent asks you nothing about hosting, checks, repository settings, emails or tooling. It decides, or records the point for after the release.
 - **A question about the plan is answered with the rule that decides it.** When no rule decides it, the agent says so and writes the question in the open questions file.
 
 Prompt to correct a reply: "Say that again for someone who has not seen the file: what is it, why do you ask, what does each option do, and which do you recommend?"
