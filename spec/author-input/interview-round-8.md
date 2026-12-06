@@ -343,3 +343,11 @@ The Search bar and The Ask bar can then span the full width. This gives more spa
 Is it clear?"
 
 **Result:** isvara's [home.md](https://github.com/e1-rahabok/isvara/blob/main/requirements/pages/home.md), R-SITE-002 and the wireframes of the home page. Claude's design: the labels are the six names of the concept page's drawing (The Book, The Workshop, The Site, The AI Brain, The Data, The Demo), the whole drawing is one link to the site's own `/concept`, and on a phone the page keeps its short set with no infographic, as before. Not in force until the pull requests merge.
+
+## Advanced troubleshooting: an infographic
+
+The author, 2026-12-06, in the project thread, on https://isvara-next.vercel.app/tools/advanced-troubleshooting#b2: "remove the presentation mode. So no need the "present" button and the timer. No need the "menu" at the bottom (see "premise", "incident", row).
+ No need complex animation with zoom in and out as it's confusing. 
+No need the big overall frame, the rounded rectangle, as it's no longer a presentation. Simplify to be an infographic that visitors manually click each box to read more."
+
+**Result:** isvara's [R-TOOL-010](https://github.com/e1-rahabok/isvara/blob/main/requirements/tools.md) and the page's spec. The page shows its boxes in four regions; a click opens one box in place and shows its detail; one box is open at a time; no camera, timer, Present button, contents row or outer frame. Claude's design: the speaker notes of the talk, reachable only in presentation mode, stay as a short "From the talk" list inside each open box, so no content is lost; the address `#b2` still opens the premise box. Not in force until the pull requests merge.
