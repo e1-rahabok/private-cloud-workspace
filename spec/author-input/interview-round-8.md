@@ -329,3 +329,9 @@ Team
 Change "How it is built" to "Spec-driven Development". Move "Powered by" inside it."
 
 **Result:** isvara's R-SITE-001 and the footer of its design: the header loses About us and How it's built; the footer keeps Downloads, Manual, Spec-driven Development, Write to us and Team; the tutorial is named Spec-driven Development wherever its name shows, and "Powered by" becomes a section of its contents page. Claude's design: the address `/how-its-built` stays, so no link breaks. Not in force until the pull requests merge.
+
+## The Cost and Price calculator comes back, as a guided flow
+
+The author, 2026-12-06, in the project thread: "https://isvara-next.vercel.app/tools is missing the Cost and Price calculator. Add it back. The current tool is confusing, not user friendly. It should use a flow to guide, so the widgets are related. VMware Admin must be able to see how the numbers are connected."
+
+**Result:** SCOPE-9 no longer drops the cost calculator. isvara's R-TOOL-001 loses it from the dropped list, and R-TOOL-010 to R-TOOL-013 in [tools.md](https://github.com/e1-rahabok/isvara/blob/main/requirements/tools.md) specify it as a flow of six steps in which each step shows the numbers it takes from the step before, with the formula and the values filled in. Claude's design: the page keeps its old address `/tools/cost-calculator`, so old links work; the VMs per host come from the capacity planner's module; every price is a typed input with an example default from the author's workbook, marked as an example; the saving is a result and may be negative. The author's earlier review of the tool (isvara's [tools-review.md](https://github.com/e1-rahabok/isvara/blob/main/requirements/tools-review.md), section 9) stands. Not in force until the pull requests merge.

@@ -58,7 +58,8 @@ The author's answer to what would bring an administrator back weekly (2026-11-26
 | Old `/read` links | Keep | The Book keeps today's addresses |
 | Operations Score | Drop | Replaced by the KPIs the VCF vCommunity Adapter publishes |
 | Self-assessment | Drop | The quiz's mastery map replaces it |
-| Cost calculator, SLA builder | Drop | No source in Agent E2's knowledge |
+| SLA builder | Drop | No source in Agent E2's knowledge |
+| Cost calculator | Keep, rebuilt | The author, 2026-12-06: back as a guided flow; Agent E2 gets a file for its method |
 | Podcast | Drop | Agreed with the author, 2026-11-26 |
 | Team | Keep | Unchanged |
 | Homelabs | Drop | The author no longer needs it, 2026-11-28 (R-REPO-011 in isvara's [clean-up.md](https://github.com/e1-rahabok/isvara/blob/main/requirements/clean-up.md)) |

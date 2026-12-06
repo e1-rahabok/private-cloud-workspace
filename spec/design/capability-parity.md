@@ -95,7 +95,7 @@ Impact: 1 breaks a visitor, an agent or the author's work on the first day; 2 lo
   - Specification: R-ASK-004, R-ASK-009, R-ASK-010.
 - **CAP-24** (impact 3, covered): The home page, the ⌘K palette, the theme switch, `/team`, the tutorial at `/how-its-built`, the quote of the week.
   - Specification: R-SITE-002, R-CONTENT-013, R-SITE-001, R-WRITE-002, R-CONTENT-022, R-SITE-012.
-- **CAP-25** (impact 3, waived): Features dropped: the self-assessment (`/assess`, `/result`), Operations Score, cost calculator, SLA builder, maturity, cluster KPI, the Guide map, Homelabs, the Signal design.
+- **CAP-25** (impact 3, waived): Features dropped: the self-assessment (`/assess`, `/result`), Operations Score, SLA builder, maturity, cluster KPI, the Guide map, Homelabs, the Signal design.
   - Specification: SCOPE-9, R-TOOL-001, R-REPO-011, SCOPE-8.
   - Waiver: the author, 2026-11-26, SCOPE-9, reason: keep a tool only where Agent E2 holds its knowledge (Q-WS-49, DESIGN-2); Homelabs: the author, R-REPO-011; the Signal design: SCOPE-8, 2026-11-28.
 - **CAP-26** (impact 3, covered): Vercel project settings: the domains `isvara.io` and `isvara.vercel.app`; no routes, no drains, no custom firewall.
@@ -128,8 +128,8 @@ Impact: 1 breaks a visitor, an agent or the author's work on the first day; 2 lo
   - `/mcp`: CAP-02.
   - `/team`: CAP-24.
   - `/tools`: CAP-27.
-  - `/tools/advanced-troubleshooting, capacity-planner, dashboard-blueprint, failover-capacity, super-metric`: CAP-15.
-  - `/tools/cluster-kpi, cost-calculator, maturity, ops-score, sla-builder`: CAP-25.
+  - `/tools/advanced-troubleshooting, capacity-planner, cost-calculator, dashboard-blueprint, failover-capacity, super-metric`: CAP-15.
+  - `/tools/cluster-kpi, maturity, ops-score, sla-builder`: CAP-25.
 - Each Book page `/read/<book>/<page>` is on row CAP-22.
 
 ## Checked, with no live counterpart
