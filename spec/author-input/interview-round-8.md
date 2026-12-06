@@ -313,3 +313,19 @@ After Claude proposed a folder of wording files, one for each page, the author, 
 The author, 2026-12-06, in the project thread, on the home page's main text. From "Isvara, a field guide to running a private cloud" to "Private Cloud Management." And from "A Book on VMware Cloud Foundation and vSphere operations, written for administrators, with Agent E2 to answer questions from it. Most teams learn of a problem from a user complaint or an alert. The Book moves operations to a service level agreement measured on each virtual machine, so the team sees the problem first." to "something along the line of: Best practices for running a VMware-based private cloud for  enterprise. This site contains tools, application and AI Agent to aid VMware Professionals and IT Leaders in transforming a complaint-based and alert-driven IT operations. It provides practical steps to evolve to proactive operations, a necessary step toward automated, self-driving based on the 4 types of SLA. Fix any grammatical errors above."
 
 **Result:** isvara's [home.md](https://github.com/e1-rahabok/isvara/blob/main/requirements/pages/home.md) section Main text holds the title and the paragraphs, with the grammar fixed and no claim added. Claude's design: "SLA" is written out once as "service level agreement", as the old text did, so the page defines it. The site name and the page title tags keep "Isvara" because the author asked for the home page's main text only. Not in force until the pull requests merge.
+## Home page: one set of links, Spec-driven Development
+
+The author, 2026-12-06, in the project thread: "The home page should minimize duplicate. The top menus and the bottom menus overlap. They are showing the same links, and it becomes crowded.
+
+Remove "About Us" and "How it's built" from the top.
+
+Only keep the following from the bottom:
+Downloads
+Manual
+Spec-driven Development
+Write to us
+Team
+
+Change "How it is built" to "Spec-driven Development". Move "Powered by" inside it."
+
+**Result:** isvara's R-SITE-001 and the footer of its design: the header loses About us and How it's built; the footer keeps Downloads, Manual, Spec-driven Development, Write to us and Team; the tutorial is named Spec-driven Development wherever its name shows, and "Powered by" becomes a section of its contents page. Claude's design: the address `/how-its-built` stays, so no link breaks. Not in force until the pull requests merge.
