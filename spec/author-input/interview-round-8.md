@@ -335,3 +335,17 @@ Change "How it is built" to "Spec-driven Development". Move "Powered by" inside 
 The author, 2026-12-06, in the project thread: "https://isvara-next.vercel.app/tools is missing the Cost and Price calculator. Add it back. The current tool is confusing, not user friendly. It should use a flow to guide, so the widgets are related. VMware Admin must be able to see how the numbers are connected."
 
 **Result:** SCOPE-9 no longer drops the cost calculator. isvara's R-TOOL-001 loses it from the dropped list, and R-TOOL-010 to R-TOOL-013 in [tools.md](https://github.com/e1-rahabok/isvara/blob/main/requirements/tools.md) specify it as a flow of six steps in which each step shows the numbers it takes from the step before, with the formula and the values filled in. Claude's design: the page keeps its old address `/tools/cost-calculator`, so old links work; the VMs per host come from the capacity planner's module; every price is a typed input with an example default from the author's workbook, marked as an example; the saving is a result and may be negative. The author's earlier review of the tool (isvara's [tools-review.md](https://github.com/e1-rahabok/isvara/blob/main/requirements/tools-review.md), section 9) stands. Not in force until the pull requests merge.
+
+## Home page: one-line title, the big picture as one infographic, full-width Search and Ask
+
+The author, 2026-12-06, in the project thread:
+
+"On the home page, the title "Private Cloud Management" should be 1 line, not 2. To make space, shift "The Big Picture" down, at the same vertical position with the text "Best practices for running a VMware-based private cloud for enterprises."
+
+Replace the entire section of "The Big Picture" with a single, simple infographic. Similar to the infographic at https://isvara-next.vercel.app/concept, but far less word. It should show minimal text, such as just "The Book", "The Site", "The Brain", etc. Clicking on it will open the https://isvara-next.vercel.app/concept.
+
+The Search bar and The Ask bar can then span the full width. This gives more space to type.
+
+Is it clear?"
+
+**Result:** isvara's [home.md](https://github.com/e1-rahabok/isvara/blob/main/requirements/pages/home.md), R-SITE-002 and the wireframes of the home page. Claude's design: the labels are the six names of the concept page's drawing (The Book, The Workshop, The Site, The AI Brain, The Data, The Demo), the whole drawing is one link to the site's own `/concept`, and on a phone the page keeps its short set with no infographic, as before. Not in force until the pull requests merge.
