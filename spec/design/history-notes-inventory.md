@@ -40,6 +40,6 @@ Many hits are not narration: a vendor document's revision date, a blog's author,
 
 ## Left for later
 
-- Why lines of requirements that open with "on <date>": 25 in workspace.md. Each needs its reason kept, line by line.
+- Why lines of requirements: the date and the name are removed from 14 in workspace.md; each keeps its reason.
 - The dated working notes of agent-e2's project folder (question audits, pairing plans): they are records of work, kept until a reader needs less.
 - Agent E2's knowledge files: one line in the cluster risk model names the author's decision. A change there runs the retrieval check first.

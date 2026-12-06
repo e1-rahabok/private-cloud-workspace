@@ -161,7 +161,7 @@ Test scenarios:
 
 ### R-WS-012 Every repository keeps its dependencies and workflows safe
 
-Why: on 2026-11-28 isvara.io ran a Next.js release with a critical advisory and no alert reported it, and one workflow ran with the default token rights. A workflow that held the gateway key would spend the author's money on every pull request.
+Why: isvara.io ran a Next.js release with a critical advisory and no alert reported it, and one workflow ran with the default token rights. A workflow that held the gateway key would spend the author's money on every pull request.
 
 Source: DESIGN-25, DESIGN-26; DESIGN-31 (no GitHub workflow holds the gateway key).
 
@@ -267,7 +267,7 @@ Test scenarios:
 
 ### R-WS-016 One document holds each milestone's status, and everything else is drawn from it
 
-Why: on 2026-11-28 the roadmap marked M3 done while the roadmap image still showed M3 as not started and M2 as in progress, and M3's seven work lines stayed unticked. The author saw two answers to one question. The image, its text and the unticked lines were written by hand at other times than the heading, and no check compared them (DEPENDENCY-1, the author reviews from what the documents say).
+Why: the roadmap marked M3 done while the roadmap image still showed M3 as not started and M2 as in progress, and M3's seven work lines stayed unticked. The roadmap gave two answers to one question. The image, its text and the unticked lines were written by hand at other times than the heading, and no check compared them (DEPENDENCY-1, the author reviews from what the documents say).
 
 Source: the author, 2026-11-29: "how come M3 says it's done but image says not done? I thought we're doing SDD?"; DESIGN-33; DESIGN-21.
 
@@ -338,7 +338,7 @@ Test scenarios:
 
 ### R-WS-019 Rules and facts live in the repositories, and the platform's memory holds pointers
 
-Why: by 2026-11-30 the project's memory held 21 files beside the project instructions: a second copy of the rules that the author's team cannot read and no check reads, with lines gone stale. Two copies of a fact drift apart (PRINCIPLE-5). An offer to cut the memory back was made in the chat on 2026-11-28, written nowhere, and never carried out.
+Why: the project's memory held 21 files beside the project instructions: a second copy of the rules that the author's team cannot read and no check reads, with lines gone stale. Two copies of a fact drift apart (PRINCIPLE-5). An offer to cut the memory back was made in the chat, written nowhere, and never carried out.
 
 Source: the author, 2026-11-30 ([round 6](../author-input/interview-round-6.md#the-author-as-the-tester-and-rules-kept-in-memory)): "I notice you kept on adding 21 files in Memory. You also still keep the instruction. You told me you did not need them and would change them to point to Github. Why didn't you do it?"; DESIGN-22; PRINCIPLE-5.
 
@@ -357,7 +357,7 @@ Test scenarios:
 
 ### R-WS-020 A milestone cannot go to review while a test scenario of it is still "to write"
 
-Why: on 2026-11-30, 86 of the 216 test scenarios of isvara's requirements read "to write" (107 of 236 once the scenarios of this change are counted). Each is a requirement with no test yet, so a milestone can be built, passed by QA and shown to the author with a requirement nothing checks; the traceability check (DESIGN-8) passes because a scenario exists in words.
+Why: 86 of the 216 test scenarios of isvara's requirements read "to write" (107 of 236 once the scenarios of this change are counted). Each is a requirement with no test yet, so a milestone can be built, passed by QA and shown to the author with a requirement nothing checks; the traceability check (DESIGN-8) passes because a scenario exists in words.
 
 Source: the author, 2026-11-30 ("Write these into the spec. Ignore accessibility. Focus on security and performance"), on the gap list of the read-only review of isvara; DESIGN-8; R-WS-018; Claude's call on the start at M5, so that M4's step 1, now being built, is not blocked by its own lines.
 
@@ -379,7 +379,7 @@ Test scenarios:
 
 ### R-WS-022 A milestone that waits for the author's review does not hold up the next one, and every place shows it
 
-Why: on 2026-12-01 the author asked, on seeing the roadmap, "Did you forget to update the roadmap?" M4 had been started on the author's word while M3.6 waited for the author's review. The gate, the image, its description and M4's review page all read the first milestone that is not done as the only open one, so the image showed M3.6 as in progress and M4 as not started, and M4's page said it had not opened, while the roadmap and nine merged pull requests said the reverse. The method had no state for "finished, waiting for the author", so the author's go and the tools disagreed.
+Why: M4 had been started on the author's word while M3.6 waited for the author's review. The gate, the image, its description and M4's review page all read the first milestone that is not done as the only open one, so the image showed M3.6 as in progress and M4 as not started, and M4's page said it had not opened, while the roadmap and nine merged pull requests said the reverse. The method had no state for "finished, waiting for the author", so the author's go and the tools disagreed.
 
 Source: the author, 2026-11-30 ("Start M4") and 2026-12-01 ("Did you forget to update the roadmap in private cloud workspace? ... We are still doing SDD, right?"); DESIGN-33; DESIGN-21; R-WS-016.
 
@@ -401,7 +401,7 @@ Test scenarios:
 
 ### R-WS-023 Every merged pull request is on the roadmap, and work starts only on a line that exists
 
-Why: on 2026-11-30 and 2026-12-01 nine pull requests merged for M4, M3.6 and the specification (isvara 81 to 86, workspace 171 to 173), and none of them was ticked or written as a line of ROADMAP.md; they merged before the daily check existed, so the check does not list them. M4 had two work lines when its first build began, so no pull request of M4's step 1 had a line to tick (Rules of the milestones: the first pull request of a milestone writes its lines). The roadmap lagged the work by about a day, and the author found it from the image. The rule "the architect updates the roadmap after each merge" has no trigger in a project that runs one thread for each step, so it failed (R-WS-016 failed the same way for the status).
+Why: nine pull requests merged for M4, M3.6 and the specification (isvara 81 to 86, workspace 171 to 173), and none of them was ticked or written as a line of ROADMAP.md; they merged before the daily check existed, so the check does not list them. M4 had two work lines when its first build began, so no pull request of M4's step 1 had a line to tick (Rules of the milestones: the first pull request of a milestone writes its lines). The roadmap lagged the work by about a day, and the author found it from the image. The rule "the architect updates the roadmap after each merge" has no trigger in a project that runs one thread for each step, so it failed (R-WS-016 failed the same way for the status).
 
 Source: the author, 2026-12-01 ("what else do you forget to update in terms of the spec?"); R-WS-016; R-WS-018; DESIGN-33; DESIGN-36.
 
@@ -474,7 +474,7 @@ Test scenarios:
 
 ### R-WS-025 No repository is public until its audit row passes
 
-Why: on 2026-12-01 four of the five repositories were found public with no audit on record, one of them holding Broadcom's vendor PDFs, and the author said that every repository we work on is public and must look professional. A repository made public cannot be made private again without its copies, forks and caches staying out there; a secret or a copyrighted file in its history stays readable.
+Why: four of the five repositories were found public with no audit on record, one of them holding Broadcom's vendor PDFs, and the author said that every repository we work on is public and must look professional. A repository made public cannot be made private again without its copies, forks and caches staying out there; a secret or a copyrighted file in its history stays readable.
 
 Source: the author, 2026-12-01 ("The new Isvara-next repository should be public. [...] all these repositories you are working on, they are public"); DESIGN-24; the audit in [public-readiness.md](../design/public-readiness.md).
 
@@ -512,7 +512,7 @@ Test scenarios:
 
 ### R-WS-038 The owner applies the GitHub settings of the public repositories after release 1.0
 
-Why: the author set the order on 2026-12-01: the settings wait until release 1.0 is out. Until then a stranger can read and fork the five repositories, and nobody has switched on the protections that make `main`, the alerts and the workflows safe against a mistake or an attack, so the gap stays on the list instead of being forgotten.
+Why: the settings wait until release 1.0 is out. Until then a stranger can read and fork the five repositories, and nobody has switched on the protections that make `main`, the alerts and the workflows safe against a mistake or an attack, so the gap stays on the list instead of being forgotten.
 
 Source: the author, 2026-12-01 ("GitHub settings can wait after release 1.0"); DESIGN-24; R-WS-026, which keeps the files; [public-readiness.md](../design/public-readiness.md); finding 1 of [best-practice-review.md](../design/best-practice-review.md).
 
@@ -531,7 +531,7 @@ Test scenarios:
 
 ### R-WS-027 The architect reviews best practice at each milestone's start and before anything goes public
 
-Why: on 2026-12-01 the author had to spot missing branch protection, security policies and update settings, because every check answered a request and nobody owned the question of what a professional team already has.
+Why: the author had to spot missing branch protection, security policies and update settings, because every check answered a request and nobody owned the question of what a professional team already has.
 
 Source: the author, 2026-12-01 ("each time I found you overlooked something, I always ask: What else do you miss?"); DESIGN-24.
 
@@ -581,7 +581,7 @@ Test scenarios:
 
 ### R-WS-029 The gateway key has a monthly budget and an alert
 
-Why: on 2026-12-01 one gateway key had spent US$373.92 of US$400 with no reset and no alert, three of six budgets had no alert and three alerted only at 100%, and the only monthly cap, US$200 on the team, is four times the US$50 a month meant for isvara.io. A leaked or looping key then spends the author's money before anyone looks.
+Why: one gateway key had spent US$373.92 of US$400 with no reset and no alert, three of six budgets had no alert and three alerted only at 100%, and the only monthly cap, US$200 on the team, is four times the US$50 a month meant for isvara.io. A leaked or looping key then spends the author's money before anyone looks.
 
 Source: CONSTRAINT-1; Q-WS-104; DESIGN-20; the review of 2026-12-01, finding 3; the author, 2026-12-02: "It's a demo. Use existing one" (no new keys: the deployments and test runs keep sharing the existing key); the author, 2026-12-02: "Defer the alerts after release 1. I need to see the demo side by side first".
 
@@ -668,7 +668,7 @@ Test scenarios:
 
 ### R-WS-034 The tutorial teaches every rule in force, and the parallel site shows the same text
 
-Why: the author asked on 2026-12-01 whether the tutorial is current and complete. The tutorial's last change is [25e98b0](https://github.com/e1-rahabok/private-cloud-workspace/commit/25e98b0) (2026-12-01); the copy on the parallel site is pinned to [0bf993a](https://github.com/e1-rahabok/private-cloud-workspace/commit/0bf993a) and differs in chapters 2, 13, 16, 18, 19, the README, the rules template and the four drawings. Chapters 16, 17 and 18 still say "two sessions" or "two kinds of session" after the method moved to three roles. The rules template has none of the sections Need, Order of work, QA, Where rules live, Best-practice review, Replies to the author and Spending that this project's CLAUDE.md has. Rules added since 2026-11-30 are not taught: the four roadmap states and the ledger, the capability-parity gate, the same-branch check, the public-readiness audit and the repository hygiene, the best-practice review, and fork-and-deploy.
+Why: the tutorial had to be checked for currency and completeness. The tutorial's last change is [25e98b0](https://github.com/e1-rahabok/private-cloud-workspace/commit/25e98b0); the copy on the parallel site is pinned to [0bf993a](https://github.com/e1-rahabok/private-cloud-workspace/commit/0bf993a) and differs in chapters 2, 13, 16, 18, 19, the README, the rules template and the four drawings. Chapters 16, 17 and 18 still say "two sessions" or "two kinds of session" after the method moved to three roles. The rules template has none of the sections Need, Order of work, QA, Where rules live, Best-practice review, Replies to the author and Spending that this project's CLAUDE.md has. Rules added after that change are not taught: the four roadmap states and the ledger, the capability-parity gate, the same-branch check, the public-readiness audit and the repository hygiene, the best-practice review, and fork-and-deploy.
 
 Source: the author, 2026-12-01: "Have you been updating the Tutorial? Is it completely done? Does it enable VMware admin to master SDD?"; R-WS-017; R-WS-021 to R-WS-029; DESIGN-34; DESIGN-36.
 
@@ -713,7 +713,7 @@ Test scenarios:
 
 ### R-WS-036 Scanners that read the code run on every pull request
 
-Why: a review by reading finds what the reader thinks of; on 2026-12-01 the first scan found a dependency gate that DESIGN-25 describes and the CI lacks (SEC-6), and an unpinned dependency set in Agent E2 (SEC-16). A scanner repeats the same check on every change.
+Why: a review by reading finds what the reader thinks of; the first scan found a dependency gate that DESIGN-25 describes and the CI lacks (SEC-6), and an unpinned dependency set in Agent E2 (SEC-16). A scanner repeats the same check on every change.
 
 Source: the author, 2026-12-01 ("Does it have security loop holes?"); DESIGN-24, DESIGN-25; [security-review.md](../design/security-review.md), SEC-6, SEC-7, SEC-16.
 
@@ -749,7 +749,7 @@ Test scenarios:
 
 ### R-WS-039 A page a person reads is written in that person's words
 
-Why: on 2026-12-02 the author found AI-written pages for people that still held generated wording, although the writing rules already forbade it. The word list reads only Markdown documents and finds only listed words, so the live pages passed every check while they showed internal milestone, question and contract IDs, a "Does, Sends, Reads" template, a sentence that talks about itself ("in plain words") and the slogan "Until you've defined good, every complaint is a crisis".
+Why: pages for people written by AI still held generated wording, although the writing rules already forbade it. The word list reads only Markdown documents and finds only listed words, so the live pages passed every check while they showed internal milestone, question and contract IDs, a "Does, Sends, Reads" template, a sentence that talks about itself ("in plain words") and the slogan "Until you've defined good, every complaint is a crisis".
 
 Source: the author's answer to Q-WS-45 ("Tell him the source is not designed for human, but for LLM"); CONSTRAINT-11; the author, 2026-12-02: "Why didn't you remove AI-Speak, LLM-ese from AI-written page? Isn't the instruction already in your instruction? What does it take so you write for Human when a page is for human?"; R-WS-006; DESIGN-7; for the quote clause, CONSTRAINT-11 (the Book holds only the author's text), the author's 2026-11-29 ruling on the 2am incident text (leave it as it is) and the architect's ruling of 2026-12-02 that the author's quotes stay verbatim. No message of the author about quotes in general is recorded in [spec/author-input/](../author-input), so this clause is a design call by the architect and is listed for the author's review.
 
@@ -824,7 +824,7 @@ Test scenarios:
 
 ### R-WS-041 The rules a thread must follow are a short core that names its checks
 
-Why: the author found that threads promise "from now on" a change and do not make it, and that the rule files were too long for a thread to tell a mandatory rule from a secondary one. About 320 rule lines in 42,000 words ranked nothing, and the one rule that writes a correction into a file was one of 27 bullets.
+Why: threads promised "from now on" a change and did not make it, and the rule files were too long for a thread to tell a mandatory rule from a secondary one. About 320 rule lines in 42,000 words ranked nothing, and the one rule that writes a correction into a file was one of 27 bullets.
 
 Source: the author, 2026-12-03, in the project chat (interview round 8, section Repeated promises of change) and "You decide. You know your own needs best"; DESIGN-22; [rules-trim-proposal.md](../design/rules-trim-proposal.md).
 
