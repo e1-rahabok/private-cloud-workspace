@@ -64,3 +64,9 @@ The author, 2026-12-06, in the project thread: "Why do we have Quiz of the week,
 The author, 2026-12-06, in the project thread, looking at the drawing "The Book and five more parts, all fed by one knowledge base": "\"The Workshop\" uses everything (The Book, The Site, The Demo), so place it at the end. The Site uses The Book directly also, not just via Agent E2. So your diagram is wrong."
 
 **Result:** the drawing of the concept page, drawn by [tools/diagrams.py](../../tools/diagrams.py), and its copies on isvara.io's home page and concept page. The Workshop is the last box, with an arrow into it from the Book, the Site and the Demo; the old arrows from the Book to the Workshop and from the Workshop to the Site are gone. The Site's arrow from the Book stays and is labelled "the Book to read and download". Not in force until the pull requests merge.
+
+## Home page: "Since your last visit" after release 1.0
+
+The author, 2026-12-06, in the project thread: "Defer "Since your last visit" to after Release 1.0."
+
+**Result:** R-SITE-024 in isvara's [site.md](https://github.com/e1-rahabok/isvara/blob/main/requirements/site.md), with the milestone line "after release 1.0"; R-SITE-009 and R-JOURNEY-004 lose the box; the home page code, wording and wireframe lose it; ROADMAP.md holds a line in M4 and a line after release 1.0. Claude's reading: only the home page's box and its feature wait. What's New, the phone's "This week" and the visit date kept for the welcome strip and "Continue reading" stay in release 1.0.
