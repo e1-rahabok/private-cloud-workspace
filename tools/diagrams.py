@@ -54,27 +54,28 @@ def part(x, y, w, role, name, lines, kind, h=None):
 
 
 def parts() -> None:
-    """README.md: the six parts, who each is for, and what flows between them."""
-    k.begin(960, 560)
+    """README.md: the six parts, who each is for, and what flows between them; the Workshop comes last and uses the Book, the Site and the Demo."""
+    k.begin(990, 720)
     k.t(20, 30, "The Book and five more parts, all fed by one knowledge base", 16, "bold")
     k.legend(20, 44, [("By people, for people", "prod"), ("For AI to read", "method"),
                       ("For people, built with AI", "shared"), ("No AI", "white")])
 
     part(20, 100, 250, "The Book", "Private Cloud Management, 5th edition", ["Executive Summary and 4 parts, with", "spreadsheets, slides, diagrams."], "prod", h=100)
-    part(355, 100, 250, "The Workshop", "Operationalize Your World", ["A 1-day workshop for VMware IT", "practitioners, on the SP5 Framework."], "prod", h=100)
     part(690, 100, 250, "The Site", "isvara.io", ["Public website for learning:", "the Book to read and download,", "tools, practice and Ask."], "shared", h=100)
     part(355, 270, 250, "The AI Brain", "Agent E2", ["Holds the knowledge, for AI to read.", "Answers questions; defines every", "KPI, threshold and metric name."], "method", h=100)
     part(20, 440, 250, "The Data", "VCF vCommunity Adapter", ["Management pack for VCF Operations.", "Calculates the Agent E2 KPIs;", "adds features. No AI."], "white", h=100)
     part(690, 440, 250, "The Demo", "Private Cloud Manager (PCM)", ["Web app for operations teams.", "Shows the KPIs; Agent E2 explains", "them. A demo in release 1.0."], "shared", h=100)
+    part(355, 600, 250, "The Workshop", "Operationalize Your World", ["A 1-day workshop for VMware IT", "practitioners, on the SP5 Framework."], "prod", h=100)
 
-    k.arrow([(145, 100), (145, 78), (815, 78), (815, 100)], "the Book to download", 480, 71)
-    k.arrow([(270, 150), (355, 150)], "SP5 Framework", 312, 143)
-    k.arrow([(605, 150), (690, 150)], "stands behind", 648, 143)
+    k.arrow([(145, 100), (145, 78), (815, 78), (815, 100)], "the Book to read and download", 480, 71)
     k.arrow([(145, 200), (145, 320), (355, 320)], "extracted; kept in agreement", 145, 260)
     k.arrow([(605, 320), (780, 320), (780, 200)], "Book text; Ask Agent E2", 690, 313)
     k.arrow([(420, 370), (420, 490), (270, 490)], "KPI definitions, names", 345, 483)
     k.arrow([(540, 370), (540, 470), (690, 470)], "explains the KPIs", 615, 463)
     k.arrow([(270, 520), (690, 520)], "KPIs, read from VCF Operations", 480, 513)
+    k.arrow([(20, 150), (8, 150), (8, 650), (355, 650)], "teaches the Book", 180, 643)
+    k.arrow([(815, 540), (815, 630), (605, 630)], "uses the Demo", 710, 623)
+    k.arrow([(940, 150), (970, 150), (970, 670), (605, 670)], "uses the Site", 790, 663)
     k.finish(str(ROOT / "images" / "parts.svg"))
 
 
