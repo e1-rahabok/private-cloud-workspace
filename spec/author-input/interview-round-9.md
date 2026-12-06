@@ -87,3 +87,11 @@ The author, 2026-12-06, in the project thread: "Why do you need to ask me for th
 
 **Result:** method/roles-and-order-of-work.md: the implementer runs the local checks before the first push and lists a self-check in the pull request before asking for QA; rulings on the same page go in one pull request; pull requests on the same files merge in a declared order; QA starts when CI is green and sends its verdict as one numbered list; nothing merges on a failing check. Quality gates are unchanged: QA still runs every scenario and the implementer still merges after QA's pass. Not in force until the pull request merges.
 
+## A ruling that moves work updates the roadmap: the architect decides it
+
+The author, 2026-12-06, in the project thread: "Why do you need my approval for this? We're in the SDD mode right? You come to me for requirements, scope, money, etc. This seems to be a design decision?"
+
+**Result:**
+- The rule that a ruling which moves, defers, adds or drops work edits ROADMAP.md in the same pull request, and the check that an after-release-1.0 requirement is named in ROADMAP.md, are design decisions of the architect. No approval is asked.
+- Changes: R-WS-046 in workspace.md; the roadmap line in M4.6; [method/roles-and-order-of-work.md](../../method/roles-and-order-of-work.md); [tools/roadmap_coverage.py](../../tools/roadmap_coverage.py); the section After release 1.0 of ROADMAP.md.
+- Not in force until the pull request merges.

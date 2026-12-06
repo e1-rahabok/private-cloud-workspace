@@ -1,6 +1,6 @@
 # Requirements and tests
 
-Read when the task matches. The mandatory core is in [CLAUDE.md](../CLAUDE.md). Read before writing a requirement, a test or a check.
+Core: [CLAUDE.md](../CLAUDE.md). Read before writing a requirement, a test or a check.
 
 ## Requirements
 
@@ -9,7 +9,7 @@ Read when the task matches. The mandatory core is in [CLAUDE.md](../CLAUDE.md). 
 - Change an item in place when its input changes. Keep no decision log; git keeps the history.
 - Write at least one test scenario that would fail if the reason on the `Why:` line were not met. A check that compares the build with its own description proves only that the two agree.
 - Before writing a requirement on existing behaviour: read the code that implements it.
-- A rule states a limit; a spec states what the thing is. A product with pages has one short page spec for each address: purpose, sections in order, what the visitor can do, where the content comes from. The spec changes before its page. The product's CI fails when a page has no spec. Requirements and a list of pages do not stand in for it.
+- A rule states a limit; a spec states what the thing is. A product with pages has one short page spec for each address: purpose, sections in order, what the visitor can do, where the content comes from. The spec changes before its page, and CI fails when a page has none. Requirements and a list of pages do not stand in for it.
 
 ## Tests and checks
 

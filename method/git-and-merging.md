@@ -1,6 +1,6 @@
 # Git and merging
 
-Read when the task matches. The mandatory core is in [CLAUDE.md](../CLAUDE.md). Read before a branch, a pull request or a merge.
+Core: [CLAUDE.md](../CLAUDE.md). Read before a branch, a pull request or a merge.
 
 ## Method
 
@@ -26,5 +26,5 @@ Read when the task matches. The mandatory core is in [CLAUDE.md](../CLAUDE.md). 
 - When a Dependabot pull request's checks have passed: merge it as your own (DESIGN-25).
 - When a workflow writes a branch of its own, such as PCM-Adapter's `badges`: add it to `keep` in that repository's [`.github/workflows/branch-cleanup.yml`](../.github/workflows/branch-cleanup.yml).
 - Branches are Claude's own work. A session never deletes one and never asks the author to keep, delete or judge one: a branch that is not ahead of `main`, or whose pull request is closed, goes by the cleanup workflow (author's record: [round 8](../spec/author-input/interview-round-8.md), section Branches are Claude's responsibility).
-- Open the pull request of every branch you push, in the same turn, a test branch included. When the work ends without a merge, close the pull request with a comment: the cleanup then deletes the branch, and the closed pull request holds the commits (R-WS-043; author's record: [round 8](../spec/author-input/interview-round-8.md), section Branches left behind by closed pull requests and test branches). The cleanup run fails and names a branch ahead of `main` that has no pull request after a day; open its pull request.
+- Open the pull request of every branch you push in the same turn, test branches included. When the work ends unmerged, close the pull request with a comment: the cleanup then deletes the branch, and the closed pull request holds the commits (R-WS-043; author's record: [round 8](../spec/author-input/interview-round-8.md), section Branches left behind by closed pull requests and test branches). After a day the cleanup run fails and names a branch ahead of `main` with no pull request; open one.
 - When a pull request left open by an earlier session is overtaken by `main`: close it with a comment that links where its content is now, and keep its branch. When it holds content the specification lacks: list it for the author.

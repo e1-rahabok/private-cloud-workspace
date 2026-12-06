@@ -1,11 +1,10 @@
 # Spending
 
-Read when the task matches. The mandatory core is in [CLAUDE.md](../CLAUDE.md). Read before a step that spends money.
+Core: [CLAUDE.md](../CLAUDE.md). Read before a step that spends money.
 
 ## Method
 
-- Before a step enters a plan, a milestone or a pull request: name the need it serves, a goal or a requirement of the specification or a change it verifies. When no need can be named: drop the step.
-- Before running, building or buying anything: name its need the same way.
+- Before a step enters a plan, a milestone or a pull request, and before running, building or buying anything: name the need it serves, a goal or a requirement of the specification or a change it verifies. When no need can be named: drop the step.
 - Need comes before cost and time. Cost and time decide how a needed step is done, and never make an unneeded step worth doing.
 
 - Before a step that spends the author's money enters the specification or a milestone: tell the author its need (section Need), then its cost, its time and the cheaper test it was weighed against.

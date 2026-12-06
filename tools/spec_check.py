@@ -17,6 +17,8 @@ Rules (spec/README.md, spec/requirements/README.md, R-WS-003, DESIGN-8):
 - Every brief item and design choice ("- **PREFIX-n Title.**") has a unique ID and its lines (FIELDS): a "Why:",
   or an assumption's "Status:", a risk's "Effect:", "Reduced by:" and "Acts:", a dependency's "Provided by:" and
   "Needed by:"; a design choice also has "Rejected:" and "Serves:". Every ID either names exists.
+- Every requirement whose Milestone line says after release 1.0 is named in the section After release 1.0 of
+  ROADMAP.md (R-WS-046, tools/roadmap_coverage.py).
 - Every contract row in spec/design/system.md, section Contracts, names a check file in contract-checks/ that
   exists and that contract-checks/run_all.py runs, or says it is planned in a ROADMAP milestone (R-WS-001).
 
@@ -30,6 +32,7 @@ import re
 import sys
 from pathlib import Path
 
+import roadmap_coverage
 from requirement_files import add_repos_argument, files
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -182,6 +185,8 @@ def main() -> int:
             problems.append(f"{fname}: {sid} says it runs '{where}'; use anywhere or lab")
     problems += item_problems(ids, reqs, read_all=not unread)
     problems += contract_problems()
+    problems += roadmap_coverage.problems((ROOT / "ROADMAP.md").read_text(encoding="utf-8"),
+                                          [(f.name, f.path.read_text(encoding="utf-8")) for f in req_files])  # R-WS-046
     for p in problems:
         print(f"FAIL {p}")
     for repo in unread:

@@ -10,7 +10,7 @@ Rules, tools and paths of this project: Private Cloud Manager and its repositori
 - Requirements: [spec/requirements](spec/requirements). Review pages: [spec/review](spec/review)`/M<n>.md`.
 - System design, contracts C1 to C5 and design choices: [spec/design/system.md](spec/design/system.md). Test plan: [spec/test-plan.md](spec/test-plan.md).
 - Before acting, also read [spec/brief.md](spec/brief.md) and [spec/design/system.md](spec/design/system.md).
-- The Book's outline: the author's table-of-contents Word files, five small files with only the headings, in `downloads/toc/` of the media store (`<NEXT_PUBLIC_BOOK_MEDIA_BASE>/downloads/toc/<name>`), are the authority for heading hierarchy and numbering (R-CONTENT-029 in isvara's [content.md](https://github.com/e1-rahabok/isvara/blob/main/requirements/content.md)). Any thread that touches a Book heading reads them before any full Word file or PDF. While they cannot be reached, read the Markdown headings in isvara's [`build/website/book/books/`](https://github.com/e1-rahabok/isvara/tree/main/build/website/book/books) on `main`, or the PDF bookmarks, and say so.
+- The Book's outline: the author's table-of-contents Word files, five small files with only the headings, at `<NEXT_PUBLIC_BOOK_MEDIA_BASE>/downloads/toc/<name>` in the media store, are the authority for heading hierarchy and numbering (R-CONTENT-029 in isvara's [content.md](https://github.com/e1-rahabok/isvara/blob/main/requirements/content.md)). Any thread that touches a Book heading reads them before any full Word file or PDF. While they cannot be reached, read the Markdown headings in isvara's [`build/website/book/books/`](https://github.com/e1-rahabok/isvara/tree/main/build/website/book/books) on `main`, or the PDF bookmarks, and say so.
 - Writing rules: [writing/README.md](writing/README.md), checked by [tools/style.py](tools/style.py).
 
 ## Checks before each commit
@@ -18,6 +18,7 @@ Rules, tools and paths of this project: Private Cloud Manager and its repositori
 - `python tools/milestone_gate.py --check origin/main`
 - `python tools/claude_md_copies.py`: the core stays short and names its checks (tools/core_rules.py, R-WS-041), and every child repository has this CLAUDE.md and its own CLAUDE-PROJECT.md. CI checks all but isvara, which the workspace's CI does not check out.
 - `python tools/core_rules.py`
+- `python tools/roadmap_coverage.py --repos agent-e2 PCM-Adapter private-cloud-manager isvara`
 - `python tools/milestone_review.py`, `python tools/docs.py`, `python tools/style.py`, `python tools/spec_check.py`
 - Before and after changing a contract in [spec/design/system.md](spec/design/system.md), section Contracts: `uv run contract-checks/run_all.py`, with the changed branch checked out in its clone.
 
