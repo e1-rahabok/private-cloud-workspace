@@ -10,7 +10,7 @@ VMware administrators have the author's knowledge inside their own private cloud
 
 What release 1.0 holds and why is in the [brief](spec/brief.md): its goals and success (GOAL-4, GOAL-5), its scope (SCOPE-1 to SCOPE-11, and SCOPE-20) and what waits until after it (SCOPE-12 to SCOPE-19). How it is built is in the [system design](spec/design/system.md), and how it is proven in the [test plan](spec/test-plan.md). isvara.io's rebuild comes first and is most of the work (M4 to M7); PCM's live demo (M8) needs the lab, and Your own vCenter (M9), a standalone web application that isvara.io hosts and links to, comes last because it is not urgent. It needs only M2, never M7.
 
-![Release 1.0 milestones and what each depends on: Claude's method done before them; M1 to M3.5 done; M3.6 in review; M4 in progress; M4.5 to M9 not started; M1 leads to M2; M2 to M3 and M4; M3 to M3.5, M5 and M8; M3.5 to M3.6; M4 to M4.5, M5 and M6; M5 and M6 to M7; M4.6 and M9 have no arrow; M9 needs only M2](images/roadmap.svg)
+![Release 1.0 milestones and what each depends on: Claude's method done before them; M1 to M3.5 done; M3.6 in review; M4 in progress; M4.5 to M10 not started; M1 leads to M2; M2 to M3 and M4; M3 to M3.5, M5 and M8; M3.5 to M3.6; M4 to M4.5, M5 and M6; M5 and M6 to M7; M4.6 and M9 have no arrow; M9 needs only M2; M10, after release 1.0, needs M9](images/roadmap.svg)
 
 <details>
 <summary>Text of the diagram, for readers that cannot see it</summary>
@@ -32,6 +32,7 @@ Boxes, nested as drawn:
 - **Rules trimmed** (Not started): Core of 12 rules; task files, hook, size check
 - **Interactive diagrams** (Not started): The Book's doors as text-bearing drawings
 - **M9 Your own vCenter** (Not started): Standalone app, hosted on isvara.io; needs only M2
+- **M10 Live vCenter link** (Not started): After release 1.0; on premises, read-only vCenter link
 
 Arrows (from, to, label):
 - Claude's method --> M1 Release 1.0 specified
@@ -45,6 +46,7 @@ Arrows (from, to, label):
 - M5 isvara.io Ask --> M7 isvara.io switch-over
 - M4 isvara.io reading --> M6 isvara.io practice
 - M6 isvara.io practice --> M7 isvara.io switch-over
+- M9 Your own vCenter --> M10 Live vCenter link
 - PCM public demo --> Tutorial online
 - M4 isvara.io reading --> Interactive diagrams
 
@@ -365,12 +367,24 @@ The blockers of M5 to M9, who clears each, the author's one list of steps and th
 - **Runs:** in a cloud session. No paid step, no model call and no lab. The hosted copy reaches the parallel site first, and the live isvara.io only after the author's look (CONSTRAINT-10, DESIGN-29); a copy on premises is not held by that look.
 - **In plain words:** isvara.io already holds a mock vCenter, the Fleet Console, which the rebuilt site hides because its checks hold numbers of their own. M9 turns its features into an application of its own, named "Your own vCenter": the vCenter screens, the Fleet level above vCenter, the ten Fleet tabs, host summaries and a sample fleet. It makes no claim in the guide's name, and it leaves out the old Ask button, which is retired. It is not a download: an administrator forks the source, builds a folder of static files, copies it to any web server in their private network, and pulls your later changes into their fork. isvara.io shows a copy of the same files. You will change it many times afterwards; M9 only gives you the starting copy. The health check stays exactly as it is.
 - **What changes:** for visitors, one hosted copy under Tools and a link to its source. For VMware administrators, a source repository to fork, with a README that says how to build, deploy on premises and take updates. For you, a base to change, and one look at the hosted copy on the parallel site before it goes live.
-- **Left out on purpose:** every change you plan to make to the copy; each will be specified first. The health check's future. Any connection to a visitor's own vCenter. Any installer, release zip or package to download. Signed releases and a software bill of materials, which have nothing to sign when nothing is downloaded. The link from the live isvara.io until you say go.
+- **Left out on purpose:** every change you plan to make to the copy; each will be specified first. The health check's future. Any connection to a visitor's own vCenter (M10, after release 1.0). Any installer, release zip or package to download. Signed releases and a software bill of materials, which have nothing to sign when nothing is downloaded. The link from the live isvara.io until you say go.
 - **What I need from you:** nothing to start. Your look at the hosted copy on the parallel site. The source is the isvara repository, which you said to make public. The source carries no licence file (Q-WS-147).
 - [x] The application's requirements: a standalone application shared as source to fork, hosted as a copy on the parallel site, independent of M7. Specified in isvara#91 and [workspace#178](https://github.com/e1-rahabok/private-cloud-workspace/pull/178). QA: passed before the repository reset of 2026-12-01.
 - [ ] The application Your own vCenter: a rebuilt vCenter screen with a Fleet level above it, copied from the Fleet Console, with synthetic data only, that builds and runs by itself, is forked and deployed on premises from its source, and is hosted as a copy on the parallel site first (R-VCENTER-001 to R-VCENTER-014). Need: the author wants VMware administrators to learn vibe coding by rebuilding vCenter screens (the author, 2026-12-01).
 - **Requirements:** R-VCENTER-001 to R-VCENTER-014 (isvara's [your-own-vcenter.md](https://github.com/e1-rahabok/isvara/blob/main/requirements/your-own-vcenter.md)).
 - **Release 1.0 is done** when the author has reviewed M9.
+
+### M10 Live vCenter link: not started
+
+- **Outcome:** an administrator who runs Your own vCenter on premises points it at a live vCenter and sees that vCenter's real inventory in the same screens, read only. The hosted copy on isvara.io never offers the connection and the public site stores no credential. This milestone comes after release 1.0: release 1.0 is done when the author has reviewed M9.
+- **Needs:** M9, the application it extends.
+- **Runs:** in the lab, in a session the author opens (CONSTRAINT-6), for every check against a real vCenter. A cloud session writes the specification, and the code and tests that run anywhere, against a fake vCenter.
+- **In plain words:** today the application reads only RVTools files and a sample fleet, and calls no vCenter (M9). M10 adds an optional connection to a live vCenter, for the copy an administrator runs inside their own network. Nothing about the hosted copy changes. How the connection signs in, where its connector runs and how it relates to the VCF vCommunity Adapter are open questions the author answers first; the requirements fix only what holds under every answer.
+- **What changes:** for an administrator on premises, a choice to connect a vCenter, with a read-only account, beside dropping a file. For visitors of isvara.io, nothing. For you, three questions to answer before the build starts.
+- **Left out on purpose:** any write to a vCenter. Any connection from the hosted copy on isvara.io. Any credential kept by the public site, in a browser store or in a log. A change to the VCF vCommunity Adapter, until the third question is answered.
+- **What I need from you:** your answers to three questions, on how the connection signs in, where its connector runs and whether it reads through VCF Operations, and your word to open the milestone. Nothing now.
+- [ ] The live vCenter connection of Your own vCenter, on premises only, read only, with no credential kept by the public site (R-VCENTER-015 to R-VCENTER-017). Specified in isvara#185 and the workspace pull request of this line. Need: the author, 2026-12-06 ([round 9](spec/author-input/interview-round-9.md)): "Which milestone adds a connection to a live vCenter for the Your vCenter application? Naturally this is only for the on premise deployment. If no milestone then add at the end". The design waits for Q-WS-151 to Q-WS-153.
+- **Requirements:** R-VCENTER-015 to R-VCENTER-017 (isvara's [your-own-vcenter.md](https://github.com/e1-rahabok/isvara/blob/main/requirements/your-own-vcenter.md)).
 
 ## Waiting for the author
 

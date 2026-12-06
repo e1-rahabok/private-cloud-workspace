@@ -105,7 +105,7 @@ def roadmap_alt() -> str:
             runs.append((states[mid], [mid]))
     parts = [f"{r[1][0]} to {r[1][-1]} {r[0]}" if len(r[1]) > 2 else " and ".join(r[1]) + f" {r[0]}" if len(r[1]) == 2 else f"{r[1][0]} {r[0]}" for r in runs]
     return ("Release 1.0 milestones and what each depends on: Claude's method done before them; " + "; ".join(parts)
-            + "; M1 leads to M2; M2 to M3 and M4; M3 to M3.5, M5 and M8; M3.5 to M3.6; M4 to M4.5, M5 and M6; M5 and M6 to M7; M4.6 and M9 have no arrow; M9 needs only M2")
+            + "; M1 leads to M2; M2 to M3 and M4; M3 to M3.5, M5 and M8; M3.5 to M3.6; M4 to M4.5, M5 and M6; M5 and M6 to M7; M4.6 and M9 have no arrow; M9 needs only M2; M10, after release 1.0, needs M9")
 
 
 KIND = {"done": "prod", "in review": "method", "in progress": "guest", "not started": "white"}
@@ -114,7 +114,7 @@ KIND = {"done": "prod", "in review": "method", "in progress": "guest", "not star
 def roadmap(out: str | None = None) -> None:
     """ROADMAP.md: the milestones of release 1.0, their state and what each depends on."""
     st = {m: KIND[s] for m, s in milestone_states().items()}
-    k.begin(1060, 510)
+    k.begin(1060, 600)
     k.t(20, 26, "Release 1.0: milestones and what each depends on", 16, "bold")
     k.legend(20, 40, [("Done", "prod"), ("In review", "method"), ("In progress", "guest"), ("Not started", "white")])
     w, h = 190, 70
@@ -139,6 +139,7 @@ def roadmap(out: str | None = None) -> None:
     b(440, 420, "M4.5 Interactive diagrams", ["The Book's doors as", "text-bearing drawings"], st["M4.5"])
     b(230, 420, "M4.6 Rules trimmed", ["Core of 12 rules; task", "files, hook, size check"], st["M4.6"])
     b(860, 420, "M9 Your own vCenter", ["Standalone app, hosted on", "isvara.io; needs only M2"], st["M9"])
+    b(860, 520, "M10 Live vCenter link", ["After release 1.0; on premises,", "read-only vCenter link"], st["M10"])
 
     k.arrow([(210, 115), (230, 115)])
     k.arrow([(420, 115), (440, 115)])
@@ -151,6 +152,7 @@ def roadmap(out: str | None = None) -> None:
     k.arrow([(840, 235), (860, 235)])
     k.arrow([(535, 270), (535, 355), (650, 355)])
     k.arrow([(840, 355), (955, 355), (955, 270)])
+    k.arrow([(955, 490), (955, 520)])
     k.arrow([(325, 270), (325, 320)])
     k.arrow([(480, 270), (480, 420)])
     missing = [m for m in st if m not in boxed]
