@@ -56,7 +56,7 @@ def part(x, y, w, role, name, lines, kind, h=None):
 def parts() -> None:
     """README.md: the six parts, who each is for, and what flows between them."""
     k.begin(960, 560)
-    k.t(20, 30, "One body of knowledge, six parts", 16, "bold")
+    k.t(20, 30, "The Book and five more parts, all fed by one knowledge base", 16, "bold")
     k.legend(20, 44, [("By people, for people", "prod"), ("For AI to read", "method"),
                       ("For people, built with AI", "shared"), ("No AI", "white")])
 
@@ -380,7 +380,7 @@ def tutorial_piles() -> None:
     k.box(340, 70, 260, "Everything the agent found", ["Conflicts, undecided items,", "unstated assumptions,", "missing requirements"], "white", h=82)
     k.box(20, 190, 280, "Input only you can give", ["Does a template count as a VM?", "Who reads the dashboard?"], "prod", h=76)
     k.box(330, 190, 280, "Design the architect decides", ["CSV or JSON for the export?", "Written with options and reasons"], "method", h=76)
-    k.box(640, 190, 280, "Facts to look up", ["Which file lists the columns?", "Read in the files, not asked"], "data", h=76)
+    k.box(640, 190, 280, "Facts to look up", ["Which file lists the columns?", "Read in the files, never asked"], "data", h=76)
     k.arrow([(400, 152), (400, 170), (160, 170), (160, 190)])
     k.arrow([(470, 152), (470, 190)])
     k.arrow([(540, 152), (540, 170), (780, 170), (780, 190)])
