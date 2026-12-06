@@ -307,3 +307,20 @@ The author, 2026-12-06, in the project thread, asking how to find the file of a 
 After Claude proposed a folder of wording files, one for each page, the author, 2026-12-06: "go"
 
 **Result:** [R-WS-045](../requirements/workspace.md) and isvara's R-WORDING-001 to R-WORDING-006 ([wording.md](https://github.com/e1-rahabok/isvara/blob/main/requirements/wording.md)): the wording of the site sits in one folder, one plain file for each page, so the author edits it in the GitHub web editor and a pull request of wording alone needs no roadmap line. Claude's design: the format, the checks and the order of the move are in the requirement. Not in force until the pull requests merge.
+
+## Home page: one set of links, Spec-driven Development
+
+The author, 2026-12-06, in the project thread: "The home page should minimize duplicate. The top menus and the bottom menus overlap. They are showing the same links, and it becomes crowded.
+
+Remove "About Us" and "How it's built" from the top.
+
+Only keep the following from the bottom:
+Downloads
+Manual
+Spec-driven Development
+Write to us
+Team
+
+Change "How it is built" to "Spec-driven Development". Move "Powered by" inside it."
+
+**Result:** isvara's R-SITE-001 and the footer of its design: the header loses About us and How it's built; the footer keeps Downloads, Manual, Spec-driven Development, Write to us and Team; the tutorial is named Spec-driven Development wherever its name shows, and "Powered by" becomes a section of its contents page. Claude's design: the address `/how-its-built` stays, so no link breaks. Not in force until the pull requests merge.
