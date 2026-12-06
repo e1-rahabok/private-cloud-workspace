@@ -68,6 +68,7 @@ The author, 2026-12-06, in the project thread: "It does not make sense. The map 
 - Practice offers the mastery map, the quiz of the week and the 2am game.
 - Changes: R-PRACTICE-001 in isvara's practice.md; the Practice page spec, its wording and wireframe; R-JOURNEY-005.
 - Not in force until the pull requests merge.
+
 ## The concept drawing: the Workshop comes last, and the Site uses the Book directly
 
 The author, 2026-12-06, in the project thread, looking at the drawing "The Book and five more parts, all fed by one knowledge base": "\"The Workshop\" uses everything (The Book, The Site, The Demo), so place it at the end. The Site uses The Book directly also, not just via Agent E2. So your diagram is wrong."
