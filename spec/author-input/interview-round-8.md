@@ -382,3 +382,11 @@ Thoughts? Make sense? If yes proceed to clean up."
 The author, 2026-12-06, answering a decision card on isvara's pull request 36 (the page-writing check) and a second old pull request: "Rebuild 36, close 5".
 
 **Result:** isvara's pull request 36 is 343 commits behind `main` and conflicts, because the site moved into [`build/website`](https://github.com/e1-rahabok/isvara/tree/main/build/website) and the wording folder now exists. The check is rebuilt on a fresh branch from `main`, in the folders of `main`, and its new pull request links pull request 36. Pull request 36 closes, with a link, once the new one has passed QA and merged. R-WS-039 keeps its requirements; its path to the 2am incidents follows the move. Not in force until the pull requests merge.
+
+## Dependabot: grouped weekly updates, major versions ignored
+
+Claude's suggestion, 2026-12-06, in the project thread: "keep security updates and group minor updates weekly. Ignore major bumps until you plan them."
+
+The author, 2026-12-06, in the project thread: "Yes set up"
+
+**Result:** DESIGN-25 in the [system design](../design/system.md) and R-WS-012 in [workspace.md](../requirements/workspace.md). Each repository's [`.github/dependabot.yml`](../../.github/dependabot.yml) runs weekly, groups minor and patch updates of each package system into one pull request, ignores major versions of npm and pip packages, and still opens a security update at once. Claude's design: GitHub Actions keep major versions allowed, because a new major is a tag change that CI judges at once. Not in force until the pull requests merge.
