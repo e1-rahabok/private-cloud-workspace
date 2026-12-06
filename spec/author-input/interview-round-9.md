@@ -79,3 +79,9 @@ Later the same day the author ruled, on the same page: "Remove the tiny title \"
 - The footer links get a thin vertical line between them; below 600 pixels they stand in two columns with the line between the columns only.
 - Not in force until the isvara pull request merges.
 
+
+## The concept drawing: the Workshop comes last, and the Site uses the Book directly
+
+The author, 2026-12-06, in the project thread, looking at the drawing "The Book and five more parts, all fed by one knowledge base": "\"The Workshop\" uses everything (The Book, The Site, The Demo), so place it at the end. The Site uses The Book directly also, not just via Agent E2. So your diagram is wrong."
+
+**Result:** the drawing of the concept page, drawn by [tools/diagrams.py](../../tools/diagrams.py), and its copies on isvara.io's home page and concept page. The Workshop is the last box, with an arrow into it from the Book, the Site and the Demo; the old arrows from the Book to the Workshop and from the Workshop to the Site are gone. The Site's arrow from the Book stays and is labelled "the Book to read and download". Not in force until the pull requests merge.
