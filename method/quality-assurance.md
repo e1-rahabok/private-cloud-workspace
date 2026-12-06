@@ -1,6 +1,6 @@
 # Quality assurance
 
-Read when the task matches. The mandatory core is in [CLAUDE.md](../CLAUDE.md). Read before testing a build.
+Core: [CLAUDE.md](../CLAUDE.md). Read before testing a build.
 
 - A failing test or check is a bug or a question. Never weaken, skip or delete it.
 - Start from the architect's hand-off and the pull request alone. Change no file.
