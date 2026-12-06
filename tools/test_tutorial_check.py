@@ -161,3 +161,46 @@ class TaughtTerms(unittest.TestCase):
 
     def test_the_real_chapters_teach_every_term(self):
         self.assertEqual([p for p in tc.problems() if "R-WS-044" in p], [])
+
+
+class MethodSync(unittest.TestCase):
+    """Planted breaks for the tutorial's step with the method (T-WS-047a, T-WS-047b)."""
+    SRC = {"rule 1": "1. Do a. Checked by: x.", "method/a.md": "# A\n\n- b\n"}
+    CH = {"13.md": "Reads the default branch. Section Facts."}
+
+    def mapping(self):
+        return {"rules": {1: {"sha": tc.text_hash(self.SRC["rule 1"]), "taught": [["13.md", "reads the default branch"]]}},
+                "method": {"a.md": {"sha": tc.text_hash(self.SRC["method/a.md"]), "skip": "project only"}}}
+
+    def test_a_matching_map_passes(self):
+        self.assertEqual(tc.sync_problems(self.SRC, self.mapping(), self.CH), [])
+
+    def test_a_changed_rule_fails_and_prints_the_new_hash(self):
+        src = dict(self.SRC, **{"rule 1": "1. Do a and b. Checked by: x."})
+        got = tc.sync_problems(src, self.mapping(), self.CH)
+        self.assertEqual(len(got), 1)
+        self.assertIn(tc.text_hash(src["rule 1"]), got[0])
+
+    def test_white_space_alone_does_not_change_the_hash(self):
+        src = dict(self.SRC, **{"method/a.md": "# A\n\n\n-   b\n"})
+        self.assertEqual(tc.sync_problems(src, self.mapping(), self.CH), [])
+
+    def test_a_new_rule_or_file_with_no_entry_fails(self):
+        src = dict(self.SRC, **{"rule 2": "2. New. Checked by: y.", "method/new.md": "# N"})
+        got = tc.sync_problems(src, self.mapping(), self.CH)
+        self.assertEqual(len(got), 2)
+        self.assertTrue(all("has no entry" in g for g in got))
+
+    def test_a_missing_phrase_fails(self):
+        self.assertEqual(len(tc.sync_problems(self.SRC, self.mapping(), {"13.md": "nothing here"})), 1)
+
+    def test_an_entry_with_no_chapter_and_no_skip_fails(self):
+        m = self.mapping()
+        m["rules"][1]["taught"] = []
+        self.assertEqual(len(tc.sync_problems(self.SRC, m, self.CH)), 1)
+
+    def test_an_entry_for_a_removed_source_fails(self):
+        src = {"rule 1": self.SRC["rule 1"]}
+        got = tc.sync_problems(src, self.mapping(), self.CH)
+        self.assertEqual(len(got), 1)
+        self.assertIn("method/a.md", got[0])

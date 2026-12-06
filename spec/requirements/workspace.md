@@ -991,3 +991,24 @@ Test scenarios:
 - T-WS-046c (anywhere, manual by QA): run `python tools/roadmap_coverage.py --repos agent-e2 PCM-Adapter private-cloud-manager isvara` on the pull request's branch and expect 0 problems; remove one of the twelve IDs from the section After release 1.0 and expect it to fail and name it; restore it.
   - Why: the real files, not the fixture, show the check finds the gap the audit found.
 
+
+### R-WS-047 The tutorial changes in step with the method
+
+Why: the tutorial teaches the method, and the method changes every few days. Nothing tied the two together: the rules template compared only section headings, so the core could drop from 22 rules to 12 and the tutorial still said 22. Rules added since the tutorial's last full pass were missing from it: the roadmap edit that a ruling causes, the pull request that every branch ends with, the attempt before an ask, the record of each ruling, the facts of the field and the cap on the core. A promise to update the tutorial has no trigger, so a check carries it.
+
+Source: the author, 2026-12-06 ([round 9](../author-input/interview-round-9.md), section The tutorial follows each change of the method): "Every time you improve, do you also add to the SDD Tutorial? Does the tutorial also cover the actual rules set in claude.md?"; R-WS-017; R-WS-034; DESIGN-22
+
+Milestone: M4.6.
+
+- Given each numbered rule of CLAUDE.md and each file of [method/](../../method)
+- When any of them changes, or a new one is added
+- Then [tools/tutorial_check.py](../../tools/tutorial_check.py) fails in CI until [tools/method_tutorial_map.yaml](../../tools/method_tutorial_map.yaml) holds an entry for it with the hash of its current text
+- And each entry names the chapter phrases that teach it, and the check fails when a phrase is missing from its chapter
+- And an entry that skips a source holds a reason
+- And a change of wording that leaves the words alone does not change the hash
+
+Test scenarios:
+- T-WS-047a (anywhere, automated by [tools/test_tutorial_check.py](../../tools/test_tutorial_check.py)): a changed rule, a rule or file with no entry, a phrase missing from its chapter, an entry with no phrase and no skip, and an entry for a removed source each fail and name the source; a changed rule prints its new hash; a matching map passes.
+  - Why: each way the tutorial can fall behind must fail, and the clean case must pass.
+- T-WS-047b (anywhere, a fresh reviewer given CLAUDE.md, method/ and the tutorial): lists each rule and the chapter section that teaches it; a rule with no section fails.
+  - Why: the phrases prove a chapter holds a word, and a reader's pass proves it teaches the rule.

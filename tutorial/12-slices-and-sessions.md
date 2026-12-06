@@ -120,12 +120,13 @@ A milestone has four states, written at the end of its heading: not started, in 
 
 ## Ledger of merged pull requests
 
-The roadmap is also the ledger: each pull request that merges is named in it, by repository and number, on the line of the work it did. Four rules keep it complete.
+The roadmap is also the ledger: each pull request that merges is named in it, by repository and number, on the line of the work it did. Five rules keep it complete.
 
 - **A pull request names its line.** Its description holds one line, `Roadmap: M3, <the start of a work line>`, where M3 is the third milestone, or `Roadmap: none, <a reason>`. A check fails the pull request when the line is missing or names a line that does not exist, so a build cannot start before its line is written.
 - **A daily check reads the merges.** Every pull request merged more than 24 hours ago is named in the roadmap or carries `Roadmap: none` with its reason.
+- **A ruling that moves work edits the roadmap.** When your answer moves, defers, adds or drops work, the same pull request edits the roadmap, with your words quoted. A check reads every requirement whose milestone line says "after the first release" and fails when the roadmap section for later work does not name it.
 - **A tick needs proof.** A line is ticked only with a link to QA's report, or with the words that it changes the specification alone.
-- **Why:** the rule "the architect updates the roadmap after each merge" has no trigger when each step runs in its own session, so it fails. Write such a rule as a check.
+- **Why:** a requirement that waits in its own file and sits in no plan is forgotten. The rule "the architect updates the roadmap after each merge" has no trigger when each step runs in its own session, so it fails. Write such a rule as a check.
 
 ## Tests still to write
 
@@ -176,6 +177,7 @@ Further habits:
 - A conversation that settles several questions produces several pull requests that touch the same files. Build each one on top of the one before it, so merging the last merges the stack.
 - What a requirement cites goes in before the requirement. Record your answers in a pull request of its own and merge it first, so the requirements that cite them pass the check.
 - A check that runs in one repository only sets the order too. If the check that every repository holds the same rules file runs in the parent, update the children first and the parent last.
+- Every branch ends with a pull request. The agent opens the pull request of each branch it pushes, a test branch included. When the work ends without a merge, it closes the pull request with a comment, and the cleanup then deletes the branch. The cleanup run fails and names a branch that is ahead of main, has no pull request and is a day old. The agent never deletes a branch itself and never asks you to.
 - Branches pile up. A branch whose commits main already holds only adds noise, and a branch ahead of main holds commits found nowhere else. Run a branch cleanup that deletes the first kind, keeps the second with the reason, and names each deleted branch with its last commit.
 
 ## Exercise
