@@ -1,12 +1,12 @@
 # Build plan for the remaining milestones
 
-Written on 2026-12-01 by the architect. It orders the work left in [ROADMAP.md](../../ROADMAP.md) into build threads, and says which need the author. Its need: the author, 2026-12-01: "It seems like everything can be built. So long you don't replace the main website as I need to manually compare side by side."
+It orders the work left in [ROADMAP.md](../../ROADMAP.md) into build threads, and says which need the author. Its need: build everything, and leave the main website as it is until the side-by-side comparison.
 
 ## Limits that hold for every task
 
 - isvara.io (the Vercel project `isvara`), its live store and its domain are never touched. Every build lands on isvara's `main`, the parallel site `isvara-next` (DESIGN-29).
 - The switch-over of M7, the reconnection of the live project's Git source to e1-rahabok/isvara (R-DEPLOY-004), is not made. Everything else in M7 is built on the parallel site.
-- No upload to the live store before the author's go. On 2026-12-01 the author said "Not yet".
+- No upload to the live store before the author's go. The author has not given it.
 - A repository's visibility never changes in a build task.
 - Builds use Sonnet 5.5 (method/project-chat-and-threads.md). QA is a separate thread for each pull request.
 - The security fixes of [security-review.md](security-review.md) run in their own threads from the hand-off `2026-12-01-build-security-fixes.md`. This plan does not repeat them.
@@ -88,7 +88,7 @@ W2 shares the CodeQL scanner idea with R-WS-036 (the security thread): W2 starts
   - Tests: 2 scenarios still read "to write" (T-VCENTER-002a, T-VCENTER-011f): S3 writes them first.
   - Needs the author: The author's look at the hosted copy.
 
-M9 needs only M2. The author opened it beside M4 on 2026-12-01 (section Decision of the author).
+M9 needs only M2. It opened beside M4 (section Decision of the author).
 
 ### After M4 is in review
 

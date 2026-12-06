@@ -367,3 +367,12 @@ No need the big overall frame, the rounded rectangle, as it's no longer a presen
 The author, 2026-12-06, in the project thread: "Add tools to the home page. It should have its own row full width of the screen. Show only 2 cards so there is ample space without the need to show many lines: the capacity planner card, and the TCO calculator card, which is a renamed cost and price. And then add a link to more tools that will open up the tools homepage."
 
 **Result:** isvara's [home.md](https://github.com/e1-rahabok/isvara/blob/main/requirements/pages/home.md), R-SITE-002 and the wireframes of the home page. Claude's design: the row sits last on the desktop page, under the Download and Spec-driven Development boxes; each card has a name and one short line and opens its tool; a link "More tools" opens `/tools`. The row is part of the desktop set; the phone keeps its shorter set, because the tools are best on a desktop. The TCO calculator is the Cost and Price calculator under its new name, at `/tools/tco-calculator`; its card shows without a link until its page is in the build.
+
+## Historical decision notes in documents
+
+The author, 2026-12-06, in the project thread: "Review the markdown files. I think it has a lot of historical documentation on author's decision. For example, some markdown files say that author or Iwan or e1  decided or said this on this date. I don't think they are relevant for VMware admin who are going to take the repository offline or study the repository. Is it useful for Claude Code? If it is not, remove all these historical notes and decisions as they not relevant for future. 
+
+Thoughts? Make sense? If yes proceed to clean up."
+
+**Result:** a rule in [writing/README.md](../../writing/README.md), section Rules for every document: a document states the rule and does not say who ruled it or when. The rulings stay in this folder, word for word, and a requirement names the ruling by its ID in its Source line. The inventory and its classes are in [spec/design/history-notes-inventory.md](../design/history-notes-inventory.md). The first clean-up removes the narration that nothing reads: names and dates of rulings in the roadmap, method files and design pages. Claude's finding: the records here, the question files with their answers, and the decision log of PCM stay, because checks and requirements read their IDs.
+

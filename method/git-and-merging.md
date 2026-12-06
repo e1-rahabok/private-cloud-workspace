@@ -17,7 +17,7 @@ Read when the task matches. The mandatory core is in [CLAUDE.md](../CLAUDE.md). 
 - When a change spans several repositories and a check cannot pass until a sibling changes: put the same branch name in the sibling. Never loosen the check, and never add a clause that exits 0 for a missing part.
 - A change to a workflow that every repository calls, such as [cross-repo.yml](../.github/workflows/cross-repo.yml): merge it first, in a pull request of its own, because the callers read it at `main`.
 - Merge in ownership order: agent-e2, PCM-Adapter, private-cloud-manager, isvara.
-- Merge your own pull request once its checks have reported and passed. Never ask the author to merge, to look at a branch or to delete one (brief, section Users). The author approved merging on 2026-11-25 and, on 2026-11-28, said to merge without asking.
+- Merge your own pull request once its checks have reported and passed. Never ask the author to merge, to look at a branch or to delete one (brief, section Users). The author approved merging and said to merge without asking.
 - When the pull request holds a build: merge it only after QA's pass as well ([quality-assurance.md](quality-assurance.md)).
 - The author edits files on `main` directly, without notice. Before the last push of a session: fetch `main` and merge it.
 - The author reviews the five repositories together, on `main`.
