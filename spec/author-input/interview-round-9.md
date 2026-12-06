@@ -58,3 +58,13 @@ The author, 2026-12-06, in the project thread: "Why do we have Quiz of the week,
 - Claude's reading of the rest of the ruling: the quiz round on a topic stays, because the reader picks its topic and the mastery map is filled from its rounds, which the quiz of the week does not give. If the author wants the round and the map gone too, that is a separate ruling.
 - Changes: R-PRACTICE-001, R-PRACTICE-006 (now "There is no daily question"), R-PRACTICE-009 and R-PRACTICE-013 in isvara's practice.md; R-SITE-008 in site.md; the page specs, the wireframes and the plan lines; M6 in ROADMAP.md.
 - Not in force until the pull requests merge.
+
+## The Quiz card goes too; the mastery map stays and starts the rounds
+
+The author, 2026-12-06, in the project thread: "It does not make sense. The map can include the quiz content right?" and "I meant you do not have to delete the map also"
+
+**Result:**
+- The separate Quiz card on Practice goes. The mastery map stays and is the way into a quiz round: a cell of the map starts a round of 10 questions on that topic and lens.
+- Practice offers the mastery map, the quiz of the week and the 2am game.
+- Changes: R-PRACTICE-001 in isvara's practice.md; the Practice page spec, its wording and wireframe; R-JOURNEY-005.
+- Not in force until the pull requests merge.
