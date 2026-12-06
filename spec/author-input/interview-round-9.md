@@ -80,3 +80,12 @@ The author, 2026-12-06, in the project thread, looking at the drawing "The Book 
 The author, 2026-12-06, in the project thread: "Defer "Since your last visit" to after Release 1.0."
 
 **Result:** R-SITE-024 in isvara's [site.md](https://github.com/e1-rahabok/isvara/blob/main/requirements/site.md), with the milestone line "after release 1.0"; R-SITE-009 and R-JOURNEY-004 lose the box; the home page code, wording and wireframe lose it; ROADMAP.md holds a line in M4 and a line after release 1.0. Claude's reading: only the home page's box and its feature wait. What's New, the phone's "This week" and the visit date kept for the welcome strip and "Continue reading" stay in release 1.0.
+
+## A ruling that moves work updates the roadmap: the architect decides it
+
+The author, 2026-12-06, in the project thread: "Why do you need my approval for this? We're in the SDD mode right? You come to me for requirements, scope, money, etc. This seems to be a design decision?"
+
+**Result:**
+- The rule that a ruling which moves, defers, adds or drops work edits ROADMAP.md in the same pull request, and the check that an after-release-1.0 requirement is named in ROADMAP.md, are design decisions of the architect. No approval is asked.
+- Changes: R-WS-046 in workspace.md; the roadmap line in M4.6; [method/roles-and-order-of-work.md](../../method/roles-and-order-of-work.md); [tools/roadmap_coverage.py](../../tools/roadmap_coverage.py); the section After release 1.0 of ROADMAP.md.
+- Not in force until the pull request merges.
