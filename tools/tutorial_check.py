@@ -9,11 +9,13 @@
 - The chapters that need a drawing hold one (T-WS-042c).
 - The software terms of R-WS-044 appear, in bold, in the chapter that teaches them (T-WS-044a).
 - Each tutorial page, the README and the concept page define QA, CI and SDD at the first use, and none says a bare "README" (R-WS-039).
+- Each rule of CLAUDE.md and each file of method/ has an entry in tools/method_tutorial_map.yaml with the hash of its text and the chapter phrases that teach it; a changed text, a new rule or file, a missing phrase or a skip with no reason fails (R-WS-047).
 
     python tools/tutorial_check.py     # exit 1 on any problem; docs.py runs the same checks
 """
 from __future__ import annotations
 
+import hashlib
 import re
 import sys
 from pathlib import Path
@@ -182,6 +184,54 @@ def taught_problems(name: str, text: str, terms: list[str]) -> list[str]:
     return [f"{name}: does not teach '{t}' (R-WS-044)" for t in terms if not any(t.lower() in x.lower() for x in spans)]
 
 
+RULE_LINE = re.compile(r"^(\d+)\. ")
+
+
+def text_hash(text: str) -> str:
+    """First 12 hex digits of the SHA-256 of the text with its white space collapsed."""
+    return hashlib.sha256(" ".join(text.split()).encode("utf-8")).hexdigest()[:12]
+
+
+def method_sources(root: Path) -> dict[str, str]:
+    """The text of each rule of CLAUDE.md ("rule 4") and of each file of method/ ("method/git-and-merging.md")."""
+    out = {}
+    for line in (root / "CLAUDE.md").read_text(encoding="utf-8").splitlines():
+        m = RULE_LINE.match(line)
+        if m:
+            out[f"rule {m.group(1)}"] = line
+    for f in sorted((root / "method").glob("*.md")):
+        out[f"method/{f.name}"] = f.read_text(encoding="utf-8")
+    return out
+
+
+def sync_problems(sources: dict[str, str], mapping: dict, chapters: dict[str, str]) -> list[str]:
+    """The tutorial stays in step with the method: every source has an entry whose hash matches its text and whose phrases
+    stand in the named chapters (R-WS-047)."""
+    entries = {f"rule {k}": v for k, v in (mapping.get("rules") or {}).items()}
+    entries.update({f"method/{k}": v for k, v in (mapping.get("method") or {}).items()})
+    out = []
+    for name, text in sources.items():
+        entry = entries.get(name)
+        if entry is None:
+            out.append(f"{name} has no entry in tools/method_tutorial_map.yaml; teach it in a chapter, or give it a skip with a reason")
+            continue
+        now = text_hash(text)
+        if str(entry.get("sha")) != now:
+            out.append(f"{name} changed since the tutorial was last read against it; reread the chapters it names, change them if "
+                       f"the new text needs it, and set sha: {now} in tools/method_tutorial_map.yaml")
+        if entry.get("skip"):
+            continue
+        phrases = entry.get("taught") or []
+        if not phrases:
+            out.append(f"{name} names no chapter phrase in tools/method_tutorial_map.yaml and has no skip reason")
+        for chapter, phrase in phrases:
+            body = " ".join(chapters.get(chapter, "").split()).casefold()
+            if " ".join(str(phrase).split()).casefold() not in body:
+                out.append(f"{name}: tutorial/{chapter} lacks the phrase {phrase!r} that teaches it")
+    out += [f"tools/method_tutorial_map.yaml names {n}, which no longer exists" for n in entries if n not in sources]
+    return out
+
+
 def problems(root: Path = ROOT) -> list[str]:
     out = template_problems((root / "CLAUDE.md").read_text(encoding="utf-8"),
                             (root / "tutorial" / "templates" / "CLAUDE.md").read_text(encoding="utf-8"))
@@ -194,6 +244,9 @@ def problems(root: Path = ROOT) -> list[str]:
         out += taught_problems(name, text, TAUGHT.get(chapter.name, []))
     for other in ("README.md", "spec/concept.md"):
         out += abbreviation_problems(other, (root / other).read_text(encoding="utf-8"))
+    mapping = yaml.safe_load((root / "tools" / "method_tutorial_map.yaml").read_text(encoding="utf-8")) or {}
+    chapters = {c.name: c.read_text(encoding="utf-8") for c in (root / "tutorial").glob("*.md")}
+    out += sync_problems(method_sources(root), mapping, chapters)
     return out + drawing_problems(root)
 
 

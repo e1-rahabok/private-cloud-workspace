@@ -95,3 +95,12 @@ The author, 2026-12-06, in the project thread: "Why do you need my approval for 
 - The rule that a ruling which moves, defers, adds or drops work edits ROADMAP.md in the same pull request, and the check that an after-release-1.0 requirement is named in ROADMAP.md, are design decisions of the architect. No approval is asked.
 - Changes: R-WS-046 in workspace.md; the roadmap line in M4.6; [method/roles-and-order-of-work.md](../../method/roles-and-order-of-work.md); [tools/roadmap_coverage.py](../../tools/roadmap_coverage.py); the section After release 1.0 of ROADMAP.md.
 - Not in force until the pull request merges.
+
+## The tutorial follows each change of the method
+
+The author, 2026-12-06, in the project thread: "You are right. Process is my decision, not yours. I should not have asked. Every time you improve, do you also add to the SDD Tutorial? Does the tutorial also cover the actual rules set in claude.md?"
+
+**Result:**
+- Answer: no check tied the tutorial to the method, and the tutorial missed rules the method already holds. The architect decides the fix, and no approval is asked.
+- Changes: R-WS-047 in workspace.md; the roadmap line in M4.6; [tools/method_tutorial_map.yaml](../../tools/method_tutorial_map.yaml) and [tools/tutorial_check.py](../../tools/tutorial_check.py); chapters 12 and 13 of the tutorial.
+- Not in force until the pull request merges.
