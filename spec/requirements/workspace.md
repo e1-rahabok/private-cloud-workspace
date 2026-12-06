@@ -966,3 +966,28 @@ Test scenarios:
   - Why: the promise that a deleted branch is restorable holds only if GitHub keeps the closed pull request's commits.
 - T-WS-043d (anywhere, manual by QA): read the instructions that session roles read and find the line that tells a session to open a pull request for every pushed branch and to close it when the work ends.
   - Why: the prevention is the session's own habit, and the check only catches a miss.
+
+### R-WS-046 A requirement that waits for after release 1.0 is named in the roadmap
+
+Why: twelve requirements said "after release 1.0" in their Milestone line and ROADMAP.md did not name them, so the plan on one page hid work that waits. A ruling that moves or defers work changed the requirement and left the roadmap behind.
+
+Source: the audit of the roadmap, 2026-12-06; the author, 2026-12-06 ([round 9](../author-input/interview-round-9.md), section A ruling that moves work updates the roadmap): "Why do you need my approval for this? We're in the SDD mode right? You come to me for requirements, scope, money, etc. This seems to be a design decision?" Scope for each of the twelve comes from SCOPE-17 and SCOPE-18 and the Milestone lines of the requirements, and no new scope is added.
+
+Milestone: M4.6.
+
+- Given a requirement in any repository whose Milestone line says "after release 1.0"
+- When its ID is in no line of the section After release 1.0 of ROADMAP.md, single or inside a range such as "R-ADP-013 to R-ADP-017", and it is on no exemption list in [tools/roadmap_coverage.py](../../tools/roadmap_coverage.py)
+- Then the check fails in CI and names the requirement, its file and its title
+- And each exemption holds a reason, and the list is empty when the check is written
+- And a repository that CI does not read is reported as not run, never as checked
+- Given a ruling that moves, defers, adds or drops work
+- Then the same pull request edits ROADMAP.md, with the author's words quoted ([roles-and-order-of-work.md](../../method/roles-and-order-of-work.md))
+
+Test scenarios:
+- T-WS-046a (anywhere, automated by [tools/test_roadmap_coverage.py](../../tools/test_roadmap_coverage.py)): a fixture requirement with the line "Milestone: after release 1.0" and an ID that the fixture roadmap's section After release 1.0 does not hold fails and names the ID; the same ID named singly, or inside a range, passes; the same ID named only in a milestone section fails.
+  - Why: the planted gap must fail, and the clean case must pass.
+- T-WS-046b (anywhere, automated by the same file): a requirement of another milestone, or one that mentions "after release 1.0" outside its Milestone line, is not listed; an exemption with no reason fails; a repository not read is reported as not run.
+  - Why: the check must not fail work that is in a milestone, and must not claim a repository it did not read.
+- T-WS-046c (anywhere, manual by QA): run `python tools/roadmap_coverage.py --repos agent-e2 PCM-Adapter private-cloud-manager isvara` on the pull request's branch and expect 0 problems; remove one of the twelve IDs from the section After release 1.0 and expect it to fail and name it; restore it.
+  - Why: the real files, not the fixture, show the check finds the gap the audit found.
+
