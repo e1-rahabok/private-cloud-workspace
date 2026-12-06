@@ -353,3 +353,11 @@ Is it clear?"
 The author, 2026-12-06, in the project thread, on the name and on the home page: "Add tools to the home page. It should have its own row full width of the screen. Show only 2 cards so there is ample space without the need to show many lines: the capacity planner card, and the TCO calculator card, which is a renamed cost and price. And then add a link to more tools that will open up the tools homepage."
 
 **Result:** the tool is the TCO calculator in its name, address, card and words (R-TOOL-010 in isvara's [tools.md](https://github.com/e1-rahabok/isvara/blob/main/requirements/tools.md)), and the home page gets a row of tools across its full width with two cards and a link "More tools" to `/tools` (R-SITE-002, T-SITE-002g in isvara's [site.md](https://github.com/e1-rahabok/isvara/blob/main/requirements/site.md); the home wireframes). Claude's design: the row sits under the applications and the quote of the week; the page says once that TCO means total cost of ownership. Not in force until the pull requests merge.
+
+## Advanced troubleshooting: an infographic
+
+The author, 2026-12-06, in the project thread, on https://isvara-next.vercel.app/tools/advanced-troubleshooting#b2: "remove the presentation mode. So no need the "present" button and the timer. No need the "menu" at the bottom (see "premise", "incident", row).
+ No need complex animation with zoom in and out as it's confusing. 
+No need the big overall frame, the rounded rectangle, as it's no longer a presentation. Simplify to be an infographic that visitors manually click each box to read more."
+
+**Result:** isvara's [R-TOOL-010](https://github.com/e1-rahabok/isvara/blob/main/requirements/tools.md) and the page's spec. The page shows its boxes in four regions; a click opens one box in place and shows its detail; one box is open at a time; no camera, timer, Present button, contents row or outer frame. Claude's design: the speaker notes of the talk, reachable only in presentation mode, stay as a short "From the talk" list inside each open box, so no content is lost; the address `#b2` still opens the premise box. Not in force until the pull requests merge.
