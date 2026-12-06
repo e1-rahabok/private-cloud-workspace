@@ -31,3 +31,11 @@ Claude, 2026-12-06, in the project chat, asked: "Want me to start moving the nex
 - The move of R-WORDING-006 goes on with one page for each pull request, starting with the header, menu and footer (`frame.md`) and then the pages the author changes most often, in the order Claude proposed in the same thread: tools, the capacity planner, learn, practice.
 - Changes: no requirement changes; R-WORDING-006 in isvara already sets one pull request for each page. Each pull request leaves the page's visible text as it was.
 - Not in force until each pull request merges.
+
+## Spec-driven Development page: a technical architecture infographic in place of "Powered by"
+
+The author, 2026-12-06: "https://isvara-next.vercel.app/how-its-built add a section of the website technical architecture. Replace the "powered by" section with an informative infographics showing how technical components work together."
+
+**Result:**
+- The "Powered by" section of the tutorial's contents page (four cards: Next.js, Vercel, Redis, GitHub) goes. In its place the page holds one infographic of how the website's technical parts work together.
+- Changes: R-CONTENT-022 and the new R-CONTENT-030 in isvara's content.md; the page spec how-its-built.md; the wireframes; the draft words in [`design/wording-drafts/how-its-built.md`](https://github.com/e1-rahabok/isvara/blob/main/design/wording-drafts/how-its-built.md); the list of facts the drawing states, [`design/architecture-facts.md`](https://github.com/e1-rahabok/isvara/blob/main/design/architecture-facts.md). The roadmap line is in M4.
