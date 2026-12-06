@@ -80,8 +80,33 @@ Later the same day the author ruled, on the same page: "Remove the tiny title \"
 - Not in force until the isvara pull request merges.
 
 
+## The Quiz card goes too; the mastery map stays and starts the rounds
+
+The author, 2026-12-06, in the project thread: "It does not make sense. The map can include the quiz content right?" and "I meant you do not have to delete the map also"
+
+**Result:**
+- The separate Quiz card on Practice goes. The mastery map stays and is the way into a quiz round: a cell of the map starts a round of up to 10 questions on that topic and lens, and a link on each topic row starts a round on the whole topic. Claude's reading: the author ruled the Quiz card out, not the rounds on a whole topic; if the author wants those gone too, that is a separate ruling.
+- Practice offers the mastery map, the quiz of the week and the 2am game.
+- Changes: R-PRACTICE-001 in isvara's practice.md; the Practice page spec, its wording and wireframe; R-JOURNEY-005.
+- Not in force until the pull requests merge.
+
 ## The concept drawing: the Workshop comes last, and the Site uses the Book directly
 
 The author, 2026-12-06, in the project thread, looking at the drawing "The Book and five more parts, all fed by one knowledge base": "\"The Workshop\" uses everything (The Book, The Site, The Demo), so place it at the end. The Site uses The Book directly also, not just via Agent E2. So your diagram is wrong."
 
 **Result:** the drawing of the concept page, drawn by [tools/diagrams.py](../../tools/diagrams.py), and its copies on isvara.io's home page and concept page. The Workshop is the last box, with an arrow into it from the Book, the Site and the Demo; the old arrows from the Book to the Workshop and from the Workshop to the Site are gone. The Site's arrow from the Book stays and is labelled "the Book to read and download". Not in force until the pull requests merge.
+
+## Home page: "Since your last visit" after release 1.0
+
+The author, 2026-12-06, in the project thread: "Defer "Since your last visit" to after Release 1.0."
+
+**Result:** R-SITE-024 in isvara's [site.md](https://github.com/e1-rahabok/isvara/blob/main/requirements/site.md), with the milestone line "after release 1.0"; R-SITE-009 and R-JOURNEY-004 lose the box; the home page code, wording and wireframe lose it; ROADMAP.md holds a line in M4 and a line after release 1.0. Claude's reading: only the home page's box and its feature wait. What's New, the phone's "This week" and the visit date kept for the welcome strip and "Continue reading" stay in release 1.0.
+
+## A ruling that moves work updates the roadmap: the architect decides it
+
+The author, 2026-12-06, in the project thread: "Why do you need my approval for this? We're in the SDD mode right? You come to me for requirements, scope, money, etc. This seems to be a design decision?"
+
+**Result:**
+- The rule that a ruling which moves, defers, adds or drops work edits ROADMAP.md in the same pull request, and the check that an after-release-1.0 requirement is named in ROADMAP.md, are design decisions of the architect. No approval is asked.
+- Changes: R-WS-046 in workspace.md; the roadmap line in M4.6; [method/roles-and-order-of-work.md](../../method/roles-and-order-of-work.md); [tools/roadmap_coverage.py](../../tools/roadmap_coverage.py); the section After release 1.0 of ROADMAP.md.
+- Not in force until the pull request merges.
