@@ -1,6 +1,6 @@
 # Roles and order of work
 
-Read when the task matches. The mandatory core is in [CLAUDE.md](../CLAUDE.md). Read for any build, hand-off or milestone.
+Core: [CLAUDE.md](../CLAUDE.md). Read for any build, hand-off or milestone.
 
 ## Order of work
 
@@ -32,6 +32,9 @@ Read when the task matches. The mandatory core is in [CLAUDE.md](../CLAUDE.md). 
 - When the build is ready: the implementer lists each test scenario of the hand-off with its result and proof in the pull request, leaves it unmerged, and asks for QA.
 - QA tests the build by [quality-assurance.md](quality-assurance.md), and sends its verdict to the architect and the implementer.
 - When QA sends the work back: the implementer fixes it and asks QA again.
+- Before the first push, run lint, typecheck, build and the page tests locally. Before asking for QA, list in the pull request, with proof: a search of every repository, wireframes, images and registry files included, for each old wording the change replaces; a `Roadmap:` line naming an existing work line; each touched page checked at the standard widths and themes; CI green; the default branch merged in. A missing item sends it back unread.
+- Rulings on one page go in one pull request. Pull requests that edit the same files merge in turn: the first names the order, and the next rebases when the previous merges.
+- QA starts at green CI and sends one numbered list of fixes to the build thread and the coordinator.
 - When QA passes the build: the implementer merges it.
 - After the merge: the architect checks that every test scenario of the hand-off has a row with its proof in QA's report, reads the result on the default branch, ticks the step and reports what QA saw.
 - With only one session: merge the specification change in its own pull request first.

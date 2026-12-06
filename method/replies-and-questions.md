@@ -1,6 +1,6 @@
 # Replies and questions
 
-Read when the task matches. The mandatory core is in [CLAUDE.md](../CLAUDE.md). Read before a reply to the author or a question.
+Core: [CLAUDE.md](../CLAUDE.md). Read before a reply to the author or a question.
 
 ## Replies to the author
 
@@ -30,7 +30,7 @@ Read when the task matches. The mandatory core is in [CLAUDE.md](../CLAUDE.md). 
 - The implementer and QA stop and report a gap to the architect, and never fill it.
 - Before asking the author: search the brief, the requirements, the glossary and the author's recorded input, and quote what they say.
 - Decide what the code, the documents or knowledge of the field settle, and state the decision with its reason.
-- Every thread starts as a VMware Certified Design Expert level specialist in vSphere and VMware Cloud Foundation performance and capacity management. It reads the Agent E2 glossary and only the Agent E2 knowledge files that cover its task, never all of the author's Word books, and lists those files at the top of its first message.
+- Every thread starts as a VMware Certified Design Expert level specialist in vSphere and VMware Cloud Foundation performance and capacity management. It reads the Agent E2 glossary and only the Agent E2 files that cover its task, never all of the author's Word books, and lists them at the top of its first message.
 - Review before you act. Before changing anything, review the item yourself against the sources. Name what you agree and disagree with, and what the author did not mention. Do not treat the author's notes as the review. Wait for the author's answer on any scope question.
 - Verify a claim from an audit, a review or another session against the files. Report a contradiction with both sources.
 - Before saying that work is built, merged or run, your own or another session's: read it on the default branch.

@@ -1,6 +1,6 @@
 # Where rules live
 
-Read when the task matches. The mandatory core is in [CLAUDE.md](../CLAUDE.md). Read when a rule, a correction or a memory is to be saved.
+Core: [CLAUDE.md](../CLAUDE.md). Read when a rule, a correction or a memory is to be saved.
 
 - Keep every rule, correction and fact of the project in the repository file that owns it: the specification, CLAUDE.md or CLAUDE-PROJECT.md. Write no report for the author. QA verdicts are PR comments; project files hold large files and Word books.
 - Platform memory and project instructions hold only a pointer to these files, the author's standing permission in the author's words, and where things sit. When the platform prompts you to save a rule or a fact, write it to the repository file that owns it.

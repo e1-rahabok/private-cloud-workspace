@@ -81,6 +81,12 @@ The author, 2026-12-06, in the project thread: "Defer "Since your last visit" to
 
 **Result:** R-SITE-024 in isvara's [site.md](https://github.com/e1-rahabok/isvara/blob/main/requirements/site.md), with the milestone line "after release 1.0"; R-SITE-009 and R-JOURNEY-004 lose the box; the home page code, wording and wireframe lose it; ROADMAP.md holds a line in M4 and a line after release 1.0. Claude's reading: only the home page's box and its feature wait. What's New, the phone's "This week" and the visit date kept for the welcome strip and "Continue reading" stay in release 1.0.
 
+## A faster method with the model kept at Sonnet
+
+The author, 2026-12-06, in the project thread: "Why do you need to ask me for this? We're in SDD mode right? What else can you do to speed up while maintaining quality? Keep model at Sonnet." Before it, the author wrote "do it" on a suggested process change to cut QA rounds.
+
+**Result:** method/roles-and-order-of-work.md: the implementer runs the local checks before the first push and lists a self-check in the pull request before asking for QA; rulings on the same page go in one pull request; pull requests on the same files merge in a declared order; QA starts when CI is green and sends its verdict as one numbered list; nothing merges on a failing check. Quality gates are unchanged: QA still runs every scenario and the implementer still merges after QA's pass. Not in force until the pull request merges.
+
 ## A ruling that moves work updates the roadmap: the architect decides it
 
 The author, 2026-12-06, in the project thread: "Why do you need my approval for this? We're in the SDD mode right? You come to me for requirements, scope, money, etc. This seems to be a design decision?"
