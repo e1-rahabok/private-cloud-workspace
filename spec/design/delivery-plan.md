@@ -98,7 +98,7 @@ Clears means who removes the blocker. Claude is the architect, the builder or QA
 | Line | Blockers | Clears |
 |------|----------|--------|
 | Quote of the week | The converted books from M4 | Claude |
-| Quiz, daily question | Review of the quiz questions | The author (step 4) |
+| Quiz, quiz of the week | Review of the quiz questions | The author (step 4) |
 | Tools on Agent E2's numbers | Agent E2's export at a pinned commit | Claude |
 | Test scenarios written | Time only | Claude |
 

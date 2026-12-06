@@ -48,3 +48,13 @@ The author, 2026-12-06, in the project thread: "Which milestone adds a connectio
 - No milestone held it. M9 leaves out "any connection to a visitor's own vCenter", and SCOPE-19 only notes that such a connection would need a requirement that keeps credentials out of the browser and uses a read-only account.
 - The new last milestone M10 holds it, after release 1.0: the application, run on premises, reads a live vCenter with a read-only account. The public site on isvara.io never offers it and stores no credential. Release 1.0 is still done when the author has reviewed M9.
 - The design is open and listed, not decided: Q-WS-151 (how it signs in), Q-WS-152 (where the connector runs) and Q-WS-153 (its relation to the VCF vCommunity Adapter). Requirements R-VCENTER-015 to R-VCENTER-017 in isvara's your-own-vcenter.md hold the fixed part. No build starts until the author says go.
+
+## One quiz of the week, no daily question
+
+The author, 2026-12-06, in the project thread: "Why do we have Quiz of the week, today question and quiz? They are redundant as the topic is the same. Just have quiz of the week."
+
+**Result:**
+- "Today's question" goes: its page, its menu entry on the phone, its card on Practice, its box on the phone home page, its counts and its checks. `/practice/daily` redirects to the quiz of the week.
+- Claude's reading of the rest of the ruling: the quiz round on a topic stays, because the reader picks its topic and the mastery map is filled from its rounds, which the quiz of the week does not give. If the author wants the round and the map gone too, that is a separate ruling.
+- Changes: R-PRACTICE-001, R-PRACTICE-006 (now "There is no daily question"), R-PRACTICE-009 and R-PRACTICE-013 in isvara's practice.md; R-SITE-008 in site.md; the page specs, the wireframes and the plan lines; M6 in ROADMAP.md.
+- Not in force until the pull requests merge.

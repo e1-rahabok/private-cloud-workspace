@@ -116,7 +116,6 @@ All from the plan's Protection table (Author, DESIGN-12; Round 2, Q-WS-61, Q-WS-
 - **After:** `/practice` holds four things (Author, SCOPE-9):
   - **Quiz:** short rounds on one path or crossing, drawn from a pool so a visitor can come back; each wrong answer links to the section that explains it.
   - **Mastery map:** the paths as a grid against the four lenses, filled in as the visitor proves each part ("strong in how CPU works, weak in how it is measured"), kept in the browser.
-  - **Daily question:** one question a day for everyone, with the share of visitors who got it right, on the Practice page.
   - **Quiz of the week:** five questions on the quote of the week, with a score to share, on the home page.
   - **2am game:** kept; its debriefs cite the Book, and its numbers are checked against the knowledge files. Its nightly board, one per UTC day, stays as it is. Claude's call: SCOPE-9's dropped global board is the quiz's.
 - **Comparing scores:** anonymous percentiles and a share card; no global board and no event board (Author, SCOPE-9; round 6).
@@ -199,7 +198,7 @@ The plan's order, mapped to the milestones:
 
 1. M4 isvara.io reading: the Book with its courses, search, the link checks, the first infographic, redirects from old addresses.
 2. M5 Ask and reader messages: Ask Agent E2 with protection, the public Agent E2's host, messages by email and LinkedIn.
-3. M6 isvara.io practice and tools: quiz, quiz of the week, mastery map, daily question, the tools of the table above.
+3. M6 isvara.io practice and tools: quiz, quiz of the week, mastery map, the tools of the table above.
 4. M7 isvara.io switched over: home page, What's New, manual, header, downloads, MCP, the switch from the preview.
 
 ## Review

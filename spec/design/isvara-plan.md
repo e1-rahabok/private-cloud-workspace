@@ -89,7 +89,6 @@ From release 1.0 (DESIGN-11):
 - **Mastery map:** the paths as a grid, filled in as the visitor proves each part, showing which lens is weak ("strong in how CPU works, weak in how it is measured"). Kept in the visitor's browser; no account.
 - **Comparing scores:** as anonymous percentiles ("you beat 78% of visitors on this round"), and a share card for LinkedIn. There is no global board and no board for an event (round 6), because an open-book quiz proves little at the top and an anonymous board attracts abuse.
 - **Quiz:** one set of questions, Agent E2's short Level 4 questions; a play of 10 drawn from the pool (SCOPE-10). Requirements: isvara's [practice.md](https://github.com/e1-rahabok/isvara/blob/main/requirements/practice.md).
-- **Daily question:** one question a day, with how many visitors got it right, on the Practice page only.
 - **Quiz of the week:** five questions on the quote of the week, with a score to share; on the home page (isvara's [design-directions.md](https://github.com/e1-rahabok/isvara/blob/main/design/design-directions.md), section The rhythm of a visit).
 
 ## Knowing what changed
@@ -132,5 +131,5 @@ The milestones of [ROADMAP.md](../../ROADMAP.md), detailed in the [before and af
 
 1. M4 reading: the Book with its four ways in and courses, search, the link checks, the first infographic (the I/O path), old links redirected.
 2. M5 Ask and reader messages: Ask Agent E2 with protection; messages by email and LinkedIn.
-3. M6 practice and tools: quiz, quiz of the week, mastery map, daily question; calculators rebuilt on the catalog.
+3. M6 practice and tools: quiz, quiz of the week, mastery map; calculators rebuilt on the catalog.
 4. M7 switch-over: What's New, the manual, the header and home page, and the switch from the parallel site in one release (DESIGN-29).
