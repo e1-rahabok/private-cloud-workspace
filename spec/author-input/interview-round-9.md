@@ -58,3 +58,9 @@ The author, 2026-12-06, in the project thread: "Why do we have Quiz of the week,
 - Claude's reading of the rest of the ruling: the quiz round on a topic stays, because the reader picks its topic and the mastery map is filled from its rounds, which the quiz of the week does not give. If the author wants the round and the map gone too, that is a separate ruling.
 - Changes: R-PRACTICE-001, R-PRACTICE-006 (now "There is no daily question"), R-PRACTICE-009 and R-PRACTICE-013 in isvara's practice.md; R-SITE-008 in site.md; the page specs, the wireframes and the plan lines; M6 in ROADMAP.md.
 - Not in force until the pull requests merge.
+
+## The concept drawing: the Workshop comes last, and the Site uses the Book directly
+
+The author, 2026-12-06, in the project thread, looking at the drawing "The Book and five more parts, all fed by one knowledge base": "\"The Workshop\" uses everything (The Book, The Site, The Demo), so place it at the end. The Site uses The Book directly also, not just via Agent E2. So your diagram is wrong."
+
+**Result:** the drawing of the concept page, drawn by [tools/diagrams.py](../../tools/diagrams.py), and its copies on isvara.io's home page and concept page. The Workshop is the last box, with an arrow into it from the Book, the Site and the Demo; the old arrows from the Book to the Workshop and from the Workshop to the Site are gone. The Site's arrow from the Book stays and is labelled "the Book to read and download". Not in force until the pull requests merge.
