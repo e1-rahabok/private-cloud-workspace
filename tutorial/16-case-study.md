@@ -136,6 +136,13 @@ Four connected repositories make one product. A knowledge service answers like a
 - **What the record shows.** In CI, the roadmap-line check failed on both pull requests: the start of the line was 17 characters and 25 were needed. QA's second report found three faults. The last row had unequal heights, 126 against 202 pixels. The old label "Download" was left in drawings and design text. The gaps between rows differed, and no requirement stated them. Pull request 192 removed the box "Since your last visit" while this one was open. QA passed the third round, and both pull requests merged.
 - **Lesson.** Search every repository for each old label before the first push, and write the gaps between rows into the requirement.
 
+## Day sixteen: the tutorial follows the method
+
+- **The question.** The author asked whether the tutorial is updated each time the method improves, and whether it covers the rules of CLAUDE.md. The author's message is in the thread of workspace pull request 385.
+- **What the record shows.** No rule or check tied the two. The rules template was compared with CLAUDE.md by section headings only, so it kept 22 rules after the core was cut to 12. Seven merged rules were taught in no chapter, among them the roadmap edit that a ruling causes and the pull request that every branch ends with. QA sent pull request 385 back once: chapter 13 still said 22 rules, and three rule clauses that the new map pointed to were taught nowhere. The site's check of short lines then failed on the heading "Day fifteen: one page, seven rulings" in the CI log of isvara pull request 194, because the workspace never read tutorial text by that rule. QA did not pass pull request 388 on its first run: CI failed at the review pages, and two planted breaks passed every test.
+- **The fix.** Pull request 385 adds a hash and the teaching phrases of each CLAUDE.md rule and each method file to a map. The check fails when a rule changes, a file is new, or a phrase leaves its chapter. Pull request 387 rewords the heading. Pull request 388 reads the site's short-line rule on every tutorial file, and its tests plant the word limit and the long arrow chain.
+- **Lesson.** A promise to keep one file in step with another has no trigger, so write it as a check that fails when either changes. Run the rules of the site that shows a text on that text in its own repository.
+
 ## Lessons by chapter
 
 | Chapter | Lesson |
@@ -161,3 +168,5 @@ Four connected repositories make one product. A knowledge service answers like a
 | 12 | Meet a word budget by tightening, never by dropping a rule |
 | 12 | Search every repository for each old label before the first push |
 | 7 | Write the gaps between rows into the requirement, and measure them |
+| 12 | Keep two files in step with a check that fails when either changes |
+| 11 | Run the site's text rules on text in the repository that holds it |
