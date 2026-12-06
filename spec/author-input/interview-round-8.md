@@ -329,3 +329,11 @@ Team
 Change "How it is built" to "Spec-driven Development". Move "Powered by" inside it."
 
 **Result:** isvara's R-SITE-001 and the footer of its design: the header loses About us and How it's built; the footer keeps Downloads, Manual, Spec-driven Development, Write to us and Team; the tutorial is named Spec-driven Development wherever its name shows, and "Powered by" becomes a section of its contents page. Claude's design: the address `/how-its-built` stays, so no link breaks. Not in force until the pull requests merge.
+
+## Advanced troubleshooting: an infographic
+
+The author, 2026-12-06, in the project thread, on https://isvara-next.vercel.app/tools/advanced-troubleshooting#b2: "remove the presentation mode. So no need the "present" button and the timer. No need the "menu" at the bottom (see "premise", "incident", row).
+ No need complex animation with zoom in and out as it's confusing. 
+No need the big overall frame, the rounded rectangle, as it's no longer a presentation. Simplify to be an infographic that visitors manually click each box to read more."
+
+**Result:** isvara's [R-TOOL-010](https://github.com/e1-rahabok/isvara/blob/main/requirements/tools.md) and the page's spec. The page shows its boxes in four regions; a click opens one box in place and shows its detail; one box is open at a time; no camera, timer, Present button, contents row or outer frame. Claude's design: the speaker notes of the talk, reachable only in presentation mode, stay as a short "From the talk" list inside each open box, so no content is lost; the address `#b2` still opens the premise box. Not in force until the pull requests merge.
