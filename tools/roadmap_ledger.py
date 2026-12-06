@@ -37,7 +37,8 @@ import sys
 import urllib.error
 import urllib.parse
 import urllib.request
-from dataclasses import dataclass
+from dataclasses import dataclass, field
+from typing import Callable
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
@@ -53,6 +54,8 @@ REASON_MIN_WORDS = 3
 EXEMPT_AUTHORS = {"dependabot[bot]"}
 # The names a pull request has in ROADMAP.md: the repository's name, and "workspace" for private-cloud-workspace.
 REPOS = ["private-cloud-workspace", "agent-e2", "PCM-Adapter", "private-cloud-manager", "isvara"]
+WORDING_REPO = "isvara"
+WORDING_FOLDER = "build/website/wording/"
 ALIASES = {"private-cloud-workspace": ["private-cloud-workspace", "workspace"]}
 
 HEADING = re.compile(r"^### (M\d+(?:\.\d+)?) (.+?)\s*$", re.M)
@@ -100,6 +103,8 @@ class Merged:
     merged_at: datetime
     author: str
     body: str
+    files: list[str] | None = None                       # the changed files, when a fixture lists them
+    read_files: Callable[[], list[str]] | None = field(default=None, repr=False)  # or a call that reads them from GitHub
 
     @property
     def label(self) -> str:
@@ -124,6 +129,25 @@ def work_lines(roadmap: str) -> list[Line]:
             if found:
                 out.append(Line(m.group(1), found.group(1) != " ", found.group(2)))
     return out
+
+
+def only_wording(files: list[str]) -> bool:
+    """Every changed file sits under the wording folder of isvara (R-WS-045): no other work rides on a wording edit."""
+    return bool(files) and all(f.startswith(WORDING_FOLDER) and ".." not in f.split("/") for f in files)
+
+
+def pull_files(gh: "GitHub", full: str, number: int) -> list[str]:
+    """The paths a pull request changes, and the old paths of the files it renames. A read that fails raises: a pull request that could not be judged is never passed."""
+    out: list[str] = []
+    for page in range(1, MAX_PAGES + 1):
+        items = gh.get(f"/repos/{full}/pulls/{number}/files?per_page={PAGE}&page={page}")
+        for f in items:
+            out.append(f["filename"])
+            if f.get("previous_filename"):
+                out.append(f["previous_filename"])
+        if len(items) < PAGE:
+            return out
+    raise GitHubError(0, f"/repos/{full}/pulls/{number}/files", f"more than {MAX_PAGES * PAGE} files: not judged")
 
 
 def milestones(roadmap: str) -> set[str]:
@@ -180,9 +204,17 @@ def unlisted(merged: list[Merged], roadmap: str, now: datetime, since: datetime)
             continue
         if names(roadmap, pr.repo, pr.number) or has_none(pr.body):
             continue
+        if pr.repo == WORDING_REPO and wording_only(pr):
+            continue  # R-WS-045: a pull request of wording alone is no milestone work
         out.append(f"{pr.label} (merged {pr.merged_at:%Y-%m-%d %H:%M} UTC) is on no line of ROADMAP.md and has no `Roadmap: none, <reason>`: "
                    f"name it on the line of its work, or say why it has none")
     return out
+
+
+def wording_only(pr: Merged) -> bool:
+    """The merged pull request changed only wording files. Files that cannot be read raise GitHubError."""
+    files = pr.files if pr.files is not None else (pr.read_files() if pr.read_files else None)
+    return only_wording(files or [])
 
 
 def unticked_with_qa(merged: list[Merged], roadmap: str) -> list[str]:
@@ -207,7 +239,7 @@ def parse_time(text: str) -> datetime:
 
 def from_fixture(path: Path) -> list[Merged]:
     items = json.loads(path.read_text(encoding="utf-8"))
-    return [Merged(i["repo"], int(i["number"]), parse_time(i["merged_at"]), i.get("author", ""), i.get("body") or "") for i in items]
+    return [Merged(i["repo"], int(i["number"]), parse_time(i["merged_at"]), i.get("author", ""), i.get("body") or "", i.get("files")) for i in items]
 
 
 def from_github(gh: GitHub, repos: list[str], since: datetime) -> list[Merged]:
@@ -220,11 +252,17 @@ def from_github(gh: GitHub, repos: list[str], since: datetime) -> list[Merged]:
             items = gh.get(f"/repos/{full}/pulls?{query}")
             for p in items:
                 if p.get("merged_at") and p["base"]["ref"] == default and parse_time(p["merged_at"]) >= since:
-                    out.append(Merged(full.split("/", 1)[1], p["number"], parse_time(p["merged_at"]), (p.get("user") or {}).get("login", ""), p.get("body") or ""))
+                    out.append(Merged(full.split("/", 1)[1], p["number"], parse_time(p["merged_at"]), (p.get("user") or {}).get("login", ""), p.get("body") or "",
+                                      read_files=(lambda full=full, n=p["number"]: pull_files(gh, full, n)) if full.endswith("/" + WORDING_REPO) else None))
             # A pull request updated before `since` cannot have merged after it, and the list is newest first.
             if len(items) < PAGE or all(parse_time(p["updated_at"]) < since for p in items):
                 break
     return out
+
+
+def full_name(pr: dict) -> str:
+    """owner/name of the repository a pull request is made against."""
+    return ((pr.get("base") or {}).get("repo") or {}).get("full_name") or os.environ.get("GITHUB_REPOSITORY", "")
 
 
 def run_pr(args) -> int:
@@ -238,6 +276,24 @@ def run_pr(args) -> int:
         print(f"pull request #{pr.get('number')} is by {pr['user']['login']}: its description is written by GitHub, so it is exempt")
         return 0
     problems = check_body(pr.get("body") or "", roadmap)
+    if problems and full_name(pr).endswith("/" + WORDING_REPO):
+        # R-WS-045: with no valid line, a pull request that changes only wording files passes; one whose files cannot be read fails.
+        try:
+            if getattr(args, "files_json", None):
+                files = json.loads(Path(args.files_json).read_text(encoding="utf-8"))
+            else:
+                credential = os.environ.get("GH_TOKEN") or os.environ.get("GITHUB_TOKEN")
+                if not credential:
+                    raise GitHubError(0, "files", "no token in GH_TOKEN or GITHUB_TOKEN")
+                files = pull_files(GitHub(credential), full_name(pr), pr["number"])
+        except (GitHubError, OSError, ValueError, KeyError) as e:
+            print(f"could not read the files of pull request #{pr.get('number')}, so it is not judged as wording alone: {e}", file=sys.stderr)
+            for p in problems:
+                print(f"FAIL pull request #{pr.get('number')}: {p}")
+            return 2
+        if only_wording(files):
+            print(f"ok pull request #{pr.get('number')}: it changes only files of {WORDING_FOLDER}, so it needs no `Roadmap:` line (R-WS-045)")
+            return 0
     for p in problems:
         print(f"FAIL pull request #{pr.get('number')}: {p}")
     if not problems:
@@ -261,7 +317,11 @@ def run_daily(args) -> int:
     except (GitHubError, OSError, ValueError, KeyError) as e:
         print(f"could not read the merged pull requests: {e}", file=sys.stderr)
         return 2
-    problems = unlisted(merged, roadmap, now, since) + unticked_with_qa(merged, roadmap)
+    try:
+        problems = unlisted(merged, roadmap, now, since) + unticked_with_qa(merged, roadmap)
+    except (GitHubError, OSError, ValueError, KeyError) as e:
+        print(f"could not read the files of a merged pull request: {e}", file=sys.stderr)
+        return 2
     for p in problems:
         print(f"FAIL {p}")
     checked = [m for m in merged if m.merged_at >= since and m.author not in EXEMPT_AUTHORS]
