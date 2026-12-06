@@ -204,3 +204,23 @@ class MethodSync(unittest.TestCase):
         got = tc.sync_problems(src, self.mapping(), self.CH)
         self.assertEqual(len(got), 1)
         self.assertIn("method/a.md", got[0])
+
+
+class Taglines(unittest.TestCase):
+    """Planted breaks for the tagline rule at the source (T-WS-048a)."""
+
+    def test_the_heading_the_site_refused_fails(self):
+        got = tc.tagline_problems("c.md", "## Day fifteen: one page, seven rulings\n")
+        self.assertEqual(len(got), 1)
+
+    def test_a_counted_pair_in_a_list_line_fails(self):
+        self.assertEqual(len(tc.tagline_problems("c.md", "- Many questions, one answer\n")), 1)
+
+    def test_a_verb_pair_and_an_arrow_chain_fail(self):
+        self.assertEqual(len(tc.tagline_problems("c.md", "Measure & operate\n\nCreate → Build → Challenge\n")), 2)
+
+    def test_a_full_sentence_passes(self):
+        self.assertEqual(tc.tagline_problems("c.md", "One page holds the rulings that edit the same files, and they merge in turn.\n"), [])
+
+    def test_code_and_tables_are_not_read(self):
+        self.assertEqual(tc.tagline_problems("c.md", "```\nOne book. Three paths.\n```\n\n| One book. Three paths. |\n"), [])

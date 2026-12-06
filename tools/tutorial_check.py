@@ -9,6 +9,7 @@
 - The chapters that need a drawing hold one (T-WS-042c).
 - The software terms of R-WS-044 appear, in bold, in the chapter that teaches them (T-WS-044a).
 - Each tutorial page, the README and the concept page define QA, CI and SDD at the first use, and none says a bare "README" (R-WS-039).
+- No heading, paragraph or list line of nine words or fewer sets one counted group beside another, joins two verbs with "&" or chains words with arrows; the site's page-tagline check reads the same lines (R-WS-048).
 - Each rule of CLAUDE.md and each file of method/ has an entry in tools/method_tutorial_map.yaml with the hash of its text and the chapter phrases that teach it; a changed text, a new rule or file, a missing phrase or a skip with no reason fails (R-WS-047).
 
     python tools/tutorial_check.py     # exit 1 on any problem; docs.py runs the same checks
@@ -184,6 +185,34 @@ def taught_problems(name: str, text: str, terms: list[str]) -> list[str]:
     return [f"{name}: does not teach '{t}' (R-WS-044)" for t in terms if not any(t.lower() in x.lower() for x in spans)]
 
 
+COUNT = r"(?:one|two|three|four|five|six|seven|eight|nine|ten|many|several|few|every|each|all|no|single|another)"
+TAGLINE = re.compile(rf"\b{COUNT} [a-z-]+(?: [a-z-]+){{0,2}}[,;.] {COUNT} [a-z-]+", re.I)
+VERB_PAIR = re.compile(r"^[A-Z][a-z]+ & [a-z]+$")
+ARROW_CHAIN = re.compile(r"^[A-Z][a-z]+(?: (?:→|->) [A-Z][a-z]+){2,}$")
+
+
+def tagline_problems(name: str, text: str) -> list[str]:
+    """The site's tagline rule (R-WS-039), read at the source: a short line that sets a counted group beside another, joins two
+    verbs with "&", or chains words with arrows. Headings and prose lines are read."""
+    blank = lambda m: "\n" * m.group(0).count("\n")
+    body = DETAILS.sub(blank, FENCE.sub(blank, text))
+    out = []
+    for n, line in enumerate(body.splitlines(), 1):
+        t = re.sub(r"^(\s*([-*]|\d+\.|#+)\s+)", "", line).strip()
+        t = re.sub(r"\[([^\]]*)\]\([^)]*\)", r"\1", t)
+        t = re.sub(r"[`*_]", "", t)
+        if not t or t[0] in "|>!":
+            continue
+        words = len(t.split())
+        if words < 10 and TAGLINE.search(t):
+            out.append(f"{name}:{n}: '{t}' sets a counted group beside another in a few words (R-WS-039); state the fact in a full sentence")
+        elif words < 7 and VERB_PAIR.match(t):
+            out.append(f"{name}:{n}: '{t}' joins two verbs with '&' (R-WS-039); name the topic")
+        elif ARROW_CHAIN.match(t):
+            out.append(f"{name}:{n}: '{t}' chains words with arrows (R-WS-039); write a sentence")
+    return out
+
+
 RULE_LINE = re.compile(r"^(\d+)\. ")
 
 
@@ -240,7 +269,7 @@ def problems(root: Path = ROOT) -> list[str]:
         text = chapter.read_text(encoding="utf-8")
         name = f"tutorial/{chapter.name}"
         out += stale_problems(name, text) + title_problems(name, text) + history_problems(name, text)
-        out += sentence_problems(name, text, phrases) + abbreviation_problems(name, text)
+        out += sentence_problems(name, text, phrases) + abbreviation_problems(name, text) + tagline_problems(name, text)
         out += taught_problems(name, text, TAUGHT.get(chapter.name, []))
     for other in ("README.md", "spec/concept.md"):
         out += abbreviation_problems(other, (root / other).read_text(encoding="utf-8"))

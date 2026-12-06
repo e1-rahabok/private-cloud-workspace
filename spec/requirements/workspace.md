@@ -1012,3 +1012,20 @@ Test scenarios:
   - Why: each way the tutorial can fall behind must fail, and the clean case must pass.
 - T-WS-047b (anywhere, a fresh reviewer given CLAUDE.md, method/ and the tutorial): lists each rule and the chapter section that teaches it; a rule with no section fails.
   - Why: the phrases prove a chapter holds a word, and a reader's pass proves it teaches the rule.
+
+### R-WS-048 The tagline rule is checked on the tutorial's text at the source
+
+Why: the heading "Day fifteen: one page, seven rulings" passed every workspace check and then failed the page-tagline check of isvara.io (R-WS-039), which blocked the site's copy of the tutorial. The workspace held the text and did not read it by the site's rule.
+
+Source: the project chat, 2026-12-06, the coordinator's instruction to check tutorial text at the source; R-WS-039; R-WS-047; DESIGN-22.
+
+Milestone: M4.6.
+
+- Given a tutorial chapter, the README or a template
+- When a heading, a paragraph line or a list line of nine words or fewer sets one counted group beside another, joins two verbs with "&", or chains words with arrows
+- Then [tools/tutorial_check.py](../../tools/tutorial_check.py) fails in CI and names the file, the line and the rule
+- And code, tables and quotations are not read
+
+Test scenarios:
+- T-WS-048a (anywhere, automated by [tools/test_tutorial_check.py](../../tools/test_tutorial_check.py)): the refused heading, a counted pair in a list line, a verb pair and an arrow chain each fail; a full sentence, code and a table row pass.
+  - Why: the check must catch what the site refuses and must not read what the site does not.
