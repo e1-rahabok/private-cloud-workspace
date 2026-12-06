@@ -130,6 +130,13 @@ Four connected repositories make one product. A knowledge service answers like a
 - **The fix.** The builder runs the local checks before the first push and lists a self-check in the pull request. Rulings on one page go in one pull request, and pull requests on the same files merge in turn. The dropped lines came back, and the word budget was met by shortening the opening line of each method file.
 - **Lesson.** A speed rule that weakens a gate is a defect, and a word budget is met by tightening wording, never by dropping a rule. Compare each changed line with `main` before asking for QA.
 
+## Day fifteen: one page, six rulings in an hour
+
+- **The question.** The author looked at the Home page and ruled six times in an hour: two application cards on their own row, the Tools row moved up, quote and quiz on one row, the Book by itself, the Download box removed, and a line between the footer links.
+- **What the record shows.** QA failed the pull request twice. The first time, the roadmap line named a line that was not in the roadmap. A row stacked at one width where the requirement said one row. Gaps between rows differed. The second time, the old label "Download" was left in drawings and design text, and the last row had unequal heights. Two other pull requests changed the same page and merged first, so the branch needed two merges of main.
+- **The fix.** The builder wrote each ruling word for word before building, measured every row at four widths in both themes, searched all repositories for each old label, and merged main before asking QA again.
+- **Lesson.** When rulings come in a stream, keep them in one pull request, search for every old label before the first push, and measure what the requirement states.
+
 ## Lessons by chapter
 
 | Chapter | Lesson |
@@ -153,3 +160,5 @@ Four connected repositories make one product. A knowledge service answers like a
 | 7 | Check a new requirement ID against `main`: two threads took one number |
 | 12 | When a builder merges the same page first, drop your duplicate lines |
 | 12 | Meet a word budget by tightening, never by dropping a rule |
+| 12 | Search every repository for each old label before asking QA, and merge main first |
+| 7 | Measure each row the requirement describes, at every width it names |
