@@ -2,7 +2,7 @@
 
 At the heart is The Book. It's a 4-part book, supported by spreadsheets and diagrams. The knowledge in the book is implemented as a VCF Operations management pack, giving the metrics and properties needed by the UI and AI. A neuro-symbolic expert system codifies the knowledge. A demo application showcases how the knowledge and AI work together to improve performance management and capacity management. 
 A website is created to show and explain the above.
-A workshop is created to deliver the above. 
+A workshop is created to deliver the above. It teaches the SP5 Framework, the IT business strategy supported by five components: Policy, Pillars, Process, People, Platform. 
 
 ![The six parts and what flows between them: the Book to the workshop, isvara.io and Agent E2; the workshop to isvara.io; Agent E2 to isvara.io, PCM and the adapter; the adapter to PCM](../images/parts.svg)
 
