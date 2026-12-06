@@ -39,3 +39,12 @@ The author, 2026-12-06: "https://isvara-next.vercel.app/how-its-built add a sect
 **Result:**
 - The "Powered by" section of the tutorial's contents page (four cards: Next.js, Vercel, Redis, GitHub) goes. In its place the page holds one infographic of how the website's technical parts work together.
 - Changes: R-CONTENT-022 and the new R-CONTENT-030 in isvara's content.md; the page spec how-its-built.md; the wireframes; the draft words in [`design/wording-drafts/how-its-built.md`](https://github.com/e1-rahabok/isvara/blob/main/design/wording-drafts/how-its-built.md); the list of facts the drawing states, [`design/architecture-facts.md`](https://github.com/e1-rahabok/isvara/blob/main/design/architecture-facts.md). The roadmap line is in M4.
+
+## A live vCenter connection for Your own vCenter, on premises only
+
+The author, 2026-12-06, in the project thread: "Which milestone adds a connection to a live vCenter for the Your vCenter application? Naturally this is only for the on premise deployment. If no milestone then add at the end"
+
+**Result:**
+- No milestone held it. M9 leaves out "any connection to a visitor's own vCenter", and SCOPE-19 only notes that such a connection would need a requirement that keeps credentials out of the browser and uses a read-only account.
+- The new last milestone M10 holds it, after release 1.0: the application, run on premises, reads a live vCenter with a read-only account. The public site on isvara.io never offers it and stores no credential. Release 1.0 is still done when the author has reviewed M9.
+- The design is open and listed, not decided: Q-WS-151 (how it signs in), Q-WS-152 (where the connector runs) and Q-WS-153 (its relation to the VCF vCommunity Adapter). Requirements R-VCENTER-015 to R-VCENTER-017 in isvara's your-own-vcenter.md hold the fixed part. No build starts until the author says go.

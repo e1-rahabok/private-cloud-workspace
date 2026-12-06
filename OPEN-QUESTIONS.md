@@ -28,3 +28,30 @@ OWASP ASVS (Application Security Verification Standard) is a list of checks for 
 - **Working assumption:** (a), plus SEC-10 and SEC-12 specified as fixes that need no sign-in system (a recorded client address and a stricter default for new Adapter Instances). Sign-in for PCM stays out of release 1.0 (ASSUMPTION-9).
 
 Answer: The author, 2026-12-01: "No need login to PCM as it's just a demo." Level 1 stays; no sign-in for PCM. The outcome is in [security-review.md](spec/design/security-review.md), section Decision of the author.
+
+### Q-WS-151 How does Your own vCenter sign in to a live vCenter?
+
+Your own vCenter, run on premises, will read a live vCenter in M10 ([round 9](spec/author-input/interview-round-9.md)). The application must hold a vCenter login to do it. This decides where the secret lives and who can see it.
+
+- Options: (a) the administrator types a read-only account's user and password into the page for each session, and the page keeps it in memory only; (b) the account is set once in the connector's configuration on the server, so no browser holds it; (c) single sign-on through the vCenter's own identity source, with no password in the application.
+- **Working assumption:** (b), a read-only account in the connector's configuration on the customer's server, never in the browser, a log or the repository. No requirement beyond R-VCENTER-016 depends on it.
+
+Answer:
+
+### Q-WS-152 Where does the connector to a live vCenter run?
+
+A page in a browser cannot always reach a vCenter: the vCenter's certificate and cross-origin rules block it, and the browser would hold the login. M10 needs a part that talks to vCenter's API.
+
+- Options: (a) a small service that runs beside the static files on the customer's server and talks to the vCenter, which breaks the "folder of static files, any web server" promise of the application; (b) the browser talks to the vCenter directly, which needs the vCenter's cross-origin setting changed and puts the login in the browser; (c) a separate optional service in its own folder, so the static application stays as it is.
+- **Working assumption:** (c).
+
+Answer:
+
+### Q-WS-153 Does the live connection read through the VCF vCommunity Adapter and VCF Operations, or directly from vCenter?
+
+The VCF vCommunity Adapter already collects extra properties and metrics from vCenter and publishes them into VCF Operations. Your own vCenter could read vCenter directly, or read what VCF Operations already holds.
+
+- Options: (a) directly from vCenter's API, so the application needs only a vCenter and a read-only account; (b) from VCF Operations, so the application shows history and the adapter's keys, and needs VCF Operations; (c) both, vCenter for the inventory and VCF Operations for history.
+- **Working assumption:** (a). The adapter is not touched.
+
+Answer:
