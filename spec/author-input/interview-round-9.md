@@ -61,10 +61,10 @@ The author, 2026-12-06, in the project thread: "Why do we have Quiz of the week,
 
 ## Home page: applications row, Tools row, quote and quiz row
 
-The author, 2026-12-06, looking at the home page, ruled: "The 2 applications should be on their own, 50% of screen width. Move "Quote of the week" + Quiz of the week together forming another row." and then: "Move Tools section up, below the Application row or section. So it's above the book"
+The author, 2026-12-06, looking at the home page, ruled: "The 2 applications should be on their own, 50% of screen width. Move "Quote of the week" + Quiz of the week together forming another row." and then: "Move Tools section up, below the Application row or section. So it's above the book" and then: "The book should be by itself, so it has the full screen width."
 
 **Result:**
-- Order on the home page's desktop part: the two application cards on a row of their own, then the Tools row, then the quote of the week and the quiz of the week together on one row, then the Book, then Download and Spec-driven Development.
+- Order on the home page's desktop part: the two application cards on a row of their own, then the Tools row, then the quote of the week and the quiz of the week together on one row, then the Book on a row of its own at the full width, then Download and Spec-driven Development.
 - Claude's reading of "50% of screen width": each application card takes half the width of the page's content, and the two are of equal height. The quote and the quiz likewise take half each, of equal height.
 - The quote's link "CIO brief:" showed no words after the colon; it shows "CIO brief: the eleven corrections on one page", as the requirement already said.
 - Changes: requirements/pages/home.md and requirements/site.md (R-SITE-002, R-SITE-021) in isvara; the home wireframes; wording home.md; the home page's layout.
