@@ -1021,11 +1021,12 @@ Source: the project chat, 2026-12-06, the coordinator's instruction to check tut
 
 Milestone: M4.6.
 
-- Given a tutorial chapter, the README or a template
+- Given a tutorial chapter, tutorial/README.md, the teaching guide or a file of tutorial/templates
 - When a heading, a paragraph line or a list line of nine words or fewer sets one counted group beside another, joins two verbs with "&", or chains words with arrows
 - Then [tools/tutorial_check.py](../../tools/tutorial_check.py) fails in CI and names the file, the line and the rule
 - And code, tables and quotations are not read
+- And the check reads an arrow chain of three or more capitalised words at any length, which is stricter than the site's check on a long chain
 
 Test scenarios:
-- T-WS-048a (anywhere, automated by [tools/test_tutorial_check.py](../../tools/test_tutorial_check.py)): the refused heading, a counted pair in a list line, a verb pair and an arrow chain each fail; a full sentence, code and a table row pass.
+- T-WS-048a (anywhere, automated by [tools/test_tutorial_check.py](../../tools/test_tutorial_check.py)): the refused heading, a counted pair in a list line, a verb pair and an arrow chain each fail; a full sentence, a short line with no counted group, code and a table row pass; a line of nine words fails and one of ten passes; a long arrow chain fails; a file of tutorial/templates is read.
   - Why: the check must catch what the site refuses and must not read what the site does not.

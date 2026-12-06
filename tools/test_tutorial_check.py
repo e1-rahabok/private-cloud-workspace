@@ -224,3 +224,25 @@ class Taglines(unittest.TestCase):
 
     def test_code_and_tables_are_not_read(self):
         self.assertEqual(tc.tagline_problems("c.md", "```\nOne book. Three paths.\n```\n\n| One book. Three paths. |\n"), [])
+
+    def test_a_short_line_with_no_counted_group_passes(self):
+        self.assertEqual(tc.tagline_problems("c.md", "## Merge the first pull request\n\nRun every check.\n"), [])
+
+    def test_the_word_limit_is_nine_words(self):
+        nine = "One book holds many parts, one site reads them"          # 9 words
+        ten = "One book holds many parts, one site reads them today"      # 10 words
+        self.assertEqual(len(nine.split()), 9)
+        self.assertEqual(len(tc.tagline_problems("c.md", nine)), 1)
+        self.assertEqual(tc.tagline_problems("c.md", ten), [])
+
+    def test_a_long_arrow_chain_fails(self):
+        self.assertEqual(len(tc.tagline_problems("c.md", "Plan → Build → Test → Check → Merge → Review\n")), 1)
+
+    def test_the_templates_and_the_readme_are_read(self):
+        import tempfile, pathlib
+        with tempfile.TemporaryDirectory() as d:
+            root = pathlib.Path(d)
+            (root / "tutorial" / "templates").mkdir(parents=True)
+            (root / "tutorial" / "templates" / "X.md").write_text("Many questions, one answer\n")
+            got = [p for p in tc.template_tagline_problems(root)]
+        self.assertEqual(len(got), 1)

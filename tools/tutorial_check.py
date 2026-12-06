@@ -213,6 +213,13 @@ def tagline_problems(name: str, text: str) -> list[str]:
     return out
 
 
+
+def template_tagline_problems(root: Path) -> list[str]:
+    """The templates of tutorial/templates are read by the tagline rule too; chapters, the README and the teaching guide are read in problems()."""
+    return [p for t in sorted((root / "tutorial" / "templates").glob("*.md"))
+            for p in tagline_problems(f"tutorial/templates/{t.name}", t.read_text(encoding="utf-8"))]
+
+
 RULE_LINE = re.compile(r"^(\d+)\. ")
 
 
@@ -271,6 +278,7 @@ def problems(root: Path = ROOT) -> list[str]:
         out += stale_problems(name, text) + title_problems(name, text) + history_problems(name, text)
         out += sentence_problems(name, text, phrases) + abbreviation_problems(name, text) + tagline_problems(name, text)
         out += taught_problems(name, text, TAUGHT.get(chapter.name, []))
+    out += template_tagline_problems(root)
     for other in ("README.md", "spec/concept.md"):
         out += abbreviation_problems(other, (root / other).read_text(encoding="utf-8"))
     mapping = yaml.safe_load((root / "tools" / "method_tutorial_map.yaml").read_text(encoding="utf-8")) or {}
