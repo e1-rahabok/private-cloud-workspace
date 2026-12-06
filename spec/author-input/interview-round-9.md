@@ -25,7 +25,7 @@ The author, 2026-12-06, looking at the wording folder, asked: "I look at the wor
 
 ## Spec-driven Development page: a technical architecture infographic in place of "Powered by"
 
-The author, 2026-12-06, on `https://isvara-next.vercel.app/how-its-built`: "add a section of the website technical architecture. Replace the "powered by" section with an informative infographics showing how technical components work together."
+The author, 2026-12-06: "https://isvara-next.vercel.app/how-its-built add a section of the website technical architecture. Replace the "powered by" section with an informative infographics showing how technical components work together."
 
 **Result:**
 - The "Powered by" section of the tutorial's contents page (four cards: Next.js, Vercel, Redis, GitHub) goes. In its place the page holds one infographic of how the website's technical parts work together.
