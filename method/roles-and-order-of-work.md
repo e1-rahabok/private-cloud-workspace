@@ -35,8 +35,8 @@ Read when the task matches. The mandatory core is in [CLAUDE.md](../CLAUDE.md). 
 - Before the first push, the implementer runs lint, typecheck, build and the page tests locally.
 - Before asking for QA, the implementer lists in the pull request, with proof, that: every old label, count or wording the change replaces is searched in every repository, wireframes, images and registry files included; the `Roadmap:` line names an existing work line; each touched row or page is checked at the standard widths and themes; every CI check is green, none running; the default branch is merged in. A missing item sends it back unread.
 - Rulings on the same page go in one pull request. Pull requests that edit the same files merge one after another: the first names the order, and the next rebases when the previous merges.
-- QA starts when CI is green. On a re-run it checks the failed rows and a quick regression pass, then merges in the same turn on a pass.
-- QA sends its verdict to the build thread and the coordinator, with fixes in one numbered list.
+- QA starts when CI is green, and sends its verdict to the build thread and the coordinator, with fixes in one numbered list.
+- Nothing merges on a failing check.
 - When QA passes the build: the implementer merges it.
 - After the merge: the architect checks that every test scenario of the hand-off has a row with its proof in QA's report, reads the result on the default branch, ticks the step and reports what QA saw.
 - When the platform gives only one session: merge the specification change in its own pull request before the first code change.
