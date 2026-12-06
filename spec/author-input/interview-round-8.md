@@ -376,3 +376,9 @@ Thoughts? Make sense? If yes proceed to clean up."
 
 **Result:** a rule in [writing/README.md](../../writing/README.md), section Rules for every document: a document states the rule and does not say who ruled it or when. The rulings stay in this folder, word for word, and a requirement names the ruling by its ID in its Source line. The inventory and its classes are in [spec/design/history-notes-inventory.md](../design/history-notes-inventory.md). The first clean-up removes the narration that nothing reads: names and dates of rulings in the roadmap, method files and design pages. Claude's finding: the records here, the question files with their answers, and the decision log of PCM stay, because checks and requirements read their IDs.
 
+
+## The page-writing check: rebuild pull request 36 on main
+
+The author, 2026-12-06, answering a decision card on isvara's pull request 36 (the page-writing check) and a second old pull request: "Rebuild 36, close 5".
+
+**Result:** isvara's pull request 36 is 343 commits behind `main` and conflicts, because the site moved into [`build/website`](https://github.com/e1-rahabok/isvara/tree/main/build/website) and the wording folder now exists. The check is rebuilt on a fresh branch from `main`, in the folders of `main`, and its new pull request links pull request 36. Pull request 36 closes, with a link, once the new one has passed QA and merged. R-WS-039 keeps its requirements; its path to the 2am incidents follows the move. Not in force until the pull requests merge.
