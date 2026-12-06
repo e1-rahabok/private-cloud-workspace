@@ -68,3 +68,8 @@ The author, 2026-12-06, in the project thread: "It does not make sense. The map 
 - Practice offers the mastery map, the quiz of the week and the 2am game.
 - Changes: R-PRACTICE-001 in isvara's practice.md; the Practice page spec, its wording and wireframe; R-JOURNEY-005.
 - Not in force until the pull requests merge.
+## The concept drawing: the Workshop comes last, and the Site uses the Book directly
+
+The author, 2026-12-06, in the project thread, looking at the drawing "The Book and five more parts, all fed by one knowledge base": "\"The Workshop\" uses everything (The Book, The Site, The Demo), so place it at the end. The Site uses The Book directly also, not just via Agent E2. So your diagram is wrong."
+
+**Result:** the drawing of the concept page, drawn by [tools/diagrams.py](../../tools/diagrams.py), and its copies on isvara.io's home page and concept page. The Workshop is the last box, with an arrow into it from the Book, the Site and the Demo; the old arrows from the Book to the Workshop and from the Workshop to the Site are gone. The Site's arrow from the Book stays and is labelled "the Book to read and download". Not in force until the pull requests merge.
