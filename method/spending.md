@@ -21,6 +21,7 @@ Core: [CLAUDE.md](../CLAUDE.md). Read before a step that spends money.
 - Give such a step a spending limit below US$10. When several runs make one step, split the limit so their sum stays below US$10.
 - When the step costs US$10 or more: wait for the author's go, given after its need, its cost and its time.
 - The full benchmark round never runs, whatever it costs (DESIGN-31).
+- After a paid step: report what it spent and what the key has left.
 - The Vercel AI Gateway key is the variable `AI_GATEWAY_API_KEY` of the project's cloud environment, so every thread can spend. Before reporting the key missing: read the environment.
 - Before a paid step: read `main` and the list of threads for the same step, run or running.
 - Claude's own sessions do not run through the Vercel AI Gateway: it saves no money (checked 2026-11-28).
