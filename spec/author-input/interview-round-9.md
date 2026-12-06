@@ -13,3 +13,12 @@ The author answered: "Question number 1, yes. Question number 2, yes. Question n
 - Question 2: the pillar tag uses the framework's five pillars (availability, performance, security, capacity, value).
 - Question 3: the lifecycle tag has Day 0, Day 1 and Day 2 only; there is no Day 3. The design sets the display order ([tools-organization.md](../design/tools-organization.md)).
 - Question 4: the vCommunity Management Pack is the same product as PCM-Adapter, so it belongs with this site's own tools.
+
+## Home page: the Applications heading and the first card's title
+
+The author, 2026-12-06, looking at the wording folder, asked: "I look at the wording folder. It only has a few files. What's the easiest way to edit texts on each page?" and, on the home page, ruled: "For example, on the home page, see these text: Applications / Two applications for your private cloud. The above should simply be gone as they are not necessary. The first card has 2 line for title. PCM / Private Cloud Manager. It's not necessary. Simply shift Private Cloud Manager as the title. That's all"
+
+**Result:**
+- The home page's application part loses its small label "Applications" and its heading "Two applications for your private cloud" (or "An application for your private cloud"). The cards stay.
+- The first card's small line under its title goes. "Private Cloud Manager" is the card's only title. The second card gets no small line either, so both titles sit at the same height.
+- Changes: requirements/pages/home.md and requirements/site.md (R-SITE-021) in isvara; the home wireframes; home.md of the wording folder. The page `/applications` keeps its own heading: the ruling names the home page.
