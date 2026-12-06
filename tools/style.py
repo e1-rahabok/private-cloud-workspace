@@ -52,7 +52,8 @@ GROUPS = {
 # structure of the Book and the review of the tools beside its requirement files (R-REPO-014).
 PEOPLE_IN_MACHINE_FOLDER = {
     "isvara": ["requirements/pages/*", "requirements/site-map.md", "requirements/book-*.md", "requirements/quote-of-the-week.md",
-               "requirements/tools-review.md"],
+               "requirements/tools-review.md",
+               "build/website/wording/*"],  # the site's wording, read by visitors (R-WS-045)
 }
 OPENER = re.compile(r"(How|Why|What|When|Where|Which|Who)\b")
 HEADING = re.compile(r"^(#{1,4}) (.+)$")

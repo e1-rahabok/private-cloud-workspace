@@ -42,6 +42,28 @@ class RequirementFolderOfIsvara(unittest.TestCase):
             self.assertEqual(len(problems("isvara", rel)), 1, rel)
 
 
+class WordingFolderOfIsvara(unittest.TestCase):
+    """T-WS-045c (R-WS-045): the wording of the site is text for people; the Book's text is the author's own."""
+
+    def flagged_problems(self, rel):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / rel
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text("# Home\n\n## title\nA seamless way to run a private cloud\n", encoding="utf-8")
+            return style.problems_of("isvara", Path(tmp), rel, {re.compile(r"\bseamless\b"): "drop it"})
+
+    def test_a_flagged_phrase_in_the_wording_fails_and_names_the_file(self):
+        found = self.flagged_problems("build/website/wording/home.md")
+        self.assertEqual(len(found), 1)
+        self.assertTrue(found[0].startswith("build/website/wording/home.md:"))
+
+    def test_the_same_phrase_in_the_book_does_not_fail(self):
+        self.assertEqual(self.flagged_problems("build/website/book/books/part-1.md"), [])
+
+    def test_the_wording_folder_is_a_folder_for_people(self):
+        self.assertEqual(style.group("isvara", "build/website/wording/home.md"), "people")
+
+
 if __name__ == "__main__":
     unittest.main()
 

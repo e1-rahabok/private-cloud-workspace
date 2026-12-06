@@ -917,20 +917,20 @@ Source: the author, 2026-12-05 and 2026-12-06 ([round 8](../author-input/intervi
 
 Milestone: M4.
 
-- Given a pull request of isvara whose changed files all sit under `build/website/wording/`
+- Given a pull request of isvara whose changed files all sit under [`build/website/wording/`](https://github.com/e1-rahabok/isvara/tree/main/build/website/wording)
 - When the roadmap ledger checks its description
 - Then the check passes with no `Roadmap:` line, and the daily list does not name the pull request when it merges
 - And a pull request that changes any file outside that folder still needs its `Roadmap:` line, so a wording edit cannot carry other work with it
 - And the ledger reads the changed files from the pull request, with the read-only token it already holds, and fails the run when it cannot read them, never passing a pull request it could not judge
-- And [`tools/style.py`](../../tools/style.py) lists `build/website/wording/*` of isvara among the files that people read, with the rules for people, and the check runs on them in every pull request
+- And [`tools/style.py`](../../tools/style.py) lists [`build/website/wording/*`](https://github.com/e1-rahabok/isvara/tree/main/build/website/wording) of isvara among the files that people read, with the rules for people, and the check runs on them in every pull request
 - And [`style-baseline.yaml`](../../style-baseline.yaml) takes no problem of those files: the wording folder starts clean
 
 Test scenarios:
-- T-WS-045a (anywhere, automated by the test of [`tools/roadmap_ledger.py`](../../tools/roadmap_ledger.py)): a fixture pull request with no `Roadmap:` line and one changed file `build/website/wording/home.md` passes; the same with a second changed file `build/website/site-logic/x.ts` fails and names the line; the same with the file list unreadable fails.
+- T-WS-045a (anywhere, automated by the test of [`tools/roadmap_ledger.py`](../../tools/roadmap_ledger.py)): a fixture pull request with no `Roadmap:` line and one changed file [`build/website/wording/home.md`](https://github.com/e1-rahabok/isvara/blob/main/build/website/wording/home.md) passes; the same with a second changed file `build/website/site-logic/x.ts` fails and names the line; the same with the file list unreadable fails.
   - Why: the exemption must not let other work through, and must not pass a pull request it could not judge.
 - T-WS-045b (anywhere, automated by the test of [`tools/roadmap_ledger.py`](../../tools/roadmap_ledger.py)): a fixture merged pull request that changed only wording files, with no line in ROADMAP.md and no `Roadmap: none`, is not listed by the daily check; one that also changed a code file is listed.
   - Why: the daily list would otherwise fail the workspace's `main` for each wording edit.
-- T-WS-045c (anywhere, automated by [`tools/test_style.py`](../../tools/test_style.py)): a planted flagged phrase in a fixture `build/website/wording/home.md` of isvara fails the style check and names the file; the same phrase in [`build/website/book/books/part-1.md`](https://github.com/e1-rahabok/isvara/blob/main/build/website/book/books/part-1.md) does not fail.
+- T-WS-045c (anywhere, automated by [`tools/test_style.py`](../../tools/test_style.py)): a planted flagged phrase in a fixture [`build/website/wording/home.md`](https://github.com/e1-rahabok/isvara/blob/main/build/website/wording/home.md) of isvara fails the style check and names the file; the same phrase in [`build/website/book/books/part-1.md`](https://github.com/e1-rahabok/isvara/blob/main/build/website/book/books/part-1.md) does not fail.
   - Why: the wording is read by visitors, and the Book's text is the author's own.
 
 ### R-WS-043 A branch ends with its pull request
