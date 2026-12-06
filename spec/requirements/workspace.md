@@ -909,20 +909,20 @@ Test scenarios:
 - T-WS-044b (anywhere, manual by QA, would fail if the reason were not met): QA reads the four sections as a VMware administrator and marks each term whose analogy does not help, each fact that is wrong, and each term used before it is explained; the list is empty.
   - Why: no script judges whether an analogy teaches.
 
-### R-WS-045 A pull request that changes only wording needs no roadmap line, and the style check covers isvara-2
+### R-WS-045 A pull request that changes only wording needs no roadmap line, and the style check covers the wording folder
 
-Why: the author edits the site's wording by hand in the GitHub web editor, and a wording change is no milestone work. The ledger asks every pull request for a `Roadmap:` line, so a one-word fix would fail until someone writes a reason. The style check has no group for isvara-2, so the wording files would go unread by it.
+Why: the author edits the site's wording by hand in the GitHub web editor, and a wording change is no milestone work. The ledger asks every pull request for a `Roadmap:` line, so a one-word fix would fail until someone writes a reason. The style check treats a folder it does not list as no text for people, so the wording files would go unread by it.
 
 Source: the author, 2026-12-05 and 2026-12-06 ([round 8](../author-input/interview-round-8.md), section Wording kept apart from code): "My changes are limited to text (wording)."; R-WS-006; R-WS-023; DESIGN-4.
 
 Milestone: M4.
 
-- Given a pull request of isvara-2 whose changed files all sit under `build/website/wording/`
+- Given a pull request of isvara whose changed files all sit under `build/website/wording/`
 - When the roadmap ledger checks its description
 - Then the check passes with no `Roadmap:` line, and the daily list does not name the pull request when it merges
 - And a pull request that changes any file outside that folder still needs its `Roadmap:` line, so a wording edit cannot carry other work with it
 - And the ledger reads the changed files from the pull request, with the read-only token it already holds, and fails the run when it cannot read them, never passing a pull request it could not judge
-- And [`tools/style.py`](../../tools/style.py) holds a group for isvara-2: the files of `build/website/wording/` are text that people read, with the rules for people, and the check runs on them in every pull request
+- And [`tools/style.py`](../../tools/style.py) lists `build/website/wording/*` of isvara among the files that people read, with the rules for people, and the check runs on them in every pull request
 - And [`style-baseline.yaml`](../../style-baseline.yaml) takes no problem of those files: the wording folder starts clean
 
 Test scenarios:
@@ -930,7 +930,7 @@ Test scenarios:
   - Why: the exemption must not let other work through, and must not pass a pull request it could not judge.
 - T-WS-045b (anywhere, automated by the test of [`tools/roadmap_ledger.py`](../../tools/roadmap_ledger.py)): a fixture merged pull request that changed only wording files, with no line in ROADMAP.md and no `Roadmap: none`, is not listed by the daily check; one that also changed a code file is listed.
   - Why: the daily list would otherwise fail the workspace's `main` for each wording edit.
-- T-WS-045c (anywhere, automated by [`tools/test_style.py`](../../tools/test_style.py)): a planted flagged phrase in a fixture `build/website/wording/home.md` of isvara-2 fails the style check and names the file; the same phrase in [`build/website/book/books/part-1.md`](https://github.com/e1-rahabok/isvara/blob/main/build/website/book/books/part-1.md) does not fail.
+- T-WS-045c (anywhere, automated by [`tools/test_style.py`](../../tools/test_style.py)): a planted flagged phrase in a fixture `build/website/wording/home.md` of isvara fails the style check and names the file; the same phrase in [`build/website/book/books/part-1.md`](https://github.com/e1-rahabok/isvara/blob/main/build/website/book/books/part-1.md) does not fail.
   - Why: the wording is read by visitors, and the Book's text is the author's own.
 
 ### R-WS-043 A branch ends with its pull request
