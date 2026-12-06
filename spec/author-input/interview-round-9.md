@@ -64,7 +64,7 @@ The author, 2026-12-06, in the project thread: "Why do we have Quiz of the week,
 The author, 2026-12-06, in the project thread: "It does not make sense. The map can include the quiz content right?" and "I meant you do not have to delete the map also"
 
 **Result:**
-- The separate Quiz card on Practice goes. The mastery map stays and is the way into a quiz round: a cell of the map starts a round of 10 questions on that topic and lens.
+- The separate Quiz card on Practice goes. The mastery map stays and is the way into a quiz round: a cell of the map starts a round of 10 questions on that topic and lens, and a link on each topic row starts a round on the whole topic. Claude's reading: the author ruled the Quiz card out, not the rounds on a whole topic; if the author wants those gone too, that is a separate ruling.
 - Practice offers the mastery map, the quiz of the week and the 2am game.
 - Changes: R-PRACTICE-001 in isvara's practice.md; the Practice page spec, its wording and wireframe; R-JOURNEY-005.
 - Not in force until the pull requests merge.
