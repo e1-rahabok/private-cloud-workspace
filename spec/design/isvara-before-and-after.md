@@ -18,7 +18,7 @@ To review: write "Reviewed" under the heading Review at the end, or name a featu
 - **After:** the Book, the author's Word book, read in its order or as a course per topic through the three learning paths. Agent E2 answers questions. Visitors contribute corrections and files, practise with a quiz, and see what changed each week. The books stay downloadable.
 - **Kept:** the two themes, light and dark; the 2am game, the RVTools health check, downloads, the MCP endpoint and Team.
 - **Changed look:** the Signal design gives way to a look drawn from the content, chosen in isvara's [design-directions.md](https://github.com/e1-rahabok/isvara/blob/main/design/design-directions.md): a page opens with a common misreading, struck through, then what is true and the evidence (Author, SCOPE-8, 2026-11-28).
-- **Gone:** the book reader, AskIO, the Operations Score, the self-assessment, the cost calculator and the SLA builder (Author, SCOPE-9); Homelabs, removed already in M2 (Author, R-REPO-011).
+- **Gone:** the book reader, AskIO, the Operations Score, the self-assessment and the SLA builder (Author, SCOPE-9); Homelabs, removed already in M2 (Author, R-REPO-011).
 - **What a visitor sees:** who comes and why, how a first visit and a return differ, the addresses to bookmark, the site map, the header and menu, a wireframe of each page and the seven journeys through them are drawn in isvara's [visitor-experience.md](https://github.com/e1-rahabok/isvara/blob/main/design/visitor-experience.md), and each journey is tested by [journeys.md](https://github.com/e1-rahabok/isvara/blob/main/requirements/journeys.md). This document lists the features; that one shows how a visitor moves through them. Review both together (DEPENDENCY-3).
 
 ## Knowledge presented for the web
@@ -72,9 +72,9 @@ The author called this the hard part: the book as HTML pages wastes the web, and
 | Self-assessment | `/assess`, `/result` | Gone; the mastery map replaces it | Author, SCOPE-9 |
 | Operations Score | `/tools/ops-score` dial | Gone | Author, SCOPE-9; Q-WS-49 |
 | SLA builder | `/tools/sla-builder` | Gone | Author, SCOPE-9 |
-| Cost calculator | `/tools/cost-calculator` | Gone | Author, SCOPE-9 |
+| Cost calculator | `/tools/cost-calculator` | The TCO calculator, a guided flow at a new address | Author, 2026-12-06 (round 8); R-TOOL-011 |
 
-- **Redirects:** `/guide`, `/guide/<book>` and `/map` go to `/learn`; the `/read` addresses stay (Q-WS-142). Every redirect is permanent, so search engines move their links.
+- **Redirects:** `/tools/cost-calculator` goes to `/tools/tco-calculator`. `/guide`, `/guide/<book>` and `/map` go to `/learn`; the `/read` addresses stay (Q-WS-142). Every redirect is permanent, so search engines move their links.
 
 ### Ask
 

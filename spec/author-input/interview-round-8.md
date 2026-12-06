@@ -330,6 +330,12 @@ Change "How it is built" to "Spec-driven Development". Move "Powered by" inside 
 
 **Result:** isvara's R-SITE-001 and the footer of its design: the header loses About us and How it's built; the footer keeps Downloads, Manual, Spec-driven Development, Write to us and Team; the tutorial is named Spec-driven Development wherever its name shows, and "Powered by" becomes a section of its contents page. Claude's design: the address `/how-its-built` stays, so no link breaks. Not in force until the pull requests merge.
 
+## The Cost and Price calculator comes back, as a guided flow, and is named the TCO calculator
+
+The author, 2026-12-06, in the project thread: "https://isvara-next.vercel.app/tools is missing the Cost and Price calculator. Add it back. The current tool is confusing, not user friendly. It should use a flow to guide, so the widgets are related. VMware Admin must be able to see how the numbers are connected."
+
+**Result:** SCOPE-9 no longer drops the cost calculator. isvara's R-TOOL-001 loses it from the dropped list, and R-TOOL-011 to R-TOOL-014 in [tools.md](https://github.com/e1-rahabok/isvara/blob/main/requirements/tools.md) specify it as a flow of six steps in which each step shows the numbers it takes from the step before, with the formula and the values filled in. Claude's design: the page is at `/tools/tco-calculator` and the old address redirects to it, so old links work; the VMs per host come from the capacity planner's module; every price is a typed input with an example default from the author's workbook, marked as an example; the saving is a result and may be negative. The author's earlier review of the tool (isvara's [tools-review.md](https://github.com/e1-rahabok/isvara/blob/main/requirements/tools-review.md), section 9) stands. Not in force until the pull requests merge.
+
 ## Home page: one-line title, the big picture as one infographic, full-width Search and Ask
 
 The author, 2026-12-06, in the project thread:
@@ -343,6 +349,10 @@ The Search bar and The Ask bar can then span the full width. This gives more spa
 Is it clear?"
 
 **Result:** isvara's [home.md](https://github.com/e1-rahabok/isvara/blob/main/requirements/pages/home.md), R-SITE-002 and the wireframes of the home page. Claude's design: the labels are the six names of the concept page's drawing (The Book, The Workshop, The Site, The AI Brain, The Data, The Demo), the whole drawing is one link to the site's own `/concept`, and on a phone the page keeps its short set with no infographic, as before. Not in force until the pull requests merge.
+
+The author, 2026-12-06, in the project thread, on the name and on the home page: "Add tools to the home page. It should have its own row full width of the screen. Show only 2 cards so there is ample space without the need to show many lines: the capacity planner card, and the TCO calculator card, which is a renamed cost and price. And then add a link to more tools that will open up the tools homepage."
+
+**Result:** the tool is the TCO calculator in its name, address, card and words (R-TOOL-011 in isvara's [tools.md](https://github.com/e1-rahabok/isvara/blob/main/requirements/tools.md)), and the home page gets a row of tools across its full width with two cards and a link "More tools" to `/tools` (R-SITE-002, T-SITE-002g in isvara's [site.md](https://github.com/e1-rahabok/isvara/blob/main/requirements/site.md); the home wireframes). Claude's design: the row sits under the applications and the quote of the week; the page says once that TCO means total cost of ownership. Not in force until the pull requests merge.
 
 ## Advanced troubleshooting: an infographic
 
