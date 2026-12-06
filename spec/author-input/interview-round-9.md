@@ -11,5 +11,5 @@ The author answered: "Question number 1, yes. Question number 2, yes. Question n
 **Result (design only; no requirement and no build until the author says go):**
 - Question 1: third-party tools are listed on isvara.io, on their own page.
 - Question 2: the pillar tag uses the framework's five pillars (availability, performance, security, capacity, value).
-- Question 3: the lifecycle tag has Day 0, Day 1 and Day 2 only, in that order of reading; there is no Day 3.
+- Question 3: the lifecycle tag has Day 0, Day 1 and Day 2 only; there is no Day 3. The design sets the display order ([tools-organization.md](../design/tools-organization.md)).
 - Question 4: the vCommunity Management Pack is the same product as PCM-Adapter, so it belongs with this site's own tools.
