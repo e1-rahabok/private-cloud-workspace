@@ -170,6 +170,7 @@ Source: DESIGN-25, DESIGN-26; DESIGN-31 (no GitHub workflow holds the gateway ke
 - Then every workflow declares `permissions` at its top level
 - And every action outside `actions/` and the workspace's own workflows is pinned to a full commit hash
 - And every repository has a [`.github/dependabot.yml`](../../.github/dependabot.yml) that covers GitHub Actions and each package system it holds (npm with a [`package-lock.json`](https://github.com/e1-rahabok/isvara/blob/main/package-lock.json), pip with a `requirements.txt`)
+- And each [`.github/dependabot.yml`](../../.github/dependabot.yml) runs weekly, groups minor and patch updates of each package system into one pull request, ignores `version-update:semver-major` for npm and pip, allows major versions of GitHub Actions, and leaves security updates ungrouped and not ignored
 - And isvara.io's CI fails when `npm audit --omit=dev --audit-level=high` finds an advisory
 - And no workflow names the Vercel AI Gateway key, `AI_GATEWAY_API_KEY` or `VERCEL_OIDC_TOKEN`
 
