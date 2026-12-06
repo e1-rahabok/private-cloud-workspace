@@ -53,10 +53,8 @@ jobs:
           python -m unittest discover -s private-cloud-workspace/tools -p "test_*.py"
       - name: Requirements, test scenarios and sources
         run: python private-cloud-workspace/tools/spec_check.py --repos agent-e2 PCM-Adapter private-cloud-manager
-      - name: Milestone review pages are up to date, and every requirement after release 1.0 is named in the roadmap (R-WS-046)
-        run: |
-          python private-cloud-workspace/tools/milestone_review.py --check --repos agent-e2 PCM-Adapter private-cloud-manager
-          python private-cloud-workspace/tools/roadmap_coverage.py --repos agent-e2 PCM-Adapter private-cloud-manager
+      - name: Milestone review pages are up to date
+        run: python private-cloud-workspace/tools/milestone_review.py --check --repos agent-e2 PCM-Adapter private-cloud-manager
       - name: Test debt of milestones in review (R-WS-020)
         run: python private-cloud-workspace/tools/test_debt.py --repos agent-e2 PCM-Adapter private-cloud-manager
       - name: One source of milestone status (DESIGN-33)

@@ -7,7 +7,7 @@ A repository that CI does not read is reported as not run, never as checked.
     python tools/roadmap_coverage.py                                              # read every repository
     python tools/roadmap_coverage.py --repos agent-e2 PCM-Adapter private-cloud-manager    # CI
 
-tools/test_roadmap_coverage.py plants each break (T-WS-046a, T-WS-046b).
+tools/spec_check.py calls problems() in CI, so the workspace's workflow file needs no new step; tools/test_roadmap_coverage.py plants each break (T-WS-046a, T-WS-046b).
 Exit 0: no problem. Exit 1: a requirement is not named, or an exemption has no reason. Exit 2: a clone is missing.
 """
 from __future__ import annotations
