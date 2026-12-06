@@ -22,3 +22,11 @@ The author, 2026-12-06, looking at the wording folder, asked: "I look at the wor
 - The home page's application part loses its small label "Applications" and its heading "Two applications for your private cloud" (or "An application for your private cloud"). The cards stay.
 - The first card's small line under its title goes. "Private Cloud Manager" is the card's only title. The second card gets no small line either, so both titles sit at the same height.
 - Changes: requirements/pages/home.md and requirements/site.md (R-SITE-021) in isvara; the home wireframes; home.md of the wording folder. The page `/applications` keeps its own heading: the ruling names the home page.
+
+## Spec-driven Development page: a technical architecture infographic in place of "Powered by"
+
+The author, 2026-12-06: "https://isvara-next.vercel.app/how-its-built add a section of the website technical architecture. Replace the "powered by" section with an informative infographics showing how technical components work together."
+
+**Result:**
+- The "Powered by" section of the tutorial's contents page (four cards: Next.js, Vercel, Redis, GitHub) goes. In its place the page holds one infographic of how the website's technical parts work together.
+- Changes: R-CONTENT-022 and the new R-CONTENT-030 in isvara's content.md; the page spec how-its-built.md; the wireframes; the draft words in [`design/wording-drafts/how-its-built.md`](https://github.com/e1-rahabok/isvara/blob/main/design/wording-drafts/how-its-built.md); the list of facts the drawing states, [`design/architecture-facts.md`](https://github.com/e1-rahabok/isvara/blob/main/design/architecture-facts.md). The roadmap line is in M4.
