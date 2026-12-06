@@ -59,6 +59,27 @@ The author, 2026-12-06, in the project thread: "Why do we have Quiz of the week,
 - Changes: R-PRACTICE-001, R-PRACTICE-006 (now "There is no daily question"), R-PRACTICE-009 and R-PRACTICE-013 in isvara's practice.md; R-SITE-008 in site.md; the page specs, the wireframes and the plan lines; M6 in ROADMAP.md.
 - Not in force until the pull requests merge.
 
+## Home page: applications row, Tools row, quote and quiz row
+
+The author, 2026-12-06, looking at the home page, ruled: "The 2 applications should be on their own, 50% of screen width. Move "Quote of the week" + Quiz of the week together forming another row." and then: "Move Tools section up, below the Application row or section. So it's above the book" and then: "The book should be by itself, so it has the full screen width."
+
+**Result:**
+- Order on the home page's desktop part: the two application cards on a row of their own, then the Tools row, then the quote of the week and the quiz of the week together on one row, then the Book on a row of its own at the full width, then Download and Spec-driven Development.
+- Claude's reading of "50% of screen width": each application card takes half the width of the page's content, and the two are of equal height. The quote and the quiz likewise take half each, of equal height.
+- The quote's link "CIO brief:" showed no words after the colon; it shows "CIO brief: the eleven corrections on one page", as the requirement already said.
+- Changes: requirements/pages/home.md and requirements/site.md (R-SITE-002, R-SITE-021) in isvara; the home wireframes; wording home.md; the home page's layout.
+- Not in force until the isvara pull request merges.
+
+Later the same day the author ruled, on the same page: "Remove the tiny title \"Tools\". Replace the text \"Two tools to start with\" with just \"Tools\". Make 2.5 cards. The last card simply convey there are more tools, and it's a link to the Tools home page." Then: "Remove the download card altogether. It already appears 2x. BTW, is it download or downloads?" and, asked whether the label becomes Downloads, "yes". Then, on the footer: "\"Downloads  Manual  Spec-driven Development  Write to us  Team\" Add a divider or something so they are visually separated."
+
+**Result:**
+- Tools row: the heading is "Tools" with no small label; two cards and a third at half their width that says there are more tools and links to `/tools`. Claude's reading of "2.5 cards": the third card is half as wide as each of the other two.
+- The Download box leaves the home page. Spec-driven Development takes the rest of its row, or the full row when alone.
+- The label "Download" becomes "Downloads" in the menu, the palette, the page's breadcrumb data, requirements, wireframes and tests. The address `/download` stays. Verbs ("Download everything", "Download PDF") stay.
+- The footer links get a thin vertical line between them; below 600 pixels they stand in two columns with the line between the columns only.
+- Not in force until the isvara pull request merges.
+
+
 ## The Quiz card goes too; the mastery map stays and starts the rounds
 
 The author, 2026-12-06, in the project thread: "It does not make sense. The map can include the quiz content right?" and "I meant you do not have to delete the map also"
