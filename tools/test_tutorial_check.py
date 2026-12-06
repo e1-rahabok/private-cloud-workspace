@@ -204,3 +204,45 @@ class MethodSync(unittest.TestCase):
         got = tc.sync_problems(src, self.mapping(), self.CH)
         self.assertEqual(len(got), 1)
         self.assertIn("method/a.md", got[0])
+
+
+class Taglines(unittest.TestCase):
+    """Planted breaks for the tagline rule at the source (T-WS-048a)."""
+
+    def test_the_heading_the_site_refused_fails(self):
+        got = tc.tagline_problems("c.md", "## Day fifteen: one page, seven rulings\n")
+        self.assertEqual(len(got), 1)
+
+    def test_a_counted_pair_in_a_list_line_fails(self):
+        self.assertEqual(len(tc.tagline_problems("c.md", "- Many questions, one answer\n")), 1)
+
+    def test_a_verb_pair_and_an_arrow_chain_fail(self):
+        self.assertEqual(len(tc.tagline_problems("c.md", "Measure & operate\n\nCreate → Build → Challenge\n")), 2)
+
+    def test_a_full_sentence_passes(self):
+        self.assertEqual(tc.tagline_problems("c.md", "One page holds the rulings that edit the same files, and they merge in turn.\n"), [])
+
+    def test_code_and_tables_are_not_read(self):
+        self.assertEqual(tc.tagline_problems("c.md", "```\nOne book. Three paths.\n```\n\n| One book. Three paths. |\n"), [])
+
+    def test_a_short_line_with_no_counted_group_passes(self):
+        self.assertEqual(tc.tagline_problems("c.md", "## Merge the first pull request\n\nRun every check.\n"), [])
+
+    def test_the_word_limit_is_nine_words(self):
+        nine = "One book holds many parts, one site reads them"          # 9 words
+        ten = "One book holds many parts, one site reads them today"      # 10 words
+        self.assertEqual(len(nine.split()), 9)
+        self.assertEqual(len(tc.tagline_problems("c.md", nine)), 1)
+        self.assertEqual(tc.tagline_problems("c.md", ten), [])
+
+    def test_a_long_arrow_chain_fails(self):
+        self.assertEqual(len(tc.tagline_problems("c.md", "Plan → Build → Test → Check → Merge → Review\n")), 1)
+
+    def test_the_templates_and_the_readme_are_read(self):
+        import tempfile, pathlib
+        with tempfile.TemporaryDirectory() as d:
+            root = pathlib.Path(d)
+            (root / "tutorial" / "templates").mkdir(parents=True)
+            (root / "tutorial" / "templates" / "X.md").write_text("Many questions, one answer\n")
+            got = [p for p in tc.template_tagline_problems(root)]
+        self.assertEqual(len(got), 1)
