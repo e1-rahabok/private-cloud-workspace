@@ -123,6 +123,13 @@ Four connected repositories make one product. A knowledge service answers like a
 - **The fix.** Each term went into the chapter that holds its topic, with one analogy from infrastructure work, and a check fails when a term goes missing.
 - **Lesson.** Read the reports as a reader who does not know the field, and list each word that no chapter explains.
 
+## Day fourteen: fewer rounds with QA
+
+- **The question.** The author asked what else could speed delivery while the quality stays: rounds with QA took longer than the building.
+- **What the record shows.** Pull requests went back for old wording left in wireframes, for a roadmap line that did not exist, and for CI still running. Four rulings on one page became four pull requests that edited the same files in parallel.
+- **The fix.** The builder runs the local checks before the first push and lists a self-check in the pull request. Rulings on one page go in one pull request, and pull requests on the same files merge in turn. QA's own review sent back a first draft that let QA merge and re-run only failed rows, and a second draft that dropped lines of other rules to fit the word budget.
+- **Lesson.** A speed rule that weakens a gate is a defect, and a word budget is met by tightening wording, never by dropping a rule. Compare each changed line with `main` before asking for QA.
+
 ## Lessons by chapter
 
 | Chapter | Lesson |
@@ -145,3 +152,4 @@ Four connected repositories make one product. A knowledge service answers like a
 | 11 | A word the agent's reports use and no chapter explains is a gap in the tutorial |
 | 7 | Check a new requirement ID against `main`: two threads took one number |
 | 12 | When a builder merges the same page first, drop your duplicate lines |
+| 12 | Meet a word budget by tightening, never by dropping a rule |
