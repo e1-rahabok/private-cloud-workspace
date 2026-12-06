@@ -297,3 +297,13 @@ The edit set this order: the title, sentence, search and Ask as a two-column spl
 On a card asking whether the wrong line should be red only or red and struck through, the author chose "Red only, no strike".
 
 **Result:** isvara's [R-SITE-002](https://github.com/e1-rahabok/isvara/blob/main/requirements/site.md) takes the order of home.md; R-SITE-012 shows the home page's wrong line in red with no line through it, and keeps the strike on the page of each week. The columns of each row are Claude's design: first part 7 and 5 of 12 columns, applications and quote 7 and 5, quiz and Book 4 and 8. "This week" stays on the phone's home page only, as before.
+
+## Wording kept apart from code
+
+The author, 2026-12-05, in the project thread, after Claude answered that the way to change the site's wording was to describe the change: "That is both too slow and imprecise. My changes are limited to text (wording)."
+
+The author, 2026-12-06, in the project thread, asking how to find the file of a page: "That assumes the file exist. How do I know which file is which? For example the home page is which file"
+
+After Claude proposed a folder of wording files, one for each page, the author, 2026-12-06: "go"
+
+**Result:** [R-WS-045](../requirements/workspace.md) and isvara's R-WORDING-001 to R-WORDING-006 ([wording.md](https://github.com/e1-rahabok/isvara/blob/main/requirements/wording.md)): the wording of the site sits in one folder, one plain file for each page, so the author edits it in the GitHub web editor and a pull request of wording alone needs no roadmap line. Claude's design: the format, the checks and the order of the move are in the requirement. Not in force until the pull requests merge.
