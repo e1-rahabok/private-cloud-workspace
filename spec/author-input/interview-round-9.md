@@ -58,3 +58,14 @@ The author, 2026-12-06, in the project thread: "Why do we have Quiz of the week,
 - Claude's reading of the rest of the ruling: the quiz round on a topic stays, because the reader picks its topic and the mastery map is filled from its rounds, which the quiz of the week does not give. If the author wants the round and the map gone too, that is a separate ruling.
 - Changes: R-PRACTICE-001, R-PRACTICE-006 (now "There is no daily question"), R-PRACTICE-009 and R-PRACTICE-013 in isvara's practice.md; R-SITE-008 in site.md; the page specs, the wireframes and the plan lines; M6 in ROADMAP.md.
 - Not in force until the pull requests merge.
+
+## Home page: applications row, Tools row, quote and quiz row
+
+The author, 2026-12-06, looking at the home page, ruled: "The 2 applications should be on their own, 50% of screen width. Move "Quote of the week" + Quiz of the week together forming another row." and then: "Move Tools section up, below the Application row or section. So it's above the book"
+
+**Result:**
+- Order on the home page's desktop part: the two application cards on a row of their own, then the Tools row, then the quote of the week and the quiz of the week together on one row, then the Book, then Download and Spec-driven Development.
+- Claude's reading of "50% of screen width": each application card takes half the width of the page's content, and the two are of equal height. The quote and the quiz likewise take half each, of equal height.
+- The quote's link "CIO brief:" showed no words after the colon; it shows "CIO brief: the eleven corrections on one page", as the requirement already said.
+- Changes: requirements/pages/home.md and requirements/site.md (R-SITE-002, R-SITE-021) in isvara; the home wireframes; wording home.md; the home page's layout.
+- Not in force until the isvara pull request merges.
