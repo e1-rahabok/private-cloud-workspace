@@ -376,3 +376,11 @@ Thoughts? Make sense? If yes proceed to clean up."
 
 **Result:** a rule in [writing/README.md](../../writing/README.md), section Rules for every document: a document states the rule and does not say who ruled it or when. The rulings stay in this folder, word for word, and a requirement names the ruling by its ID in its Source line. The inventory and its classes are in [spec/design/history-notes-inventory.md](../design/history-notes-inventory.md). The first clean-up removes the narration that nothing reads: names and dates of rulings in the roadmap, method files and design pages. Claude's finding: the records here, the question files with their answers, and the decision log of PCM stay, because checks and requirements read their IDs.
 
+
+## Dependabot: grouped weekly updates, major versions ignored
+
+Claude's suggestion, 2026-12-06, in the project thread: "keep security updates and group minor updates weekly. Ignore major bumps until you plan them."
+
+The author, 2026-12-06, in the project thread: "Yes set up"
+
+**Result:** DESIGN-25 in the [system design](../design/system.md) and R-WS-012 in [workspace.md](../requirements/workspace.md). Each repository's [`.github/dependabot.yml`](../../.github/dependabot.yml) runs weekly, groups minor and patch updates of each package system into one pull request, ignores major versions of npm and pip packages, and still opens a security update at once. Claude's design: GitHub Actions keep major versions allowed, because a new major is a tag change that CI judges at once. Not in force until the pull requests merge.
