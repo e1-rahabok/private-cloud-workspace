@@ -192,3 +192,9 @@ Remove the line "Or take one piece""
 - Claude's reading of "duplicate wordings": a line that repeats another on the page goes. The four lines that describe a folder, the "Summary" prefix on the Executive Summary line, the file type written twice on a report row and the size written on the button beside the size on the card are removed. "Or take one piece" goes.
 - The four groups are listed once, in the pack card; its rows switch the list of files below, and the row of tabs is gone. The picture the phone notice shows is retaken from the new page.
 - Changes: isvara's pages/download.md and site.md (R-SITE-005, R-SITE-025); this workspace's ROADMAP.md.
+
+The author, 2026-12-07, in the same thread, on Claude's line "Only the weekly refresh updates it, and it does not run here": "We do not need it, as I will upload from my laptop"
+
+**Result (not in force until the pull request merges):**
+- The weekly refresh of the downloads is not needed: the author uploads the files from the laptop. The Downloads page therefore reads the files and the pack's index from the store and no longer depends on the refresh or on the list committed in isvara.
+- Open, for the architect: the weekly book refresh in R-SITE-005, R-DEPLOY-003 and R-DEPLOY-004 and the committed list `downloads-version.json` are now unused by the page. Removing them is a separate change in the open milestone; nothing is removed here.
