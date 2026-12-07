@@ -32,3 +32,22 @@ The author, 2026-12-07, edited [`build/website/wording/home.md`](https://github.
 - Claude's reading of "Each text above should be individual links": the rows already link each start and each Part; no label gets a link of its own except "Read as a book".
 - Changes: isvara's pages/home.md (lines 4 and 9), the wording folder, the two home wireframes and the home page test; this workspace's ROADMAP.md.
 - Not in force until the pull requests merge.
+
+## The manual is a build guide
+
+The author, 2026-12-07, wrote about `https://isvara-next.vercel.app/manual`, word for word: "https://isvara-next.vercel.app/manual is not about \"the product\". It's about \"Build Your Private Cloud\".
+Provide clear, step by step guide to VMware Admin to bring the whole thing on-premise.
+
+Remove \"two ways to deploy\".
+Elevate \"The Pak alone\" as a heading. Rename to \"Basic Deployment\". This is just the pak. No github repository needed.
+Elevate \"The whole product\" as a heading. Rename to \"Full Deployment\". This begins with setting up local Git. Use https://about.gitea.com/products/gitea/ instead of GitLab or GitHub. The rest of the page becomes sub headings of this Full Deployment. If the page gets too long or too slow to load, create sub pages.
+
+Agent E2 requires local LLM. Use the 3 benchmarked model in https://github.com/e1-rahabok/agent-e2/blob/main/benchmark/models.md and add a link to this page."
+
+**Result:**
+- `/manual` is a step-by-step guide to build the reader's own private cloud on premises, with two headings: Basic Deployment (the pak alone, no Git server) and Full Deployment (Gitea first, then the rest as sub-headings).
+- "Two ways to deploy" is removed. The copy steps for a private repository become a pull mirror into Gitea, still after the licence notice.
+- The page splits into sub-pages only above 150 KB of built HTML or 60 steps. Claude's call, with the reason: a page of that size still loads in well under a second on the local build, and one page keeps search in the browser and the contents links simple. The first build is about 81 KB and answers in about 10 ms.
+- The local model section lists the three candidates of Agent E2's models.md and links to it. Claude's calls: Agent E2's own configuration names Gemma 4 31B, so the page says to start with it; the page says that Agent E2 on a local server with the network blocked is not proved yet (live test, after release 1.0), and that the embeddings need their own served model or keyword search only.
+- Changes: isvara's site.md (R-SITE-004, T-SITE-004a to T-SITE-004e), pages/manual.md, site-map.md, visitor-experience.md, the page, its test, the invitation text and the llms.txt line; this workspace's ROADMAP.md.
+- Not in force until the pull requests merge.

@@ -166,7 +166,7 @@ Each tool stays only where Agent E2 holds its knowledge (Author, DESIGN-2; Q-WS-
 
 ### Manual
 
-- **After:** `/manual`: how customers take the product (Agent E2, the VCF vCommunity Adapter and PCM, with the workspace), the two ways to deploy, and copying each repository privately, since a fork of a public repository is public (Author, SCOPE-3).
+- **After:** `/manual`: how customers build their own private cloud on premises (Agent E2, the VCF vCommunity Adapter and PCM, with the workspace): Basic Deployment and Full Deployment, and copying each repository privately, since a fork of a public repository is public (Author, SCOPE-3).
 - Claude's call: the manual explains and links to each repository's own install steps and copies none of them, so the steps have one master.
 
 ### Downloads
