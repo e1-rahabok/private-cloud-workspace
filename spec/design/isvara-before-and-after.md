@@ -29,7 +29,7 @@ The author called this the hard part: the book as HTML pages wastes the web, and
 
 - **Before:** a chapter page is a slice of a book, up to about 25,000 words, at `/read/<book>/<page>`.
 - **After:** the same pages at the same addresses, with the Word book's own text, tables and figures, converted each week from the books in the media store (Author, Q-WS-142).
-- **Where the reader is:** a trail (the Book, the Part, the chapter), the previous and next page in the book's order, the courses that use the page, and, when the reader came from a course, the lesson and "Next lesson". Claude's call: the author asked for links everywhere.
+- **Where the reader is:** the left list with the chapter in view marked, the previous and next page in the book's order, and, when the reader came from a course, the lesson and "Next lesson". Claude's call: the author asked for links everywhere.
 - **Links:** where a page names another chapter or section by its title, the title links to it (Author, 2026-11-29).
 - **Figures:** open at full size, with their captions.
 - **Dates:** "last changed", and "corrected on" when the weekly summary marked a change as a correction (the [plan](isvara-plan.md), SCOPE-9).
@@ -94,7 +94,7 @@ The author called this the hard part: the book as HTML pages wastes the web, and
 ### Messages from readers
 
 - **Before:** none.
-- **After:** email and LinkedIn messages only (Author, 2026-11-29; DESIGN-11): "Write to us" on `/team` with the six kinds and their subject lines; "Report a mistake" on each page of the Book opens the visitor's mail program with the page filled in. No form, queue, upload or admin page.
+- **After:** email and LinkedIn messages only (Author, 2026-11-29; DESIGN-11): "Write to us" on `/team` with the six kinds and their subject lines; a correction goes through "Write to us" in the footer (the author, 2026-12-07, [round 10](../author-input/interview-round-10.md), took "Report a mistake" off the page of the Book). No form, queue, upload or admin page.
 - **Spam:** an address for isvara.io alone, never in a page's HTML, built by the browser on a click, filtered by the mail provider, replaced by one setting (Claude's call).
 - **Credit:** a name linked to a profile on request, on the page and in What's New (Author, DESIGN-11).
 - **Kept:** nothing on the site.
