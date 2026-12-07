@@ -120,3 +120,15 @@ The author, 2026-12-07, in the project thread "Remove draft remarks from the sit
 - The `reviewed` date stays as an internal gate only. It still decides what isvara.io builds, what search engines may index, what the sitemap lists and when a line Claude drafted shows (R-CONTENT-012, R-DIAGRAM-004, CONSTRAINT-10, CONSTRAINT-11).
 - A check fails when the built site or the MCP output holds a draft or not-reviewed remark.
 - Not in force until the isvara pull request merges.
+
+## Plain text on every page
+
+The author, 2026-12-07, in the project thread "Cut wordy text from the site": "AI-speak, LLM-lese. I notice Claude is verbose. It adds unnecessary texts and longer sentence."; "Examples:"; "The Book’s own text, in a teaching order, one page for each lesson. To branch, pick a topic of another path at the left." in https://isvara-next.vercel.app/learn/performance; "Performance: a course in five lessons" should be just "Performance Management"; "A point of the grid" is not even necessary.
+
+**Result (not in force until the pull requests merge):**
+- A page's own text uses short sentences, no filler, and no sentence about the page's own layout (R-WS-049 in the workspace's [workspace.md](../requirements/workspace.md)).
+- The title of a course page is the plain name of the subject: "Performance Management", not "Performance: a course in five lessons".
+- A line that only restates its heading, or names the kind of item ("A point of the grid"), goes.
+- The same rule covers every page and every text file of the site, found by an inventory of all of them, and fixed by page group, the course page last.
+- Agent E2's export text (quotes, quiz, glossary, corrections) stays as it is.
+
