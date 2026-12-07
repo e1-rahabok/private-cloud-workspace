@@ -110,3 +110,12 @@ The author, 2026-12-07, in the project thread "Find where Home texts are stored"
 - The text that comes from Agent E2's export (quotes, corrections, quiz, glossary, misreadings, metric names, numbers) stays outside the folder, as R-WORDING-001 says.
 - A moved page's code files are on the lint list (R-WORDING-004), so a sentence typed into them fails the check.
 - Not in force until the pull requests merge.
+
+## The course page: the lower headings go to the left column
+
+Claude, 2026-12-07, in the project chat, asked about the green rectangle in the empty space under the Lessons list on the course page: "Should something go there, or stay empty?" The author answered: "Move the lower headings there, so they don't clutter the content section."
+
+**Result (not in force until the pull requests merge):**
+- Claude's reading, open to correction: "the lower headings" are the small headings inside each lesson, the group names (for example VM, ESXi, Guest OS, Command line) and "Technical notes that go deeper".
+- The left column outlines the course under each lesson: the lesson's group names and its technical notes, each linking to its place in the lesson. The lesson's content shows only the reading entries and the notes list, with no small headings above them.
+- "You will be able to" stays in the lesson, because it starts a sentence.
