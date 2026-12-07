@@ -147,3 +147,26 @@ Regarding \"Ask about this chapter\", the actual prompt is \"What are the key po
 - Problem 2: the right column ("On this page" and "Ask about this chapter") goes. The left list keeps the Parts, the chapters and the sections, and under the section in view shows the headings below it, folded to a button above 8 headings. The text takes the freed width. The ruling's earlier clause, the right column at the right edge of the page frame, no longer applies; the other clauses of the layout ruling above stay (no lines above the title, the wide left list, the title of 33 px).
 - "Ask about this chapter" is not drawn until E1 decides. Whether Agent E2 can answer that question is being checked in another thread; the card returns, or goes until after release 1.0, on E1's word. The selected-text "Ask about this" is not part of this ruling and stays.
 - Changes: isvara's content.md (R-CONTENT-002, R-CONTENT-006, R-CONTENT-015, R-CONTENT-028, new R-CONTENT-031), pages/read-page.md, site-map.md, visitor-experience.md and the article wireframe; this workspace's ROADMAP.md.
+
+- Confirmed by the author, 2026-12-07, asked "did lower headings mean the outline nested under each lesson, or one block under the whole Lessons list?": "it is whatever you show today on the right. I'm not asking for more. Just shift so we only have 1 structure." The nested outline is the answer; the headings live once, in the left column, and nowhere in the lesson content. The other reading is withdrawn.
+
+## Plain text on every page
+
+The author, 2026-12-07, in the project thread "Cut wordy text from the site", wrote: "AI-speak, LLM-lese. I notice Claude is verbose. It adds unnecessary texts and longer sentence. 
+
+Examples: 
+"The Book’s own text, in a teaching order, one page for each lesson. To branch, pick a topic of another path at the left." in https://isvara-next.vercel.app/learn/performance
+"Performance: a course in five lessons" should be just "Performance Management"
+"A point of the grid" is not even necessary."
+
+**Result (not in force until the pull requests merge):**
+- A page's own text uses short sentences, no filler, and no sentence about the page's own layout (R-WS-049 in the workspace's [workspace.md](../requirements/workspace.md)).
+- The title of a course page is the plain name of the subject: "Performance Management", not "Performance: a course in five lessons".
+- A line that only restates its heading, or names the kind of item ("A point of the grid"), goes.
+- The same rule covers every page and every text file of the site, found by an inventory of all of them, and fixed by page group, the course page last.
+- Agent E2's export text (quotes, quiz, glossary, corrections) stays as it is.
+
+**Claude's design, which the author may change:**
+- The title of an operation's course is "<Operation> Management", from the author's example ("Performance Management"). The title of an object's or a technology's course is the topic's name in the Book ("CPU", "Datastore"). Reason: the author's example names one case, and the plain name of the other courses is the name the Book gives the topic.
+- A sentence of the page's own text has at most 25 words, and 20 is the aim. Reason: the author named "longer sentence" and gave no number; 25 words is the length at which the pages checked so far split into two sentences without loss.
+- The new filler words enter the phrase list only in the last pull request of the page groups, so that isvara's build does not fail before the pages are fixed.
