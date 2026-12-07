@@ -143,3 +143,15 @@ The author, 2026-12-06: "All are release 1.0 as search has been around for decad
 - Claude's call on the last capability: an answer from the agent does not fit inside the box in release 1.0, because an Ask answer is a job of seconds to minutes with a guard in front, costs money for each question, and belongs to M5. What fits is the row "Ask Agent E2" under every search (R-SEARCH-009). A short answer inside the box is listed after release 1.0 in ROADMAP.md.
 - Changes: isvara's search.md, content.md (R-CONTENT-013) and visitor-experience.md; ROADMAP.md, a line in M4 and a line after release 1.0.
 - Not in force until the pull requests merge; the build follows in separate pull requests.
+
+## Home page: the Book box in two columns
+
+The author, 2026-12-06, in the project thread, looking at the Book box of isvara.io's home page: "Remove the section tag 'READ' above the title. It serves no purpose. Rename "the five area framework" to "The SP5 Framework". It should drill down to https://isvara-next.vercel.app/read/part-1/sp5-framework#sp5-framework directly. Change "From an object" to "By Objects". Do for the other 2. Format to 2 columns. 2nd column relatively smaller. Move the "In order" line to a 2nd column altogether, as it's not a peer to the rest of the row."
+
+**Result:**
+- The small label above "The Book" goes.
+- "The SP5 Framework" is one link to `/read/part-1/sp5-framework#sp5-framework`; the second link text "Its steps, in order" goes.
+- The three starts read "By Objects", "By Technologies" and "By Operations" (Claude's reading for the other two: the same plural form).
+- The left, wider column holds the framework row and the three By rows. The right, narrower column holds "In order" with the Executive Summary and Parts 1 to 4 as a list (Claude's reading of "2nd column"). The box shows from 768 pixels wide, as every section of the home page does; the phone does not show it. The Open the Book button stays.
+- Changes: R-HOME line 4 of the Home requirements in isvara's [home.md](https://github.com/e1-rahabok/isvara/blob/main/requirements/pages/home.md); the wording folder; the wireframes.
+- Not in force until the pull requests merge.
