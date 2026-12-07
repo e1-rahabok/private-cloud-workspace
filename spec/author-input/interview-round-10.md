@@ -185,9 +185,10 @@ The section "What is in the archive." should have the number of pages for books.
 Remove the line "Or take one piece""
 
 **Result (not in force until the pull requests merge):**
-- Each size, date, page count and file count on the page is read from the file in the media store, so a file that changes is shown as it is. The diagrams are the 7 in the store.
+- Sizes, page counts and file counts are read from the files in the media store, again each hour. A date is the file's date in the complete pack's index; a book's date is the date of its Word file. The upload script rebuilds the pack on every upload, so a file replaced alone in the store keeps its old date until the pack is rebuilt. The diagrams are the 7 in the store.
 - Claude's reading of the red rectangle: the label, the title, the line under it and "Read online instead" go. The heading of the page stays for a screen reader and is not drawn; the name in the menu is the title a visitor sees.
 - The pack card sits at the left edge of the page.
 - The group "Reports" is named "VCF Operations sample reports". A book's line reads "8,454 words · 29 pages · about 35 min"; a reading time of 90 minutes or more is written in hours ("about 4.6 hours").
 - Claude's reading of "duplicate wordings": a line that repeats another on the page goes. The four lines that describe a folder, the "Summary" prefix on the Executive Summary line, the file type written twice on a report row and the size written on the button beside the size on the card are removed. "Or take one piece" goes.
+- The four groups are listed once, in the pack card; its rows switch the list of files below, and the row of tabs is gone. The picture the phone notice shows is retaken from the new page.
 - Changes: isvara's pages/download.md and site.md (R-SITE-005, R-SITE-025); this workspace's ROADMAP.md.
