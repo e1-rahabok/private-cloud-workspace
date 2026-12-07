@@ -4,6 +4,7 @@ import io
 import json
 import tempfile
 import unittest
+import unittest.mock
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
@@ -229,6 +230,7 @@ class Workflow(unittest.TestCase):
             with contextlib.redirect_stdout(io.StringIO()):
                 self.assertEqual(rl.run_daily(args), 0)
 
+    @unittest.mock.patch.dict("os.environ", {"GITHUB_REPOSITORY": "e1-rahabok/private-cloud-workspace"})
     def test_pr_command_exits_1_on_a_missing_line_and_exempts_dependabot(self):
         with tempfile.TemporaryDirectory() as d:
             roadmap = Path(d) / "ROADMAP.md"
@@ -246,6 +248,68 @@ class Workflow(unittest.TestCase):
             event.write_text("{}", encoding="utf-8")
             with contextlib.redirect_stderr(io.StringIO()):
                 self.assertEqual(rl.run_pr(args), 2)
+
+
+class WordingOnly(unittest.TestCase):
+    """T-WS-045a and T-WS-045b (R-WS-045): a pull request of isvara that changes only the wording folder needs no Roadmap line."""
+
+    WORDING = ["build/website/wording/home.md"]
+    PULL = {"number": 5, "body": "Changes a word.", "user": {"login": "e1-rahabok"}, "base": {"repo": {"full_name": "e1-rahabok/isvara"}}}
+
+    def run_pr(self, pull, files=None):
+        with tempfile.TemporaryDirectory() as d:
+            roadmap = Path(d) / "ROADMAP.md"
+            roadmap.write_text(ROADMAP, encoding="utf-8")
+            event = Path(d) / "event.json"
+            event.write_text(json.dumps({"pull_request": pull}), encoding="utf-8")
+            args = type("A", (), {})()
+            args.roadmap, args.event, args.files_json = str(roadmap), str(event), None
+            if files is not None:
+                listing = Path(d) / "files.json"
+                listing.write_text(json.dumps(files), encoding="utf-8")
+                args.files_json = str(listing)
+            with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
+                return rl.run_pr(args)
+
+    def test_wording_alone_passes_with_no_line(self):
+        self.assertEqual(self.run_pr(self.PULL, self.WORDING), 0)
+
+    def test_one_code_file_beside_the_wording_fails(self):
+        self.assertEqual(self.run_pr(self.PULL, self.WORDING + ["build/website/site-logic/x.ts"]), 1)
+
+    def test_a_rename_out_of_the_folder_fails(self):
+        self.assertFalse(rl.only_wording(["build/website/wording/home.md", "build/website/wording/../x.ts"]))
+
+    def test_a_pull_request_of_another_repository_still_needs_its_line(self):
+        pull = dict(self.PULL, base={"repo": {"full_name": "e1-rahabok/agent-e2"}})
+        self.assertEqual(self.run_pr(pull, self.WORDING), 1)
+
+    def test_files_that_cannot_be_read_fail_the_run(self):
+        with unittest.mock.patch.dict("os.environ", {"GH_TOKEN": "", "GITHUB_TOKEN": ""}):
+            self.assertEqual(self.run_pr(self.PULL), 2)
+
+    def test_a_valid_line_passes_whatever_the_files(self):
+        pull = dict(self.PULL, body="Roadmap: none, typo fix in the README")
+        self.assertEqual(self.run_pr(pull, ["build/website/site-logic/x.ts"]), 0)
+
+    def test_daily_does_not_list_a_wording_only_merge_and_lists_one_with_code(self):
+        wording = rl.Merged("isvara", 70, NOW - timedelta(hours=30), "e1-rahabok", "", self.WORDING)
+        mixed = rl.Merged("isvara", 71, NOW - timedelta(hours=30), "e1-rahabok", "", self.WORDING + ["build/website/app/page.tsx"])
+        self.assertEqual(rl.unlisted([wording], ROADMAP, NOW, SINCE), [])
+        self.assertEqual(len(rl.unlisted([mixed], ROADMAP, NOW, SINCE)), 1)
+
+    def test_daily_fails_the_run_when_a_merged_pull_request_files_cannot_be_read(self):
+        def unreadable():
+            raise rl.GitHubError(403, "files", "refused")
+        pull = rl.Merged("isvara", 72, NOW - timedelta(hours=30), "e1-rahabok", "", None, unreadable)
+        with self.assertRaises(rl.GitHubError):
+            rl.unlisted([pull], ROADMAP, NOW, SINCE)
+
+    def test_the_file_listing_pages_and_keeps_the_old_name_of_a_rename(self):
+        class Fake:
+            def get(self, path):
+                return [{"filename": "build/website/wording/b.md", "previous_filename": "build/website/x/a.md"}]
+        self.assertEqual(rl.pull_files(Fake(), "e1-rahabok/isvara", 1), ["build/website/wording/b.md", "build/website/x/a.md"])
 
 
 class RealRoadmap(unittest.TestCase):

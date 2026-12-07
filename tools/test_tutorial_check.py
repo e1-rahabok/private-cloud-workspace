@@ -161,3 +161,88 @@ class TaughtTerms(unittest.TestCase):
 
     def test_the_real_chapters_teach_every_term(self):
         self.assertEqual([p for p in tc.problems() if "R-WS-044" in p], [])
+
+
+class MethodSync(unittest.TestCase):
+    """Planted breaks for the tutorial's step with the method (T-WS-047a, T-WS-047b)."""
+    SRC = {"rule 1": "1. Do a. Checked by: x.", "method/a.md": "# A\n\n- b\n"}
+    CH = {"13.md": "Reads the default branch. Section Facts."}
+
+    def mapping(self):
+        return {"rules": {1: {"sha": tc.text_hash(self.SRC["rule 1"]), "taught": [["13.md", "reads the default branch"]]}},
+                "method": {"a.md": {"sha": tc.text_hash(self.SRC["method/a.md"]), "skip": "project only"}}}
+
+    def test_a_matching_map_passes(self):
+        self.assertEqual(tc.sync_problems(self.SRC, self.mapping(), self.CH), [])
+
+    def test_a_changed_rule_fails_and_prints_the_new_hash(self):
+        src = dict(self.SRC, **{"rule 1": "1. Do a and b. Checked by: x."})
+        got = tc.sync_problems(src, self.mapping(), self.CH)
+        self.assertEqual(len(got), 1)
+        self.assertIn(tc.text_hash(src["rule 1"]), got[0])
+
+    def test_white_space_alone_does_not_change_the_hash(self):
+        src = dict(self.SRC, **{"method/a.md": "# A\n\n\n-   b\n"})
+        self.assertEqual(tc.sync_problems(src, self.mapping(), self.CH), [])
+
+    def test_a_new_rule_or_file_with_no_entry_fails(self):
+        src = dict(self.SRC, **{"rule 2": "2. New. Checked by: y.", "method/new.md": "# N"})
+        got = tc.sync_problems(src, self.mapping(), self.CH)
+        self.assertEqual(len(got), 2)
+        self.assertTrue(all("has no entry" in g for g in got))
+
+    def test_a_missing_phrase_fails(self):
+        self.assertEqual(len(tc.sync_problems(self.SRC, self.mapping(), {"13.md": "nothing here"})), 1)
+
+    def test_an_entry_with_no_chapter_and_no_skip_fails(self):
+        m = self.mapping()
+        m["rules"][1]["taught"] = []
+        self.assertEqual(len(tc.sync_problems(self.SRC, m, self.CH)), 1)
+
+    def test_an_entry_for_a_removed_source_fails(self):
+        src = {"rule 1": self.SRC["rule 1"]}
+        got = tc.sync_problems(src, self.mapping(), self.CH)
+        self.assertEqual(len(got), 1)
+        self.assertIn("method/a.md", got[0])
+
+
+class Taglines(unittest.TestCase):
+    """Planted breaks for the tagline rule at the source (T-WS-048a)."""
+
+    def test_the_heading_the_site_refused_fails(self):
+        got = tc.tagline_problems("c.md", "## Day fifteen: one page, seven rulings\n")
+        self.assertEqual(len(got), 1)
+
+    def test_a_counted_pair_in_a_list_line_fails(self):
+        self.assertEqual(len(tc.tagline_problems("c.md", "- Many questions, one answer\n")), 1)
+
+    def test_a_verb_pair_and_an_arrow_chain_fail(self):
+        self.assertEqual(len(tc.tagline_problems("c.md", "Measure & operate\n\nCreate → Build → Challenge\n")), 2)
+
+    def test_a_full_sentence_passes(self):
+        self.assertEqual(tc.tagline_problems("c.md", "One page holds the rulings that edit the same files, and they merge in turn.\n"), [])
+
+    def test_code_and_tables_are_not_read(self):
+        self.assertEqual(tc.tagline_problems("c.md", "```\nOne book. Three paths.\n```\n\n| One book. Three paths. |\n"), [])
+
+    def test_a_short_line_with_no_counted_group_passes(self):
+        self.assertEqual(tc.tagline_problems("c.md", "## Merge the first pull request\n\nRun every check.\n"), [])
+
+    def test_the_word_limit_is_nine_words(self):
+        nine = "One book holds many parts, one site reads them"          # 9 words
+        ten = "One book holds many parts, one site reads them today"      # 10 words
+        self.assertEqual(len(nine.split()), 9)
+        self.assertEqual(len(tc.tagline_problems("c.md", nine)), 1)
+        self.assertEqual(tc.tagline_problems("c.md", ten), [])
+
+    def test_a_long_arrow_chain_fails(self):
+        self.assertEqual(len(tc.tagline_problems("c.md", "Plan → Build → Test → Check → Merge → Review\n")), 1)
+
+    def test_the_templates_and_the_readme_are_read(self):
+        import tempfile, pathlib
+        with tempfile.TemporaryDirectory() as d:
+            root = pathlib.Path(d)
+            (root / "tutorial" / "templates").mkdir(parents=True)
+            (root / "tutorial" / "templates" / "X.md").write_text("Many questions, one answer\n")
+            got = [p for p in tc.template_tagline_problems(root)]
+        self.assertEqual(len(got), 1)

@@ -1,0 +1,104 @@
+# What each rule of CLAUDE.md and each method file is taught by (R-WS-047, tools/tutorial_check.py).
+# sha: first 12 hex digits of the SHA-256 of the text with its white space collapsed. When the text changes, the check fails and prints the new sha.
+# Reread the chapter, change it when the new text needs it, then put the new sha here. A file or rule with no entry fails.
+rules:
+  1:
+    sha: 87c57c8c1063
+    taught:
+      - [13-working-with-the-agent.md, "Reads the default branch before saying work is done"]
+      - [13-working-with-the-agent.md, "Correcting the agent"]
+      - [13-working-with-the-agent.md, "Until that pull request merges, the agent says the correction is not in force"]
+  2:
+    sha: 1d79fbd785a0
+    taught:
+      - [12-slices-and-sessions.md, "Reads the map, the contracts, the roadmap"]
+  3:
+    sha: 8a88b16f4531
+    taught:
+      - [13-working-with-the-agent.md, "Facts of your field"]
+  4:
+    sha: 9f163dd86111
+    taught:
+      - [13-working-with-the-agent.md, "Before the agent asks you to act, it tries"]
+  5:
+    sha: 9439d1f7d600
+    taught:
+      - [13-working-with-the-agent.md, "Ask for knowledge, and decide the rest"]
+      - [13-working-with-the-agent.md, "Before the first release, no questions about infrastructure"]
+  6:
+    sha: 0c5ab2d043f4
+    taught:
+      - [18-signs-of-failure.md, "A check loosened to let a change land"]
+      - [13-working-with-the-agent.md, "Specification first"]
+  7:
+    sha: b6c1858e3bd0
+    taught:
+      - [13-working-with-the-agent.md, "Reasons for separate sessions"]
+  8:
+    sha: 941af38e4912
+    taught:
+      - [12-slices-and-sessions.md, "Every branch ends with a pull request"]
+      - [12-slices-and-sessions.md, "Six rules keep it complete"]
+      - [12-slices-and-sessions.md, "A pull request starts with its attribution lines"]
+  9:
+    sha: 1d3092ecc411
+    taught:
+      - [13-working-with-the-agent.md, "A budget caps a step and approves none"]
+  10:
+    sha: 022ce16d6f2d
+    taught:
+      - [13-working-with-the-agent.md, "Short bullets"]
+  11:
+    sha: e21c54a7898a
+    taught:
+      - [13-working-with-the-agent.md, "Hand-offs and verdicts are not project files"]
+      - [13-working-with-the-agent.md, "Place of rules and facts"]
+  12:
+    sha: d157f0d6005d
+    taught:
+      - [13-working-with-the-agent.md, "Record each ruling in your words"]
+method:
+  conversions.md:
+    sha: 8e7260e6460a
+    skip: "this project's porting of drawings and pages to its website"
+  git-and-merging.md:
+    sha: fba52fe702f2
+    taught:
+      - [12-slices-and-sessions.md, "Merge in order of ownership"]
+  lab-vercel-domain.md:
+    sha: d5508c9a5281
+    skip: "this project's lab, hosting and VMware facts; the tutorial teaches the general rule in chapter 13, section Facts of your field"
+  project-chat-and-threads.md:
+    sha: d7123f0b0c15
+    skip: "how this project's chat session starts and reports its threads; the tutorial teaches the three roles, the hand-offs and the rulings record without the platform's names"
+  quality-assurance.md:
+    sha: 0966d465296d
+    taught:
+      - [13-working-with-the-agent.md, "Run every test scenario of these requirements yourself"]
+  replies-and-questions.md:
+    sha: 92c879c9810a
+    taught:
+      - [13-working-with-the-agent.md, "Replies to the person"]
+  requirements-and-tests.md:
+    sha: 9a9751719b54
+    taught:
+      - [10-test-plan-and-traceability.md, "Traceability"]
+  roles-and-order-of-work.md:
+    sha: 5248fdb289b2
+    taught:
+      - [12-slices-and-sessions.md, "Every approved ask gets a milestone heading"]
+      - [12-slices-and-sessions.md, "A ruling that moves work edits the roadmap"]
+      - [12-slices-and-sessions.md, "Checks its own build before asking for quality assurance"]
+      - [12-slices-and-sessions.md, "Rulings on one page go in one pull request"]
+  spending.md:
+    sha: a90a74773582
+    taught:
+      - [13-working-with-the-agent.md, "A budget caps a step and approves none"]
+  where-rules-live.md:
+    sha: b51854b8fe5e
+    taught:
+      - [13-working-with-the-agent.md, "Place of rules and facts"]
+  writing.md:
+    sha: 056333b44da3
+    taught:
+      - [13-working-with-the-agent.md, "Documents for people and machines"]

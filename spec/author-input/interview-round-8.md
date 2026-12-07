@@ -297,3 +297,96 @@ The edit set this order: the title, sentence, search and Ask as a two-column spl
 On a card asking whether the wrong line should be red only or red and struck through, the author chose "Red only, no strike".
 
 **Result:** isvara's [R-SITE-002](https://github.com/e1-rahabok/isvara/blob/main/requirements/site.md) takes the order of home.md; R-SITE-012 shows the home page's wrong line in red with no line through it, and keeps the strike on the page of each week. The columns of each row are Claude's design: first part 7 and 5 of 12 columns, applications and quote 7 and 5, quiz and Book 4 and 8. "This week" stays on the phone's home page only, as before.
+
+## Wording kept apart from code
+
+The author, 2026-12-05, in the project thread, after Claude answered that the way to change the site's wording was to describe the change: "That is both too slow and imprecise. My changes are limited to text (wording)."
+
+The author, 2026-12-06, in the project thread, asking how to find the file of a page: "That assumes the file exist. How do I know which file is which? For example the home page is which file"
+
+After Claude proposed a folder of wording files, one for each page, the author, 2026-12-06: "go"
+
+**Result:** [R-WS-045](../requirements/workspace.md) and isvara's R-WORDING-001 to R-WORDING-006 ([wording.md](https://github.com/e1-rahabok/isvara/blob/main/requirements/wording.md)): the wording of the site sits in one folder, one plain file for each page, so the author edits it in the GitHub web editor and a pull request of wording alone needs no roadmap line. Claude's design: the format, the checks and the order of the move are in the requirement. Not in force until the pull requests merge.
+
+## The home page's main text
+
+The author, 2026-12-06, in the project thread, on the home page's main text. From "Isvara, a field guide to running a private cloud" to "Private Cloud Management." And from "A Book on VMware Cloud Foundation and vSphere operations, written for administrators, with Agent E2 to answer questions from it. Most teams learn of a problem from a user complaint or an alert. The Book moves operations to a service level agreement measured on each virtual machine, so the team sees the problem first." to "something along the line of: Best practices for running a VMware-based private cloud for  enterprise. This site contains tools, application and AI Agent to aid VMware Professionals and IT Leaders in transforming a complaint-based and alert-driven IT operations. It provides practical steps to evolve to proactive operations, a necessary step toward automated, self-driving based on the 4 types of SLA. Fix any grammatical errors above."
+
+**Result:** isvara's [home.md](https://github.com/e1-rahabok/isvara/blob/main/requirements/pages/home.md) section Main text holds the title and the paragraphs, with the grammar fixed and no claim added. Claude's design: "SLA" is written out once as "service level agreement", as the old text did, so the page defines it. The site name and the page title tags keep "Isvara" because the author asked for the home page's main text only. Not in force until the pull requests merge.
+## Home page: one set of links, Spec-driven Development
+
+The author, 2026-12-06, in the project thread: "The home page should minimize duplicate. The top menus and the bottom menus overlap. They are showing the same links, and it becomes crowded.
+
+Remove "About Us" and "How it's built" from the top.
+
+Only keep the following from the bottom:
+Downloads
+Manual
+Spec-driven Development
+Write to us
+Team
+
+Change "How it is built" to "Spec-driven Development". Move "Powered by" inside it."
+
+**Result:** isvara's R-SITE-001 and the footer of its design: the header loses About us and How it's built; the footer keeps Downloads, Manual, Spec-driven Development, Write to us and Team; the tutorial is named Spec-driven Development wherever its name shows, and "Powered by" becomes a section of its contents page. Claude's design: the address `/how-its-built` stays, so no link breaks. Not in force until the pull requests merge.
+
+## The Cost and Price calculator comes back, as a guided flow, and is named the TCO calculator
+
+The author, 2026-12-06, in the project thread: "https://isvara-next.vercel.app/tools is missing the Cost and Price calculator. Add it back. The current tool is confusing, not user friendly. It should use a flow to guide, so the widgets are related. VMware Admin must be able to see how the numbers are connected."
+
+**Result:** SCOPE-9 no longer drops the cost calculator. isvara's R-TOOL-001 loses it from the dropped list, and R-TOOL-011 to R-TOOL-014 in [tools.md](https://github.com/e1-rahabok/isvara/blob/main/requirements/tools.md) specify it as a flow of six steps in which each step shows the numbers it takes from the step before, with the formula and the values filled in. Claude's design: the page is at `/tools/tco-calculator` and the old address redirects to it, so old links work; the VMs per host come from the capacity planner's module; every price is a typed input with an example default from the author's workbook, marked as an example; the saving is a result and may be negative. The author's earlier review of the tool (isvara's [tools-review.md](https://github.com/e1-rahabok/isvara/blob/main/requirements/tools-review.md), section 9) stands. Not in force until the pull requests merge.
+
+## Home page: one-line title, the big picture as one infographic, full-width Search and Ask
+
+The author, 2026-12-06, in the project thread:
+
+"On the home page, the title "Private Cloud Management" should be 1 line, not 2. To make space, shift "The Big Picture" down, at the same vertical position with the text "Best practices for running a VMware-based private cloud for enterprises."
+
+Replace the entire section of "The Big Picture" with a single, simple infographic. Similar to the infographic at https://isvara-next.vercel.app/concept, but far less word. It should show minimal text, such as just "The Book", "The Site", "The Brain", etc. Clicking on it will open the https://isvara-next.vercel.app/concept.
+
+The Search bar and The Ask bar can then span the full width. This gives more space to type.
+
+Is it clear?"
+
+**Result:** isvara's [home.md](https://github.com/e1-rahabok/isvara/blob/main/requirements/pages/home.md), R-SITE-002 and the wireframes of the home page. Claude's design: the labels are the six names of the concept page's drawing (The Book, The Workshop, The Site, The AI Brain, The Data, The Demo), the whole drawing is one link to the site's own `/concept`, and on a phone the page keeps its short set with no infographic, as before. Not in force until the pull requests merge.
+
+The author, 2026-12-06, in the project thread, on the name and on the home page: "Add tools to the home page. It should have its own row full width of the screen. Show only 2 cards so there is ample space without the need to show many lines: the capacity planner card, and the TCO calculator card, which is a renamed cost and price. And then add a link to more tools that will open up the tools homepage."
+
+**Result:** the tool is the TCO calculator in its name, address, card and words (R-TOOL-011 in isvara's [tools.md](https://github.com/e1-rahabok/isvara/blob/main/requirements/tools.md)), and the home page gets a row of tools across its full width with two cards and a link "More tools" to `/tools` (R-SITE-002, T-SITE-002g in isvara's [site.md](https://github.com/e1-rahabok/isvara/blob/main/requirements/site.md); the home wireframes). Claude's design: the row sits under the applications and the quote of the week; the page says once that TCO means total cost of ownership. Not in force until the pull requests merge.
+
+## Advanced troubleshooting: an infographic
+
+The author, 2026-12-06, in the project thread, on https://isvara-next.vercel.app/tools/advanced-troubleshooting#b2: "remove the presentation mode. So no need the "present" button and the timer. No need the "menu" at the bottom (see "premise", "incident", row).
+ No need complex animation with zoom in and out as it's confusing. 
+No need the big overall frame, the rounded rectangle, as it's no longer a presentation. Simplify to be an infographic that visitors manually click each box to read more."
+
+**Result:** isvara's [R-TOOL-010](https://github.com/e1-rahabok/isvara/blob/main/requirements/tools.md) and the page's spec. The page shows its boxes in four regions; a click opens one box in place and shows its detail; one box is open at a time; no camera, timer, Present button, contents row or outer frame. Claude's design: the speaker notes of the talk, reachable only in presentation mode, stay as a short "From the talk" list inside each open box, so no content is lost; the address `#b2` still opens the premise box. Not in force until the pull requests merge.
+
+## Home page: a Tools row with two cards and a link to more tools
+
+The author, 2026-12-06, in the project thread: "Add tools to the home page. It should have its own row full width of the screen. Show only 2 cards so there is ample space without the need to show many lines: the capacity planner card, and the TCO calculator card, which is a renamed cost and price. And then add a link to more tools that will open up the tools homepage."
+
+**Result:** isvara's [home.md](https://github.com/e1-rahabok/isvara/blob/main/requirements/pages/home.md), R-SITE-002 and the wireframes of the home page. Claude's design: the row sits last on the desktop page, under the Download and Spec-driven Development boxes; each card has a name and one short line and opens its tool; a link "More tools" opens `/tools`. The row is part of the desktop set; the phone keeps its shorter set, because the tools are best on a desktop. The TCO calculator is the Cost and Price calculator under its new name, at `/tools/tco-calculator`; its card shows without a link until its page is in the build.
+
+## Historical decision notes in documents
+
+The author, 2026-12-06, in the project thread: "Review the markdown files. I think it has a lot of historical documentation on author's decision. For example, some markdown files say that author or Iwan or e1  decided or said this on this date. I don't think they are relevant for VMware admin who are going to take the repository offline or study the repository. Is it useful for Claude Code? If it is not, remove all these historical notes and decisions as they not relevant for future. 
+
+Thoughts? Make sense? If yes proceed to clean up."
+
+**Result:** a rule in [writing/README.md](../../writing/README.md), section Rules for every document: a document states the rule and does not say who ruled it or when. The rulings stay in this folder, word for word, and a requirement names the ruling by its ID in its Source line. The inventory and its classes are in [spec/design/history-notes-inventory.md](../design/history-notes-inventory.md). The first clean-up removes the narration that nothing reads: names and dates of rulings in the roadmap, method files and design pages. Claude's finding: the records here, the question files with their answers, and the decision log of PCM stay, because checks and requirements read their IDs.
+
+
+## The page-writing check: rebuild pull request 36 on main
+
+The author, 2026-12-06, answering a decision card on isvara's pull request 36 (the page-writing check) and a second old pull request: "Rebuild 36, close 5".
+
+**Result:** isvara's pull request 36 is 343 commits behind `main` and conflicts, because the site moved into [`build/website`](https://github.com/e1-rahabok/isvara/tree/main/build/website) and the wording folder now exists. The check is rebuilt on a fresh branch from `main`, in the folders of `main`, and its new pull request links pull request 36. Pull request 36 closes, with a link, once the new one has passed QA and merged. R-WS-039 keeps its requirements; its path to the 2am incidents follows the move. Not in force until the pull requests merge.
+
+## Dependabot: grouped weekly updates, major versions ignored
+
+Claude's suggestion, 2026-12-06, in the project thread: "keep security updates and group minor updates weekly. Ignore major bumps until you plan them."
+
+The author, 2026-12-06, in the project thread: "Yes set up"
+
+**Result:** DESIGN-25 in the [system design](../design/system.md) and R-WS-012 in [workspace.md](../requirements/workspace.md). Each repository's [`.github/dependabot.yml`](../../.github/dependabot.yml) runs weekly, groups minor and patch updates of each package system into one pull request, ignores major versions of npm and pip packages, and still opens a security update at once. Claude's design: GitHub Actions keep major versions allowed, because a new major is a tag change that CI judges at once. Not in force until the pull requests merge.

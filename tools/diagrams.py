@@ -54,27 +54,28 @@ def part(x, y, w, role, name, lines, kind, h=None):
 
 
 def parts() -> None:
-    """README.md: the six parts, who each is for, and what flows between them."""
-    k.begin(960, 560)
-    k.t(20, 30, "One body of knowledge, six parts", 16, "bold")
+    """README.md: the six parts, who each is for, and what flows between them; the Workshop comes last and uses the Book, the Site and the Demo."""
+    k.begin(990, 720)
+    k.t(20, 30, "The Book and five more parts, all fed by one knowledge base", 16, "bold")
     k.legend(20, 44, [("By people, for people", "prod"), ("For AI to read", "method"),
                       ("For people, built with AI", "shared"), ("No AI", "white")])
 
     part(20, 100, 250, "The Book", "Private Cloud Management, 5th edition", ["Executive Summary and 4 parts, with", "spreadsheets, slides, diagrams."], "prod", h=100)
-    part(355, 100, 250, "The Workshop", "Operationalize Your World", ["A 1-day workshop for VMware IT", "practitioners, on the SP5 Framework."], "prod", h=100)
     part(690, 100, 250, "The Site", "isvara.io", ["Public website for learning:", "the Book to read and download,", "tools, practice and Ask."], "shared", h=100)
     part(355, 270, 250, "The AI Brain", "Agent E2", ["Holds the knowledge, for AI to read.", "Answers questions; defines every", "KPI, threshold and metric name."], "method", h=100)
     part(20, 440, 250, "The Data", "VCF vCommunity Adapter", ["Management pack for VCF Operations.", "Calculates the Agent E2 KPIs;", "adds features. No AI."], "white", h=100)
     part(690, 440, 250, "The Demo", "Private Cloud Manager (PCM)", ["Web app for operations teams.", "Shows the KPIs; Agent E2 explains", "them. A demo in release 1.0."], "shared", h=100)
+    part(355, 600, 250, "The Workshop", "Operationalize Your World", ["A 1-day workshop for VMware IT", "practitioners, on the SP5 Framework."], "prod", h=100)
 
-    k.arrow([(145, 100), (145, 78), (815, 78), (815, 100)], "the Book to download", 480, 71)
-    k.arrow([(270, 150), (355, 150)], "SP5 Framework", 312, 143)
-    k.arrow([(605, 150), (690, 150)], "stands behind", 648, 143)
+    k.arrow([(145, 100), (145, 78), (815, 78), (815, 100)], "the Book to read and download", 480, 71)
     k.arrow([(145, 200), (145, 320), (355, 320)], "extracted; kept in agreement", 145, 260)
     k.arrow([(605, 320), (780, 320), (780, 200)], "Book text; Ask Agent E2", 690, 313)
     k.arrow([(420, 370), (420, 490), (270, 490)], "KPI definitions, names", 345, 483)
     k.arrow([(540, 370), (540, 470), (690, 470)], "explains the KPIs", 615, 463)
     k.arrow([(270, 520), (690, 520)], "KPIs, read from VCF Operations", 480, 513)
+    k.arrow([(20, 150), (8, 150), (8, 650), (355, 650)], "teaches the Book", 180, 643)
+    k.arrow([(815, 540), (815, 630), (605, 630)], "uses the Demo", 710, 623)
+    k.arrow([(940, 150), (970, 150), (970, 670), (605, 670)], "uses the Site", 790, 663)
     k.finish(str(ROOT / "images" / "parts.svg"))
 
 
@@ -105,7 +106,7 @@ def roadmap_alt() -> str:
             runs.append((states[mid], [mid]))
     parts = [f"{r[1][0]} to {r[1][-1]} {r[0]}" if len(r[1]) > 2 else " and ".join(r[1]) + f" {r[0]}" if len(r[1]) == 2 else f"{r[1][0]} {r[0]}" for r in runs]
     return ("Release 1.0 milestones and what each depends on: Claude's method done before them; " + "; ".join(parts)
-            + "; M1 leads to M2; M2 to M3 and M4; M3 to M3.5, M5 and M8; M3.5 to M3.6; M4 to M4.5, M5 and M6; M5 and M6 to M7; M4.6 and M9 have no arrow; M9 needs only M2")
+            + "; M1 leads to M2; M2 to M3 and M4; M3 to M3.5, M5 and M8; M3.5 to M3.6; M4 to M4.5, M5 and M6; M5 and M6 to M7; M4.6 and M9 have no arrow; M9 needs only M2; M10, after release 1.0, needs M9")
 
 
 KIND = {"done": "prod", "in review": "method", "in progress": "guest", "not started": "white"}
@@ -114,7 +115,7 @@ KIND = {"done": "prod", "in review": "method", "in progress": "guest", "not star
 def roadmap(out: str | None = None) -> None:
     """ROADMAP.md: the milestones of release 1.0, their state and what each depends on."""
     st = {m: KIND[s] for m, s in milestone_states().items()}
-    k.begin(1060, 510)
+    k.begin(1060, 600)
     k.t(20, 26, "Release 1.0: milestones and what each depends on", 16, "bold")
     k.legend(20, 40, [("Done", "prod"), ("In review", "method"), ("In progress", "guest"), ("Not started", "white")])
     w, h = 190, 70
@@ -135,10 +136,11 @@ def roadmap(out: str | None = None) -> None:
     b(440, 200, "M4 isvara.io reading", ["The Book, courses,", "search, infographics"], st["M4"])
     b(650, 200, "M5 isvara.io Ask", ["Agent E2, messages,", "protection"], st["M5"])
     b(860, 200, "M7 isvara.io switch-over", ["Home, What's New, manual;", "old links redirected"], st["M7"])
-    b(650, 320, "M6 isvara.io practice", ["Quiz, daily question;", "catalog calculators"], st["M6"])
+    b(650, 320, "M6 isvara.io practice", ["Quiz, quiz of the week;", "catalog calculators"], st["M6"])
     b(440, 420, "M4.5 Interactive diagrams", ["The Book's doors as", "text-bearing drawings"], st["M4.5"])
     b(230, 420, "M4.6 Rules trimmed", ["Core of 12 rules; task", "files, hook, size check"], st["M4.6"])
     b(860, 420, "M9 Your own vCenter", ["Standalone app, hosted on", "isvara.io; needs only M2"], st["M9"])
+    b(860, 520, "M10 Live vCenter link", ["After release 1.0; on premises,", "read-only vCenter link"], st["M10"])
 
     k.arrow([(210, 115), (230, 115)])
     k.arrow([(420, 115), (440, 115)])
@@ -151,6 +153,7 @@ def roadmap(out: str | None = None) -> None:
     k.arrow([(840, 235), (860, 235)])
     k.arrow([(535, 270), (535, 355), (650, 355)])
     k.arrow([(840, 355), (955, 355), (955, 270)])
+    k.arrow([(955, 490), (955, 520)])
     k.arrow([(325, 270), (325, 320)])
     k.arrow([(480, 270), (480, 420)])
     missing = [m for m in st if m not in boxed]
@@ -380,7 +383,7 @@ def tutorial_piles() -> None:
     k.box(340, 70, 260, "Everything the agent found", ["Conflicts, undecided items,", "unstated assumptions,", "missing requirements"], "white", h=82)
     k.box(20, 190, 280, "Input only you can give", ["Does a template count as a VM?", "Who reads the dashboard?"], "prod", h=76)
     k.box(330, 190, 280, "Design the architect decides", ["CSV or JSON for the export?", "Written with options and reasons"], "method", h=76)
-    k.box(640, 190, 280, "Facts to look up", ["Which file lists the columns?", "Read in the files, not asked"], "data", h=76)
+    k.box(640, 190, 280, "Facts to look up", ["Which file lists the columns?", "Look the answer up in the files"], "data", h=76)
     k.arrow([(400, 152), (400, 170), (160, 170), (160, 190)])
     k.arrow([(470, 152), (470, 190)])
     k.arrow([(540, 152), (540, 170), (780, 170), (780, 190)])

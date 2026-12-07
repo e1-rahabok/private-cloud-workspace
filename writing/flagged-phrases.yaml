@@ -66,8 +66,8 @@ page_abbreviations:
   SP5:
     first_use: 'the SP5 Framework, the IT business strategy supported by five components: Policy, Pillars, Process, People, Platform'
     later: 'SP5 Framework'
-# Terms the audience (VMware administrators and IT professionals) uses daily: virtualization terms, general IT and web terms, units, storage and network terms, and the roles and labels of their work. MCP: the header label leads to a page that defines it.
-allowed_abbreviations: [VM, HA, CPU, DRS, vCenter, ESXi, vSphere, VCF, RAM, SLA, KPI, AI, API, OS, ID, IT, US, PDF, CSV, URL, HTML, JSON, SVG, HTTP, IP, DNS, VPN, GB, MB, KB, SQL, GPU, UI, NUMA, DRAM, SSD, NOC, CIO, MCP]
+# Terms the audience (VMware administrators and IT professionals) uses daily: virtualization terms, general IT and web terms, units, storage and network terms, and the roles and labels of their work. MCP: the header label leads to a page that defines it. NSX: the VMware network product that administrators name daily. XLSX: the file type of the workbooks on the download page, beside PDF and CSV.
+allowed_abbreviations: [VM, HA, CPU, DRS, vCenter, ESXi, vSphere, VCF, RAM, SLA, KPI, AI, API, OS, ID, IT, US, PDF, CSV, URL, HTML, JSON, SVG, HTTP, IP, DNS, VPN, GB, TB, MB, KB, SQL, GPU, UI, NUMA, DRAM, SSD, NOC, CIO, MCP, NSX, XLSX]
 # Drawings whose text is taken from the Book (R-WS-039, CONSTRAINT-11): the author's own words, out of scope like the Book. Each entry is a file name and the reason; the check skips the text of a listed file only.
 book_figures:
   io-path.svg: 'Book figure of the storage I/O path; its labels (HBA, SSD, GAVG, KAVG, VMFS) are the author''s words'

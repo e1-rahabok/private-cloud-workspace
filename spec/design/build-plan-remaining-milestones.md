@@ -1,12 +1,12 @@
 # Build plan for the remaining milestones
 
-Written on 2026-12-01 by the architect. It orders the work left in [ROADMAP.md](../../ROADMAP.md) into build threads, and says which need the author. Its need: the author, 2026-12-01: "It seems like everything can be built. So long you don't replace the main website as I need to manually compare side by side."
+It orders the work left in [ROADMAP.md](../../ROADMAP.md) into build threads, and says which need the author. Its need: build everything, and leave the main website as it is until the side-by-side comparison.
 
 ## Limits that hold for every task
 
 - isvara.io (the Vercel project `isvara`), its live store and its domain are never touched. Every build lands on isvara's `main`, the parallel site `isvara-next` (DESIGN-29).
 - The switch-over of M7, the reconnection of the live project's Git source to e1-rahabok/isvara (R-DEPLOY-004), is not made. Everything else in M7 is built on the parallel site.
-- No upload to the live store before the author's go. On 2026-12-01 the author said "Not yet".
+- No upload to the live store before the author's go. The author has not given it.
 - A repository's visibility never changes in a build task.
 - Builds use Sonnet 5.5 (method/project-chat-and-threads.md). QA is a separate thread for each pull request.
 - The security fixes of [security-review.md](security-review.md) run in their own threads from the hand-off `2026-12-01-build-security-fixes.md`. This plan does not repeat them.
@@ -88,13 +88,13 @@ W2 shares the CodeQL scanner idea with R-WS-036 (the security thread): W2 starts
   - Tests: 2 scenarios still read "to write" (T-VCENTER-002a, T-VCENTER-011f): S3 writes them first.
   - Needs the author: The author's look at the hosted copy.
 
-M9 needs only M2. The author opened it beside M4 on 2026-12-01 (section Decision of the author).
+M9 needs only M2. It opened beside M4 (section Decision of the author).
 
 ### After M4 is in review
 
 - **D1** (M4.5): The six interactive diagrams, as text-bearing SVG with boxes that open Book sections (requirements from S2). Needs the author: nothing.
 - **E1 to E4** (M5): E1 the Ask screen with screenshots, CSV files, progress and sources, R-ASK-001 to R-ASK-013; E2 write to us by email or LinkedIn, no form, R-WRITE-001 to R-WRITE-005; E3 the protection layers with stubs for the bot check, R-PROTECT-001 to R-PROTECT-010 and the script policy, first report only; E4 the scripted protection tests and the test-debt check, R-WS-020. Needs the author: hosting for the public Agent E2 (DEPENDENCY-4) and the bot-check service account.
-- **F1 to F3** (M6): F1 the quiz, daily question, 2am debriefs and the quote of the week, R-PRACTICE-001 to R-PRACTICE-006, R-PRACTICE-008, R-PRACTICE-010 to R-PRACTICE-014, R-SITE-012, R-SITE-013; F3 the calculators from Agent E2's catalog, R-TOOL-001 to R-TOOL-009. Needs the author: the review of the quiz questions (DEPENDENCY-5) before M6 is done; the build does not wait for it.
+- **F1 to F3** (M6): F1 the quiz, quiz of the week, 2am debriefs and the quote of the week, R-PRACTICE-001 to R-PRACTICE-006, R-PRACTICE-008, R-PRACTICE-010 to R-PRACTICE-014, R-SITE-012, R-SITE-013; F3 the calculators from Agent E2's catalog, R-TOOL-001 to R-TOOL-009. Needs the author: the review of the quiz questions (DEPENDENCY-5) before M6 is done; the build does not wait for it.
 - **G1 to G3** (M7, parallel site only): G1 the home page, What's New, the MCP server, R-MCP-001 to R-MCP-013; G2 the Applications page and header, R-SITE-021, and the old-address redirects; G3 the rest of the parity list, R-WS-021. Needs the author: the switch-over pull request is never opened; the comparison and the approval are the author's (DEPENDENCY-6).
 - **H1** (M8): The cloud part: adapter changes R-ADP-018 to R-ADP-023, R-ADP-026, and PCM's live demo code R-LIVE-001 to R-LIVE-040, tested with fakes. Needs the author: the lab session (DEPENDENCY-7), the two packet counters (Q-WS-85); Q-WS-140 is deferred by the author, 2026-12-01, as low priority; live checks stay "not run" and are listed.
 

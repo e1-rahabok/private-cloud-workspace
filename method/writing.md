@@ -1,6 +1,6 @@
 # Writing
 
-Read when the task matches. The mandatory core is in [CLAUDE.md](../CLAUDE.md). Read before writing text.
+Core: [CLAUDE.md](../CLAUDE.md). Read before writing text.
 
 - Machine documents: CLAUDE.md, CLAUDE-PROJECT.md and the requirement files. One rule or fact per bullet, trigger before action, exact names, no history.
 - All other documents, commit messages and pull request text are for people. Follow the writing rules named in CLAUDE-PROJECT.md. Reread each changed line for slogans and "X, not Y".

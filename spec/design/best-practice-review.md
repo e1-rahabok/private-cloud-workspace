@@ -10,11 +10,11 @@ On 2026-12-01 the author found that branch protection, security policies and Dep
 
 - The architect specifies and checks what the project controls: the repositories, the workflows, the Vercel projects, the lab VM and the secrets they hold.
 - What sits outside the project, such as the owner's account settings and the registrar, goes once on an owner checklist, as in [secrets-register.md](secrets-register.md). It is never a question to the author and never blocks work.
-- Decided by the author on 2026-12-01: "You need to secure what you can control and check."
+- Scope: secure what you can control and check.
 
 ## Areas
 
-Each area is read at every review. Accessibility is out, by the author's decision of 2026-12-01.
+Each area is read at every review. Accessibility is out.
 
 - **Source control:** protected default branch, pull requests, code owners, no secrets in history.
 - **Supply chain:** locked dependencies, update bot, advisories fail the build, static analysis, licence check, third-party notices.
@@ -35,13 +35,13 @@ Each area is read at every review. Accessibility is out, by the author's decisio
 
 Read from the clones, GitHub's settings, Vercel's team Agent ISV and the live response headers of `isvara-next.vercel.app` and `isvara.io`. High means money or access can be lost unnoticed; medium means a professional reviewer would ask; low means polish.
 
-- **1. High.** No ruleset on `main` in three public repositories; Dependabot security updates off in all four. R-WS-038 specifies both. Covered by: R-WS-038. The author deferred it until after release 1.0 on 2026-12-01 and accepted the gap.
-- **2. Medium.** Closed on 2026-12-01: isvara is public, so rulesets and secret scanning are available. Covered by: R-WS-025, R-WS-038.
+- **1. High.** No ruleset on `main` in three public repositories; Dependabot security updates off in all four. R-WS-038 specifies both. Covered by: R-WS-038. It waits until after release 1.0; the gap is accepted.
+- **2. Medium.** Closed: isvara is public, so rulesets and secret scanning are available. Covered by: R-WS-025, R-WS-038.
 - **3. High.** One gateway key spent US$373.92 of US$400 with no reset or alert. Three of six budgets have no alert and three alert only at 100%. The only monthly cap is the team's US$200, against US$50 meant for isvara.io (Q-WS-104). Covered by: R-WS-029, after release 1.0 (the author, 2026-12-02).
 - **4. High.** No uptime check or alert on isvara.io, the parallel site, the public PCM demo or the public Agent E2. Covered by: R-WS-028, M5.
 - **5. High.** No register of secrets, no rotation steps, no token expiry rule. Covered by: R-WS-030, after release 1.0 (the register file exists; rotation steps and expiry remain).
 - **6. Medium.** No static analysis. CodeQL is free on public repositories. Covered by: R-WS-031, M4.
-- **7. Medium.** No third-party notices: SheetJS, IBM Plex, and the upstream adapter's terms with no record of the author's permission. Covered by: R-WS-032, M4; no licence file, by the author's decision (Q-WS-147).
+- **7. Medium.** No third-party notices: SheetJS, IBM Plex, and the upstream adapter's terms with no record of the author's permission. Covered by: R-WS-032, M4; no licence file (Q-WS-147).
 - **8. Medium.** Vercel settings, variable names, domains and firewall rules are in no file, and no restore has been tried. Covered by: R-WS-033, after release 1.0.
 - **9. Medium.** The security baseline lacked rows for Top 10 A02 and A04, ASVS V4, V7, V12, V13, and LLM03, LLM04, LLM08, LLM09. Covered by: R-WS-027; rows added to [system.md](system.md).
 - **10. Low.** `security.txt` answers 404, and no sentence says what the visitor counter keeps. Covered by: R-PROTECT-011 in isvara, M7.
@@ -55,7 +55,7 @@ Read from the clones, GitHub's settings, Vercel's team Agent ISV and the live re
 - Secret scanning and push protection are on in the four public repositories.
 - Visitor privacy: no cookie, no identifier, one count per country (R-SITE-020, R-SITE-009).
 - The lab VM: services run as `pcm` with `NoNewPrivileges` and a read-only file system outside `/var/lib/pcm`, Agent E2 listens on the loopback, TLS ends at nginx (DESIGN-9, R-LIVE-037).
-- PCM has no sign-in. The author confirmed that the VPN is its access control (ASSUMPTION-9). This review does not reopen it.
+- PCM has no sign-in. The VPN is its access control (ASSUMPTION-9). This review does not reopen it.
 - The AI features: R-PROTECT-001 to R-PROTECT-010 cover floods, bots, limits, files, the spending ceiling, the kill switch, admin pages, links, scripts and headers.
 
 ## Order

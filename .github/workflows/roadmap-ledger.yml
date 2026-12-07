@@ -36,6 +36,7 @@ jobs:
     timeout-minutes: 5
     permissions:
       contents: read
+      pull-requests: read
     steps:
       - uses: actions/checkout@v7
         with:
@@ -44,6 +45,9 @@ jobs:
           path: private-cloud-workspace
           persist-credentials: false
       - name: Check the description's Roadmap line
+        env:
+          # Read-only: it lists the pull request's changed files, for a pull request of wording alone (R-WS-045).
+          GH_TOKEN: ${{ github.token }}
         run: python3 private-cloud-workspace/tools/roadmap_ledger.py pr --roadmap private-cloud-workspace/ROADMAP.md --event "$GITHUB_EVENT_PATH"
 
   daily:

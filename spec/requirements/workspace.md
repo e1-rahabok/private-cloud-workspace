@@ -161,7 +161,7 @@ Test scenarios:
 
 ### R-WS-012 Every repository keeps its dependencies and workflows safe
 
-Why: on 2026-11-28 isvara.io ran a Next.js release with a critical advisory and no alert reported it, and one workflow ran with the default token rights. A workflow that held the gateway key would spend the author's money on every pull request.
+Why: isvara.io ran a Next.js release with a critical advisory and no alert reported it, and one workflow ran with the default token rights. A workflow that held the gateway key would spend the author's money on every pull request.
 
 Source: DESIGN-25, DESIGN-26; DESIGN-31 (no GitHub workflow holds the gateway key).
 
@@ -170,6 +170,7 @@ Source: DESIGN-25, DESIGN-26; DESIGN-31 (no GitHub workflow holds the gateway ke
 - Then every workflow declares `permissions` at its top level
 - And every action outside `actions/` and the workspace's own workflows is pinned to a full commit hash
 - And every repository has a [`.github/dependabot.yml`](../../.github/dependabot.yml) that covers GitHub Actions and each package system it holds (npm with a [`package-lock.json`](https://github.com/e1-rahabok/isvara/blob/main/package-lock.json), pip with a `requirements.txt`)
+- And each [`.github/dependabot.yml`](../../.github/dependabot.yml) runs weekly, groups minor and patch updates of each package system into one pull request, ignores `version-update:semver-major` for npm and pip, allows major versions of GitHub Actions, and leaves security updates ungrouped and not ignored
 - And isvara.io's CI fails when `npm audit --omit=dev --audit-level=high` finds an advisory
 - And no workflow names the Vercel AI Gateway key, `AI_GATEWAY_API_KEY` or `VERCEL_OIDC_TOKEN`
 
@@ -267,7 +268,7 @@ Test scenarios:
 
 ### R-WS-016 One document holds each milestone's status, and everything else is drawn from it
 
-Why: on 2026-11-28 the roadmap marked M3 done while the roadmap image still showed M3 as not started and M2 as in progress, and M3's seven work lines stayed unticked. The author saw two answers to one question. The image, its text and the unticked lines were written by hand at other times than the heading, and no check compared them (DEPENDENCY-1, the author reviews from what the documents say).
+Why: the roadmap marked M3 done while the roadmap image still showed M3 as not started and M2 as in progress, and M3's seven work lines stayed unticked. The roadmap gave two answers to one question. The image, its text and the unticked lines were written by hand at other times than the heading, and no check compared them (DEPENDENCY-1, the author reviews from what the documents say).
 
 Source: the author, 2026-11-29: "how come M3 says it's done but image says not done? I thought we're doing SDD?"; DESIGN-33; DESIGN-21.
 
@@ -338,7 +339,7 @@ Test scenarios:
 
 ### R-WS-019 Rules and facts live in the repositories, and the platform's memory holds pointers
 
-Why: by 2026-11-30 the project's memory held 21 files beside the project instructions: a second copy of the rules that the author's team cannot read and no check reads, with lines gone stale. Two copies of a fact drift apart (PRINCIPLE-5). An offer to cut the memory back was made in the chat on 2026-11-28, written nowhere, and never carried out.
+Why: the project's memory held 21 files beside the project instructions: a second copy of the rules that the author's team cannot read and no check reads, with lines gone stale. Two copies of a fact drift apart (PRINCIPLE-5). An offer to cut the memory back was made in the chat, written nowhere, and never carried out.
 
 Source: the author, 2026-11-30 ([round 6](../author-input/interview-round-6.md#the-author-as-the-tester-and-rules-kept-in-memory)): "I notice you kept on adding 21 files in Memory. You also still keep the instruction. You told me you did not need them and would change them to point to Github. Why didn't you do it?"; DESIGN-22; PRINCIPLE-5.
 
@@ -357,7 +358,7 @@ Test scenarios:
 
 ### R-WS-020 A milestone cannot go to review while a test scenario of it is still "to write"
 
-Why: on 2026-11-30, 86 of the 216 test scenarios of isvara's requirements read "to write" (107 of 236 once the scenarios of this change are counted). Each is a requirement with no test yet, so a milestone can be built, passed by QA and shown to the author with a requirement nothing checks; the traceability check (DESIGN-8) passes because a scenario exists in words.
+Why: 86 of the 216 test scenarios of isvara's requirements read "to write" (107 of 236 once the scenarios of this change are counted). Each is a requirement with no test yet, so a milestone can be built, passed by QA and shown to the author with a requirement nothing checks; the traceability check (DESIGN-8) passes because a scenario exists in words.
 
 Source: the author, 2026-11-30 ("Write these into the spec. Ignore accessibility. Focus on security and performance"), on the gap list of the read-only review of isvara; DESIGN-8; R-WS-018; Claude's call on the start at M5, so that M4's step 1, now being built, is not blocked by its own lines.
 
@@ -379,7 +380,7 @@ Test scenarios:
 
 ### R-WS-022 A milestone that waits for the author's review does not hold up the next one, and every place shows it
 
-Why: on 2026-12-01 the author asked, on seeing the roadmap, "Did you forget to update the roadmap?" M4 had been started on the author's word while M3.6 waited for the author's review. The gate, the image, its description and M4's review page all read the first milestone that is not done as the only open one, so the image showed M3.6 as in progress and M4 as not started, and M4's page said it had not opened, while the roadmap and nine merged pull requests said the reverse. The method had no state for "finished, waiting for the author", so the author's go and the tools disagreed.
+Why: M4 had been started on the author's word while M3.6 waited for the author's review. The gate, the image, its description and M4's review page all read the first milestone that is not done as the only open one, so the image showed M3.6 as in progress and M4 as not started, and M4's page said it had not opened, while the roadmap and nine merged pull requests said the reverse. The method had no state for "finished, waiting for the author", so the author's go and the tools disagreed.
 
 Source: the author, 2026-11-30 ("Start M4") and 2026-12-01 ("Did you forget to update the roadmap in private cloud workspace? ... We are still doing SDD, right?"); DESIGN-33; DESIGN-21; R-WS-016.
 
@@ -401,7 +402,7 @@ Test scenarios:
 
 ### R-WS-023 Every merged pull request is on the roadmap, and work starts only on a line that exists
 
-Why: on 2026-11-30 and 2026-12-01 nine pull requests merged for M4, M3.6 and the specification (isvara 81 to 86, workspace 171 to 173), and none of them was ticked or written as a line of ROADMAP.md; they merged before the daily check existed, so the check does not list them. M4 had two work lines when its first build began, so no pull request of M4's step 1 had a line to tick (Rules of the milestones: the first pull request of a milestone writes its lines). The roadmap lagged the work by about a day, and the author found it from the image. The rule "the architect updates the roadmap after each merge" has no trigger in a project that runs one thread for each step, so it failed (R-WS-016 failed the same way for the status).
+Why: nine pull requests merged for M4, M3.6 and the specification (isvara 81 to 86, workspace 171 to 173), and none of them was ticked or written as a line of ROADMAP.md; they merged before the daily check existed, so the check does not list them. M4 had two work lines when its first build began, so no pull request of M4's step 1 had a line to tick (Rules of the milestones: the first pull request of a milestone writes its lines). The roadmap lagged the work by about a day, and the author found it from the image. The rule "the architect updates the roadmap after each merge" has no trigger in a project that runs one thread for each step, so it failed (R-WS-016 failed the same way for the status).
 
 Source: the author, 2026-12-01 ("what else do you forget to update in terms of the spec?"); R-WS-016; R-WS-018; DESIGN-33; DESIGN-36.
 
@@ -474,7 +475,7 @@ Test scenarios:
 
 ### R-WS-025 No repository is public until its audit row passes
 
-Why: on 2026-12-01 four of the five repositories were found public with no audit on record, one of them holding Broadcom's vendor PDFs, and the author said that every repository we work on is public and must look professional. A repository made public cannot be made private again without its copies, forks and caches staying out there; a secret or a copyrighted file in its history stays readable.
+Why: four of the five repositories were found public with no audit on record, one of them holding Broadcom's vendor PDFs, and the author said that every repository we work on is public and must look professional. A repository made public cannot be made private again without its copies, forks and caches staying out there; a secret or a copyrighted file in its history stays readable.
 
 Source: the author, 2026-12-01 ("The new Isvara-next repository should be public. [...] all these repositories you are working on, they are public"); DESIGN-24; the audit in [public-readiness.md](../design/public-readiness.md).
 
@@ -512,7 +513,7 @@ Test scenarios:
 
 ### R-WS-038 The owner applies the GitHub settings of the public repositories after release 1.0
 
-Why: the author set the order on 2026-12-01: the settings wait until release 1.0 is out. Until then a stranger can read and fork the five repositories, and nobody has switched on the protections that make `main`, the alerts and the workflows safe against a mistake or an attack, so the gap stays on the list instead of being forgotten.
+Why: the settings wait until release 1.0 is out. Until then a stranger can read and fork the five repositories, and nobody has switched on the protections that make `main`, the alerts and the workflows safe against a mistake or an attack, so the gap stays on the list instead of being forgotten.
 
 Source: the author, 2026-12-01 ("GitHub settings can wait after release 1.0"); DESIGN-24; R-WS-026, which keeps the files; [public-readiness.md](../design/public-readiness.md); finding 1 of [best-practice-review.md](../design/best-practice-review.md).
 
@@ -531,7 +532,7 @@ Test scenarios:
 
 ### R-WS-027 The architect reviews best practice at each milestone's start and before anything goes public
 
-Why: on 2026-12-01 the author had to spot missing branch protection, security policies and update settings, because every check answered a request and nobody owned the question of what a professional team already has.
+Why: the author had to spot missing branch protection, security policies and update settings, because every check answered a request and nobody owned the question of what a professional team already has.
 
 Source: the author, 2026-12-01 ("each time I found you overlooked something, I always ask: What else do you miss?"); DESIGN-24.
 
@@ -581,7 +582,7 @@ Test scenarios:
 
 ### R-WS-029 The gateway key has a monthly budget and an alert
 
-Why: on 2026-12-01 one gateway key had spent US$373.92 of US$400 with no reset and no alert, three of six budgets had no alert and three alerted only at 100%, and the only monthly cap, US$200 on the team, is four times the US$50 a month meant for isvara.io. A leaked or looping key then spends the author's money before anyone looks.
+Why: one gateway key had spent US$373.92 of US$400 with no reset and no alert, three of six budgets had no alert and three alerted only at 100%, and the only monthly cap, US$200 on the team, is four times the US$50 a month meant for isvara.io. A leaked or looping key then spends the author's money before anyone looks.
 
 Source: CONSTRAINT-1; Q-WS-104; DESIGN-20; the review of 2026-12-01, finding 3; the author, 2026-12-02: "It's a demo. Use existing one" (no new keys: the deployments and test runs keep sharing the existing key); the author, 2026-12-02: "Defer the alerts after release 1. I need to see the demo side by side first".
 
@@ -668,7 +669,7 @@ Test scenarios:
 
 ### R-WS-034 The tutorial teaches every rule in force, and the parallel site shows the same text
 
-Why: the author asked on 2026-12-01 whether the tutorial is current and complete. The tutorial's last change is [25e98b0](https://github.com/e1-rahabok/private-cloud-workspace/commit/25e98b0) (2026-12-01); the copy on the parallel site is pinned to [0bf993a](https://github.com/e1-rahabok/private-cloud-workspace/commit/0bf993a) and differs in chapters 2, 13, 16, 18, 19, the README, the rules template and the four drawings. Chapters 16, 17 and 18 still say "two sessions" or "two kinds of session" after the method moved to three roles. The rules template has none of the sections Need, Order of work, QA, Where rules live, Best-practice review, Replies to the author and Spending that this project's CLAUDE.md has. Rules added since 2026-11-30 are not taught: the four roadmap states and the ledger, the capability-parity gate, the same-branch check, the public-readiness audit and the repository hygiene, the best-practice review, and fork-and-deploy.
+Why: the tutorial had to be checked for currency and completeness. The tutorial's last change is [25e98b0](https://github.com/e1-rahabok/private-cloud-workspace/commit/25e98b0); the copy on the parallel site is pinned to [0bf993a](https://github.com/e1-rahabok/private-cloud-workspace/commit/0bf993a) and differs in chapters 2, 13, 16, 18, 19, the README, the rules template and the four drawings. Chapters 16, 17 and 18 still say "two sessions" or "two kinds of session" after the method moved to three roles. The rules template has none of the sections Need, Order of work, QA, Where rules live, Best-practice review, Replies to the author and Spending that this project's CLAUDE.md has. Rules added after that change are not taught: the four roadmap states and the ledger, the capability-parity gate, the same-branch check, the public-readiness audit and the repository hygiene, the best-practice review, and fork-and-deploy.
 
 Source: the author, 2026-12-01: "Have you been updating the Tutorial? Is it completely done? Does it enable VMware admin to master SDD?"; R-WS-017; R-WS-021 to R-WS-029; DESIGN-34; DESIGN-36.
 
@@ -713,7 +714,7 @@ Test scenarios:
 
 ### R-WS-036 Scanners that read the code run on every pull request
 
-Why: a review by reading finds what the reader thinks of; on 2026-12-01 the first scan found a dependency gate that DESIGN-25 describes and the CI lacks (SEC-6), and an unpinned dependency set in Agent E2 (SEC-16). A scanner repeats the same check on every change.
+Why: a review by reading finds what the reader thinks of; the first scan found a dependency gate that DESIGN-25 describes and the CI lacks (SEC-6), and an unpinned dependency set in Agent E2 (SEC-16). A scanner repeats the same check on every change.
 
 Source: the author, 2026-12-01 ("Does it have security loop holes?"); DESIGN-24, DESIGN-25; [security-review.md](../design/security-review.md), SEC-6, SEC-7, SEC-16.
 
@@ -749,9 +750,9 @@ Test scenarios:
 
 ### R-WS-039 A page a person reads is written in that person's words
 
-Why: on 2026-12-02 the author found AI-written pages for people that still held generated wording, although the writing rules already forbade it. The word list reads only Markdown documents and finds only listed words, so the live pages passed every check while they showed internal milestone, question and contract IDs, a "Does, Sends, Reads" template, a sentence that talks about itself ("in plain words") and the slogan "Until you've defined good, every complaint is a crisis".
+Why: pages for people written by AI still held generated wording, although the writing rules already forbade it. The word list reads only Markdown documents and finds only listed words, so the live pages passed every check while they showed internal milestone, question and contract IDs, a "Does, Sends, Reads" template, a sentence that talks about itself ("in plain words") and the slogan "Until you've defined good, every complaint is a crisis".
 
-Source: the author's answer to Q-WS-45 ("Tell him the source is not designed for human, but for LLM"); CONSTRAINT-11; the author, 2026-12-02: "Why didn't you remove AI-Speak, LLM-ese from AI-written page? Isn't the instruction already in your instruction? What does it take so you write for Human when a page is for human?"; R-WS-006; DESIGN-7; for the quote clause, CONSTRAINT-11 (the Book holds only the author's text), the author's 2026-11-29 ruling on the 2am incident text (leave it as it is) and the architect's ruling of 2026-12-02 that the author's quotes stay verbatim. No message of the author about quotes in general is recorded in [spec/author-input/](../author-input), so this clause is a design call by the architect and is listed for the author's review.
+Source: [round 8](../author-input/interview-round-8.md), section The page-writing check: rebuild pull request 36 on main; the author's answer to Q-WS-45 ("Tell him the source is not designed for human, but for LLM"); CONSTRAINT-11; the author, 2026-12-02: "Why didn't you remove AI-Speak, LLM-ese from AI-written page? Isn't the instruction already in your instruction? What does it take so you write for Human when a page is for human?"; R-WS-006; DESIGN-7; for the quote clause, CONSTRAINT-11 (the Book holds only the author's text), the author's 2026-11-29 ruling on the 2am incident text (leave it as it is) and the architect's ruling of 2026-12-02 that the author's quotes stay verbatim. No message of the author about quotes in general is recorded in [spec/author-input/](../author-input), so this clause is a design call by the architect and is listed for the author's review.
 
 On 2026-12-03 the author found the same fault again on the home page ("The Book, one guide, three ways in", "Six parts, one body of knowledge"), after the 2026-12-02 fix. Cause: the fix removed the strings found, which are listed by their text, and no rule named their type, a short line that counts two groups of things; the page check below was still to write, so no code read the built pages; the lines came from the wireframes of the design document, which the builder copied; and the QA reports of the pages' pull requests tested layout, links and scroll and held no row of lines read as the reader (T-WS-039c).
 
@@ -766,7 +767,8 @@ Milestone: M4.
 - And it holds no list of three or more items that begin with the same labels "Does", "Sends" or "Reads"
 - And a page that fails any of these fails the build, with the page, the line and the rule
 - And text taken from a Book chapter or a technical note is out of scope wherever a page shows it, a course page or a list built from it included, because it is the author's text (CONSTRAINT-11); the page wraps such text in an element with the attribute `data-source="book"`, set by the code that renders Book text and by no other code, and the check skips the content of that element only; the frame around it is checked
-- And the 2am game's incident text, its title, headline, counters and story, is the author's own (the author, 2026-11-29: leave it as it is), so it is out of scope like the Book. The code that renders it marks it with `data-source="author"`; the check skips an element with that mark only when its text equals a string of those author fields in `website/app/(practice)/2am/incidents.ts`, and a marked element with any other text fails. The check reads the same file for the debriefs, which the builder wrote, and for every other text a page builds in code
+- And the 2am game's incident text, its title, headline, counters and story, is the author's own (the author, 2026-11-29: leave it as it is), so it is out of scope like the Book. The code that renders it marks it with `data-source="author"`; the check skips an element with that mark only when its text equals a string of those author fields in [`build/website/app/(practice)/2am/incidents.ts`](https://github.com/e1-rahabok/isvara/blob/main/build/website/app/(practice)/2am/incidents.ts), and a marked element with any other text fails. The check reads the same file for the debriefs, which the builder wrote, and for every other text a page builds in code
+- And the `line` of each correction on `/leaders`, in [`build/website/book/leaders.json`](https://github.com/e1-rahabok/isvara/blob/main/build/website/book/leaders.json), is the author's own text and out of scope like the 2am incident text. The code that renders them marks each with `data-source="author"`; the check skips an element with that mark only when its text equals a `line` of that file, and a marked element with any other text fails. This is a design call of the architect, listed for the author's review. The struck lines of that file are Claude's drafts, not the author's words: the check reads them like any page text
 - And the text of a knowledge file that `/knowledge/<id>` shows is the author's text written for an AI model (CONSTRAINT-11, R-CONTENT-024), so it is out of scope. The code that renders it wraps it in an element with `data-source="knowledge"`, set by the rendering code, for whole files and for excerpts alike, and never by the author of a text; the check skips an element with that mark only when its text equals the text of that file in the pinned export, and a marked element with any other text fails. The frame and the note that the file is written for an AI model are checked
 - And an excerpt of a knowledge file that another page shows unchanged, such as a tool page showing lines of Agent E2's dashboard files, is out of scope the same way: the mark `data-source="knowledge"` is also honoured when the element's text equals one line or one table cell of a knowledge file in the pinned export. The rendering code sets the mark on each excerpt, as it does for whole files, and the author never does; the page's own sentences never carry it. The check compares the text with the file and never asks who wrote it; a marked element that matches no line and no cell fails, and so does a builder sentence that carries the mark; the reason is that the excerpts are Agent E2's words shown unchanged, and dropping them would remove the tool's evidence
 - And the author's quotes stay verbatim: a quote a page shows is out of scope for the abbreviation rule, like Book text. The rendering code marks the quote block with `data-source="quote"`, and the check honours the mark only when the element's text equals a whole quoted passage, word for word, of a file of [spec/author-input/](../author-input): the text after "> " of a blockquote line, or the text inside quote marks, without the prefix of the line that names the author and the date. The mark has the same integrity as the knowledge and Book marks: set by rendering code only, never by the author of the page text. A marked element whose text equals no such passage fails. isvara reads a pinned copy of [`spec/author-input/`](../author-input), taken by a script like the Book export and never edited by hand; its pin names the workspace commit and the hash of each file, and a check fails when a hash differs from the file at the pinned commit or when the pinned commit is not the newest that changed the folder. The pinned copy is a new contract between the workspace and isvara
@@ -778,25 +780,25 @@ Milestone: M4.
 - And before such a page goes to the author, QA reads it in the browser as its reader and lists each line the reader could not follow ([quality-assurance.md](../../method/quality-assurance.md))
 
 Test scenarios:
-- T-WS-039a (anywhere, automated in isvara by `qa/check-page-writing.mjs` against the built site, to write): each route outside the Book and the notes passes; a planted page with "R-WS-006", one with "DESIGN-7", one with "M3.5", one with a flagged word from the list, one with "not a tool, but a method", one with "not only a tool but a method", one with "in plain words" and one with the slogan of the list each fails and names the page, the line and the rule.
+- T-WS-039a (anywhere, automated in isvara by [`qa/check-page-writing.mjs`](https://github.com/e1-rahabok/isvara/blob/main/qa/check-page-writing.mjs) against the built site): each route outside the Book and the notes passes; a planted page with "R-WS-006", one with "DESIGN-7", one with "M3.5", one with a flagged word from the list, one with "not a tool, but a method", one with "not only a tool but a method", one with "in plain words" and one with the slogan of the list each fails and names the page, the line and the rule.
 - T-WS-039b (anywhere, automated by the same test): the SVG of the concept page, [`build/website/public/concept/parts.svg`](https://github.com/e1-rahabok/isvara/blob/main/build/website/public/concept/parts.svg), and the other drawings of that page hold none of the IDs found there on 2026-12-02 (M3.5, Q-WS-4, C1, C2, "scenario 7") and not the line "Articles written by AI from Agent E2"; the rendered pages hold not the slogan "Until you've defined good, every complaint is a crisis", which [`build/website/user-interface/frame/model.ts`](https://github.com/e1-rahabok/isvara/blob/main/build/website/user-interface/frame/model.ts) held.
 - T-WS-039c (anywhere, manual by QA, on the preview of each page a person reads, PCM's public demo included): QA reads the page as its reader and lists the lines with an ID, an unexplained abbreviation, a slogan, an "X, not Y" or a sentence about the text itself; the list is empty, or the work goes back.
 - T-WS-039s (anywhere, automated in isvara by [`qa/check-page-taglines.mjs`](https://github.com/e1-rahabok/isvara/blob/main/qa/check-page-taglines.mjs)): a planted heading "Six parts, one body of knowledge", one "Six parts; one body of knowledge", one "The Book, one guide, three ways in", one "Many questions, one answer", one "One book. Three paths.", one "Three incidents, one night.", one "Measure & operate", one "Create → Build → Challenge" and one "Run it well." (a phrase of the list) each fails and names the page and the line; "Capacity → Management" passes; "The Book" passes, so do a long sentence that holds "one copy" and "the others", a line of digits such as "4 clusters, 21 hosts", and a line of a course under `/learn/`.
-- T-WS-039d (anywhere, automated by the same test as T-WS-039a, to write): a planted page with a list of three items that begin "Does:", "Sends:", "Reads:" fails and names the rule; a page whose list has two such items passes.
-- T-WS-039f (anywhere, automated by the same test, to write): a planted sentence "Think of a TV and not a monitor." fails with the rule "X and not Y", and "Fix the cause rather than the symptom." fails with "X rather than Y"; the sentence "It is not done and not yet tested." passes, so does "reads and not writes" inside a `code` element, and so does "grep ready and not idle" inside a `pre` element.
-- T-WS-039e (anywhere, automated by the same test, to write): a planted Book-sourced block with "not X, but Y" on a course page passes, and the same text outside such a block fails; the debriefs of the 2am game are read, and a planted debrief with "M3.5" fails; an element with `data-source="author"` whose text is an author string of `incidents.ts` passes, and a builder sentence carrying the mark fails; a planted "R-WS-006" in a sibling element of a block with `data-source="book"` or `data-source="author"` fails, so a check that skips a whole page cannot pass; the source of the check holds no list of allowed lines or pages (a test searches it for such a list).
-- T-WS-039g (anywhere, automated by the same test, to write): a fixture `/knowledge/<id>` page whose file text holds "X, not Y" passes; the same text outside an element with `data-source="knowledge"` fails; an element with that mark whose text differs from the file's text in the pinned export fails; the page's note and frame, with a planted "R-WS-006", fail.
-- T-WS-039h (anywhere, automated by the same test, to write): on a fixture tool page, a marked element whose text equals one line of a fixture knowledge file and holds "X, not Y" passes; a marked element whose text equals one table cell of that file passes; the same line with one word changed fails; a builder sentence of the page, with the mark and not found in any knowledge file, fails; the same sentence without the mark fails with its rule as before.
-- T-WS-039i (anywhere, automated by the same test, to write): a planted page with the node tag "n3" in a drawing label fails with the rule "node tag"; the same page with the label written as the part's name passes.
-- T-WS-039j (anywhere, automated by the same test, to write): a planted page that uses "SP5" with no definition fails; a page whose first use reads "the SP5 Framework, the IT business strategy supported by five components: Policy, Pillars, Process, People, Platform" and whose later uses read "SP5 Framework" passes; a page that uses the short form before that first use fails; a planted abbreviation that is in no list and is defined nowhere on its page fails; "VM" and "vCenter" with no definition pass, and the same page with "SP5" undefined fails.
-- T-WS-039m (anywhere, automated by the same test, to write): a planted page that uses "API" and "MCP" with no definition passes (daily-use terms); a planted page that uses "ACME" with no definition fails (an unlisted term with no name on the page); a drawing file listed in `book_figures` whose text holds "HBA", "GAVG" and "VMFS" passes, and the same text in a drawing not on the list fails; a page that uses "Agent E2" passes.
-- T-WS-039n (anywhere, automated by the same test, to write): a planted page that uses "README.md" passes and a bare "README" fails; a list of chapter titles marked `data-source="book"` whose text equals the Book's export ("SDDC vs IaaS", "MS Windows") passes with those abbreviations undefined; the same list with one word changed fails; a builder sentence with the mark and an undefined abbreviation fails.
+- T-WS-039d (anywhere, automated by the same test as T-WS-039a): a planted page with a list of three items that begin "Does:", "Sends:", "Reads:" fails and names the rule; a page whose list has two such items passes.
+- T-WS-039f (anywhere, automated by the same test): a planted sentence "Think of a TV and not a monitor." fails with the rule "X and not Y", and "Fix the cause rather than the symptom." fails with "X rather than Y"; the sentence "It is not done and not yet tested." passes, so does "reads and not writes" inside a `code` element, and so does "grep ready and not idle" inside a `pre` element.
+- T-WS-039e (anywhere, automated by the same test): a planted Book-sourced block with "not X, but Y" on a course page passes, and the same text outside such a block fails; the debriefs of the 2am game are read, and a planted debrief with "M3.5" fails; an element with `data-source="author"` whose text is an author string of `incidents.ts` passes, and a builder sentence carrying the mark fails; a planted "R-WS-006" in a sibling element of a block with `data-source="book"` or `data-source="author"` fails, so a check that skips a whole page cannot pass; the source of the check holds no list of allowed lines or pages (a test searches it for such a list).
+- T-WS-039g (anywhere, automated by the same test): a fixture `/knowledge/<id>` page whose file text holds "X, not Y" passes; the same text outside an element with `data-source="knowledge"` fails; an element with that mark whose text differs from the file's text in the pinned export fails; the page's note and frame, with a planted "R-WS-006", fail.
+- T-WS-039h (anywhere, automated by the same test): on a fixture tool page, a marked element whose text equals one line of a fixture knowledge file and holds "X, not Y" passes; a marked element whose text equals one table cell of that file passes; the same line with one word changed fails; a builder sentence of the page, with the mark and not found in any knowledge file, fails; the same sentence without the mark fails with its rule as before.
+- T-WS-039i (anywhere, automated by the same test): a planted page with the node tag "n3" in a drawing label fails with the rule "node tag"; the same page with the label written as the part's name passes.
+- T-WS-039j (anywhere, automated by the same test): a planted page that uses "SP5" with no definition fails; a page whose first use reads "the SP5 Framework, the IT business strategy supported by five components: Policy, Pillars, Process, People, Platform" and whose later uses read "SP5 Framework" passes; a page that uses the short form before that first use fails; a planted abbreviation that is in no list and is defined nowhere on its page fails; "VM" and "vCenter" with no definition pass, and the same page with "SP5" undefined fails.
+- T-WS-039m (anywhere, automated by the same test): a planted page that uses "API" and "MCP" with no definition passes (daily-use terms); a planted page that uses "ACME" with no definition fails (an unlisted term with no name on the page); a drawing file listed in `book_figures` whose text holds "HBA", "GAVG" and "VMFS" passes, and the same text in a drawing not on the list fails; a page that uses "Agent E2" passes.
+- T-WS-039n (anywhere, automated by the same test): a planted page that uses "README.md" passes and a bare "README" fails; a list of chapter titles marked `data-source="book"` whose text equals the Book's export ("SDDC vs IaaS", "MS Windows") passes with those abbreviations undefined; the same list with one word changed fails; a builder sentence with the mark and an undefined abbreviation fails.
 - T-WS-039o (anywhere, automated by the same test, to write): a quote equal to a whole quoted passage of a file of [`spec/author-input/`](../author-input) (the text after "> ", or the text inside quote marks), marked `data-source="quote"`, passes with its abbreviations as written; the same quote with one word changed and the mark fails; the quote with the prefix that names the author and the date fails; an undefined abbreviation in a builder sentence outside a marked quote fails as before.
 - T-WS-039r (anywhere, automated in isvara's CI, to write): every file hash in the pin of isvara's copy of [`spec/author-input/`](../author-input) equals the hash of that file at the pinned commit of the workspace, and the pinned commit is the newest that changed the folder; a copy behind `main`, or a hand-edited file, fails.
-- T-WS-039p (anywhere, automated by the same test, to write): a planted page that shows a real knowledge-file path of the pinned export outside an element marked `data-source="knowledge"` fails with the rule "file ID".
-- T-WS-039q (anywhere, automated by the same test, to write): a planted page that uses the word "glossary" in a sentence, with no file ID of the export, passes.
-- T-WS-039k (anywhere, automated by the same test, to write): a planted link whose text is a bare file ID such as `sp5-framework` fails with the rule "file ID"; the same link with the file's title as text passes; the same ID inside an element marked `data-source="knowledge"` whose text equals a line of the file in the pinned export passes; a marked element whose line differs by one word fails as before.
-- T-WS-039l (anywhere, automated by the same test, to write): on a fixture tool page, an excerpt whose line holds a file ID and has no mark fails; a page that shows an excerpt of a file with no line free of IDs and shows no excerpt, with a link named by the file's title, passes.
+- T-WS-039p (anywhere, automated by the same test): a planted page that shows a real knowledge-file path of the pinned export outside an element marked `data-source="knowledge"` fails with the rule "file ID".
+- T-WS-039q (anywhere, automated by the same test): a planted page that uses the word "glossary" in a sentence, with no file ID of the export, passes.
+- T-WS-039k (anywhere, automated by the same test): a planted link whose text is a bare file ID such as `sp5-framework` fails with the rule "file ID"; the same link with the file's title as text passes; the same ID inside an element marked `data-source="knowledge"` whose text equals a line of the file in the pinned export passes; a marked element whose line differs by one word fails as before.
+- T-WS-039l (anywhere, automated by the same test): on a fixture tool page, an excerpt whose line holds a file ID and has no mark fails; a page that shows an excerpt of a file with no line free of IDs and shows no excerpt, with a link named by the file's title, passes.
 
 ### R-WS-040 A thread decides a domain point as a performance and capacity specialist before it asks the author
 
@@ -824,7 +826,7 @@ Test scenarios:
 
 ### R-WS-041 The rules a thread must follow are a short core that names its checks
 
-Why: the author found that threads promise "from now on" a change and do not make it, and that the rule files were too long for a thread to tell a mandatory rule from a secondary one. About 320 rule lines in 42,000 words ranked nothing, and the one rule that writes a correction into a file was one of 27 bullets.
+Why: threads promised "from now on" a change and did not make it, and the rule files were too long for a thread to tell a mandatory rule from a secondary one. About 320 rule lines in 42,000 words ranked nothing, and the one rule that writes a correction into a file was one of 27 bullets.
 
 Source: the author, 2026-12-03, in the project chat (interview round 8, section Repeated promises of change) and "You decide. You know your own needs best"; DESIGN-22; [rules-trim-proposal.md](../design/rules-trim-proposal.md).
 
@@ -909,6 +911,30 @@ Test scenarios:
 - T-WS-044b (anywhere, manual by QA, would fail if the reason were not met): QA reads the four sections as a VMware administrator and marks each term whose analogy does not help, each fact that is wrong, and each term used before it is explained; the list is empty.
   - Why: no script judges whether an analogy teaches.
 
+### R-WS-045 A pull request that changes only wording needs no roadmap line, and the style check covers the wording folder
+
+Why: the author edits the site's wording by hand in the GitHub web editor, and a wording change is no milestone work. The ledger asks every pull request for a `Roadmap:` line, so a one-word fix would fail until someone writes a reason. The style check treats a folder it does not list as no text for people, so the wording files would go unread by it.
+
+Source: the author, 2026-12-05 and 2026-12-06 ([round 8](../author-input/interview-round-8.md), section Wording kept apart from code): "My changes are limited to text (wording)."; R-WS-006; R-WS-023; DESIGN-4.
+
+Milestone: M4.
+
+- Given a pull request of isvara whose changed files all sit under [`build/website/wording/`](https://github.com/e1-rahabok/isvara/tree/main/build/website/wording)
+- When the roadmap ledger checks its description
+- Then the check passes with no `Roadmap:` line, and the daily list does not name the pull request when it merges
+- And a pull request that changes any file outside that folder still needs its `Roadmap:` line, so a wording edit cannot carry other work with it
+- And the ledger reads the changed files from the pull request, with the read-only token it already holds, and fails the run when it cannot read them, never passing a pull request it could not judge
+- And [`tools/style.py`](../../tools/style.py) lists [`build/website/wording/*`](https://github.com/e1-rahabok/isvara/tree/main/build/website/wording) of isvara among the files that people read, with the rules for people, and the check runs on them in every pull request
+- And [`style-baseline.yaml`](../../style-baseline.yaml) takes no problem of those files: the wording folder starts clean
+
+Test scenarios:
+- T-WS-045a (anywhere, automated by the test of [`tools/roadmap_ledger.py`](../../tools/roadmap_ledger.py)): a fixture pull request with no `Roadmap:` line and one changed file [`build/website/wording/home.md`](https://github.com/e1-rahabok/isvara/blob/main/build/website/wording/home.md) passes; the same with a second changed file `build/website/site-logic/x.ts` fails and names the line; the same with the file list unreadable fails.
+  - Why: the exemption must not let other work through, and must not pass a pull request it could not judge.
+- T-WS-045b (anywhere, automated by the test of [`tools/roadmap_ledger.py`](../../tools/roadmap_ledger.py)): a fixture merged pull request that changed only wording files, with no line in ROADMAP.md and no `Roadmap: none`, is not listed by the daily check; one that also changed a code file is listed.
+  - Why: the daily list would otherwise fail the workspace's `main` for each wording edit.
+- T-WS-045c (anywhere, automated by [`tools/test_style.py`](../../tools/test_style.py)): a planted flagged phrase in a fixture [`build/website/wording/home.md`](https://github.com/e1-rahabok/isvara/blob/main/build/website/wording/home.md) of isvara fails the style check and names the file; the same phrase in [`build/website/book/books/part-1.md`](https://github.com/e1-rahabok/isvara/blob/main/build/website/book/books/part-1.md) does not fail.
+  - Why: the wording is read by visitors, and the Book's text is the author's own.
+
 ### R-WS-043 A branch ends with its pull request
 
 Why: the branch cleanup deleted only branches that `main` holds, so a branch whose pull request was closed unmerged, and a test branch that never had one, stayed for ever, and a thread asked the author which to delete. Branches are Claude's own work (the author, [round 8](../author-input/interview-round-8.md), section Branches are Claude's responsibility).
@@ -940,3 +966,67 @@ Test scenarios:
   - Why: the promise that a deleted branch is restorable holds only if GitHub keeps the closed pull request's commits.
 - T-WS-043d (anywhere, manual by QA): read the instructions that session roles read and find the line that tells a session to open a pull request for every pushed branch and to close it when the work ends.
   - Why: the prevention is the session's own habit, and the check only catches a miss.
+
+### R-WS-046 A requirement that waits for after release 1.0 is named in the roadmap
+
+Why: twelve requirements said "after release 1.0" in their Milestone line and ROADMAP.md did not name them, so the plan on one page hid work that waits. A ruling that moves or defers work changed the requirement and left the roadmap behind.
+
+Source: the audit of the roadmap, 2026-12-06; the author, 2026-12-06 ([round 9](../author-input/interview-round-9.md), section A ruling that moves work updates the roadmap): "Why do you need my approval for this? We're in the SDD mode right? You come to me for requirements, scope, money, etc. This seems to be a design decision?" Scope for each of the twelve comes from SCOPE-17 and SCOPE-18 and the Milestone lines of the requirements, and no new scope is added.
+
+Milestone: M4.6.
+
+- Given a requirement in any repository whose Milestone line says "after release 1.0"
+- When its ID is in no line of the section After release 1.0 of ROADMAP.md, single or inside a range such as "R-ADP-013 to R-ADP-017", and it is on no exemption list in [tools/roadmap_coverage.py](../../tools/roadmap_coverage.py)
+- Then the check fails in CI and names the requirement, its file and its title
+- And each exemption holds a reason, and the list is empty when the check is written
+- And a repository that CI does not read is reported as not run, never as checked
+- Given a ruling that moves, defers, adds or drops work
+- Then the same pull request edits ROADMAP.md, with the author's words quoted ([roles-and-order-of-work.md](../../method/roles-and-order-of-work.md))
+
+Test scenarios:
+- T-WS-046a (anywhere, automated by [tools/test_roadmap_coverage.py](../../tools/test_roadmap_coverage.py)): a fixture requirement with the line "Milestone: after release 1.0" and an ID that the fixture roadmap's section After release 1.0 does not hold fails and names the ID; the same ID named singly, or inside a range, passes; the same ID named only in a milestone section fails.
+  - Why: the planted gap must fail, and the clean case must pass.
+- T-WS-046b (anywhere, automated by the same file): a requirement of another milestone, or one that mentions "after release 1.0" outside its Milestone line, is not listed; an exemption with no reason fails; a repository not read is reported as not run.
+  - Why: the check must not fail work that is in a milestone, and must not claim a repository it did not read.
+- T-WS-046c (anywhere, manual by QA): run `python tools/roadmap_coverage.py --repos agent-e2 PCM-Adapter private-cloud-manager isvara` on the pull request's branch and expect 0 problems; remove one of the twelve IDs from the section After release 1.0 and expect it to fail and name it; restore it.
+  - Why: the real files, not the fixture, show the check finds the gap the audit found.
+
+
+### R-WS-047 The tutorial changes in step with the method
+
+Why: the tutorial teaches the method, and the method changes every few days. Nothing tied the two together: the rules template compared only section headings, so the core could drop from 22 rules to 12 and the tutorial still said 22. Rules added since the tutorial's last full pass were missing from it: the roadmap edit that a ruling causes, the pull request that every branch ends with, the attempt before an ask, the record of each ruling, the facts of the field and the cap on the core. A promise to update the tutorial has no trigger, so a check carries it.
+
+Source: the author, 2026-12-06 ([round 9](../author-input/interview-round-9.md), section The tutorial follows each change of the method): "Every time you improve, do you also add to the SDD Tutorial? Does the tutorial also cover the actual rules set in claude.md?"; R-WS-017; R-WS-034; DESIGN-22
+
+Milestone: M4.6.
+
+- Given each numbered rule of CLAUDE.md and each file of [method/](../../method)
+- When any of them changes, or a new one is added
+- Then [tools/tutorial_check.py](../../tools/tutorial_check.py) fails in CI until [tools/method_tutorial_map.yaml](../../tools/method_tutorial_map.yaml) holds an entry for it with the hash of its current text
+- And each entry names the chapter phrases that teach it, and the check fails when a phrase is missing from its chapter
+- And an entry that skips a source holds a reason
+- And a change of wording that leaves the words alone does not change the hash
+
+Test scenarios:
+- T-WS-047a (anywhere, automated by [tools/test_tutorial_check.py](../../tools/test_tutorial_check.py)): a changed rule, a rule or file with no entry, a phrase missing from its chapter, an entry with no phrase and no skip, and an entry for a removed source each fail and name the source; a changed rule prints its new hash; a matching map passes.
+  - Why: each way the tutorial can fall behind must fail, and the clean case must pass.
+- T-WS-047b (anywhere, a fresh reviewer given CLAUDE.md, method/ and the tutorial): lists each rule and the chapter section that teaches it; a rule with no section fails.
+  - Why: the phrases prove a chapter holds a word, and a reader's pass proves it teaches the rule.
+
+### R-WS-048 The tagline rule is checked on the tutorial's text at the source
+
+Why: the heading "Day fifteen: one page, seven rulings" passed every workspace check and then failed the page-tagline check of isvara.io (R-WS-039), which blocked the site's copy of the tutorial. The workspace held the text and did not read it by the site's rule.
+
+Source: the project chat, 2026-12-06, the coordinator's instruction to check tutorial text at the source; R-WS-039; R-WS-047; DESIGN-22.
+
+Milestone: M4.6.
+
+- Given a tutorial chapter, tutorial/README.md, the teaching guide or a file of tutorial/templates
+- When a heading, a paragraph line or a list line of nine words or fewer sets one counted group beside another, joins two verbs with "&", or chains words with arrows
+- Then [tools/tutorial_check.py](../../tools/tutorial_check.py) fails in CI and names the file, the line and the rule
+- And code, tables and quotations are not read
+- And the check reads an arrow chain of three or more capitalised words at any length, which is stricter than the site's check on a long chain
+
+Test scenarios:
+- T-WS-048a (anywhere, automated by [tools/test_tutorial_check.py](../../tools/test_tutorial_check.py)): the refused heading, a counted pair in a list line, a verb pair and an arrow chain each fail; a full sentence, a short line with no counted group, code and a table row pass; a line of nine words fails and one of ten passes; a long arrow chain fails; a file of tutorial/templates is read.
+  - Why: the check must catch what the site refuses and must not read what the site does not.
