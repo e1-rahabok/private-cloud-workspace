@@ -131,3 +131,19 @@ Claude, 2026-12-07, in the project chat, asked about the green rectangle in the 
 - "You will be able to" stays in the lesson, because it starts a sentence.
 - Claude's decision after QA found look-alike entries once the Part lines went (two "Contention vs Consumption" and a bare "CPU" in lesson 3): an entry shows a small line under it of where it sits in the Book, without the Part, only when its title is repeated in its lesson, or when its title is the name of the course itself (a bare "CPU" in the CPU course). No other entry shows one, and a part of the line that repeats another part is dropped. A first rule, "or is one word", brought back the clutter (52 one-word titles such as Overview and Imbalance) and was withdrawn.
 - The other reading of "lower headings", if the first is wrong: one block of the group names under the whole list of lessons, not nested under each lesson.
+
+## The page of the Book: two columns, and a link for each section
+
+The author, 2026-12-07, with the same screenshot of `/read/part-1/performance-management#baseline-profiling` (a red rectangle on the right column "On this page" and "Ask about this chapter", a green rectangle on the empty space under it), word for word: "There are 2 problems on the book content.
+
+1. The HTML is deep. Sharing a specific page is not possible. It can't be bookmarked easily.
+2. This 3-column design for the book content is harder to understand than a simple 2 column. It results in duplicates headings. It's also wasting space, resulted in actual content become squeezed. Remove the 3rd column. Place the lower headings directly under the table of content. If the TOC is too long, add collapsible feature.
+
+
+Regarding \"Ask about this chapter\", the actual prompt is \"What are the key points of \"Performance Management\" in Part 1, and how do I apply them?\". Are you saying Agent E2 has a proper harness to answer it? It uses a small LLM, so unless it has a harness + agent, it can't answer. If no harness, defer to after Release 1."
+
+**Result (not in force until the pull requests merge):**
+- Claude's reading of problem 1, open to correction: a chapter page holds many sections that are reachable only by `#anchor`, so a section cannot be shared or kept as its own page. Each numbered section becomes a page, `/read/part-1/performance-management/baseline-profiling`. The chapter's own address stays and lists its sections. Claude's call, with the reason: nested addresses, because section titles repeat across chapters (Overview, Overall Design, Architecture, VM, ESXi) and a flat address would need a counter. Old flat addresses answer 308, and an old `#anchor` opens the section page that holds the heading.
+- Problem 2: the right column ("On this page" and "Ask about this chapter") goes. The left list keeps the Parts, the chapters and the sections, and under the section in view shows the headings below it, folded to a button above 8 headings. The text takes the freed width. The ruling's earlier clause, the right column at the right edge of the page frame, no longer applies; the other clauses of the layout ruling above stay (no lines above the title, the wide left list, the title of 33 px).
+- "Ask about this chapter" is not drawn until E1 decides. Whether Agent E2 can answer that question is being checked in another thread; the card returns, or goes until after release 1.0, on E1's word. The selected-text "Ask about this" is not part of this ruling and stays.
+- Changes: isvara's content.md (R-CONTENT-002, R-CONTENT-006, R-CONTENT-015, R-CONTENT-028, new R-CONTENT-031), pages/read-page.md, site-map.md, visitor-experience.md and the article wireframe; this workspace's ROADMAP.md.
