@@ -88,3 +88,13 @@ The author, 2026-12-07, with three screenshots (the two application cards with a
 - The little arrow line goes from every card of the home page.
 - The Spec-driven Development card shows a diagram of the method's stages. Claude's choice of stages is in isvara's requirements for the home page.
 - Not in force until the pull requests merge.
+
+## Where the site's texts are kept
+
+The author, 2026-12-07, in the project thread "Find where Home texts are stored", on three sentences of the home page and the Learn page that were not in the wording folder: "I'm just trying to modify texts, as they are all AI-speak. But unable to find the files in wording"
+
+**Result:**
+- The wording folder owns every sentence a visitor reads, so the author edits it by hand. The text of a page that has not moved yet is listed in the folder's README under Pages not yet moved; each page moves in its own pull request, in the order of how much a visitor sees it, starting with the home page's two application cards, then the Learn page and the SP5 Framework sentence that repeats on several pages.
+- The text that comes from Agent E2's export (quotes, corrections, quiz, glossary, misreadings, metric names, numbers) stays outside the folder, as R-WORDING-001 says.
+- A moved page's code files are on the lint list (R-WORDING-004), so a sentence typed into them fails the check.
+- Not in force until the pull requests merge.
