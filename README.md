@@ -11,7 +11,7 @@ The parent repository of four repositories that are built and tested as one inte
 | [private-cloud-manager](https://github.com/e1-rahabok/private-cloud-manager) | Private Cloud Manager (PCM), a private web app for operations roles. Runs in the lab.    | Screens, roles, data connections, actions |
 | [isvara](https://github.com/e1-rahabok/isvara) | isvara.io, a public web app for learning the domain. Public repository. | Articles from Agent E2, Ask, practice, tools, contributions, the Book to download |
 
-PCM and isvara.io are two web apps. Both get their knowledge from Agent E2. The [system design](spec/design/system.md) has the whole picture.
+PCM, Your vCenter and isvara.io are three web apps. All get their knowledge from Agent E2. The [system design](spec/design/system.md) has the whole picture.
 
 ## The parts
 
