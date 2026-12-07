@@ -198,3 +198,28 @@ The author, 2026-12-07, in the same thread, on Claude's line "Only the weekly re
 **Result (not in force until the pull request merges):**
 - The weekly refresh of the downloads is not needed: the author uploads the files from the laptop. The Downloads page therefore reads the files and the pack's index from the store and no longer depends on the refresh or on the list committed in isvara.
 - Open, for the architect: the weekly book refresh in R-SITE-005, R-DEPLOY-003 and R-DEPLOY-004 and the committed list `downloads-version.json` are now unused by the page. Removing them is a separate change in the open milestone; nothing is removed here.
+
+## Applications page: the drawing
+
+The author, 2026-12-07, in the project chat, on the page `/applications` (a screenshot with a pink rectangle over the empty space at the right of the drawing came with it):
+
+"Remove the duplicate line called "Applications"
+It should show "Private Cloud" and "Internet".
+For the private cloud:
+
+* Add a local LLM as it runs on private cloud too.
+* Add "VMware Cloud Foundation" box at the bottom, so it's clear all the workload run on it.
+* Doesn't Agent E2 run as a code too? Is it a separate docker container or shared with PCM? 
+
+The diagram looks ugly. Beautify it. Add technical details as you deem necessary.
+
+The page leaves empty space on the right. Use the pink rectangle as the guide. It can be taller if you need more space."
+
+**Result (not in force until the pull requests merge):**
+- The small line "Applications" above the title goes; the title stays.
+- The drawing has two zones, "Private Cloud" and "Internet", and fills the width of the page. It is taller.
+- The Private Cloud zone holds Private Cloud Manager, Agent E2, the local LLM, VCF Operations, the VCF vCommunity Adapter, the vCenters and, when its hosted copy is on the site, Your own vCenter. A bar at the bottom names VMware Cloud Foundation and spans the zone.
+- Each arrow carries its protocol, only where a repository file states it: PCM to Agent E2 HTTP on the loopback; Agent E2 to the local LLM an OpenAI-compatible API; PCM to VCF Operations the Suite API over HTTPS; the adapter reads the vCenters and publishes metrics to VCF Operations.
+- The Internet zone holds isvara.io, the PCM demo and the public Agent E2, a container image on Vercel that the demo calls over HTTPS with a shared secret.
+- Answer to the question on Agent E2, from the repositories: in the lab, Agent E2 is a second Python service on the same Linux VM as PCM, started by systemd, on port 8090 of the loopback; it is not a Docker container and not inside PCM's process. The public Agent E2 is a container image on its own Vercel project. For a customer, SCOPE-12 says a local model server and the deployment guide says the Agent E2 service stands next to PCM and the model server runs on a GPU VM, both able to share one VM; no file chooses a container for the customer's Agent E2 (SCOPE-19 names only PCM as a container with VKS, after release 1.0). That choice is open.
+- Changes: isvara's pages/applications.md and site.md (R-SITE-021).
