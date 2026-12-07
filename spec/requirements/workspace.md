@@ -1051,7 +1051,7 @@ Milestone: M4.
 - And a reader, not a pattern, judges what no pattern finds: QA reads each changed page as its reader and lists each line that adds nothing
 
 Test scenarios:
-- T-WS-049a (anywhere, automated by `qa/check-page-brevity.mjs`): a planted page with the title "Performance: a course in five lessons", one with a line "A course" above its title, one with "one page for each lesson", one with a sentence of 30 words and one with "actually" each fails and names the page, the line and the rule; a page with the title "Performance Management", sentences of 15 words and no filler passes.
+- T-WS-049a (anywhere, automated by `qa/check-page-brevity.mjs`): a planted page with the title "Performance: a course in five lessons", one with a line "A course" above its title, one with "one page for each lesson", and one with a sentence of 30 words each fails and names the page, the line and the rule; a page with the title "Performance Management" and sentences of 15 words passes. The filler words stay with the page-tagline check, which reads the list `page_phrases`.
   - Why: each kind of line the author marked must fail, and the plain case must pass.
 - T-WS-049b (anywhere, manual by QA): QA reads every page of one page group as a visitor and lists each line that adds nothing; the list is empty, or each line is in the pull request as left on purpose with its reason.
   - Why: no pattern finds a line that merely restates its heading.
