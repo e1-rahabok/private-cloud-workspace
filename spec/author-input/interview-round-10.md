@@ -131,6 +131,7 @@ Claude, 2026-12-07, in the project chat, asked about the green rectangle in the 
 - "You will be able to" stays in the lesson, because it starts a sentence.
 - Claude's decision after QA found look-alike entries once the Part lines went (two "Contention vs Consumption" and a bare "CPU" in lesson 3): an entry shows a small line under it of where it sits in the Book, without the Part, only when its title is repeated in its lesson, or when its title is the name of the course itself (a bare "CPU" in the CPU course). No other entry shows one, and a part of the line that repeats another part is dropped. A first rule, "or is one word", brought back the clutter (52 one-word titles such as Overview and Imbalance) and was withdrawn.
 - The other reading of "lower headings", if the first is wrong: one block of the group names under the whole list of lessons, not nested under each lesson.
+- Confirmed by the author, 2026-12-07, asked "did lower headings mean the outline nested under each lesson, or one block under the whole Lessons list?": "it is whatever you show today on the right. I'm not asking for more. Just shift so we only have 1 structure." The nested outline is the answer; the headings live once, in the left column, and nowhere in the lesson content. The other reading is withdrawn.
 
 ## The page of the Book: two columns, and a link for each section
 
@@ -148,7 +149,6 @@ Regarding \"Ask about this chapter\", the actual prompt is \"What are the key po
 - "Ask about this chapter" is not drawn until E1 decides. Whether Agent E2 can answer that question is being checked in another thread; the card returns, or goes until after release 1.0, on E1's word. The selected-text "Ask about this" is not part of this ruling and stays.
 - Changes: isvara's content.md (R-CONTENT-002, R-CONTENT-006, R-CONTENT-015, R-CONTENT-028, new R-CONTENT-031), pages/read-page.md, site-map.md, visitor-experience.md and the article wireframe; this workspace's ROADMAP.md.
 
-- Confirmed by the author, 2026-12-07, asked "did lower headings mean the outline nested under each lesson, or one block under the whole Lessons list?": "it is whatever you show today on the right. I'm not asking for more. Just shift so we only have 1 structure." The nested outline is the answer; the headings live once, in the left column, and nowhere in the lesson content. The other reading is withdrawn.
 
 ## Plain text on every page
 
