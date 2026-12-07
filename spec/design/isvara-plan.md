@@ -52,7 +52,7 @@ The author's answer to what would bring an administrator back weekly (2026-11-26
 | Fleet Console | Hidden | Back once its checks come from the catalog |
 | Your own vCenter | New, last (M9) | A copy of the Fleet Console's features; synthetic data |
 | What's New | New | A weekly summary; also posted to the audience's channels |
-| Manual | New | Copying the product privately; the two ways to deploy |
+| Manual | New | A step-by-step guide to build your own private cloud on premises: Basic Deployment and Full Deployment |
 | Downloads | Keep | Books, spreadsheets, diagrams; weekly refresh |
 | MCP endpoint | Keep | Its ask tool calls Agent E2 |
 | Old `/read` links | Keep | The Book keeps today's addresses |
