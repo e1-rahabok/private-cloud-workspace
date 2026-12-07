@@ -190,4 +190,4 @@ Remove the line "Or take one piece""
 - The pack card sits at the left edge of the page.
 - The group "Reports" is named "VCF Operations sample reports". A book's line reads "8,454 words · 29 pages · about 35 min"; a reading time of 90 minutes or more is written in hours ("about 4.6 hours").
 - Claude's reading of "duplicate wordings": a line that repeats another on the page goes. The four lines that describe a folder, the "Summary" prefix on the Executive Summary line, the file type written twice on a report row and the size written on the button beside the size on the card are removed. "Or take one piece" goes.
-- Changes: isvara's pages/download.md and site.md (R-SITE-005, R-SITE-023); this workspace's ROADMAP.md.
+- Changes: isvara's pages/download.md and site.md (R-SITE-005, R-SITE-025); this workspace's ROADMAP.md.
