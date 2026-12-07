@@ -111,6 +111,16 @@ The author, 2026-12-07, in the project thread "Find where Home texts are stored"
 - A moved page's code files are on the lint list (R-WORDING-004), so a sentence typed into them fails the check.
 - Not in force until the pull requests merge.
 
+## Draft remarks leave the site
+
+The author, 2026-12-07, in the project thread "Remove draft remarks from the site": "I see many "draft" remarks. Time to remove them. Example: "Draft: the author has not reviewed this course yet.""
+
+**Result:**
+- Every visible remark that marks a page, a link or a list entry as a draft or as not reviewed by the author goes from isvara: the notes on course, lesson, point and diagram pages, the marks after the framework drawing link and after a topic on `/learn`, and the `draft` flag in the MCP server's course tools.
+- The `reviewed` date stays as an internal gate only. It still decides what isvara.io builds, what search engines may index, what the sitemap lists and when a line Claude drafted shows (R-CONTENT-012, R-DIAGRAM-004, CONSTRAINT-10, CONSTRAINT-11).
+- A check fails when the built site or the MCP output holds a draft or not-reviewed remark.
+- Not in force until the isvara pull request merges.
+
 ## The course page: the lower headings go to the left column
 
 Claude, 2026-12-07, in the project chat, asked about the green rectangle in the empty space under the Lessons list on the course page: "Should something go there, or stay empty?" The author answered: "Move the lower headings there, so they don't clutter the content section."
