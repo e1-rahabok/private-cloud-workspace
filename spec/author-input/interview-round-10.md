@@ -120,3 +120,14 @@ The author, 2026-12-07, in the project thread "Remove draft remarks from the sit
 - The `reviewed` date stays as an internal gate only. It still decides what isvara.io builds, what search engines may index, what the sitemap lists and when a line Claude drafted shows (R-CONTENT-012, R-DIAGRAM-004, CONSTRAINT-10, CONSTRAINT-11).
 - A check fails when the built site or the MCP output holds a draft or not-reviewed remark.
 - Not in force until the isvara pull request merges.
+
+## The course page: the lower headings go to the left column
+
+Claude, 2026-12-07, in the project chat, asked about the green rectangle in the empty space under the Lessons list on the course page: "Should something go there, or stay empty?" The author answered: "Move the lower headings there, so they don't clutter the content section."
+
+**Result (not in force until the pull requests merge):**
+- Claude's reading, open to correction: "the lower headings" are the small headings inside each lesson, the group names (for example VM, ESXi, Guest OS, Command line) and "Technical notes that go deeper".
+- The left column outlines the course under each lesson: the lesson's group names and its technical notes, each linking to its place in the lesson. The lesson's content shows only the reading entries and the notes list, with no small headings above them.
+- "You will be able to" stays in the lesson, because it starts a sentence.
+- Claude's decision after QA found look-alike entries once the Part lines went (two "Contention vs Consumption" and a bare "CPU" in lesson 3): an entry shows a small line under it of where it sits in the Book, without the Part, only when its title is repeated in its lesson, or when its title is the name of the course itself (a bare "CPU" in the CPU course). No other entry shows one, and a part of the line that repeats another part is dropped. A first rule, "or is one word", brought back the clutter (52 one-word titles such as Overview and Imbalance) and was withdrawn.
+- The other reading of "lower headings", if the first is wrong: one block of the group names under the whole list of lessons, not nested under each lesson.
