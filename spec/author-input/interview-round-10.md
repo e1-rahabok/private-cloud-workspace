@@ -170,3 +170,24 @@ Examples:
 - The title of an operation's course is "<Operation> Management", from the author's example ("Performance Management"). The title of an object's or a technology's course is the topic's name in the Book ("CPU", "Datastore"). Reason: the author's example names one case, and the plain name of the other courses is the name the Book gives the topic.
 - A sentence of the page's own text has at most 25 words, and 20 is the aim. Reason: the author named "longer sentence" and gave no number; 25 words is the length at which the pages checked so far split into two sentences without loss.
 - The new filler words enter the phrase list only in the last pull request of the page groups, so that isvara's build does not fail before the pages are fixed.
+
+
+## Downloads page
+
+The author, 2026-12-07, sent a screenshot of `https://isvara-next.vercel.app/download` with a red rectangle over the "DOWNLOADS" label, the title "Downloads", the line "The guide, the calculator workbooks, editable diagrams and sample VCF Operations reports." and "Read online instead", and a green rectangle over the "Isvara Complete Pack.zip" card, and wrote: "https://isvara-next.vercel.app/download seems to have bugs. The dates are old. It seems like they are never updated when the files get updated. There are 7 diagrams, not 5.
+
+The site contains duplicate wordings.
+Remove the area inside the red rectangle.
+Shift the area inside the green rectangle to the left. Change "Reports" to "VCF Operations sample reports"
+
+The section "What is in the archive." should have the number of pages for books. Reading time should state "hour" not "h".
+
+Remove the line "Or take one piece""
+
+**Result (not in force until the pull requests merge):**
+- Each size, date, page count and file count on the page is read from the file in the media store, so a file that changes is shown as it is. The diagrams are the 7 in the store.
+- Claude's reading of the red rectangle: the label, the title, the line under it and "Read online instead" go. The heading of the page stays for a screen reader and is not drawn; the name in the menu is the title a visitor sees.
+- The pack card sits at the left edge of the page.
+- The group "Reports" is named "VCF Operations sample reports". A book's line reads "8,454 words · 29 pages · about 35 min"; a reading time of 90 minutes or more is written in hours ("about 4.6 hours").
+- Claude's reading of "duplicate wordings": a line that repeats another on the page goes. The four lines that describe a folder, the "Summary" prefix on the Executive Summary line, the file type written twice on a report row and the size written on the button beside the size on the card are removed. "Or take one piece" goes.
+- Changes: isvara's pages/download.md and site.md (R-SITE-005, R-SITE-023); this workspace's ROADMAP.md.
