@@ -1,6 +1,6 @@
 # Private Cloud Workspace
 
-The parent repository of four repositories that are built and tested as one integrated set. It holds what no single repository can: the specification of the whole product, how the parts fit, the contracts between them, the roadmap, and the code that checks the contracts.
+This repository is the parent repository of four repositories that are designed, built and tested as one integrated set. It holds what no single repository can: the specification of the whole product, how the parts fit, the contracts between them, the roadmap, and the code that checks the contracts.
 
 ## The children repositories
 
