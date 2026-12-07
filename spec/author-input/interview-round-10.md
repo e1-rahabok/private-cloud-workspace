@@ -51,3 +51,40 @@ Agent E2 requires local LLM. Use the 3 benchmarked model in https://github.com/e
 - The local model section lists the three candidates of Agent E2's models.md and links to it. Claude's calls: Agent E2's own configuration names Gemma 4 31B, so the page says to start with it; the page says that Agent E2 on a local server with the network blocked is not proved yet (live test, after release 1.0), and that the embeddings need their own served model or keyword search only.
 - Changes: isvara's site.md (R-SITE-004, T-SITE-004a to T-SITE-004e), pages/manual.md, site-map.md, visitor-experience.md, the page, its test, the invitation text and the llms.txt line; this workspace's ROADMAP.md.
 - Not in force until the pull requests merge.
+
+## The home page: pictures on the cards, one quote, a Tools section
+
+The author, 2026-12-07, with three screenshots (the two application cards with a purple rectangle for a small screenshot on the right of each, and the Spec-driven Development card with a purple rectangle for a diagram), word for word:
+
+> See the 2 application cards. 
+> Does it make sense to have a small screenshot for each? See the purple rectangle for the size. 
+> This means the card is taller, and the texts need to wrap around. The idea is to make the overall website more pleasing. It's full of text now.
+> 
+> Remove the line "how to get it" as it requires the full deployment, which is covered in the manual.
+> Remove the line "Runs in your private cloud" from both applications cards.
+> Remove the line "Try the hosted copy" as the whole card becomes the link. 
+> 
+> The title "Tools" looks like it's owning 2 rows and 5 cards. It only owns 1 row of 3 widgets. Place it inside a large section so it's clear it's not owning the quote and the quiz.
+> No need to have texts such as "open the planner" when the whole card can be the link. 
+> Add a meaningful image for each tool.
+> 
+> The quote of the week should only have 1 quote. The correction is not a quote. The correction should be a little longer, like 2-3 sentence. 
+> Remove the line "WRONG". Begin the correction with "The above is wrong. Reason is ..... " and proceed with the correction. 
+> 
+> Replace "Questions on this week's quote" with "Test your skills".
+> 
+> On each card, remove the line with a little arrow as it's redundant, because the whole card is the link. 
+> 
+> In the card spec-driven development, add a simple diagram showing the high level process of SDD. 
+> Something along the lines of Requirements --> Plan --> Design --> Build --> Test. 
+> You think and decide what's appropriate. See attached as a possible place on the card. Yes, make the card taller if you need to.
+
+**Result:**
+- Each application card holds a small screenshot of the real application, on the right of the card with the text wrapping beside it. The card is taller. Claude's answer to "does it make sense": yes, the home page is mostly text.
+- The lines "How to get it", "Runs in your private cloud" and "Try the hosted copy" go from both application cards. The whole card is one link to the hosted copy. Where "How to get it" led stays reachable: Private Cloud Manager's led to `/manual`, which the menu and the Applications page keep; Your own vCenter's led to its folder in the repository, which the Applications page keeps.
+- Tools stands inside one large visible section, so the heading owns only its three cards. The Capacity planner, the TCO calculator and More tools each show a picture of the tool and are one link as a whole card, with no link line.
+- The quote box holds one quote. For a week with a mistake, the quote is the common belief, and under it a correction block of two to three sentences opens "The above is wrong. Reason is". The label "Wrong" goes. A week with a method shows its quote alone. The correction is the author's words from the CIO brief or the Book, never new text.
+- "Questions on this week's quote" becomes "Test your skills".
+- The little arrow line goes from every card of the home page.
+- The Spec-driven Development card shows a diagram of the method's stages. Claude's choice of stages is in isvara's requirements for the home page.
+- Not in force until the pull requests merge.
