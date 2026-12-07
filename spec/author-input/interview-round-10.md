@@ -15,3 +15,20 @@ The author, 2026-12-07, sent a screenshot of `/read/part-1/performance-managemen
 - Gaps the ruling leaves: the five drawings other than the SP5 drawing are reachable by their own address only, because the Book pages no longer link them and a link from `/learn` would put their text under the page-writing check, which it fails today (38 problems); and a page that has not changed shows no date anywhere. Claude records both as gaps for M4.5 and the roadmap, without a build.
 - Changes: isvara's content.md (R-CONTENT-006, R-CONTENT-008), write-to-us.md (R-WRITE-003), journeys.md (R-JOURNEY-004, R-JOURNEY-006), diagrams.md (R-DIAGRAM-004), site.md, pages/read-page.md, visitor-experience.md and the article wireframe; this workspace's ROADMAP.md, isvara-plan.md, isvara-before-and-after.md and DESIGN-11.
 - Not in force until the pull requests merge.
+
+## Home page: notes the author left in the wording
+
+The author, 2026-12-07, edited [`build/website/wording/home.md`](https://github.com/e1-rahabok/isvara/blob/main/build/website/wording/home.md) in isvara directly (commit d2c2aaa) and wrote these notes in the entries, word for word:
+
+- `book-text`: "The material has been optimized for on-line consumption. You can consume in 3 different ways. If you prefer the traditional reading, go to \"Read as a book\""
+- `book-open`: "Remove this line as it's not necessary. Each text above should be individual links."
+- `built-text`: "Learn how a multi-repository system (Isvara, Agent E2, Private Cloud Manager, vCommunity adapter) were built using the specification-driven AI development."
+- `built-link`: "Remove this line as it's not necessary. The whole card is the link. "
+
+**Result:**
+- The Open the Book button goes, with its entry `book-open`. Each row of the Book box is its own link.
+- The link line of the Spec-driven Development box goes, with its entry `built-link`. The whole box is one link to `/how-its-built`.
+- Claude's reading of "Read as a book": it names the list of Parts that was labelled "In order", so that label now reads "Read as a book" and is one link to `/learn`, the target the button had. "3 different ways" is the three starts (By Objects, By Technologies, By Operations).
+- Claude's reading of "Each text above should be individual links": the rows already link each start and each Part; no label gets a link of its own except "Read as a book".
+- Changes: isvara's pages/home.md (lines 4 and 9), the wording folder, the two home wireframes and the home page test; this workspace's ROADMAP.md.
+- Not in force until the pull requests merge.
