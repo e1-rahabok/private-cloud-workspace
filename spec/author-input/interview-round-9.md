@@ -125,3 +125,15 @@ The author, 2026-12-06, in the project thread: "You are right. Process is my dec
 - Answer: no check tied the tutorial to the method, and the tutorial missed rules the method already holds. The architect decides the fix, and no approval is asked.
 - Changes: R-WS-047 in workspace.md; the roadmap line in M4.6; [tools/method_tutorial_map.yaml](../../tools/method_tutorial_map.yaml) and [tools/tutorial_check.py](../../tools/tutorial_check.py); chapters 12 and 13 of the tutorial.
 - Not in force until the pull request merges.
+
+## Search is complete in release 1.0
+
+Claude proposed these search capabilities in the project thread, 2026-12-06: exclusion (`CPU -memory`); quoted phrases; AND by default with an explicit `OR`; typo tolerance; highlighted matches in snippets; field filters such as `chapter:` and `type:tool`; wildcards like `cpu*`; results in groups (Book, Tools, Tutorial, Applications); keyboard navigation; a no-results state with suggestions; recent searches; and answers from the AI agent if they fit the agent's scope for release 1.0.
+
+The author, 2026-12-06: "All are release 1.0 as search has been around for decades. It's a universal basic features. Makes sense?"
+
+**Result:**
+- Every capability above is in release 1.0, in milestone M4. They are R-SEARCH-001 to R-SEARCH-012 in isvara's [search.md](https://github.com/e1-rahabok/isvara/blob/main/requirements/search.md); R-CONTENT-013 points to them.
+- Claude's call on the last capability: an answer from the agent does not fit inside the box in release 1.0, because an Ask answer is a job of seconds to minutes with a guard in front, costs money for each question, and belongs to M5. What fits is the row "Ask Agent E2" under every search (R-SEARCH-009). A short answer inside the box is listed after release 1.0 in ROADMAP.md.
+- Changes: isvara's search.md, content.md (R-CONTENT-013) and visitor-experience.md; ROADMAP.md, a line in M4 and a line after release 1.0.
+- Not in force until the pull requests merge; the build follows in separate pull requests.
