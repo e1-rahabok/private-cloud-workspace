@@ -32,7 +32,7 @@ The author's answer to what would bring an administrator back weekly (2026-11-26
 
 - **The SP5 framework, then three learning paths** as the navigation. The framework (strategy, SLA, the operating model) is read in its own order. The paths are Object (Guest OS, VM, ESXi, cluster, datastore, with the products by their objects), Technology (CPU, memory, storage, network) and Operations (performance, capacity, availability and configuration; security and value are read with the framework). Each path starts a route that branches to the other two, three levels deep ([knowledge model](knowledge-model.md)).
 - **Crossings:** a reader narrows by any path and then by the others, for example CPU, then the cluster, then performance. Every narrowing has its own address and can be bookmarked.
-- **Where the reader is:** a trail at the top of each page of the Book, the previous and next page, the courses that use it, and a link wherever it names another chapter.
+- **Where the reader is:** the left list with the chapter in view marked, the previous and next page, and a link wherever it names another chapter. No trail, line of courses or date above the title (the author, 2026-12-07, [round 10](../author-input/interview-round-10.md)).
 - **Scale:** after release 1.0 ([SCOPE-16](../brief.md)), the reader says once whether their estate is small or large; "At large scale" notes are shown first for large estates.
 - **Search:** one box over the Book, its figures, the glossary, misreadings and metric names, with the words people use mapped to the knowledge base's terms. An advanced switch allows regular expressions.
 
@@ -77,7 +77,7 @@ The author's answer to what would bring an administrator back weekly (2026-11-26
 From release 1.0 (DESIGN-11):
 
 - **How:** every message comes by email or a LinkedIn message: feedback, a correction, an addition, a question, a compliment or a story. A survey is a LinkedIn poll. The site has no form, queue or upload for them.
-- **Where:** "Write to us" on `/team` lists the kinds with their subject lines; "Report a mistake" on each page of the Book opens the visitor's mail program with the page filled in.
+- **Where:** "Write to us" on `/team` lists the kinds with their subject lines; a correction goes through "Write to us" in the footer; "Report a mistake" left the page of the Book on the author's word of 2026-12-07 ([round 10](../author-input/interview-round-10.md)).
 - **Spam:** the address is for isvara.io alone and forwarded; no page's HTML holds it, the browser builds it on a click, and the mail provider filters what still arrives; one setting replaces it.
 - **A reader's question:** once accepted, it becomes knowledge, and its answer reaches the site through Ask and, when the author adds it, the Book, listed in What's New as "Asked by a reader". The sender's own words and images are never shown (RISK-11).
 - **Credit:** on request, a name linked to the sender's profile, on the page and in What's New, and a tag in the weekly post when asked.
