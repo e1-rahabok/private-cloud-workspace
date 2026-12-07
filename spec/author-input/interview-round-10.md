@@ -119,3 +119,4 @@ Claude, 2026-12-07, in the project chat, asked about the green rectangle in the 
 - Claude's reading, open to correction: "the lower headings" are the small headings inside each lesson, the group names (for example VM, ESXi, Guest OS, Command line) and "Technical notes that go deeper".
 - The left column outlines the course under each lesson: the lesson's group names and its technical notes, each linking to its place in the lesson. The lesson's content shows only the reading entries and the notes list, with no small headings above them.
 - "You will be able to" stays in the lesson, because it starts a sentence.
+- Claude's decision after QA found look-alike entries once the Part lines went (two "Contention vs Consumption" and a bare "CPU" in lesson 3): an entry whose title is repeated in its lesson, or is one word, shows a small line under it of where it sits in the Book, without the Part. No other entry shows one.
