@@ -166,6 +166,7 @@ Four connected repositories make one product. A knowledge service answers like a
 | 7 | Check a new requirement ID against `main`: two threads took one number |
 | 12 | When a builder merges the same page first, drop your duplicate lines |
 | 12 | Meet a word budget by tightening, never by dropping a rule |
+| 7 | When the author removes a topic from one course, search the course data for every course that shares it |
 | 12 | Search every repository for each old label before the first push |
 | 7 | Write the gaps between rows into the requirement, and measure them |
 | 12 | Keep two files in step with a check that fails when either changes |
