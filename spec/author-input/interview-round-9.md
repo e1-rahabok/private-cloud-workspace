@@ -126,6 +126,12 @@ The author, 2026-12-06, in the project thread: "You are right. Process is my dec
 - Changes: R-WS-047 in workspace.md; the roadmap line in M4.6; [tools/method_tutorial_map.yaml](../../tools/method_tutorial_map.yaml) and [tools/tutorial_check.py](../../tools/tutorial_check.py); chapters 12 and 13 of the tutorial.
 - Not in force until the pull request merges.
 
+## The big picture's arrows are squeezed: widen it
+
+The author, 2026-12-06, in the project thread, with a screenshot that marks a green rectangle from the right edge of the main text to the right edge of the page: "The arrow in the diagram is squeezed. Widen the diagram. Use the green rectangle as a guidance".
+
+**Result:** T-SITE-002f in isvara's [site.md](https://github.com/e1-rahabok/isvara/blob/main/requirements/site.md) adds that, at 1,440 pixels, the big picture's card starts no more than 60 pixels right of the main text and ends at the right edge of the content, and that every gap between two boxes of the drawing is at least 40 drawing units wide. The home page's picture and its page test follow. Not in force until the pull requests merge.
+
 ## Search is complete in release 1.0
 
 Claude proposed these search capabilities in the project thread, 2026-12-06: exclusion (`CPU -memory`); quoted phrases; AND by default with an explicit `OR`; typo tolerance; highlighted matches in snippets; field filters such as `chapter:` and `type:tool`; wildcards like `cpu*`; results in groups (Book, Tools, Tutorial, Applications); keyboard navigation; a no-results state with suggestions; recent searches; and answers from the AI agent if they fit the agent's scope for release 1.0.
