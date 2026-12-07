@@ -88,3 +88,15 @@ The author, 2026-12-07, with three screenshots (the two application cards with a
 - The little arrow line goes from every card of the home page.
 - The Spec-driven Development card shows a diagram of the method's stages. Claude's choice of stages is in isvara's requirements for the home page.
 - Not in force until the pull requests merge.
+
+## The course page: less text, and the common topics out of the CPU course
+
+The author, 2026-12-07, sent a screenshot of `/learn/cpu` on the parallel site with pink marks (underlines under the small line "A course" above the title and under the sentence below the title; a small rectangle on the number before the first lesson heading; and a green rectangle in the empty space of the left column under the list of lessons) and wrote: "The topics "Metric Nuances" and "Metric Mastery" do not belong to CPU. It's a common topic. The page is rather verbose. For examples, I underline in pink texts that do not add any value. Remove them. The page has many "Part" lines that clutters the page, such as "Part 3 · CPU · VM", "Part 3 · Consumer Objects". Remove these lines entirely. Remove lines such as "Reads in the Book" as visitors are obviously reading the book. I drew a small pink rectangle on the number preceding a heading. These tiny numbers are not needed. Remove it."
+
+**Result (not in force until the pull requests merge):**
+- Metrics Nuances and Metric Mastery leave lesson 1 of the CPU course. The same two sat in lesson 1 of the Memory, Storage and Network courses, so they leave those too. They are common to every technology, so they stay once, under "Read first" on `/learn` (R-CONTENT-009), which the course page reaches through "Start again from the Learn page" in its left column.
+- The small line "A course" and the sentence "The Book's own text, in a teaching order, one page for each lesson. To branch, pick a topic of another path at the left." go from every course page.
+- The line of where each entry sits ("Part 3 · CPU · VM", "Part 3 · Consumer Objects") goes from every entry of the course page.
+- The small heading "Reads in the Book" goes from every lesson of the course page.
+- The small number before each lesson heading goes from the course page. The list of lessons in the left column keeps its numbers.
+- The green rectangle is not in the ruling. Claude has not acted on it and has asked.
