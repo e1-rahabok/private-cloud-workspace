@@ -131,3 +131,15 @@ The author, 2026-12-06, in the project thread: "You are right. Process is my dec
 The author, 2026-12-06, in the project thread, with a screenshot that marks a green rectangle from the right edge of the main text to the right edge of the page: "The arrow in the diagram is squeezed. Widen the diagram. Use the green rectangle as a guidance".
 
 **Result:** T-SITE-002f in isvara's [site.md](https://github.com/e1-rahabok/isvara/blob/main/requirements/site.md) adds that, at 1,440 pixels, the big picture's card starts no more than 60 pixels right of the main text and ends at the right edge of the content, and that every gap between two boxes of the drawing is at least 40 drawing units wide. The home page's picture and its page test follow. Not in force until the pull requests merge.
+
+## Search is complete in release 1.0
+
+Claude proposed these search capabilities in the project thread, 2026-12-06: exclusion (`CPU -memory`); quoted phrases; AND by default with an explicit `OR`; typo tolerance; highlighted matches in snippets; field filters such as `chapter:` and `type:tool`; wildcards like `cpu*`; results in groups (Book, Tools, Tutorial, Applications); keyboard navigation; a no-results state with suggestions; recent searches; and answers from the AI agent if they fit the agent's scope for release 1.0.
+
+The author, 2026-12-06: "All are release 1.0 as search has been around for decades. It's a universal basic features. Makes sense?"
+
+**Result:**
+- Every capability above is in release 1.0, in milestone M4. They are R-SEARCH-001 to R-SEARCH-012 in isvara's [search.md](https://github.com/e1-rahabok/isvara/blob/main/requirements/search.md); R-CONTENT-013 points to them.
+- Claude's call on the last capability: an answer from the agent does not fit inside the box in release 1.0, because an Ask answer is a job of seconds to minutes with a guard in front, costs money for each question, and belongs to M5. What fits is the row "Ask Agent E2" under every search (R-SEARCH-009). A short answer inside the box is listed after release 1.0 in ROADMAP.md.
+- Changes: isvara's search.md, content.md (R-CONTENT-013) and visitor-experience.md; ROADMAP.md, a line in M4 and a line after release 1.0.
+- Not in force until the pull requests merge; the build follows in separate pull requests.
