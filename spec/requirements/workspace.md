@@ -1030,3 +1030,29 @@ Milestone: M4.6.
 Test scenarios:
 - T-WS-048a (anywhere, automated by [tools/test_tutorial_check.py](../../tools/test_tutorial_check.py)): the refused heading, a counted pair in a list line, a verb pair and an arrow chain each fail; a full sentence, a short line with no counted group, code and a table row pass; a line of nine words fails and one of ten passes; a long arrow chain fails; a file of tutorial/templates is read.
   - Why: the check must catch what the site refuses and must not read what the site does not.
+
+### R-WS-049 A page says each thing once, in short plain sentences
+
+Why: the pages still read as generated text after the rule against slogans and taglines (R-WS-039). They explain their own layout ("To branch, pick a topic of another path at the left"), give a title a kind and a count ("Performance: a course in five lessons"), and label single items ("A point of the grid"). The word list finds only the strings it lists, so a new line of the same kind passed.
+
+Source: the author, 2026-12-07 ([round 10](../author-input/interview-round-10.md), section Plain text on every page): "AI-speak, LLM-lese. I notice Claude is verbose. It adds unnecessary texts and longer sentence."; the three examples in that section; R-WS-039; DESIGN-7.
+
+Milestone: M4.
+
+- Given every page and every text file of isvara that a person reads, except the Book's text and Agent E2's export text, which stay as they are (CONSTRAINT-11)
+- When the site is built
+- Then the title of a page, a course or a section is the plain name of its subject, with no kind, count or pattern added ("Performance Management", not "Performance: a course in five lessons"); the title of an operation's course is "<Operation> Management" and the title of an object's or a technology's course is the topic's name in the Book (Claude's design, in round 10)
+- And no line only restates its heading or names the kind of the item beside it ("A course", "A point of the grid", "Reads in the Book")
+- And no sentence describes the page's own layout, the order of its parts or how to use it ("at the left", "below", "one page for each lesson", "in a teaching order")
+- And a sentence of the page's own text has at most 25 words, and 20 is the aim (Claude's design, in round 10); a longer one is split or cut
+- And the page holds no filler word of the list `page_phrases` in [flagged-phrases.yaml](../../writing/flagged-phrases.yaml), which gains these words in the last pull request of the page groups and not before, so that isvara's build passes while the pages are fixed (the words "simply", "easily" and "actually" and their kind)
+- And a sentence of eight words or more that stands on three pages or more is cut or kept on the page that needs it
+- And the check `check:page-brevity` fails the build with the page, the line and the rule; a file of allowed exceptions names each existing page and its count, and each pull request that fixes a page lowers it, until it is empty
+- And a reader, not a pattern, judges what no pattern finds: QA reads each changed page as its reader and lists each line that adds nothing
+
+Test scenarios:
+- T-WS-049a (anywhere, automated by `qa/check-page-brevity.mjs`): a planted page with the title "Performance: a course in five lessons", one with a line "A course" above its title, one with "one page for each lesson", one with a sentence of 30 words and one with "actually" each fails and names the page, the line and the rule; a page with the title "Performance Management", sentences of 15 words and no filler passes.
+  - Why: each kind of line the author marked must fail, and the plain case must pass.
+- T-WS-049b (anywhere, manual by QA): QA reads every page of one page group as a visitor and lists each line that adds nothing; the list is empty, or each line is in the pull request as left on purpose with its reason.
+  - Why: no pattern finds a line that merely restates its heading.
+

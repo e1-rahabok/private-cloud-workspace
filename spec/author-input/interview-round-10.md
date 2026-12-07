@@ -131,3 +131,24 @@ Claude, 2026-12-07, in the project chat, asked about the green rectangle in the 
 - "You will be able to" stays in the lesson, because it starts a sentence.
 - Claude's decision after QA found look-alike entries once the Part lines went (two "Contention vs Consumption" and a bare "CPU" in lesson 3): an entry shows a small line under it of where it sits in the Book, without the Part, only when its title is repeated in its lesson, or when its title is the name of the course itself (a bare "CPU" in the CPU course). No other entry shows one, and a part of the line that repeats another part is dropped. A first rule, "or is one word", brought back the clutter (52 one-word titles such as Overview and Imbalance) and was withdrawn.
 - The other reading of "lower headings", if the first is wrong: one block of the group names under the whole list of lessons, not nested under each lesson.
+
+## Plain text on every page
+
+The author, 2026-12-07, in the project thread "Cut wordy text from the site", wrote: "AI-speak, LLM-lese. I notice Claude is verbose. It adds unnecessary texts and longer sentence. 
+
+Examples: 
+"The Book’s own text, in a teaching order, one page for each lesson. To branch, pick a topic of another path at the left." in https://isvara-next.vercel.app/learn/performance
+"Performance: a course in five lessons" should be just "Performance Management"
+"A point of the grid" is not even necessary."
+
+**Result (not in force until the pull requests merge):**
+- A page's own text uses short sentences, no filler, and no sentence about the page's own layout (R-WS-049 in the workspace's [workspace.md](../requirements/workspace.md)).
+- The title of a course page is the plain name of the subject: "Performance Management", not "Performance: a course in five lessons".
+- A line that only restates its heading, or names the kind of item ("A point of the grid"), goes.
+- The same rule covers every page and every text file of the site, found by an inventory of all of them, and fixed by page group, the course page last.
+- Agent E2's export text (quotes, quiz, glossary, corrections) stays as it is.
+
+**Claude's design, which the author may change:**
+- The title of an operation's course is "<Operation> Management", from the author's example ("Performance Management"). The title of an object's or a technology's course is the topic's name in the Book ("CPU", "Datastore"). Reason: the author's example names one case, and the plain name of the other courses is the name the Book gives the topic.
+- A sentence of the page's own text has at most 25 words, and 20 is the aim. Reason: the author named "longer sentence" and gave no number; 25 words is the length at which the pages checked so far split into two sentences without loss.
+- The new filler words enter the phrase list only in the last pull request of the page groups, so that isvara's build does not fail before the pages are fixed.
