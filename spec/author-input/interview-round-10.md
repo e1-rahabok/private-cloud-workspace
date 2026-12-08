@@ -262,3 +262,7 @@ The author, 2026-12-08, in the project thread, about an answer that said "Answer
 - T-E2-016a in the contract check follows the same rules.
 - PCM shows an empty list as "no sources", shows no count of files read, and shows the cited files only.
 - Built in [agent-e2#582](https://github.com/e1-rahabok/agent-e2/pull/582), which is merged. The workspace, PCM and the QA run follow in separate pull requests. Not in force in the workspace and PCM until those merge.
+
+The author, 2026-12-08, in the project thread, asked whether QA should run the sources question on the lab: "No need".
+
+**Result:** QA ran the question on a local service with the real model, and not on the lab ([report](https://github.com/e1-rahabok/private-cloud-workspace/pull/415#issuecomment-7506587827)).
