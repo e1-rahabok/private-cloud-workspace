@@ -276,3 +276,14 @@ The author, 2026-12-08, in the project thread, asked how to keep the words "empo
 - Scope: only the two flagged lines. The Live card line "L1 Staff is empowered to perform L1 analysis to reduce escalation to L2" reads "L1 Staff can perform L1 analysis to reduce escalation to L2". The Export panel line "educate and empower users on using a dashboard" reads "teach users to use a dashboard". Every other line stays as the author wrote it, and no other drawing or note is covered.
 - Recorded in R-DIAGRAM-005 and T-DIAGRAM-005e of isvara's [diagrams.md](https://github.com/e1-rahabok/isvara/blob/main/requirements/diagrams.md). Not in force until both pull requests merge.
 
+## Faster answers for the default questions: code the facts, store the knowledge answers
+
+The author, 2026-12-08, asked in the project thread: "PCM has a set of default prompts for each object type and pillar of operations. Does it make sense to write codes for each prompt so Agent E2 answer is both faster and higher quality?" The assessment recommended a middle option, and the author answered: "Go"
+
+**Result:**
+- Read as: record the assessment's three steps as a roadmap line after release 1.0. No build now. The reading is the coordinator's thread's; the author's word is "Go".
+- Step 1: store the answers of the knowledge questions (how a metric works), made by the real pipeline, reviewed by the author, rebuilt when the knowledge changes.
+- Step 2: a fixed route for the data questions: code builds the facts and the reading set, one model call writes the answer, the answer check stays.
+- Step 3: a full coded answer for a data question only if the test of the line "Faster Agent E2 answers" shows it is worth it.
+- Recorded in ROADMAP.md, section After release 1.0, next to the line on speed against accuracy.
+
