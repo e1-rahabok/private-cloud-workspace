@@ -155,3 +155,16 @@ The author, 2026-12-06, in the project thread, looking at the Book box of isvara
 - The left, wider column holds the framework row and the three By rows. The right, narrower column holds "In order" with the Executive Summary and Parts 1 to 4 as a list (Claude's reading of "2nd column"). The box shows from 768 pixels wide, as every section of the home page does; the phone does not show it. The Open the Book button stays.
 - Changes: R-HOME line 4 of the Home requirements in isvara's [home.md](https://github.com/e1-rahabok/isvara/blob/main/requirements/pages/home.md); the wording folder; the wireframes.
 - Not in force until the pull requests merge.
+
+## The monthly cloud price refresh stays in GitHub Actions
+
+The author, 2026-12-08, in the project thread, quoting the pull request's note "For the monthly update to work, turn on “Allow GitHub Actions to create and approve pull requests” in isvara, under Settings, Actions, General": "I got $200 bill on all these Actions Linux. I don't want it since Claude or Vercel can do it and I already paid both."
+
+Then, after the usage report showed US$0 billed, and the monthly refresh uses about 1 minute a month, the author chose on a decision card: "Keep it in GitHub Actions".
+
+**Result:**
+- The monthly refresh of the TCO calculator's cloud prices (R-TOOL-012) stays a GitHub Actions workflow. The behaviour stays: once a month at the start of the month, next update 1 January 2027, the page shows the date of the last update.
+- Reason: the job costs about 1 minute a month (US$0.006, covered by the free allowance), so it is not the bill. The bill comes from the checks that run on every push (isvara's checks, journeys, lighthouse and CodeQL).
+- The setting "Allow GitHub Actions to create and approve pull requests" in isvara, Settings, Actions, General, must be on for the workflow to open its pull request. Claude could not set it: the API refused the path ("Access to this GitHub Actions path is not permitted through this proxy").
+- The Claude scheduled task and isvara's pull request 277 for it are gone.
+- Other workflows are not changed. Reducing the heavy checks is an offer made to the author, not decided.
