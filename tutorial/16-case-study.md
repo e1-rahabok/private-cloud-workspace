@@ -189,3 +189,5 @@ Four connected repositories make one product. A knowledge service answers like a
 | 10 | Wait until a short page is interactive before a test presses a key |
 | 7 | Before a domain move, list what the old project holds and the new one lacks |
 | 12 | A yes or no prompt stops an agent: name the exact click for the author |
+| 7 | A list rule can empty another caller's list: test every caller |
+| 12 | One repository owns a requirement; others link to it |
