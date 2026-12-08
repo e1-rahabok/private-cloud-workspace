@@ -266,3 +266,13 @@ The author, 2026-12-08, in the project thread, about an answer that said "Answer
 The author, 2026-12-08, in the project thread, asked whether QA should run the sources question on the lab: "No need".
 
 **Result:** QA ran the question on a local service with the real model, and not on the lab ([report](https://github.com/e1-rahabok/private-cloud-workspace/pull/415#issuecomment-7506587827)).
+
+## The cadence map's flagged words may be reworded
+
+The author, 2026-12-08, in the project thread, asked how to keep the words "empowered" and "empower" of the cadence map (isvara pull request 264), which the style check flags, and wrote: "Your English is better than mine as English is my 2nd language. Put a VMware expert hat, and do not use LLM-lese or AI Speak."
+
+**Result:**
+- Read as: a word the style check flags in the author's text may be rewritten in plain English that a VMware administrator would use. This is the one exception to the ruling of 2026-12-03 that the cadence map keeps the author's words (round 7, R-DIAGRAM-005). The reading is the coordinator's; the author did not say "reword" in these words.
+- Scope: only the two flagged lines. The Live card line "L1 Staff is empowered to perform L1 analysis to reduce escalation to L2" reads "L1 Staff can perform L1 analysis to reduce escalation to L2". The Export panel line "educate and empower users on using a dashboard" reads "teach users to use a dashboard". Every other line stays as the author wrote it, and no other drawing or note is covered.
+- Recorded in R-DIAGRAM-005 and T-DIAGRAM-005e of isvara's [diagrams.md](https://github.com/e1-rahabok/isvara/blob/main/requirements/diagrams.md). Not in force until both pull requests merge.
+
