@@ -234,3 +234,11 @@ The author, 2026-12-08, in the project thread: "Release the site as isvara.io. K
 - Checked live on 2026-12-08: `https://isvara.io/robots.txt` allows indexing and names the sitemap at isvara.io; the canonical address is `https://isvara.io`; `https://isvara-old.vercel.app/` answers 200 with the old site. `www.isvara.io` redirects to `isvara.io` outside both projects.
 - The new project has no Redis store, no admin key and no TINYFISH key, which the old project has; the visits counter and the 2am board run without a store there (DESIGN-29).
 - Rollback: remove `isvara.io` from `isvara-next`, add it to `isvara`, and redeploy `isvara`; or alias `isvara.io` to the old deployment `isvara-8ylsc502x-agent-isv.vercel.app` for a quick switch.
+
+## The visitor counter continues on the new site
+
+The author, 2026-12-08, in the project thread, on learning that the new site has no Redis store: "Site visitor should continue, not start from 0".
+
+**Result:**
+- The new project `isvara-next` uses the same Redis store as the old project, so the visit counter, countries, question log and 2am board continue and do not start from zero. It is R-DEPLOY-006 in isvara's [deployment.md](https://github.com/e1-rahabok/isvara/blob/main/requirements/deployment.md).
+- Not in force until the store is connected to `isvara-next` and QA has checked the counter on isvara.io.
