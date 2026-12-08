@@ -287,3 +287,29 @@ The author, 2026-12-08, asked in the project thread: "PCM has a set of default p
 - Step 3: a full coded answer for a data question only if the test of the line "Faster Agent E2 answers" shows it is worth it.
 - Recorded in ROADMAP.md, section After release 1.0, next to the line on speed against accuracy.
 
+## The TCO calculator follows one workbook, with live infographics and monthly cloud prices
+
+The author, 2026-12-08, in the project thread, with the workbook `Cost and Price calculator.xlsx`, a screenshot of the page and a drawing with fixed numbers: "The https://isvara.io/tools/tco-calculator is quite different to the microsoft excel. The calculator seems to be mixing 2 different microsoft excel. Only use the one attached.
+
+It's missing many guidance, hence it's confusing. The excel has many infographics and texts. Enhance the infographic so their numbers are alive, not hardcoded. Attached is a hardcoded example.
+
+The excel has screenshot of public cloud price. Replace them with API call. Update the number once a month, at the start of the month. So next update is 1 Jan 2027. Add the date last update in the calculator.
+
+Microsoft Excel has a primitive, tab based interface. It cannot have flow, or rich dynamic interaction. The web version shou
+
+It should not have file upload. The RVTools is completely wrong. Remove it. VMware Admin has to replace the default values manually.
+
+Remove all the excel cell reference as they are not applicable.
+Remove all the suffix "example" after each field. For example. Numbers of VMs has 1000 as default value. The word "example" after the field 1000 is not needed.
+
+Is it clear? If yes, go ahead build and merge."
+
+**Result:**
+- Read as: the calculator takes its method, its numbers and its guidance from this one workbook only. The capacity planner's six limits, Agent E2's class overheads and the class price guideline leave the page. This replaces the ruling of R-TOOL-012 that each number comes from Agent E2's rows, for this tool only.
+- The message is cut off at "The web version shou". The reading is the coordinator's: the web version should have a guided flow and live, rich interaction, which the tabs of the workbook cannot give. The author's word is the sentence as written.
+- The workbook's infographics become live drawings: their numbers follow the inputs. The drawing with fixed numbers is the model of their style.
+- Public cloud prices come from public price lists by program, are refreshed on the first day of each month (the next is 2027-01-01), and the page shows the date of the last update. No screenshot of a price page is kept.
+- No file upload and no RVTools on this page. The visitor types over the defaults.
+- No workbook cell or sheet reference on the page, and no word "example" after a field; the defaults stay.
+- Built in isvara's pull request for this ruling. Not in force until that pull request merges and QA has checked the page.
+
