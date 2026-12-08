@@ -156,12 +156,15 @@ The author, 2026-12-06, in the project thread, looking at the Book box of isvara
 - Changes: R-HOME line 4 of the Home requirements in isvara's [home.md](https://github.com/e1-rahabok/isvara/blob/main/requirements/pages/home.md); the wording folder; the wireframes.
 - Not in force until the pull requests merge.
 
-## The monthly cloud price refresh does not use GitHub Actions
+## The monthly cloud price refresh stays in GitHub Actions
 
 The author, 2026-12-08, in the project thread, quoting the pull request's note "For the monthly update to work, turn on “Allow GitHub Actions to create and approve pull requests” in isvara, under Settings, Actions, General": "I got $200 bill on all these Actions Linux. I don't want it since Claude or Vercel can do it and I already paid both."
 
+Then, after the usage report showed US$0 billed, and the monthly refresh uses about 1 minute a month, the author chose on a decision card: "Keep it in GitHub Actions".
+
 **Result:**
-- Read as: the monthly refresh of the TCO calculator's cloud prices (R-TOOL-012) runs on Claude or Vercel, which the author already pays for, and no longer as a GitHub Actions workflow. The behaviour stays: once a month at the start of the month, next update 1 January 2027, the page shows the date of the last update.
-- Chosen: a scheduled task of Claude that runs the script and opens one pull request. Reason: it needs no secret and no new store, and keeps the pull request and its checks. A Vercel cron job would need a repository token to open a pull request.
-- Recorded in isvara's requirement R-TOOL-012. Not in force until isvara's pull request 277 merges and QA has checked it.
-- Other workflows still run on GitHub Actions and may be part of the bill; they are listed for the author and not changed.
+- The monthly refresh of the TCO calculator's cloud prices (R-TOOL-012) stays a GitHub Actions workflow. The behaviour stays: once a month at the start of the month, next update 1 January 2027, the page shows the date of the last update.
+- Reason: the job costs about 1 minute a month (US$0.006, covered by the free allowance), so it is not the bill. The bill comes from the checks that run on every push (isvara's checks, journeys, lighthouse and CodeQL).
+- The setting "Allow GitHub Actions to create and approve pull requests" in isvara, Settings, Actions, General, must be on for the workflow to open its pull request. Claude could not set it: the API refused the path ("Access to this GitHub Actions path is not permitted through this proxy").
+- The Claude scheduled task and isvara's pull request 277 for it are gone.
+- Other workflows are not changed. Reducing the heavy checks is an offer made to the author, not decided.
