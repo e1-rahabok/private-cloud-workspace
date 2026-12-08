@@ -201,3 +201,4 @@ Four connected repositories make one product. A knowledge service answers like a
 | 7 | A test that accepts two answers cannot fail: assert one exact figure |
 | 12 | Put the roadmap line on main before the pull request that names it |
 | 9 | When the author edits a copy, make the same edit in the master |
+| 12 | When the author's sentence disagrees with the workbook, ask before changing the maths |
