@@ -223,3 +223,14 @@ The page leaves empty space on the right. Use the pink rectangle as the guide. I
 - The Internet zone holds isvara.io, the PCM demo and the public Agent E2, a container image on Vercel that the demo calls over HTTPS with a shared secret.
 - Answer to the question on Agent E2, from the repositories: in the lab, Agent E2 is a second Python service on the same Linux VM as PCM, started by systemd, on port 8090 of the loopback; it is not a Docker container and not inside PCM's process. The public Agent E2 is a container image on its own Vercel project. For a customer, SCOPE-12 says a local model server and the deployment guide says the Agent E2 service stands next to PCM and the model server runs on a GPU VM, both able to share one VM; no file chooses a container for the customer's Agent E2 (SCOPE-19 names only PCM as a container with VKS, after release 1.0). That choice is open.
 - Changes: isvara's pages/applications.md and site.md (R-SITE-021).
+
+## Release the new site as isvara.io
+
+The author, 2026-12-08, in the project thread: "Release the site as isvara.io. Keep the existing isvara.io as isvara-old.vercel.app or something like that". Later, when removing the domain from the old project needed the account owner: "Can you do it? I approve", then "you're on Windows laptop now. Go ahead do it. I approve".
+
+**Result:**
+- The domain `isvara.io` now belongs to the Vercel project `isvara-next`, built from e1-rahabok/isvara `main`. The old project `isvara` keeps `isvara.vercel.app` and gains `isvara-old.vercel.app`, so the old site stays reachable.
+- This is the early release of the new site on isvara.io, at the author's word. M7's side-by-side comparison and old-address redirects are not done by it; they stay lines of M7.
+- Checked live on 2026-12-08: `https://isvara.io/robots.txt` allows indexing and names the sitemap at isvara.io; the canonical address is `https://isvara.io`; `https://isvara-old.vercel.app/` answers 200 with the old site. `www.isvara.io` redirects to `isvara.io` outside both projects.
+- The new project has no Redis store, no admin key and no TINYFISH key, which the old project has; the visits counter and the 2am board run without a store there (DESIGN-29).
+- Rollback: remove `isvara.io` from `isvara-next`, add it to `isvara`, and redeploy `isvara`; or alias `isvara.io` to the old deployment `isvara-8ylsc502x-agent-isv.vercel.app` for a quick switch.
