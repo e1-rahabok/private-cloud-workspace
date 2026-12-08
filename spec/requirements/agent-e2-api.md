@@ -19,6 +19,19 @@ Source: DESIGN-5 (every contract has a check; a contract changes in three steps)
 Test scenarios:
 - T-E2-009a (anywhere, automated by [contract-checks/agent_e2_api.py](../../contract-checks/agent_e2_api.py)): the check as it runs today, through PCM's client, passes after the job calls are added.
 
+## Sources
+
+[R-E2-016](https://github.com/e1-rahabok/agent-e2/blob/main/project/requirements/answer-service.md) of agent-e2 owns the rule: the sources of an answer are the files it cites. The author's ruling, 2026-12-08 ([round 10](../author-input/interview-round-10.md), section Sources of an answer), word for word: "Read is not important, as VMware Admin does not care. Used is far more relevant as human wants to verify the answer. No need to limit used to 5. Do not show any files that are read but not actually used." In short, for the callers of the contract:
+
+- `sources` lists only the knowledge files the answer cites, in the order cited, each with its `id` and `title`, with no cap
+- A file the answer read and does not cite is not listed, and an answer that cites no file has an empty `sources`
+- `files_read` and the trace keep every file read, and the trace adds `files_cited`
+- PCM shows an empty `sources` as "no sources", shows no count of files read, and shows the cited files only
+
+Test scenarios of the contract:
+- T-E2-016a (anywhere, automated by [contract-checks/agent_e2_api.py](../../contract-checks/agent_e2_api.py)): every `sources` id is unique, resolves to `ai-knowledge/<id>.md` in the agent-e2 clone and has that file's first heading as its title; `sources` is a list in every answer, empty when the answer cites none; the trace's `files_cited` equals the ids of `sources` in the same order and is a subset of its `files_read`; the trace's `files_read` equals the answer's.
+- T-E2-016f (anywhere, automated by PCM's page test): a screen whose answer has an empty `sources` shows "no sources" and no number; a screen with cited files lists them, with no count of files read.
+
 ## Facts PCM sends
 
 ### R-E2-017 The specification lists the facts each answer feature needs
