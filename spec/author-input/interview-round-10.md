@@ -313,3 +313,28 @@ Is it clear? If yes, go ahead build and merge."
 - No workbook cell or sheet reference on the page, and no word "example" after a field; the defaults stay.
 - Built in isvara's pull request for this ruling. Not in force until that pull request merges and QA has checked the page.
 
+## The TCO calculator: even boxes, the price sentence, no Takes from and Gives lines
+
+The author, 2026-12-08, in the project thread: "Why are the 6 boxes have inconsistent size and placement?
+
+This sentence is wrong:
+Average the price of Amazon Web Services (AWS), Azure and Google for 1 vCPU, 1 GB of RAM and 1 TB of disk. These vendors price in a straight line, so this works. Your price needs to be lower, and your cost covered.
+
+Change to:
+The average the price for a typical VM (4 vCPU, 16 GB of RAM, 1 TB of disk) + around 15% of services.
+Taken from Amazon Web Services (AWS), Azure and Google. 
+These vendors price in a straight line. No discount for larger or smaller size."
+
+Then, in the same thread: "Remove all the 'GIVES" and "Takes" lines as they are verbose.
+
+Examples:
+
+Takes from nothing: this step starts the flow.
+Gives Public cloud price of your standard VM, a year: US$1,874 · Price of a vCPU, a year: US$159 · Price of a GB of memory, a year: US$40 · Price of a TB of disk, a year: US$1,200."
+
+**Result:**
+- The six boxes of the map get one height and the same top alignment.
+- The sentence says 1 TB and around 15%. The workbook and the page use 500 GB of disk and services of 15% (AWS), 5% (Azure) and 5% (Google). The coordinator reports that the author chose to keep the workbook, on a decision card. The sentence therefore says 4 vCPU, 16 GB of RAM, about 500 GB of disk, plus 5 to 15% for services, and keeps the author's other lines.
+- Every step drops its "Takes from" line and its "Gives" line. The formula of each number stays.
+- Not in force until the isvara pull request merges and QA has checked the page.
+
