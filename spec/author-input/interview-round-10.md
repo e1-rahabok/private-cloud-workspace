@@ -242,3 +242,13 @@ The author, 2026-12-08, in the project thread, on learning that the new site has
 **Result:**
 - The new project `isvara-next` uses the same Redis store as the old project, so the visit counter, countries, question log and 2am board continue and do not start from zero. It is R-DEPLOY-006 in isvara's [deployment.md](https://github.com/e1-rahabok/isvara/blob/main/requirements/deployment.md).
 - Not in force until the store is connected to `isvara-next` and QA has checked the counter on isvara.io.
+
+## The capacity planner gets a flow
+
+The author, 2026-12-08, in the project thread: "The capacity calculator is not user-friendly. It is hard to understand because there is no flow. Add a flow so the overall logic becomes clear. Use the Excel as a guide. Don't follow blindly and optimise for website"
+
+**Result:**
+- The capacity planner at `/tools/capacity-planner` becomes a flow of five steps: host, VM size, mix and rules, six limits, result. A map at the top shows the steps; each step says what it takes from the earlier steps and what it gives. It is R-TOOL-015 in isvara's [tools.md](https://github.com/e1-rahabok/isvara/blob/main/requirements/tools.md).
+- The workbook `Capacity Planning worksheet.xlsx` is the guide: its Read Me sheet gives the logic (three levers, six numbers, full at the first to reach 100%). The page departs from it: one editable mix with the workbook's three scenarios as starting buttons, in place of three fixed tables.
+- Not in force until the pull request merges and QA has checked the page.
+
