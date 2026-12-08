@@ -56,7 +56,7 @@ ANSWER_FIELDS_M3 = {"sources": (list,), "attachments_read": (list,), "missing_fa
                     "elapsed_s": (int, float), "stage_seconds": (dict,), "usage": (dict,)}
 USAGE_FIELDS = {"model_calls": (int,), "prompt_tokens": (int,), "completion_tokens": (int,)}
 JOB_FIELDS = {"job": (str,), "state": (str,), "stage": (str, type(None)), "elapsed_s": (int, float), "updated_at": (str,)}
-TRACE_FIELDS = {"trace_id": (str,), "model": (str,), "knowledge_commit": (str, type(None)), "files_read": (list,),
+TRACE_FIELDS = {"trace_id": (str,), "model": (str,), "knowledge_commit": (str, type(None)), "files_read": (list,), "files_cited": (list,),
                 "steps": (list,), "attachments": (list,)}
 PNG = b"\x89PNG\r\n\x1a\n" + b"\x00" * 64
 
@@ -126,6 +126,42 @@ def check_table(agent_e2: Path, pcm: Path, problems: list[str]) -> None:
             problems.append(f"docstring table of facts: '{name}' is not in PCM's frame.md")
 
 
+def check_sources(label: str, out: dict, agent_e2: Path, problems: list[str]) -> None:
+    """R-E2-016, T-E2-016a: `sources` holds each cited file once, in the order cited, with its id and title; a file read and
+    not cited is not listed; an answer that cites none has an empty list; the count of files read is not a source."""
+    sources = out.get("sources")
+    if not isinstance(sources, list):
+        problems.append(f"{label} sources: is not a list")
+        return
+    ids = [src.get("id") for src in sources]
+    if len(ids) != len(set(ids)):
+        problems.append(f"{label} sources: a file is listed twice")
+    for src in sources:
+        path = agent_e2 / knowledge_folder(agent_e2) / f"{src.get('id')}.md"
+        if not path.is_file():
+            problems.append(f"{label} sources: '{src.get('id')}' is no knowledge file")
+            continue
+        head = next((l for l in path.read_text().splitlines() if l.startswith("# ")), "")[2:].strip()
+        if src.get("title") != head:
+            problems.append(f"{label} sources: title of '{src['id']}' is {src.get('title')!r}, its heading is {head!r}")
+
+
+def check_trace_sources(label: str, out: dict, trace: dict, problems: list[str]) -> None:
+    """The trace keeps every file read and adds the files cited: `sources` is `files_cited` in the same order, and
+    `files_cited` is a subset of `files_read` (R-E2-016)."""
+    cited, read = trace.get("files_cited"), trace.get("files_read") or []
+    if not isinstance(cited, list):
+        problems.append(f"{label} trace: 'files_cited' is not a list")
+        return
+    ids = [src.get("id") for src in out.get("sources") or []]
+    if [c.removeprefix("ai-knowledge/").removesuffix(".md") for c in cited] != ids:
+        problems.append(f"{label} trace: files_cited {cited!r} differs from the sources {ids!r}")
+    if not set(cited) <= set(read):
+        problems.append(f"{label} trace: files_cited holds a file that files_read does not")
+    if out.get("files_read") != read:
+        problems.append(f"{label} trace: files_read differs from the answer's files_read")
+
+
 def check_m3(url: str, agent_e2: Path, problems: list[str]) -> None:
     """The fields and refusals added in M3, called as isvara.io calls: a question, the role reader, a page, no facts."""
     page = "vsphere/technology/cpu/metrics/virtual-motherboard/ready"
@@ -141,14 +177,7 @@ def check_m3(url: str, agent_e2: Path, problems: list[str]) -> None:
     if out.get("lead") != "":
         problems.append("/v1/answer (isvara.io shape): 'lead' is not empty")
     check_fields("/v1/answer topic", out.get("topic") or {}, TOPIC_FIELDS, problems)
-    for src in out.get("sources") or []:
-        path = agent_e2 / knowledge_folder(agent_e2) / f"{src.get('id')}.md"
-        if not path.is_file():
-            problems.append(f"/v1/answer sources: '{src.get('id')}' is no knowledge file")
-            continue
-        head = next((l for l in path.read_text().splitlines() if l.startswith("# ")), "")[2:].strip()
-        if src.get("title") != head:
-            problems.append(f"/v1/answer sources: title of '{src['id']}' is {src.get('title')!r}, its heading is {head!r}")
+    check_sources("/v1/answer (isvara.io shape)", out, agent_e2, problems)
     # Missing facts, in the shape of PCM's live facts, without parts_hourly (R-E2-018).
     status, live, _ = http(url, "/v1/answer", {"question": "Why did it fall?", "facts": PAGE_FACTS})
     if status != 200 or "parts_hourly" not in (live.get("missing_facts") or []):
@@ -175,6 +204,7 @@ def check_m3(url: str, agent_e2: Path, problems: list[str]) -> None:
         problems.append(f"/v1/traces: status {status}, expected 200")
     else:
         check_fields("/v1/traces", trace, TRACE_FIELDS, problems)
+        check_trace_sources("/v1/answer (isvara.io shape)", out, trace, problems)
     # Refusals by status (R-E2-008, R-E2-014, R-E2-022).
     refusals = [
         ("page that is no file", 400, "/v1/answer", {"question": "q?", "page": "vsphere/no-such-file"}, None),
@@ -248,7 +278,7 @@ def check_guarded(agent_e2: Path, problems: list[str]) -> None:
         proc.wait(timeout=10)
 
 
-def run(url: str, client) -> list[str]:
+def run(url: str, client, agent_e2: Path) -> list[str]:
     problems: list[str] = []
     history = [{"question": "Which part pulled Cluster Performance down?", "answer": "Highest ESXi network packets."}]
 
@@ -258,6 +288,7 @@ def run(url: str, client) -> list[str]:
     check_fields("/v1/answer", raw, ANSWER_FIELDS, problems)
     if raw.get("type") not in ("answer", "clarify"):
         problems.append(f"/v1/answer: type is {raw.get('type')!r}, PCM expects 'answer' or 'clarify'")
+    check_sources("/v1/answer (PCM shape)", raw, agent_e2, problems)
     out = client.ask_service(url, "Why is Cluster Performance low on SG-S-01?", PAGE_FACTS, "l2",
                              history=history, topic_choice="continue")
     if out["source"] != "service":
@@ -304,7 +335,7 @@ def main() -> int:
         print(f"ERROR: {e}")
         return 2
     try:
-        problems = run(f"http://127.0.0.1:{port}", load_pcm_client(pcm))
+        problems = run(f"http://127.0.0.1:{port}", load_pcm_client(pcm), agent_e2)
         check_table(agent_e2, pcm, problems)
         check_m3(f"http://127.0.0.1:{port}", agent_e2, problems)
     finally:

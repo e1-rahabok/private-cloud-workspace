@@ -180,3 +180,5 @@ Four connected repositories make one product. A knowledge service answers like a
 | 11 | Run the site's text rules on text in the repository that holds it |
 | 11 | Run every check of CI before the first push |
 | 10 | Wait until a short page is interactive before a test presses a key |
+| 7 | A new rule on what a list holds can empty it for another caller: run the real model on every caller's questions before and after |
+| 12 | A requirement lives in one repository: the other repositories link to it and keep only the scenarios of their own check |

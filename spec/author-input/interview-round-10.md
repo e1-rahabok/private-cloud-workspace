@@ -252,3 +252,13 @@ The author, 2026-12-08, in the project thread: "The capacity calculator is not u
 - The workbook `Capacity Planning worksheet.xlsx` is the guide: its Read Me sheet gives the logic (three levers, six numbers, full at the first to reach 100%). The page departs from it: one editable mix with the workbook's three scenarios as starting buttons, in place of three fixed tables.
 - Not in force until the pull request merges and QA has checked the page.
 
+
+## Sources of an answer: the files it cites, with no count of files read
+
+The author, 2026-12-08, in the project thread, about an answer that said "Answered from 29 sources": "Read is not important, as VMware Admin does not care. Used is far more relevant as human wants to verify the answer. No need to limit used to 5. Do not show any files that are read but not actually used."
+
+**Result:**
+- R-E2-016 in the workspace's [agent-e2-api.md](../requirements/agent-e2-api.md) and in agent-e2's [answer-service.md](https://github.com/e1-rahabok/agent-e2/blob/main/project/requirements/answer-service.md): `sources` lists only the files the answer cites, in the order cited, with no cap. A file read and not cited is not listed. An answer that cites none has an empty list. `files_read` and the trace keep every file read, and the trace adds `files_cited`.
+- T-E2-016a in the contract check follows the same rules.
+- PCM shows an empty list as "no sources", shows no count of files read, and shows the cited files only.
+- Built in [agent-e2#582](https://github.com/e1-rahabok/agent-e2/pull/582), which is merged. The workspace, PCM and the QA run follow in separate pull requests. Not in force in the workspace and PCM until those merge.
