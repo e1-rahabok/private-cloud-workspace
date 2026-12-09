@@ -338,3 +338,51 @@ Gives Public cloud price of your standard VM, a year: US$1,874 · Price of a vCP
 - Every step drops its "Takes from" line and its "Gives" line. The formula of each number stays.
 - Not in force until the isvara pull request merges and QA has checked the page.
 
+## The capacity planner is redrawn as a graphical flow
+
+The author, 2026-12-09, in the project thread, with three screenshots of the page: "See attached. Overall it's confusing as too many texts and numbers, not enough graphics. The overall flow should be more prominent.
+Remove the text "Five steps: describe the host, size one VM for each class, set your mix, read the six limits, and see how many VMs fit. Aim for 90 to 110% on the limit that binds."
+Replace with a graphical flow below, showing the overall 5 steps below:
+
+FOLLOW this 5 steps.
+Step 1: Class of Service
+Gold, Silver, Bronze is defined here. Explain graphically a CoS impacts both ESXi and VM. A silver VM should expect corresponding overcommit ratio at the ESXi level.
+
+Step 2: ESXi Host Total Capacity.
+Step 3: ESXi Host Usable Capacity.
+Clearly show the 3 models side by side. The Allocation Model has overcommit, which depends on the Class of Service.
+
+Step 4: Consumption Modelling
+Make it clear the 3 OOTB combination (mostly gold, mostly silver, mostly bronze) are customizable.
+Step 5: Summary.
+It showsmany VM fit. Move the attached widget to the bottom as it's a summary.
+
+Gold, Silver, Bronze have color in real world. Reflect accordingly. Change the background color if you need to.
+
+The calculator. Too many AI-Speak and LLM-lese. Many cards have verbosity.
+The starting text "Tools / 07 - Capacity Planner" is not even needed.
+Remove all the "takes" and "gives" lines as they don't provide any useful information.
+Examples:
+Takes from Nothing. This is where you start.
+Gives The usable threads, the max CPU reservation and the usable memory of one host.
+
+Title should be: How many VMs can
+It should go across the screen, not wrap around. Full width.
+Shift the attached card, with the giant number 39, to the bottom as it's a summary.
+
+Remove the card "If the host ran one class". While useful, it creates noise.
+The card "sources of the numbers" and "In the guide" are duplicative. Combine them as "Reference".
+
+Remove "Reset to the catalog numbers" button.
+Remove the line: Ask about this plan →, Copy as Markdown, Print report
+
+Make sense? Agree?"
+
+**Result:**
+- R-TOOL-015 in isvara's [tools.md](https://github.com/e1-rahabok/isvara/blob/main/requirements/tools.md) is rewritten: the five steps are Class of Service, ESXi host total capacity, ESXi host usable capacity, Consumption modelling and Summary, drawn as pictures, with a map of five boxes under the title.
+- The message ends the title with "How many VMs can". Claude read it as the page's title, "How many VMs can fit on a host?", on one line across the page.
+- Step 1 draws a card for each class with the VM and the host it implies. Step 3 draws the allocation, reservation and utilisation models side by side, the allocation drawn once for each class and stretched by that class's overcommit. Step 4 keeps the three example mixes as buttons and the counts stay editable. Step 5 is the card with the number of VMs, moved to the bottom.
+- Gold, Silver and Bronze wear the colours of the metals in both themes. The class cards and the count cards take a tint of that colour.
+- Removed: the trail above the title, the sentence under it, every "Takes from" and "Gives" line, the card "If the host ran one class", the Reset button, and the buttons Ask about this plan, Copy as Markdown and Print report. This overrides R-TOOL-009 for this page. The two cards "In the guide" and "Sources of the numbers" become one card, Reference.
+- The reservation and expected peak of each class sit in a fold in step 1: they are inputs, and a reader who sets them needs them.
+- Not in force until the isvara pull request merges and QA has checked the page.
