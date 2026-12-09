@@ -3,58 +3,55 @@
 # Reread the chapter, change it when the new text needs it, then put the new sha here. A file or rule with no entry fails.
 rules:
   1:
-    sha: 87c57c8c1063
+    sha: 9781548cfb3f
     taught:
       - [13-working-with-the-agent.md, "Reads the default branch before saying work is done"]
       - [13-working-with-the-agent.md, "Correcting the agent"]
       - [13-working-with-the-agent.md, "Until that pull request merges, the agent says the correction is not in force"]
   2:
-    sha: 1d79fbd785a0
+    sha: f56c62205612
     taught:
       - [12-slices-and-sessions.md, "Reads the map, the contracts, the roadmap"]
   3:
-    sha: 8a88b16f4531
+    sha: 7b5befd30bfa
     taught:
       - [13-working-with-the-agent.md, "Facts of your field"]
   4:
-    sha: 9f163dd86111
+    sha: b1fef7893639
     taught:
       - [13-working-with-the-agent.md, "Before the agent asks you to act, it tries"]
-  5:
-    sha: 9439d1f7d600
-    taught:
       - [13-working-with-the-agent.md, "Ask for knowledge, and decide the rest"]
       - [13-working-with-the-agent.md, "Before the first release, no questions about infrastructure"]
-  6:
-    sha: 0c5ab2d043f4
+  5:
+    sha: 788d0b77d92f
     taught:
       - [18-signs-of-failure.md, "A check loosened to let a change land"]
       - [13-working-with-the-agent.md, "Specification first"]
-  7:
-    sha: b6c1858e3bd0
+  6:
+    sha: 94b139172cda
     taught:
       - [13-working-with-the-agent.md, "Reasons for separate sessions"]
-  8:
-    sha: 941af38e4912
+  7:
+    sha: f3cfd895fa5e
     taught:
       - [12-slices-and-sessions.md, "Every branch ends with a pull request"]
       - [12-slices-and-sessions.md, "Six rules keep it complete"]
       - [12-slices-and-sessions.md, "A pull request starts with its attribution lines"]
-  9:
-    sha: 1d3092ecc411
+  8:
+    sha: 52437c428f50
     taught:
       - [13-working-with-the-agent.md, "A budget caps a step and approves none"]
-  10:
-    sha: 022ce16d6f2d
+  9:
+    sha: 74e71f1a43f3
     taught:
       - [13-working-with-the-agent.md, "Short bullets"]
-  11:
-    sha: e21c54a7898a
+  10:
+    sha: 8431cb6158d9
     taught:
       - [13-working-with-the-agent.md, "Hand-offs and verdicts are not project files"]
       - [13-working-with-the-agent.md, "Place of rules and facts"]
-  12:
-    sha: d157f0d6005d
+  11:
+    sha: 22eb87b1893e
     taught:
       - [13-working-with-the-agent.md, "Record each ruling in your words"]
 method:
