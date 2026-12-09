@@ -209,4 +209,4 @@ Four connected repositories make one product. A knowledge service answers like a
 | 12 | A check allowance belongs to one route: name the route that holds the sentence |
 | 7 | A test of equal boxes also measures where the text starts inside each box |
 | 7 | Asked for pictures over words: cut the text, then draw what is left |
-| 7 | A table converter that pairs Word and Markdown by text must also check the row shape before it merges a cell |
+| 7 | Pairing tables by text: check the row shape before a merge |
