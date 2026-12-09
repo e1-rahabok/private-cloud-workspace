@@ -503,3 +503,14 @@ In allocation, if you show all 3 classes of service at the same time, then the r
 - In the Allocation card the three classes share one scale for the CPU and one for the memory, so the lengths compare. The three regions of a class are all stretched by that class's overcommit. With the catalog's defaults, Bronze CPU is three times Gold CPU and Bronze memory is 1.4 times Gold memory.
 - Every number of the Allocation card is in the unit of its line (vCPU for the CPU, GB for the memory).
 - Not in force until the isvara pull request merges and QA has checked the page.
+
+## The capacity planner, step 4: title of the bar and narrower class cards
+
+The author, 2026-12-09, in the project thread, with a screenshot of step 4: "Since the full screen horizontal bar is actually a count of the VM, it should be visually clear it's a count. Have a title, something like "Total number of VMs".
+
+Overall, the visual is 3 cards, then a long horizontal bar, then 3 cards. It looks like Gold is paired with Allocation, Silver is a peer to Reservation. One solution to break the visual mapping is to make the first row shorter. So the Gold, Silver, and Bronze cards become narrower."
+
+**Result:**
+- The long bar of step 4 has a title, "Total number of VMs", with the total next to it.
+- The Gold, Silver and Bronze cards of step 4 are narrower than the three model cards under them, so that no class card sits above a model card.
+- Not in force until the isvara pull request merges and QA has checked the page.
