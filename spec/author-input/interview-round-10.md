@@ -386,3 +386,16 @@ Make sense? Agree?"
 - Removed: the trail above the title, the sentence under it, every "Takes from" and "Gives" line, the card "If the host ran one class", the Reset button, and the buttons Ask about this plan, Copy as Markdown and Print report. This overrides R-TOOL-009 for this page. The two cards "In the guide" and "Sources of the numbers" become one card, Reference.
 - The reservation and expected peak of each class sit in a fold in step 1: they are inputs, and a reader who sets them needs them.
 - Not in force until the isvara pull request merges and QA has checked the page.
+
+## The capacity planner gets a sixth step, the cluster
+
+The author, 2026-12-09, in the project thread, with a screenshot of step 2, ESXi host total capacity, showing hosts in the cluster and hosts kept for HA: "The last 2 rows are not about a host. It's about the cluster. Cluster should be Step 6. It's simple as it's simply about adding Availability to Capacity.
+Visualize accordingly. Clearly color the 2 purpose: availability pillars and capacity pillars of operations
+
+Makes sense?"
+
+**Result:**
+- "Hosts in the cluster" and "Hosts kept for HA" leave step 2, which keeps the cores, the speed and the memory of one host. They become step 6, Cluster, which comes after the summary.
+- Step 6 is drawn as a sum: the hosts that run VMs (capacity) plus the hosts kept for HA (availability) make the cluster. The two pillars of operations, capacity and availability, each have a colour of their own.
+- The summary at step 5 is for one host; step 6 shows how many VMs the cluster holds. The map has six boxes.
+- Not in force until the isvara pull request merges and QA has checked the page.
