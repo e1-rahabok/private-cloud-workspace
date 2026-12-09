@@ -416,3 +416,27 @@ After the field 2.5 GHz, add an explanation "This is the base nominal clock spee
 - "Physical memory" becomes "Memory".
 - Under the field "CPU speed" the page says: "This is the base nominal clock speed. Turbo Boost and Hyper-Threading can impact the actual available CPU cycles".
 - Not in force until the isvara pull request merges and QA has checked the page.
+
+## The capacity planner, step 3: hypervisor and buffer
+
+The author, 2026-12-09, in the project thread, with a screenshot of step 3: "Change the line "What is left after the hypervisor, read three ways." to "Specify the numbers you want to set aside for hypervisors (ESXi, vSAN, NSX, NSX EDP, vSphere Replication).
+
+Change "Hypervisor CPU overhead" to "Hypervisor CPU".
+Change "System CPU reservation" to "Hypervisor CPU".
+Change "Hypervisor memory overhead" to "Hypervisor Memory"
+
+Add "Buffer".
+Usable Capacity = Total Physical - Hypervisor - Buffer.
+It needs to appear in the graphical "bar". Different color.
+The bar should have 3 regions:
+Hypervisor | Usable | Buffer.
+So buffer and hypervisor are on the opposite site. Hypervisor at the bottom, buffer at the top.
+
+Buffer is an additional cushion added as part of overall capacity planning. It's used to control the usable capacity."
+
+**Result:**
+- The sentence under the title of step 3 is the one above.
+- Labels: "Hypervisor CPU" (threads), "Hypervisor CPU" (GHz, the old "System CPU reservation"), "Hypervisor Memory".
+- A new setting, "Buffer": a cushion added in capacity planning, which sets the usable capacity. Usable capacity is total physical capacity minus hypervisor minus buffer.
+- The bar has three regions in three colours: Hypervisor at the bottom, Usable, Buffer at the top.
+- Not in force until the isvara pull request merges and QA has checked the page.
