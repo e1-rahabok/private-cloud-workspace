@@ -456,3 +456,11 @@ Buffer should be in %, not absolute amount."
 - The small text "ESXi + vSAN + NSX" under the first Hypervisor CPU field is removed.
 - The buffer fields are percentages of the total physical capacity. The CPU buffer applies to both CPU bars.
 - Not in force until the isvara pull request merges and QA has checked the page.
+
+## The capacity planner, step 2: two columns
+
+The author, 2026-12-09, in the project thread, with a screenshot of step 2: "Does it make sense to leave a big white space? I think it's better to have 2 columns. 1 for CPU, 1 for memory."
+
+**Result:**
+- Step 2 has two columns side by side: CPU (cores, threads per core, speed with its note) and Memory.
+- Not in force until the isvara pull request merges and QA has checked the page.
