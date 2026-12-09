@@ -3,7 +3,7 @@
 # Reread the chapter, change it when the new text needs it, then put the new sha here. A file or rule with no entry fails.
 rules:
   1:
-    sha: 9781548cfb3f
+    sha: 87c57c8c1063
     taught:
       - [13-working-with-the-agent.md, "Reads the default branch before saying work is done"]
       - [13-working-with-the-agent.md, "Correcting the agent"]
@@ -13,11 +13,11 @@ rules:
     taught:
       - [12-slices-and-sessions.md, "Reads the map, the contracts, the roadmap"]
   3:
-    sha: 7b5befd30bfa
+    sha: ca50909a0bee
     taught:
       - [13-working-with-the-agent.md, "Facts of your field"]
   4:
-    sha: b1fef7893639
+    sha: ed7a73713665
     taught:
       - [13-working-with-the-agent.md, "Before the agent asks you to act, it tries"]
       - [13-working-with-the-agent.md, "Ask for knowledge, and decide the rest"]
@@ -51,7 +51,7 @@ rules:
       - [13-working-with-the-agent.md, "Hand-offs and verdicts are not project files"]
       - [13-working-with-the-agent.md, "Place of rules and facts"]
   11:
-    sha: 22eb87b1893e
+    sha: 6f53d1e54ff6
     taught:
       - [13-working-with-the-agent.md, "Record each ruling in your words"]
 method:
