@@ -480,3 +480,15 @@ Then, on the plan to strip the map to its name and figure: "why remove the icon?
 - In the map, step 2 is named "ESXi Total Capacity" and step 3 "ESXi Usable Capacity". The step cards below keep their full titles.
 - The arrows between the boxes are larger and bolder.
 - Not in force until the isvara pull request merges and QA has checked the page.
+
+## The Book's tables: column widths, merged rows and header rows
+
+The author, 2026-12-09, in the project thread, with three screenshots of the Naming Complexity table and its follow-on tables, pink lines marking where column 1 should end: "Review the columns width in various table.\n\n# Problem 1:\n1 column is wraps around too many but the other has too much space. Attached are example. I'd readjust the column 1 width to around the pink line.\n\n# Problem 2:\nrow are not merged. In the attached example, the row "choices" span 3 rows. The 3 rows should be merged."
+
+Then, with three screenshots of tables whose header row is bold on some tables and plain on others: "Some tables have heading format, but others don't. I think the source MS word has Table Heading styles, so it seems like a translation issue."
+
+**Result:**
+- Column 1 of a Book table is as wide as its labels need, about 16 to 26 percent of the table, and the last column takes the rest. Every table on the Book pages follows one rule.
+- A label that Word merges down several rows is one cell on the site, spanning those rows. The fix is in Agent E2's converter, never in the Word books.
+- A first row that the Word books style as Table heading is a header row on the site, bold and shaded like the others.
+- Not in force until the pull requests of Agent E2, isvara and this repository merge and QA has checked the pages.
