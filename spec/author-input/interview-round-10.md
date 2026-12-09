@@ -440,3 +440,19 @@ Buffer is an additional cushion added as part of overall capacity planning. It's
 - A new setting, "Buffer": a cushion added in capacity planning, which sets the usable capacity. Usable capacity is total physical capacity minus hypervisor minus buffer.
 - The bar has three regions in three colours: Hypervisor at the bottom, Usable, Buffer at the top.
 - Not in force until the isvara pull request merges and QA has checked the page.
+
+## The capacity planner, step 3: second CPU bar, no hint, buffer in percent
+
+The author, 2026-12-09, in the project thread, with a screenshot of step 3: "You miss 1 bar. The CPU has 2 bars.
+
+In the first line.
+Hypervisor CPU
+ESXi + vSAN + NSX
+Remove "ESXi + vSAN + NSX".
+Buffer should be in %, not absolute amount."
+
+**Result:**
+- Step 3 shows two bars for the CPU, one in threads and one in GHz, as the fields do, and one for memory.
+- The small text "ESXi + vSAN + NSX" under the first Hypervisor CPU field is removed.
+- The buffer fields are percentages of the total physical capacity. The CPU buffer applies to both CPU bars.
+- Not in force until the isvara pull request merges and QA has checked the page.
