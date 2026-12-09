@@ -464,3 +464,19 @@ The author, 2026-12-09, in the project thread, with a screenshot of step 2: "Doe
 **Result:**
 - Step 2 has two columns side by side: CPU (cores, threads per core, speed with its note) and Memory.
 - Not in force until the isvara pull request merges and QA has checked the page.
+
+## The capacity planner, the map of six steps: fewer words, bolder arrows
+
+The author, 2026-12-09, in the project thread, with a screenshot of the map of six steps in which the heading "Follow the six steps", the line "Step 1", and the word "host" in the names of steps 2 and 3 are underlined: "The summary row is too verbose. It has 6 cards, so texts must be minimized. Remove all the texts I underlined.
+ESXi host total physical capacity --> ESXi Total Capacity.
+The above makes it shorter. The big, actual card can remain in full as it occupies the entire width.
+
+For examples, no need to say Step 1, Step 2. Simply make the arrow larger or bolder instead."
+
+Then, on the plan to strip the map to its name and figure: "why remove the icon? They are useful. It is the texts that are too many"
+
+**Result:**
+- The map loses its heading "Follow the six steps" and the "Step n" line of each box. The icons stay.
+- In the map, step 2 is named "ESXi Total Capacity" and step 3 "ESXi Usable Capacity". The step cards below keep their full titles.
+- The arrows between the boxes are larger and bolder.
+- Not in force until the isvara pull request merges and QA has checked the page.
