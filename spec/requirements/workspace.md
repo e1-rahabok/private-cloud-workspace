@@ -838,7 +838,7 @@ Milestone: M4.6.
 - And the rest of the method is in the task files of [method/](../../method), each read when the task matches the list in CLAUDE.md
 - And a thread reports only what is done and merged, and a correction by the author reaches a pull request that writes the rule or the check in the same turn
 - And the flagged phrases fail a promise of a change, such as "from now on" or "in future" followed by "I", "we" or a role, and "I will make sure", in committed text
-- And the hook prints the numbered rules at every prompt
+- And CLAUDE.md is loaded once at the start of a thread and the hook does not print it again at each prompt, which cost about 700 tokens a prompt for text already in context (a design choice of 2026-12-09, to cut token use)
 - And every ruling of the author is written word for word into [spec/author-input](../author-input) and into the requirement or roadmap line it changes, in the same session and before any thread acts on it
 - And before each build hand-off the architect re-reads the author's input and the settled answers for rulings on the build's subject, and QA checks that the hand-off's requirements match them
 - And a thread that is told a ruling checks the specification first, and when the ruling is missing sends it to the architect to record and waits
