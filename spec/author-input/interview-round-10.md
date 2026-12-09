@@ -481,6 +481,47 @@ Then, on the plan to strip the map to its name and figure: "why remove the icon?
 - The arrows between the boxes are larger and bolder.
 - Not in force until the isvara pull request merges and QA has checked the page.
 
+## The capacity planner, step 3: the three model cards
+
+The author, 2026-12-09, in the project thread, with a screenshot of step 3: "The 3 cards should have 3 components also (hypervisor, usable, buffer) also. It's showing 1 number only, which is confusing.
+
+Inside the allocation card, it should be grouped by Class of Service."
+
+**Result:**
+- Each of the three cards (Allocation, Reservation, Utilisation) shows its bars in three regions, hypervisor, usable and buffer, with the three numbers, as the bars above the cards do.
+- In the Allocation card the lines are grouped by Class of Service: Gold, Silver, Bronze, each with its CPU line and its memory line.
+- Not in force until the isvara pull request merges and QA has checked the page.
+
+## The capacity planner, step 3: the bars of the model cards
+
+The author, 2026-12-09, in the project thread, with screenshots of the three cards: "The total in the bars do not make sense. Total is hypervisor + usable + buffer. The grey part should not exist. What's the grey part for?
+
+In allocation, if you show all 3 classes of service at the same time, then the relative length of the bar should be meaningful. Bronze CPU should be 3x of gold, while Bronze memory should be 1.4x."
+
+**Result:**
+- The bar of each line is the total: hypervisor plus usable plus buffer. It has no grey part.
+- In the Allocation card the three classes share one scale for the CPU and one for the memory, so the lengths compare. The three regions of a class are all stretched by that class's overcommit. With the catalog's defaults, Bronze CPU is three times Gold CPU and Bronze memory is 1.4 times Gold memory.
+- Every number of the Allocation card is in the unit of its line (vCPU for the CPU, GB for the memory).
+- Not in force until the isvara pull request merges and QA has checked the page.
+
+## The capacity planner, step 4: title of the bar and narrower class cards
+
+The author, 2026-12-09, in the project thread, with a screenshot of step 4: "Since the full screen horizontal bar is actually a count of the VM, it should be visually clear it's a count. Have a title, something like "Total number of VMs".
+
+Overall, the visual is 3 cards, then a long horizontal bar, then 3 cards. It looks like Gold is paired with Allocation, Silver is a peer to Reservation. One solution to break the visual mapping is to make the first row shorter. So the Gold, Silver, and Bronze cards become narrower."
+
+**Result:**
+- The long bar of step 4 has a title, "Total number of VMs", with the total next to it.
+- The Gold, Silver and Bronze cards of step 4 are narrower than the three model cards under them, so that no class card sits above a model card.
+- Not in force until the isvara pull request merges and QA has checked the page.
+
+## The capacity planner, step 3: the Gold bars of the allocation card
+
+The author, 2026-12-09, in the project thread, with a screenshot of the allocation card: "The gold should be equal length as that's the first thing user sees . The silver and bronze can vary accordingly."
+
+**Result:**
+- In the Allocation card the Gold CPU bar and the Gold memory bar have the same length. Silver and Bronze are drawn longer or shorter in proportion to Gold of the same resource, so Bronze CPU stays three times Gold CPU and Bronze memory 1.4 times Gold memory with the catalog's defaults.
+- Not in force until the isvara pull request merges and QA has checked the page.
 ## The Book's tables: column widths, merged rows and header rows
 
 The author, 2026-12-09, in the project thread, with three screenshots of the Naming Complexity table and its follow-on tables, pink lines marking where column 1 should end: "Review the columns width in various table.\n\n# Problem 1:\n1 column is wraps around too many but the other has too much space. Attached are example. I'd readjust the column 1 width to around the pink line.\n\n# Problem 2:\nrow are not merged. In the attached example, the row "choices" span 3 rows. The 3 rows should be merged."
