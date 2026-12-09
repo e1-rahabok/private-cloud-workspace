@@ -514,3 +514,11 @@ Overall, the visual is 3 cards, then a long horizontal bar, then 3 cards. It loo
 - The long bar of step 4 has a title, "Total number of VMs", with the total next to it.
 - The Gold, Silver and Bronze cards of step 4 are narrower than the three model cards under them, so that no class card sits above a model card.
 - Not in force until the isvara pull request merges and QA has checked the page.
+
+## The capacity planner, step 3: the Gold bars of the allocation card
+
+The author, 2026-12-09, in the project thread, with a screenshot of the allocation card: "The gold should be equal length as that's the first thing user sees . The silver and bronze can vary accordingly."
+
+**Result:**
+- In the Allocation card the Gold CPU bar and the Gold memory bar have the same length. Silver and Bronze are drawn longer or shorter in proportion to Gold of the same resource, so Bronze CPU stays three times Gold CPU and Bronze memory 1.4 times Gold memory with the catalog's defaults.
+- Not in force until the isvara pull request merges and QA has checked the page.
