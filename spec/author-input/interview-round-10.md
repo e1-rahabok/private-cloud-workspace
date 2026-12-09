@@ -480,3 +480,14 @@ Then, on the plan to strip the map to its name and figure: "why remove the icon?
 - In the map, step 2 is named "ESXi Total Capacity" and step 3 "ESXi Usable Capacity". The step cards below keep their full titles.
 - The arrows between the boxes are larger and bolder.
 - Not in force until the isvara pull request merges and QA has checked the page.
+
+## The capacity planner, step 3: the three model cards
+
+The author, 2026-12-09, in the project thread, with a screenshot of step 3: "The 3 cards should have 3 components also (hypervisor, usable, buffer) also. It's showing 1 number only, which is confusing.
+
+Inside the allocation card, it should be grouped by Class of Service."
+
+**Result:**
+- Each of the three cards (Allocation, Reservation, Utilisation) shows its bars in three regions, hypervisor, usable and buffer, with the three numbers, as the bars above the cards do.
+- In the Allocation card the lines are grouped by Class of Service: Gold, Silver, Bronze, each with its CPU line and its memory line.
+- Not in force until the isvara pull request merges and QA has checked the page.
