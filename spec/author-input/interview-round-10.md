@@ -491,3 +491,15 @@ Inside the allocation card, it should be grouped by Class of Service."
 - Each of the three cards (Allocation, Reservation, Utilisation) shows its bars in three regions, hypervisor, usable and buffer, with the three numbers, as the bars above the cards do.
 - In the Allocation card the lines are grouped by Class of Service: Gold, Silver, Bronze, each with its CPU line and its memory line.
 - Not in force until the isvara pull request merges and QA has checked the page.
+
+## The capacity planner, step 3: the bars of the model cards
+
+The author, 2026-12-09, in the project thread, with screenshots of the three cards: "The total in the bars do not make sense. Total is hypervisor + usable + buffer. The grey part should not exist. What's the grey part for?
+
+In allocation, if you show all 3 classes of service at the same time, then the relative length of the bar should be meaningful. Bronze CPU should be 3x of gold, while Bronze memory should be 1.4x."
+
+**Result:**
+- The bar of each line is the total: hypervisor plus usable plus buffer. It has no grey part.
+- In the Allocation card the three classes share one scale for the CPU and one for the memory, so the lengths compare. The three regions of a class are all stretched by that class's overcommit. With the catalog's defaults, Bronze CPU is three times Gold CPU and Bronze memory is 1.4 times Gold memory.
+- Every number of the Allocation card is in the unit of its line (vCPU for the CPU, GB for the memory).
+- Not in force until the isvara pull request merges and QA has checked the page.
