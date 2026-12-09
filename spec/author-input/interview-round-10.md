@@ -399,3 +399,20 @@ Makes sense?"
 - Step 6 is drawn as a sum: the hosts that run VMs (capacity) plus the hosts kept for HA (availability) make the cluster. The two pillars of operations, capacity and availability, each have a colour of their own.
 - The summary at step 5 is for one host; step 6 shows how many VMs the cluster holds. The map has six boxes.
 - Not in force until the isvara pull request merges and QA has checked the page.
+
+## The capacity planner, step 2: title, threads per core, clock note
+
+The author, 2026-12-09, in the project thread, with a screenshot of step 2: "The 2 green rectangle serves no purpose. Remove it.
+
+Change line title to "ESXi host total physical capacity"
+The line "One physical host, before the hypervisor takes its share." is AI-speak. Remove it.
+Add CPU thread under CPU Cores. Default value is 2x.
+Remove "Physical" from "Physical memory".
+After the field 2.5 GHz, add an explanation "This is the base nominal clock speed. Turbo Boost and Hyper-Threading can impact the actual available CPU cycles""
+
+**Result:**
+- Step 2 is titled "ESXi host total physical capacity", in the step and in its box of the map. The picture of one host and the sentence under the title are removed.
+- A new field, "CPU threads per core", sits under "CPU cores", with the default 2. The page now takes the threads of a host from this field, as cores times threads per core. Before, the maths fixed it at 2.
+- "Physical memory" becomes "Memory".
+- Under the field "CPU speed" the page says: "This is the base nominal clock speed. Turbo Boost and Hyper-Threading can impact the actual available CPU cycles".
+- Not in force until the isvara pull request merges and QA has checked the page.
