@@ -1,7 +1,7 @@
 """The mandatory core of CLAUDE.md stays short, and each of its rules names its check (the rules trim, R-WS-041).
 
     python tools/core_rules.py            # exit 1 when the core is too long or a rule has no check
-    python tools/core_rules.py --print    # print the rules; the hook runs it at every prompt
+    python tools/core_rules.py --print    # print the rules (no hook runs it any more)
 
 Limits: at most 11 numbered rules, 20 lines that are not blank and 530 words (the size of the core on 2026-12-09: a new rule means merging or removing one), and every numbered rule holds "Checked by:".
 The limits are here so the core cannot grow back without a visible change to this file.

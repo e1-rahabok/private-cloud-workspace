@@ -305,7 +305,7 @@ The blockers of M5 to M9, who clears each, the author's one list of steps and th
 ### M4.6 Rules trimmed to a short core: in progress
 
 - **Approved:** by the author on 2026-12-03 ("You decide. You know your own needs best").
-- **Outcome:** CLAUDE.md is a core of 12 rules that each name their check, printed at every prompt. The rest of the method is in task files read when the task matches. No thread promises a change it has not merged.
+- **Outcome:** CLAUDE.md is a core of 12 rules that each name their check. The rest of the method is in task files read when the task matches. No thread promises a change it has not merged.
 - **Needs:** nothing from the author to start.
 - **Runs:** in a cloud session. No paid step, no model call, no lab.
 - **In plain words:** the rule files were too long to tell mandatory rules from secondary ones. This milestone cuts what a thread reads first from about 5,900 words to about 900, and moves the rest into files it reads for a matching task.
