@@ -533,3 +533,12 @@ Then, with three screenshots of tables whose header row is bold on some tables a
 - A label that Word merges down several rows is one cell on the site, spanning those rows. The fix is in Agent E2's converter, never in the Word books.
 - A first row that the Word books style as Table heading is a header row on the site, bold and shaded like the others.
 - Not in force until the pull requests of Agent E2, isvara and this repository merge and QA has checked the pages.
+
+## The two workbooks: one copy
+
+The author, 2026-12-12, in the project thread, when asked whether the repository's copy of the Cost and Price workbook should match the copy in the store: "there should only be 1 copy actually."
+
+**Result:**
+- The two workbooks (Capacity Planning worksheet and Cost and Price calculator) have one copy: the one in the media store under `downloads/`, which the author uploads (R-DEPLOY-005, "Use the vercel copy only.").
+- The copies under `build/website/site-logic/calculators/workbooks/` in the isvara repository are removed, with the uses that read them: the upload script's list of workbooks and the download route's local-disk fallback.
+- Not in force until the isvara pull request merges and QA has checked it.
