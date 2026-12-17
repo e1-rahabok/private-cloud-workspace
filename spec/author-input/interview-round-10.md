@@ -552,3 +552,13 @@ The author, 2026-12-17, in the project thread: "The top bar charts is confusing.
 - Three numbers sit under each bar, for hypervisor, usable and buffer, as in the reservation and utilisation cards.
 - The second bar is named CPU Compute Cycles; GHz stays as the unit after its numbers.
 - Recorded in the isvara pull request that changes `requirements/tools.md` and the wording file. Not in force until it merges and QA has checked the page.
+
+## The count cards of step 4 in the capacity planner
+
+The author, 2026-12-17, in the project thread: "At the most, the number of VMs per ESXi is 3 digits. Reduce the width of the field. Make the card 2 lines instead of 3. So the title (e.g. Gold) is on the same line with the field. Make the card wider is needed as there is space to lengthen. Same font size. Make the icon bigger, so it's easier to see. Make the calculated text "0% of the mix" easier to see. The grey + serif make it hard to read."
+
+**Result:**
+- Each card has two lines: the picture, the class name and a field of three digits on the first; the share of the mix on the second.
+- The card is wider, the fonts of the name and the number stay the same size, and the picture is larger.
+- The share of the mix is dark and bold, in the page's own font.
+- Built in isvara pull request 299. Not in force until it merges and QA has checked the page.
