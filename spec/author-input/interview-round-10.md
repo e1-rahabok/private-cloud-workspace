@@ -542,3 +542,13 @@ The author, 2026-12-12, in the project thread, when asked whether the repository
 - The two workbooks (Capacity Planning worksheet and Cost and Price calculator) have one copy: the one in the media store under `downloads/`, which the author uploads (R-DEPLOY-005, "Use the vercel copy only.").
 - The copies under `build/website/site-logic/calculators/workbooks/` in the isvara repository are removed, with the uses that read them: the upload script's list of workbooks and the download route's local-disk fallback.
 - Not in force until the isvara pull request merges and QA has checked it.
+
+## The bars of step 3 in the capacity planner: the total is the reference
+
+The author, 2026-12-17, in the project thread: "The top bar charts is confusing. For example, it's showing 101 threads as if that's the total. While it's technically correct, usable capacity does not exist in isolation. Total should always be the reference. So the total length = total capacity. In this case, usable only refers to the green part. Follow the bottom ones, as they do it better. This means the CPU Threads, CPU GHz, and memory should follow the UI of Reservation or Utilization. 3 numbers, not 1. Placed below the bar. Rename "CPU GHz" to "CPU Compute Cycles". GHz is a unit."
+
+**Result:**
+- Each of the three bars under the fields of step 3 is the total physical capacity from end to end, with no number above it for the usable part alone.
+- Three numbers sit under each bar, for hypervisor, usable and buffer, as in the reservation and utilisation cards.
+- The second bar is named CPU Compute Cycles; GHz stays as the unit after its numbers.
+- Recorded in the isvara pull request that changes `requirements/tools.md` and the wording file. Not in force until it merges and QA has checked the page.
