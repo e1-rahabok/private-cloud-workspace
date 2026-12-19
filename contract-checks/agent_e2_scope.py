@@ -33,7 +33,7 @@ CALLERS = ("private-cloud-manager", "isvara", "PCM-Adapter")
 FLOW_KINDS = ("health-check", "troubleshooting", "decision-tree")
 LISTS = ("answered_with_flow", "answered_from_knowledge", "thin", "outside_scope")
 REQUIRED = {
-    "answered_with_flow": ("id", "question", "object", "kind", "flow", "examples"),
+    "answered_with_flow": ("id", "question", "object", "kind", "flow", "entered_from", "hands_off_to", "examples"),
     "answered_from_knowledge": ("id", "question", "examples"),
     "thin": ("id", "what", "holds", "source"),
     "outside_scope": ("id", "what", "examples", "source", "answer"),
@@ -74,7 +74,8 @@ def check_scope(scope, flows: dict[str, str], ids: set[str], kb: Path) -> list[s
     """Problems of the scope file against the flow files and knowledge files; an empty list means it holds."""
     if not isinstance(scope, dict):
         return ["scope.yaml does not parse to four lists"]
-    out = [f"scope.yaml has no list {n}" for n in LISTS if not isinstance(scope.get(n), list)]
+    out = [f"scope.yaml has the key {k}; it holds the four lists only" for k in scope if k not in LISTS]
+    out += [f"scope.yaml has no list {n}" for n in LISTS if not isinstance(scope.get(n), list)]
     entry_ids: dict[str, str] = {}
     for name in LISTS:
         for n, e in enumerate(scope.get(name) or [], 1):
@@ -82,7 +83,8 @@ def check_scope(scope, flows: dict[str, str], ids: set[str], kb: Path) -> list[s
                 out.append(f"scope.yaml {name} entry {n} is not a mapping")
                 continue
             who = f"{name} entry {e.get('id', n)}"
-            out += [f"scope.yaml {who} has no {k}" for k in REQUIRED[name] if not e.get(k)]
+            out += [f"scope.yaml {who} has no {k}" for k in REQUIRED[name]
+                    if not e.get(k) and not (k in ("entered_from", "hands_off_to") and isinstance(e.get(k), list))]
             if name == "answered_from_knowledge" and not (e.get("folders") or e.get("files")):
                 out.append(f"scope.yaml {who} names no folders or files")
             if e.get("id"):

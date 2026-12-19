@@ -14,8 +14,8 @@ FLOWS = {"a/troubleshooting/one": "troubleshooting", "a/two-health-check": "heal
 IDS = set(FLOWS) | {"a/file-x"}
 GOOD = {
     "answered_with_flow": [
-        {"id": "one", "question": "q", "object": "VirtualMachine", "kind": "troubleshooting", "flow": "a/troubleshooting/one", "examples": ["w"]},
-        {"id": "two", "question": "q", "object": "VirtualMachine", "kind": "health-check", "flow": "a/two-health-check", "examples": ["w"]},
+        {"id": "one", "question": "q", "object": "VirtualMachine", "kind": "troubleshooting", "flow": "a/troubleshooting/one", "entered_from": [], "hands_off_to": [], "examples": ["w"]},
+        {"id": "two", "question": "q", "object": "VirtualMachine", "kind": "health-check", "flow": "a/two-health-check", "entered_from": [], "hands_off_to": [], "examples": ["w"]},
     ],
     "answered_from_knowledge": [{"id": "k", "question": "q", "files": ["a/file-x"], "examples": ["w"]}],
     "thin": [{"id": "t", "what": "w", "holds": "h", "source": "s"}],
@@ -48,6 +48,14 @@ class PlantedBreaks(unittest.TestCase):
     def test_a_missing_field_fails(self):
         out = broken(lambda s: s["thin"][0].pop("source"))
         self.assertTrue(any("thin entry t has no source" in m for m in out), out)
+
+    def test_an_outside_scope_entry_without_an_answer_fails(self):
+        out = broken(lambda s: s["outside_scope"][0].pop("answer"))
+        self.assertTrue(any("outside_scope entry o has no answer" in m for m in out), out)
+
+    def test_another_top_level_key_fails(self):
+        out = broken(lambda s: s.update(meta={"id": "x"}))
+        self.assertTrue(any("key meta" in m for m in out), out)
 
     def test_a_missing_list_fails(self):
         out = broken(lambda s: s.pop("outside_scope"))
