@@ -19,7 +19,7 @@ GOOD = {
     ],
     "answered_from_knowledge": [{"id": "k", "question": "q", "files": ["a/file-x"], "examples": ["w"]}],
     "thin": [{"id": "t", "what": "w", "holds": "h", "source": "s"}],
-    "outside_scope": [{"id": "o", "what": "w", "source": "s"}],
+    "outside_scope": [{"id": "o", "what": "w", "examples": ["w"], "source": "s", "answer": "a"}],
 }
 
 

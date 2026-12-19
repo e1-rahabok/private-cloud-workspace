@@ -36,7 +36,7 @@ REQUIRED = {
     "answered_with_flow": ("id", "question", "object", "kind", "flow", "examples"),
     "answered_from_knowledge": ("id", "question", "examples"),
     "thin": ("id", "what", "holds", "source"),
-    "outside_scope": ("id", "what", "source"),
+    "outside_scope": ("id", "what", "examples", "source", "answer"),
 }
 # A caller names a flow by its file id. These shapes name a flow file even when the file is gone or renamed.
 FLOW_SHAPE = re.compile(r"\b(?:vsphere|guest-os|vcf-operations|sp5-framework)/[a-z0-9][a-z0-9/-]*[a-z0-9]")
