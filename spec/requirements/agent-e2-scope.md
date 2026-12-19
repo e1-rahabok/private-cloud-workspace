@@ -8,7 +8,7 @@ Why: PCM, isvara.io and a larger program each name Agent E2 flows in their code 
 
 Source: DESIGN-38; DESIGN-5 (every contract has a check); the author, 2026-12-19: "I assume this is part of your overall software architecture. I agree."
 
-- Given agent-e2's `ai-knowledge/catalog/scope.yaml` and its flow files, and the specification or code of each consumer that names a flow
+- Given agent-e2's [`ai-knowledge/catalog/scope.yaml`](https://github.com/e1-rahabok/agent-e2/blob/main/ai-knowledge/catalog/scope.yaml) and its flow files, and the specification or code of each consumer that names a flow
 - When the check `agent_e2_scope.py` in contract-checks runs
 - Then the file parses to the four lists of R-E2-041: `answered_with_flow`, `answered_from_knowledge`, `thin` and `outside_scope`, with the fields that requirement names
 - And every flow file of agent-e2 has exactly one entry in `answered_with_flow`

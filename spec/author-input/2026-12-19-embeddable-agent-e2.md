@@ -29,14 +29,14 @@ Document why we need the mapping file, and how to use it. Add it to the repo. Th
 - "One problem in the code" becomes R-E2-039: the exact computations leave the agent module, so a host can import them alone.
 - "How to make it easier to understand and customize" becomes R-E2-040: one file for each stage of the answer, and the benchmark-only modes leave the harness.
 - The facts on cutting Agent E2 into skills, the reason for the mapping file and how to use it become one section of agent-e2's ARCHITECTURE.md (R-E2-042). The author's title says "degrades the knowledge quality". Cutting changes no knowledge. It changes what the model reads. The section is titled "Why cutting Agent E2 into skills lowers answer quality".
-- The mapping file is the scope file, `ai-knowledge/catalog/scope.yaml` (R-E2-041). PCM, isvara.io and a larger program read it, and they are its examples (contract C6, R-E2-044).
+- The mapping file is the scope file, [`ai-knowledge/catalog/scope.yaml`](https://github.com/e1-rahabok/agent-e2/blob/main/ai-knowledge/catalog/scope.yaml) (R-E2-041). PCM, isvara.io and a larger program read it, and they are its examples (contract C6, R-E2-044).
 - No change to [`ai-knowledge/`](https://github.com/e1-rahabok/agent-e2/tree/main/ai-knowledge) text, and none to images with text: both are out of this work. How to decide with numbers instead of guesses is left out.
 
 ## Where the scope file lives
 
 The author, 2026-12-19, wrote: "What I meant is the functional knowledge, such VMware or CPU. The scope file seems to be part of ai-knowledge. You decide as you are the architect."
 
-**Result:** the file sits at `ai-knowledge/catalog/scope.yaml`, beside the catalog. It is a table of what Agent E2 answers, and holds no VMware fact (DESIGN-38).
+**Result:** the file sits at [`ai-knowledge/catalog/scope.yaml`](https://github.com/e1-rahabok/agent-e2/blob/main/ai-knowledge/catalog/scope.yaml), beside the catalog. It is a table of what Agent E2 answers, and holds no VMware fact (DESIGN-38).
 
 ## How the specification is written
 

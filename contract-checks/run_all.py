@@ -34,6 +34,7 @@ CHECKS = [
     ("C3 Agent E2 API", HERE / "agent_e2_api.py", ["agent-e2", "private-cloud-manager"]),
     ("C4 Knowledge export", HERE / "knowledge_export.py", ["agent-e2"]),
     ("C5 Model gateway", HERE / "model_gateway.py", ["agent-e2"]),
+    ("C6 Scope file", HERE / "agent_e2_scope.py", ["agent-e2", "private-cloud-manager", "PCM-Adapter"]),
     ("R-WS-007 file names", TOOLS / "file_names.py", ["agent-e2", "PCM-Adapter", "private-cloud-manager"]),
     ("Forbidden names", TOOLS / "forbidden_names.py", ["agent-e2", "PCM-Adapter", "private-cloud-manager"]),
     ("R-WS-010 lab addresses", TOOLS / "lab_addresses.py", ["agent-e2", "PCM-Adapter", "private-cloud-manager"]),
