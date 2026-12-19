@@ -551,7 +551,7 @@ The author, 2026-12-17, in the project thread: "The top bar charts is confusing.
 - Each of the three bars under the fields of step 3 is the total physical capacity from end to end, with no number above it for the usable part alone.
 - Three numbers sit under each bar, for hypervisor, usable and buffer, as in the reservation and utilisation cards.
 - The second bar is named CPU Compute Cycles; GHz stays as the unit after its numbers.
-- Recorded in the isvara pull request that changes `requirements/tools.md` and the wording file. Not in force until it merges and QA has checked the page.
+- Recorded in the isvara pull request that changes [`requirements/tools.md`](https://github.com/e1-rahabok/isvara/blob/main/requirements/tools.md) and the wording file. Not in force until it merges and QA has checked the page.
 
 ## The count cards of step 4 in the capacity planner
 

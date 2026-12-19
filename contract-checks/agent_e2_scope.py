@@ -1,0 +1,165 @@
+# /// script
+# requires-python = ">=3.10"
+# dependencies = ["pyyaml"]
+# ///
+"""Check C6: Agent E2's scope file and its flow files agree, and every flow a caller names is in the scope file.
+
+Agent E2 owns the scope file (contract C6 in spec/design/system.md, R-E2-041, R-E2-044). The check reads agent-e2's
+ai-knowledge/catalog/scope.yaml and its knowledge files, and the clones of the callers (private-cloud-manager, isvara, PCM-Adapter).
+It fails when:
+  - the file does not parse to the four lists answered_with_flow, answered_from_knowledge, thin and outside_scope,
+    or an entry lacks a field R-E2-041 requires,
+  - a flow file (retriever_guide health-check, troubleshooting or decision-tree) has no entry, or has more than one,
+  - an entry names a flow, file or folder that does not exist,
+  - a caller names a flow id that is not an entry. A caller names a flow by its file id, in code or in a specification file.
+Exit 0: the contract holds. Exit 1: a difference. Exit 2: a repository could not be read.
+It reads local clones and connects to nothing.
+"""
+from __future__ import annotations
+
+import argparse
+import glob
+import re
+import subprocess
+import sys
+from pathlib import Path
+
+import yaml
+
+from knowledge_folder import knowledge_folder
+
+HERE = Path(__file__).resolve().parent
+CALLERS = ("private-cloud-manager", "isvara", "PCM-Adapter")
+FLOW_KINDS = ("health-check", "troubleshooting", "decision-tree")
+LISTS = ("answered_with_flow", "answered_from_knowledge", "thin", "outside_scope")
+REQUIRED = {
+    "answered_with_flow": ("id", "question", "object", "kind", "flow", "examples"),
+    "answered_from_knowledge": ("id", "question", "examples"),
+    "thin": ("id", "what", "holds", "source"),
+    "outside_scope": ("id", "what", "source"),
+}
+# A caller names a flow by its file id. These shapes name a flow file even when the file is gone or renamed.
+FLOW_SHAPE = re.compile(r"\b(?:vsphere|guest-os|vcf-operations|sp5-framework)/[a-z0-9][a-z0-9/-]*[a-z0-9]")
+SKIP_PARTS = ("node_modules/", "book/export/", "package-lock.json")
+MAX_BYTES = 2_000_000
+
+
+def metadata(path: Path) -> dict:
+    """The yaml block of a knowledge file's last section, '## Metadata'."""
+    text = path.read_text(encoding="utf-8")
+    m = list(re.finditer(r"\n## Metadata[ \t]*\n\s*```yaml[ \t]*\n", text))
+    if not m or not text.rstrip().endswith("```"):
+        return {}
+    return yaml.safe_load(text[m[-1].end():].rstrip().removesuffix("```")) or {}
+
+
+def knowledge_files(agent_e2: Path) -> tuple[dict[str, str], set[str]]:
+    """({flow id: kind}, every knowledge file id). The id is the path under the knowledge folder, without .md."""
+    root = agent_e2 / knowledge_folder(agent_e2)
+    flows, ids = {}, set()
+    for p in sorted(root.rglob("*.md")):
+        fid = p.relative_to(root).with_suffix("").as_posix()
+        ids.add(fid)
+        kind = metadata(p).get("retriever_guide")
+        if kind in FLOW_KINDS:
+            flows[fid] = kind
+    return flows, ids
+
+
+def as_list(value) -> list:
+    return value if isinstance(value, list) else [] if value is None else [value]
+
+
+def check_scope(scope, flows: dict[str, str], ids: set[str], kb: Path) -> list[str]:
+    """Problems of the scope file against the flow files and knowledge files; an empty list means it holds."""
+    if not isinstance(scope, dict):
+        return ["scope.yaml does not parse to four lists"]
+    out = [f"scope.yaml has no list {n}" for n in LISTS if not isinstance(scope.get(n), list)]
+    entry_ids: dict[str, str] = {}
+    for name in LISTS:
+        for n, e in enumerate(scope.get(name) or [], 1):
+            if not isinstance(e, dict):
+                out.append(f"scope.yaml {name} entry {n} is not a mapping")
+                continue
+            who = f"{name} entry {e.get('id', n)}"
+            out += [f"scope.yaml {who} has no {k}" for k in REQUIRED[name] if not e.get(k)]
+            if name == "answered_from_knowledge" and not (e.get("folders") or e.get("files")):
+                out.append(f"scope.yaml {who} names no folders or files")
+            if e.get("id"):
+                if e["id"] in entry_ids:
+                    out.append(f"scope.yaml id {e['id']} is used twice")
+                entry_ids[e["id"]] = name
+            out += [f"scope.yaml {who} names folder {f}, which does not exist" for f in as_list(e.get("folders"))
+                    if not (kb / f).is_dir()]
+            out += [f"scope.yaml {who} names file {f}, which does not exist" for f in as_list(e.get("files"))
+                    if f not in ids and not glob.glob(str(kb / (f + ".md")))]
+            if name == "answered_with_flow" and e.get("flow") and e["flow"] not in flows:
+                out.append(f"scope.yaml {who} names flow {e['flow']}, which is not a flow file")
+    entries = [e for e in scope.get("answered_with_flow") or [] if isinstance(e, dict)]
+    for flow in sorted(flows):
+        n = sum(1 for e in entries if e.get("flow") == flow)
+        if n != 1:
+            out.append(f"flow file {flow} has {n} entries in scope.yaml; it needs exactly one" if n else
+                       f"flow file {flow} has no entry in scope.yaml")
+    return out
+
+
+def named_flows(text: str, flows: dict[str, str], entry_flows: set[str]) -> set[str]:
+    """Flow ids a caller's text names: an existing flow file id, or a path of a flow's shape that is not an entry."""
+    found = set()
+    for token in FLOW_SHAPE.findall(text):
+        token = token.rstrip("/-")
+        if token in flows or token in entry_flows:
+            found.add(token)
+        elif re.search(r"/(troubleshooting|decision-tree)/[^/]{3,}$|-health-check$", token):  # x and y are placeholders
+            found.add(token)
+    return found
+
+
+def caller_problems(repo: Path, flows: dict[str, str], entry_flows: set[str]) -> list[str]:
+    tracked = subprocess.run(["git", "-C", str(repo), "ls-files"], capture_output=True, text=True)
+    if tracked.returncode != 0:
+        return [f"{repo.name}: cannot list its files"]
+    out = []
+    for rel in tracked.stdout.splitlines():
+        p = repo / rel
+        if any(s in rel for s in SKIP_PARTS) or not p.is_file() or p.stat().st_size > MAX_BYTES:
+            continue
+        try:
+            text = p.read_text(encoding="utf-8")
+        except (UnicodeDecodeError, OSError):
+            continue
+        for name in sorted(named_flows(text, flows, entry_flows) - entry_flows):
+            out.append(f"{repo.name}/{rel} names flow {name}, which has no entry in scope.yaml")
+    return out
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    ap.add_argument("--repos", type=Path, default=HERE.parents[1], help="the folder that holds the clones")
+    args = ap.parse_args()
+    agent_e2 = args.repos / "agent-e2"
+    path = agent_e2 / knowledge_folder(agent_e2) / "catalog" / "scope.yaml"
+    print("C6 scope file")
+    if not path.is_file():
+        print(f"ERROR: {path} not found")
+        return 2
+    flows, ids = knowledge_files(agent_e2)
+    scope = yaml.safe_load(path.read_text(encoding="utf-8"))
+    problems = check_scope(scope, flows, ids, agent_e2 / knowledge_folder(agent_e2))
+    entry_flows = {e.get("flow") for e in (scope or {}).get("answered_with_flow") or [] if isinstance(e, dict)}
+    for caller in CALLERS:
+        if (args.repos / caller).is_dir():
+            problems += caller_problems(args.repos / caller, flows, entry_flows)
+        else:
+            print(f"{caller} clone not found: its flow names are not checked (not run)")
+    entries = sum(len(scope[n]) for n in LISTS if isinstance(scope, dict) and isinstance(scope.get(n), list))
+    print(f"{entries} entries, {len(flows)} flow files")
+    for p in problems:
+        print("FAIL", p)
+    print(f"Scope file: {len(problems)} problem(s)")
+    return 1 if problems else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
