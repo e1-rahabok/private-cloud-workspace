@@ -86,7 +86,7 @@ FIELDS = {
 def item_problems(ids: set[str], reqs: dict[str, str], read_all: bool) -> list[str]:
     """Brief items and design choices: unique, with a reason, and naming only IDs that exist."""
     problems = []
-    known = ids | set(reqs) | {f"C{n}" for n in range(1, 6)}
+    known = ids | set(reqs) | {f"C{n}" for n in range(1, 7)}
     for path in (BRIEF, DESIGN):
         name = path.relative_to(ROOT).as_posix()
         if not path.exists():

@@ -84,6 +84,7 @@ Arrows: `-->` solid, `..>` dashed.
 | [workspace.md](requirements/workspace.md) | M2; R-WS-008 in M3; R-WS-020 in M5; R-WS-022 and R-WS-023 in M4 |
 | [kpi-definitions.md](requirements/kpi-definitions.md) | M2 (001 to 006; 004 dropped) |
 | [agent-e2-api.md](requirements/agent-e2-api.md) | M3 |
+| [agent-e2-scope.md](requirements/agent-e2-scope.md); agent-e2's [embedding.md](https://github.com/e1-rahabok/agent-e2/blob/main/project/requirements/embedding.md) | M4; R-E2-043 after release 1.0 |
 | [lab-build.md](requirements/lab-build.md) | After release 1.0 (SCOPE-17) |
 | agent-e2's [answer-service.md](https://github.com/e1-rahabok/agent-e2/blob/main/project/requirements/answer-service.md) | M3; R-E2-026 in M8 |
 | agent-e2's [clean-up.md](https://github.com/e1-rahabok/agent-e2/blob/main/project/requirements/clean-up.md) | M2 |
