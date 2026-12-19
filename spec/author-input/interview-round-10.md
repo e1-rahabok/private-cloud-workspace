@@ -551,7 +551,7 @@ The author, 2026-12-17, in the project thread: "The top bar charts is confusing.
 - Each of the three bars under the fields of step 3 is the total physical capacity from end to end, with no number above it for the usable part alone.
 - Three numbers sit under each bar, for hypervisor, usable and buffer, as in the reservation and utilisation cards.
 - The second bar is named CPU Compute Cycles; GHz stays as the unit after its numbers.
-- Recorded in the isvara pull request that changes `requirements/tools.md` and the wording file. Not in force until it merges and QA has checked the page.
+- Recorded in the isvara pull request that changes [`requirements/tools.md`](https://github.com/e1-rahabok/isvara/blob/main/requirements/tools.md) and the wording file. Not in force until it merges and QA has checked the page.
 
 ## The count cards of step 4 in the capacity planner
 
@@ -562,3 +562,12 @@ The author, 2026-12-17, in the project thread: "At the most, the number of VMs p
 - The card is wider, the fonts of the name and the number stay the same size, and the picture is larger.
 - The share of the mix is dark and bold, in the page's own font.
 - Built in isvara pull request 299. Not in force until it merges and QA has checked the page.
+
+## Ideation questions get an opinion first
+
+The author, 2026-12-19, in the project thread, after a question starting "Shouldn't Agent E2 have a list of skills" was answered with a written plan: "I was asking for your opinion, not for you to write down the plan. I need first to decide if it's a good IDEA or not. Read my prompt carefully. I said SHOULDN'T AGENT E2? I notice you're too eager to act. We're in ideation mode, not execution mode."
+
+**Result:**
+- A question that asks whether something should be, or whether it is a good idea, gets an opinion: a verdict, the reasons, the cost and the risk.
+- No plan, design document, file or pull request follows until the author says to write or build.
+- Written in method/replies-and-questions.md, section Replies to the author. Not in force until the pull request merges.

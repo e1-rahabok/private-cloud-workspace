@@ -210,3 +210,4 @@ Four connected repositories make one product. A knowledge service answers like a
 | 7 | A test of equal boxes also measures where the text starts inside each box |
 | 7 | Asked for pictures over words: cut the text, then draw what is left |
 | 7 | Pairing tables by text: check the row shape before a merge |
+| 13 | A question that asks if something is a good idea needs an opinion, not a plan or a file |
