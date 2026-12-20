@@ -67,3 +67,15 @@ The author reviewed the scope file. On the open question whether vSAN, NSX and "
 - In [`scope.yaml`](https://github.com/e1-rahabok/agent-e2/blob/main/ai-knowledge/catalog/scope.yaml), vSAN and NSX move from `thin` to `outside_scope`. The `vm-down` entry stays in `outside_scope`.
 - The three entries carry `roadmap: after release 1.0` (R-E2-041).
 - The knowledge for the three is a line of the roadmap, section After release 1.0.
+
+## Calling Agent E2 and copying Agent E2
+
+The author, 2026-12-20, wrote: "My take is https://github.com/e1-rahabok/agent-e2/blob/main/ARCHITECTURE.md should be split. There is the Agent E2 architecture itself. It's covering this repository only. There is "consuming" Agent E2 and "white labelling" Agent E2. Consuming means using or taking the repository as it is. Not duplicating. Agent E2 is prominently featured. "white labelling" means taking parts of the source code only. Deep integration. Full control + full responsibility over the knowledge as it's duplicated. Agent E2 does not appear at all. Think of a better name for the above 2. PCM and Isvara do no 1. It consumes Agent E2 as a whole. 1. in PCM. This should be documented in PCM. 2. in Isvara. This should be documented in Isvara. Isvara has a "duplicate" copy of the "human-knowledge" as it needs to present them in a book. The copy in Agent E2 is for human-expert-review, while the copy in isvara is for human-learning. For other AI system that covers other knowledge, they typically want to white label. This should be a separate file. Call it "Copying Agent E2 Knowledge" or something like that."
+
+On the architect's view and plan, the author wrote: "go. Merge"
+
+**Result:**
+- The two names are **calling Agent E2** (a caller takes Agent E2 as it is, through its service and its export, and Agent E2 is named) and **copying Agent E2** (a program takes a copy of parts of the code and the knowledge, owns them, and does not name Agent E2). "Consuming" is a VMware metric word (Memory Consumed) and "host" means the ESXi host (agent-e2's terms rule), so neither names a program that uses Agent E2.
+- agent-e2's ARCHITECTURE.md covers that repository only. A new file, COPYING.md, covers copying Agent E2 (R-E2-042).
+- PCM and isvara.io each document how they call Agent E2, in their own repository (R-E2-046). isvara.io's notes come through the export unchanged, at a pinned commit: Agent E2's copy is for an expert's review, isvara.io's for learning, and isvara.io edits none of them.
+- [`harness/host_inputs.py`](https://github.com/e1-rahabok/agent-e2/blob/main/harness/host_inputs.py) becomes `harness/pipeline_inputs.py`, and agent-e2's text stops using "host" for a program (R-E2-045).
