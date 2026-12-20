@@ -219,4 +219,4 @@ Four connected repositories make one product. A knowledge service answers like a
 | 7 | Pairing tables by text: check the row shape before a merge |
 | 12 | After a merge of main, take the pages you did not change from main again |
 | 7 | After a rewrite, measure retrieval before and after and name each lost file |
-| 12 | A pull request that names a roadmap line: the Roadmap line starts with the first words of the work line as written, and a body edit may not rerun the check |
+| 12 | Start the Roadmap line with the first words of the work line as written |
