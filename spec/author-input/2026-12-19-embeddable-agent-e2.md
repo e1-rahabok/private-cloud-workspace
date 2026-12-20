@@ -58,3 +58,12 @@ The author, 2026-12-19, wrote: "You're the architect. You know better". On the d
 - The build writes `scope.yaml` from the draft in the project files (`plans/2026-12-19-agent-e2-scope-draft.yaml`), and keeps the draft's open questions as comments in it.
 - The author reviews the file when the work is done, before the milestone goes to review (R-E2-041).
 - The author agreed to the code changes and the two documents in M4, and to Agent E2 reading the scope file while it answers after release 1.0 (R-E2-043).
+
+## vSAN, NSX and a VM that is down
+
+The author reviewed the scope file. On the open question whether vSAN, NSX and "VM is down" are outside scope or thin, the author, 2026-12-20, wrote: "thin? You hallucinated." and "outside scope. Mark them as future roadmap".
+
+**Result:**
+- In [`scope.yaml`](https://github.com/e1-rahabok/agent-e2/blob/main/ai-knowledge/catalog/scope.yaml), vSAN and NSX move from `thin` to `outside_scope`. The `vm-down` entry stays in `outside_scope`.
+- The three entries carry `roadmap: after release 1.0` (R-E2-041).
+- The knowledge for the three is a line of the roadmap, section After release 1.0.
