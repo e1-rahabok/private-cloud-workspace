@@ -1,4 +1,4 @@
-"""Planted breaks for check C6 (contract-checks/agent_e2_scope.py, R-E2-044, T-E2-044a, T-E2-044b): each break fails and names
+"""Planted breaks for check C6 (contract-checks/agent_e2_scope.py, R-E2-044, R-E2-046, T-E2-044a, T-E2-044b, T-E2-046a): each break fails and names
 what is wrong, and the shipped scope file passes against agent-e2's own flow files. Run: python -m unittest discover -s contract-checks -p "test_*.py".
 """
 import copy
@@ -93,6 +93,52 @@ class CallerNames(unittest.TestCase):
 
     def test_a_placeholder_is_not_a_flow_name(self):
         self.assertEqual(self.names("guest-os/system/troubleshooting/x"), set())
+
+
+class CallerNotes(unittest.TestCase):
+    """R-E2-046, T-E2-046a: each caller's note on how it calls Agent E2 exists and links the service contract and the scope file."""
+    API = "https://github.com/e1-rahabok/private-cloud-workspace/blob/main/spec/requirements/agent-e2-api.md"
+    SCOPE = "https://github.com/e1-rahabok/agent-e2/blob/main/ai-knowledge/catalog/scope.yaml"
+
+    def repo(self, name, text):
+        root = Path(tempfile.mkdtemp()) / name
+        if text is not None:
+            path = root / c6.CALLER_NOTES[name]
+            path.parent.mkdir(parents=True)
+            path.write_text(text, encoding="utf-8")
+        else:
+            root.mkdir(parents=True)
+        return root
+
+    def test_a_note_with_both_links_passes(self):
+        for name in c6.CALLER_NOTES:
+            self.assertEqual(c6.note_problems(self.repo(name, f"[a]({self.API}) and [b]({self.SCOPE})")), [])
+
+    def test_a_missing_note_fails(self):
+        for name in c6.CALLER_NOTES:
+            out = c6.note_problems(self.repo(name, None))
+            self.assertEqual(len(out), 1)
+            self.assertIn("is missing", out[0])
+
+    def test_a_note_without_the_service_contract_link_fails(self):
+        out = c6.note_problems(self.repo("isvara", f"[b]({self.SCOPE})"))
+        self.assertEqual(len(out), 1)
+        self.assertIn("agent-e2-api.md", out[0])
+
+    def test_a_note_without_the_scope_link_fails(self):
+        out = c6.note_problems(self.repo("private-cloud-manager", f"[a]({self.API})"))
+        self.assertEqual(len(out), 1)
+        self.assertIn("scope.yaml", out[0])
+
+    def test_a_repository_with_no_note_named_has_no_problem(self):
+        self.assertEqual(c6.note_problems(self.repo("isvara", "x").parent / "PCM-Adapter"), [])
+
+    def test_the_shipped_notes_pass_in_the_clones(self):
+        base = Path(__file__).resolve().parents[2]
+        for name in c6.CALLER_NOTES:
+            if not (base / name / c6.CALLER_NOTES[name]).is_file():
+                self.skipTest(f"{name} clone has no note yet")
+            self.assertEqual(c6.note_problems(base / name), [])
 
 
 class ShippedFile(unittest.TestCase):

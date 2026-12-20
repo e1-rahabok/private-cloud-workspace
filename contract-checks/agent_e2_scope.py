@@ -11,7 +11,8 @@ It fails when:
     or an entry lacks a field R-E2-041 requires,
   - a flow file (retriever_guide health-check, troubleshooting or decision-tree) has no entry, or has more than one,
   - an entry names a flow, file or folder that does not exist,
-  - a caller names a flow id that is not an entry. A caller names a flow by its file id, in code or in a specification file.
+  - a caller names a flow id that is not an entry. A caller names a flow by its file id, in code or in a specification file,
+  - a caller's note on how it calls Agent E2 (R-E2-046) is missing, or lacks a link to agent-e2-api.md or to scope.yaml.
 Exit 0: the contract holds. Exit 1: a difference. Exit 2: a repository could not be read.
 It reads local clones and connects to nothing.
 """
@@ -40,6 +41,10 @@ REQUIRED = {
 }
 # A caller names a flow by its file id. These shapes name a flow file even when the file is gone or renamed.
 FLOW_SHAPE = re.compile(r"\b(?:vsphere|guest-os|vcf-operations|sp5-framework)/[a-z0-9][a-z0-9/-]*[a-z0-9]")
+# Each caller documents how it calls Agent E2 (R-E2-046): its repository and the file. The file links the service contract and the
+# scope file instead of restating them.
+CALLER_NOTES = {"private-cloud-manager": "pcm/core/design-notes/calling-agent-e2.md", "isvara": "architecture/calling-agent-e2.md"}
+NOTE_LINKS = ("agent-e2-api.md", "scope.yaml")
 SKIP_PARTS = ("node_modules/", "book/export/", "package-lock.json")
 MAX_BYTES = 2_000_000
 
@@ -118,6 +123,18 @@ def named_flows(text: str, flows: dict[str, str], entry_flows: set[str]) -> set[
     return found
 
 
+def note_problems(repo: Path) -> list[str]:
+    """The caller's note on how it calls Agent E2 exists and links agent-e2-api.md and scope.yaml. Empty for a repository with no note named."""
+    rel = CALLER_NOTES.get(repo.name)
+    if rel is None:
+        return []
+    path = repo / rel
+    if not path.is_file():
+        return [f"{repo.name}/{rel} is missing: each caller documents how it calls Agent E2"]
+    text = path.read_text(encoding="utf-8")
+    return [f"{repo.name}/{rel} has no link to {n}" for n in NOTE_LINKS if not re.search(r"\]\([^)\s]*" + re.escape(n) + r"[^)]*\)", text)]
+
+
 def caller_problems(repo: Path, flows: dict[str, str], entry_flows: set[str]) -> list[str]:
     tracked = subprocess.run(["git", "-C", str(repo), "ls-files"], capture_output=True, text=True)
     if tracked.returncode != 0:
@@ -152,7 +169,7 @@ def main() -> int:
     entry_flows = {e.get("flow") for e in (scope or {}).get("answered_with_flow") or [] if isinstance(e, dict)}
     for caller in CALLERS:
         if (args.repos / caller).is_dir():
-            problems += caller_problems(args.repos / caller, flows, entry_flows)
+            problems += caller_problems(args.repos / caller, flows, entry_flows) + note_problems(args.repos / caller)
         else:
             print(f"{caller} clone not found: its flow names are not checked (not run)")
     entries = sum(len(scope[n]) for n in LISTS if isinstance(scope, dict) and isinstance(scope.get(n), list))
