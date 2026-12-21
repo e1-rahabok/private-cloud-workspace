@@ -42,3 +42,10 @@ The author, 2026-12-21, comment on the drawing, pinned at 40% from the left and 
 - The label on the arrow from Business Application to Guest OS, "which OS is slow", is now "Is OS slow?".
 - The label on the arrow from Guest OS to VM, "from the OS to its VM", is now "Is VM slow?".
 - Arrow directions are unchanged. Both labels fit with no overlap.
+
+## Label from Resource pool to VM
+
+The author, 2026-12-21, comment on the drawing, pinned at 33% from the left and 58% from the top: "replace with (victim VMs, villain VMs)".
+
+**Result:**
+- The label on the arrow from Resource pool to VM, "which VMs starve", is now "(victim VMs, villain VMs)". Arrow direction unchanged; the label fits with no overlap.
