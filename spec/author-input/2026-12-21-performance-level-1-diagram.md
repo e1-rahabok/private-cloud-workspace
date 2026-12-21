@@ -24,3 +24,12 @@ The author, 2026-12-21, comment on the drawing at the arrow from Guest OS to Bus
 
 **Result:**
 - Both arrows are reversed: Business Application to Guest OS, and Guest OS to VM. Claude read the second comment as the same rule (drill-down runs from the top to the bottom of the stack), and wrote it in the header of the drawing.
+
+## Many relationships are two-way
+
+The author, 2026-12-21: "Many of the relationships are 2-way. You need 2 arrows, as the context passed is different. For example: ESXi slow drills down to children VMs looking for the villain VM. A VM slows drills down to parent ESXi looking for saturation. Makes sense? If yes, review the whole relationship based on the Agent E2 knowledge."
+
+**Result:**
+- An arrow runs from the object you look at to the object you look at next. Its label says what you look for there. This reading fits the author's earlier ruling on Datastore and ESXi host.
+- Every pair has two arrows, each with its own label. Sources: `vsphere/object-types/cluster/cluster-vm-contention.md` (cluster, hosts, pools), `vsphere/object-types/resource-pool/resource-pool-design.md` (pool limits and hosts), `vsphere/architecture/provider-consumer.md` (ESXi and VMs), `vsphere/technology/storage/troubleshooting/vm-storage-performance-checks.md` (datastore and VMs), `vsphere/object-types/vm/vm-performance.md` and `guest-os/system/guest-os-performance.md` (VM and Guest OS), `sp5-framework/performance/business-application-kpi.md` (application and Guest OS).
+- Port group and distributed switch pairs rest on `catalog/objects.yaml` and `vnic-rx-drops.md`; Agent E2 does not state the reverse questions there. Listed for the author to confirm.

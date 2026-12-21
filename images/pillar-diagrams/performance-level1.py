@@ -27,38 +27,90 @@ def edge(a, b, t="", fa=0.5, fb=0.5, **kw):
     x1, y1 = B_(a, fa, "b"); x2, y2 = B_(b, fb, "t")
     line(x1, y1, x2, y2 - 2, t, **kw)
 box("pillar", 20, 16, 1880, 112, "Performance Management  (pillar: performance), Level 1: object types",
-    ["Level 1 is a relationship diagram, not a flow. Arrow rule: from the object that impacts to the object that is impacted.",
+    ["Level 1 is a relationship diagram, not a flow. Arrow: from the object you look at to the object you look at next; the label says what you look for there.",
      "Cluster and ESXi Performance (%) are scored from the contention of their VMs. That is how they are read, not how they impact.",
-     "Performance is contention: a consumer waiting for a resource. Below the VM the arrows are drill-down: Business Application to Guest OS to VM."], B)
+     "Performance is contention: a consumer waiting for a resource. A pair has two arrows when each way asks a different question."], B)
 box("cluster", 100, 170, 480, 112, "Cluster", ["ClusterComputeResource", "Places the load of its hosts and pools (DRS).", "src: vsphere/object-types/cluster/cluster-vm-contention.md"], G)
 box("dvs", 1300, 170, 520, 112, "Distributed switch", ["VmwareDistributedVirtualSwitch. No score, no charts.", "Two sides: port groups (VM), host NICs (ESXi).", "src: catalog/objects.yaml"], T)
 box("esxi", 500, 380, 520, 124, "ESXi host", ["HostSystem. Provider: no contention of its own.", "A hot host or bad physical network hurts VMs.", "src: vsphere/architecture/provider-consumer.md"], G)
 box("rp", 60, 620, 420, 136, "Resource pool", ["ResourcePool. Spans the hosts of its VMs.", "Limits and shares starve VMs; room is left.", "src: vsphere/object-types/resource-pool/", "resource-pool-design.md"], G)
-box("ds", 860, 620, 420, 136, "Datastore", ["Datastore. No performance score yet (gap).", "Disk latency reaches the VM.", "src: vsphere/technology/storage/troubleshooting/", "vm-storage-performance-checks.md"], T)
+box("ds", 940, 620, 420, 136, "Datastore", ["Datastore. No performance score yet (gap).", "Disk latency reaches the VM.", "src: vsphere/technology/storage/troubleshooting/", "vm-storage-performance-checks.md"], T)
 box("pg", 1400, 620, 420, 136, "Port group", ["DistributedVirtualPortgroup. No score yet (gap).", "Spans the hosts of its VMs. Rx drops: own flow.", "src: vsphere/technology/network/vnic-rx-drops.md", "catalog/objects.yaml (VM to port group: many-to-many)"], T)
 box("vm", 560, 900, 520, 122, "VM  (virtual motherboard)", ["VirtualMachine. VM Performance (%).", "Contention of vCPU, memory, disk and network.", "src: vsphere/object-types/vm/vm-performance.md"], G)
 box("gos", 560, 1080, 520, 112, "Guest OS", ["Windows or Linux. Guest OS Performance (%).", "Slow inside the OS, or caused by the VM.", "src: guest-os/system/guest-os-performance.md"], G)
 box("app", 560, 1240, 520, 112, "Business Application", ["Business application KPI.", "Tier: average of members. Business Application: worst tier.", "src: sp5-framework/performance/business-application-kpi.md"], G)
-# impact arrows (black: relation in the knowledge)
-edge("cluster", "esxi", "", fa=0.8, fb=0.2)
-for i, t in enumerate(["Hosts get unequal load because of:", "DRS balance settings", "VM-host and VM-VM affinity rules", "Resource pools (shares, limits)", "EVC (CPU mode of the cluster)"]):
-    label(625, 300 + i*18, t, "#222")
-    if i == 0: pass
-edge("cluster", "rp", "root of the pool tree", fa=0.3, fb=0.6, lx=-150, ly=10)
-edge("esxi", "ds", "latency", fa=0.9, fb=0.45, lx=14, ly=0)
-line(923, 620, 890, 506, "IOPS, throughput", lx=-130, ly=0)
-edge("esxi", "vm", "shared host", fa=0.45, fb=0.3, lx=14, ly=130)
-line(650, 900, 640, 506, "VM demand adds up", lx=-150, ly=0)
-line(1020, 392, 1340, 284, "physical NICs (uplinks)", lx=-20, ly=36)
-edge("dvs", "pg", "port groups", fa=0.5, fb=0.75, lx=8)
-edge("rp", "vm", "limits, shares", fa=0.6, fb=0.15, lx=-100, ly=50)
-edge("ds", "vm", "disk latency", fa=0.4, fb=0.75, lx=10, ly=10)
-edge("pg", "vm", "vNIC drops", fa=0.3, fb=0.95, lx=40, ly=40)
-line(820, 1080, 820, 1024, "drill down: from the OS to its VM", lx=10)
-line(820, 1240, 820, 1194, "drill down: slow OS", lx=10)
-# red: relationship the host knows, not exposed in VCF Operations
-line(560, 506, 330, 618, "pools run on the host", lx=-25, ly=48, col=RED, mk="r")
-line(1020, 450, 1540, 618, "port groups run on the host", lx=-20, ly=-30, col=RED, mk="r")
+# arrows: from the object you look at to the object you look at next; the label says what you look for there
+import math
+def clip(c, d, r, inv=False):
+    # parameter t where the line c + t*d leaves (or enters) rectangle r
+    x, y, w, h = r
+    ts = []
+    for k, lo, hi in ((0, x, x+w), (1, y, y+h)):
+        if abs(d[k]) > 1e-9:
+            ts += [(lo-c[k])/d[k], (hi-c[k])/d[k]]
+    ts.sort()
+    return ts
+def arrow(a, b, t, off, col="#444", mk="a", dx=0, dy=0, shrink=2):
+    ra, rb = boxes[a], boxes[b]
+    ca = (ra[0]+ra[2]/2, ra[1]+ra[3]/2); cb = (rb[0]+rb[2]/2, rb[1]+rb[3]/2)
+    d = (cb[0]-ca[0], cb[1]-ca[1]); L = math.hypot(*d)
+    n = (-d[1]/L, d[0]/L)
+    c0 = (ca[0]+n[0]*off, ca[1]+n[1]*off)
+    def edge_t(r, c, d, pick):
+        x, y, w, h = r
+        best = None
+        for k, lo, hi in ((0, x, x+w), (1, y, y+h)):
+            if abs(d[k]) > 1e-9:
+                for v in (lo, hi):
+                    t_ = (v-c[k])/d[k]
+                    p = (c[0]+t_*d[0], c[1]+t_*d[1])
+                    o = 1 - k
+                    lo2, hi2 = ((y, y+h) if k == 0 else (x, x+w))
+                    if lo2-1e-6 <= p[o] <= hi2+1e-6:
+                        best = t_ if best is None else (min(best, t_) if pick == "min" else max(best, t_))
+        return best
+    t1 = edge_t(ra, c0, d, "max") if False else None
+    # leaving A: the largest t among A's edge hits that is <= 0.5; entering B: the smallest t >= 0.5
+    def hits(r):
+        x, y, w, h = r
+        out = []
+        for k, lo, hi in ((0, x, x+w), (1, y, y+h)):
+            if abs(d[k]) > 1e-9:
+                for v in (lo, hi):
+                    t_ = (v-c0[k])/d[k]
+                    p = (c0[0]+t_*d[0], c0[1]+t_*d[1])
+                    lo2, hi2 = ((y, y+h) if k == 0 else (x, x+w))
+                    if lo2-1e-6 <= p[1-k] <= hi2+1e-6: out.append(t_)
+        return out
+    ta = max(t for t in hits(ra) if t <= 0.5)
+    tb = min(t for t in hits(rb) if t >= 0.5)
+    x1, y1 = c0[0]+ta*d[0], c0[1]+ta*d[1]
+    x2, y2 = c0[0]+tb*d[0], c0[1]+tb*d[1]
+    ux, uy = d[0]/L, d[1]/L
+    out.append(f'<line x1="{x1:.1f}" y1="{y1:.1f}" x2="{x2-ux*shrink:.1f}" y2="{y2-uy*shrink:.1f}" stroke="{col}" stroke-width="2.4" marker-end="url(#{mk})"/>')
+    mx, my = (x1+x2)/2, (y1+y2)/2
+    side = 1 if off > 0 else -1
+    anchor = "start" if n[0]*side > 0 else "end"
+    lx, ly = mx + n[0]*side*10 + dx, my + n[1]*side*10 + dy + 5
+    out.append(f'<text x="{lx:.0f}" y="{ly:.0f}" text-anchor="{anchor}" font-family="{FONT}" font-size="14" font-style="italic" fill="{col}" stroke="#fafafa" stroke-width="5" paint-order="stroke">{e(t)}</text>')
+def pair(a, b, ab, ba, col="#444", mk="a", o=14, d1=(0, 0), d2=(0, 0)):
+    arrow(a, b, ab, -o, col, mk, *d1)
+    arrow(b, a, ba, -o, col, mk, *d2)
+pair("cluster", "esxi", "find the hot host", "hot: cluster rules?")
+pair("cluster", "rp", "pool tree, shares", "VMs wait: cluster rules?")
+pair("esxi", "rp", "pools on this host", "limit set: room on hosts?", RED, "r")
+pair("esxi", "vm", "find the villain VM", "look for host saturation")
+pair("esxi", "ds", "latency", "IOPS, throughput")
+pair("esxi", "dvs", "uplinks (physical NICs)", "host NICs side")
+pair("dvs", "pg", "port groups", "which switch")
+pair("esxi", "pg", "port groups on this host", "hosts of its VMs", RED, "r")
+pair("rp", "vm", "which VMs starve", "limits, shares")
+pair("ds", "vm", "who drives the IOPS", "disk latency", d1=(-50, 22))
+pair("pg", "vm", "who drops packets", "vNIC drops", d1=(30, 10), d2=(60, -24))
+pair("gos", "vm", "from the OS to its VM", "VM green: look in the OS")
+pair("app", "gos", "which OS is slow", "which application is hit")
+for i, t in enumerate(["Cluster to ESXi host. Hosts get unequal load because of:", "DRS balance settings", "VM-host and VM-VM affinity rules", "Resource pools (shares, limits)", "EVC (CPU mode of the cluster)"]):
+    label(610, 196 + i*20, t, "#222")
 # self loop
 x, y, w, h = boxes["vm"]
 out.append(f'<path d="M {x} {y+30} C {x-110} {y+10}, {x-110} {y+90}, {x} {y+h-22}" fill="none" stroke="#444" stroke-width="2.4" marker-end="url(#a)"/>')
