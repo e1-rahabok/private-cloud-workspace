@@ -1,138 +1,275 @@
 #!/usr/bin/env python3
-"""Draws the ten infographics of the Build Your AI chapters: python3 draw.py (from this folder).
-Each picture is self-contained: light boxes with dark text and grey lines read on a light and a dark page."""
+"""Draws the ten infographics of the Build Your AI chapters, each in a wide and a narrow (phone) layout:
+python3 draw.py (from this folder). The files follow the conventions of agent-e2's diagram_text.py (width and height
+on the root, boxes as rects, arrows as paths with a marker, bold titles), so tools/docs.py writes each picture's text twin.
+Boxes are light with dark text and the lines are mid grey, so a picture reads on a light and on a dark page."""
 from xml.sax.saxutils import escape
 
-INK, LINE, CAP = '#1c2430', '#6b7785', '#8693a3'
+INK, LINE, CAP = '#1c2430', '#6b7785', '#7f8b99'
 FILL = {'grey': ('#e8ecf1', '#8a97a6'), 'green': ('#d8f0e0', '#2e9e5b'), 'blue': ('#dbe8fb', '#3b7dd8'),
         'orange': ('#fde6cf', '#d9822b'), 'purple': ('#e9defa', '#8a5cc7')}
-W, H = 960, 280
 
 
 class Pic:
-    def __init__(self, title):
-        self.title, self.parts = title, []
+    def __init__(self, title, w, h):
+        self.title, self.w, self.h, self.parts = title, w, h, []
 
-    def box(self, x, y, w, h, text, colour='grey', sub=None, size=19):
+    def box(self, x, y, w, h, text, colour='grey', sub=None, size=19, subsize=14.5):
         fill, stroke = FILL[colour]
         self.parts.append(f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="12" fill="{fill}" stroke="{stroke}" stroke-width="2.5"/>')
-        lines = text.split('|')
-        subs = sub.split('|') if sub else []
-        total = len(lines) * size * 1.2 + (len(subs) * 17 + 6 if subs else 0)
-        top = y + h / 2 - total / 2 + size
+        lines, subs = text.split('|'), (sub.split('|') if sub else [])
+        total = len(lines) * size * 1.2 + (len(subs) * subsize * 1.2 + 6 if subs else 0)
+        top = y + h / 2 - total / 2 + size * 0.9
         for i, t in enumerate(lines):
-            self.parts.append(f'<text x="{x + w / 2}" y="{top + i * size * 1.2}" text-anchor="middle" font-size="{size}" font-weight="700" fill="{INK}">{escape(t)}</text>')
-        base = top + (len(lines) - 1) * size * 1.2 + 22
+            self.parts.append(f'<text x="{x + w / 2:g}" y="{top + i * size * 1.2:g}" text-anchor="middle" font-size="{size}" font-weight="bold" fill="{INK}">{escape(t)}</text>')
+        base = top + (len(lines) - 1) * size * 1.2 + subsize * 1.5
         for i, t in enumerate(subs):
-            self.parts.append(f'<text x="{x + w / 2}" y="{base + i * 17}" text-anchor="middle" font-size="14.5" fill="{INK}">{escape(t)}</text>')
+            self.parts.append(f'<text x="{x + w / 2:g}" y="{base + i * subsize * 1.2:g}" text-anchor="middle" font-size="{subsize}" fill="{INK}">{escape(t)}</text>')
 
-    def text(self, x, y, t, size=15, anchor='middle', bold=False):
-        self.parts.append(f'<text x="{x}" y="{y}" text-anchor="{anchor}" font-size="{size}" {"font-weight=\"700\" " if bold else ""}fill="{CAP}">{escape(t)}</text>')
+    def text(self, x, y, t, size=16, bold=False):
+        self.parts.append(f'<text x="{x}" y="{y}" text-anchor="middle" font-size="{size}" {"font-weight=\"bold\" " if bold else ""}fill="{CAP}">{escape(t)}</text>')
 
-    def arrow(self, x1, y1, x2, y2, dashed=False):
-        d = ' stroke-dasharray="7 6"' if dashed else ''
-        self.parts.append(f'<line x1="{x1}" y1="{y1}" x2="{x2 - (0 if x2 == x1 else 9 if x2 > x1 else -9)}" y2="{y2 - (0 if y2 == y1 else 9 if y2 > y1 else -9)}" stroke="{LINE}" stroke-width="3"{d}/>')
-        if abs(x2 - x1) >= abs(y2 - y1):
-            s = 1 if x2 > x1 else -1
-            self.parts.append(f'<path d="M{x2} {y2} l{-12 * s} -7 l0 14 z" fill="{LINE}"/>')
-        else:
-            s = 1 if y2 > y1 else -1
-            self.parts.append(f'<path d="M{x2} {y2} l-7 {-12 * s} l14 0 z" fill="{LINE}"/>')
-
-    def path(self, d, dashed=True):
-        dash = ' stroke-dasharray="7 6"' if dashed else ''
-        self.parts.append(f'<path d="{d}" fill="none" stroke="{LINE}" stroke-width="3"{dash}/>')
+    def arrow(self, pts, dashed=False):
+        d = 'M ' + ' L '.join(f'{x} {y}' for x, y in pts)
+        ds = ' stroke-dasharray="7 6"' if dashed else ''
+        self.parts.append(f'<path d="{d}" fill="none" stroke="{LINE}" stroke-width="3"{ds} marker-end="url(#ah)"/>')
 
     def svg(self):
         body = '\n  '.join(self.parts)
-        return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" role="img" aria-label="{escape(self.title)}" '
-                f'font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif">\n  <title>{escape(self.title)}</title>\n  {body}\n</svg>\n')
+        return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{self.w}" height="{self.h}" viewBox="0 0 {self.w} {self.h}" role="img" '
+                f'aria-label="{escape(self.title)}" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif">\n'
+                f'  <title>{escape(self.title)}</title>\n'
+                f'  <defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="{LINE}"/></marker></defs>\n'
+                f'  {body}\n</svg>\n')
+
+
+# ---------- wide layout: 960 x 280 ----------
+W, H = 960, 280
 
 
 def row(p, items, y=70, h=110, gap=40, left=30, right=30, arrows=True):
     n = len(items)
     w = (W - left - right - gap * (n - 1)) / n
-    xs = [left + i * (w + gap) for i in range(n)]
+    xs = [round(left + i * (w + gap)) for i in range(n)]
     for x, it in zip(xs, items):
-        p.box(round(x), y, round(w), h, it[0], it[1], it[2] if len(it) > 2 else None)
+        p.box(x, y, round(w), h, it[0], it[1], it[2] if len(it) > 2 else None)
     if arrows:
         for i in range(n - 1):
-            p.arrow(round(xs[i] + w + 4), y + h // 2, round(xs[i + 1] - 4), y + h // 2)
-    return [round(x) for x in xs], round(w)
+            p.arrow([(xs[i] + round(w) + 4, y + h // 2), (xs[i + 1] - 4, y + h // 2)])
+    return xs, round(w)
+
+
+# ---------- narrow layout: 480 wide, boxes stacked ----------
+NW, BX, BW = 480, 40, 400
+
+
+def column(p, items, y=20, h=84, gap=34, arrows=True):
+    """Boxes one under the other; returns the y of each box and the next free y."""
+    ys = []
+    for i, it in enumerate(items):
+        p.box(BX, y, BW, h, it[0], it[1], it[2] if len(it) > 2 else None, size=22, subsize=17)
+        ys.append(y)
+        if arrows and i < len(items) - 1:
+            p.arrow([(NW // 2, y + h + 4), (NW // 2, y + h + gap - 4)])
+        y += h + gap
+    return ys, y - gap
+
+
+def caption(p, y, lines, size=17):
+    for i, l in enumerate(lines):
+        p.text(NW // 2, y + i * (size + 7), l, size)
+    return y + len(lines) * (size + 7)
+
+
+def finish_narrow(title, build):
+    p = Pic(title, NW, 0)
+    end = build(p)
+    p.h = end + 20
+    return p
 
 
 pics = {}
 
-p = Pic('Your knowledge, agent code and a small open model together produce an answer with a file for each claim')
-xs, w = row(p, [('Your knowledge', 'green', 'files a model reads'), ('Agent code', 'blue', 'decides the order'), ('Small open model', 'orange', 'reads and writes'), ('Answer', 'grey', 'a file for each claim')], gap=46, arrows=False)
-p.arrow(xs[2] + w + 4, 125, xs[3] - 4, 125)
-for i in range(2):
-    p.text(xs[i] + w + 23, 133, '+', 30, bold=True)
-p.parts[-1:] = [p.parts[-1]]
-p.text(480, 235, 'The model is called. It does not drive.', 17)
-pics['01-small-model'] = p
 
-p = Pic('Five stages in a fixed order: case, reading plan, exact tools, model, check. Code runs four of them.')
-xs, w = row(p, [('Case', 'blue', 'question to facts'), ('Reading|plan', 'blue', 'which files'), ('Exact|tools', 'blue', 'numbers by code'), ('Model', 'orange', 'reads and writes'), ('Check', 'blue', 'answer vs files')], y=95, h=110, gap=34, left=24, right=24)
-p.text(480, 50, 'The code decides', 19, bold=True)
-p.path(f'M{xs[0]} 76 L{xs[0]} 66 L{xs[2] + w} 66 L{xs[2] + w} 76', dashed=False)
-p.path(f'M{xs[4]} 76 L{xs[4]} 66 L{xs[4] + w} 66 L{xs[4] + w} 76', dashed=False)
-p.text(xs[3] + w // 2, 235, 'The model reads and writes', 17, bold=True)
-pics['02-path-of-an-answer'] = p
+def add(name, title, wide, narrow):
+    pw = Pic(title, W, H)
+    wide(pw)
+    pics[name] = pw
+    pics[name + '-narrow'] = finish_narrow(title, narrow)
 
-p = Pic('Four places of knowledge, each with one reader: sources, knowledge for the model, review copy, the Book')
-xs, w = row(p, [('Sources', 'grey'), ('Knowledge|for the model', 'green'), ('Review copy', 'green'), ('The Book', 'blue')], y=60, h=100, gap=50, arrows=False)
-p.arrow(xs[0] + w + 4, 110, xs[1] - 4, 110)
-p.arrow(xs[2] - 4, 110, xs[1] + w + 4, 110, dashed=True)
-for x, t in zip(xs, ['Input to extraction', 'Read by the model', 'Read by the expert', 'Read by the learner']):
-    p.text(x + w // 2, 195, t, 17, bold=True)
-for x, t in zip(xs, ['project/sources/', 'ai-knowledge/', 'human-knowledge/', 'HTML pages of Isvara']):
-    p.text(x + w // 2, 222, t, 15)
-pics['03-four-places'] = p
 
-p = Pic('From the expert to a source note with evidence, then to knowledge files')
-row(p, [('Expert', 'grey', 'tacit judgment'), ('Interview', 'grey', 'when a reading|misleads'), ('Source note', 'grey', 'claims tied|to evidence'), ('Knowledge|files', 'green', 'one fact each')], y=75, h=120, gap=46)
-p.text(480, 245, 'The note stays in the sources folder. The model never reads it.', 17)
-pics['04-source-note'] = p
+# 01
+def w01(p):
+    xs, w = row(p, [('Your knowledge', 'green', 'files a model reads'), ('Agent code', 'blue', 'decides the order'), ('Small open model', 'orange', 'reads and writes'), ('Answer', 'grey', 'a file for each claim')], gap=46, arrows=False)
+    p.text(xs[0] + w + 23, 133, '+', 30, True)
+    p.text(xs[1] + w + 23, 133, '+', 30, True)
+    p.arrow([(xs[2] + w + 4, 125), (xs[3] - 4, 125)])
+    p.text(480, 235, 'The model is called. It does not drive.', 17)
 
-p = Pic('Four forms of knowledge: prose, misconception line, catalog row, numbered steps')
-row(p, [('Prose', 'green', 'the reason'), ('Misconception|line', 'purple', 'a wrong reading|and its fix'), ('Catalog row', 'blue', 'an exact number'), ('Numbered|steps', 'orange', 'the order|of checks')], y=70, h=130, gap=34, arrows=False)
-p.text(480, 245, 'One fact in each bullet or row', 17)
-pics['05-forms'] = p
 
-p = Pic('A knowledge file carries tags that filter search and links that name the files read together')
-p.box(360, 85, 240, 100, 'Knowledge file', 'green', 'one metric or topic')
-p.box(30, 40, 250, 80, 'Tags', 'blue', 'filter search')
-p.box(30, 150, 250, 80, 'Links', 'purple', 'read together')
-p.box(680, 40, 250, 80, 'technology  object  layer', 'blue', size=16)
-p.box(680, 150, 250, 80, 'same name  same meaning|derived from  related', 'purple', size=15)
-p.arrow(282, 80, 358, 120)
-p.arrow(282, 190, 358, 150)
-p.arrow(602, 120, 678, 80)
-p.arrow(602, 150, 678, 190)
-pics['06-tags-links'] = p
+def n01(p):
+    ys, end = column(p, [('Your knowledge', 'green', 'files a model reads'), ('Agent code', 'blue', 'decides the order'), ('Small open model', 'orange', 'reads and writes'), ('Answer', 'grey', 'a file for each claim')], arrows=False)
+    for y in ys[:2]:
+        p.text(NW // 2, y + 84 + 25, '+', 30, True)
+    p.arrow([(NW // 2, ys[2] + 88), (NW // 2, ys[3] - 4)])
+    return caption(p, end + 36, ['The model is called.', 'It does not drive.'])
 
-p = Pic('Three checks in order: lint on every merge, retrieval check without a model, benchmark of the whole system')
-row(p, [('Lint', 'purple', 'every merge'), ('Retrieval check', 'purple', 'right files found?|no model needed'), ('Benchmark', 'purple', 'whole system|answers correctly?')], y=65, h=120, gap=60)
-p.text(480, 240, 'Free checks first. The benchmark proves a release.', 17)
-pics['07-checks'] = p
 
-p = Pic('Review loop: a knowledge file is read as the model sees it, reviewed, and a wrong answer is traced back to the source')
-xs, w = row(p, [('Knowledge|file', 'green', 'status draft'), ('Expert|review', 'purple', 'read as the|model sees it'), ('Reviewed', 'green', 'status reviewed')], y=50, h=110, gap=70)
-p.path(f'M{xs[2] + w // 2} 162 L{xs[2] + w // 2} 215 L{xs[0] + w // 2} 215 L{xs[0] + w // 2} 168', dashed=True)
-p.text(480, 245, 'A wrong answer is traced to a missing fact, a retrieval miss or a model error.', 16)
-pics['08-review'] = p
+add('01-small-model', 'Your knowledge, agent code and a small open model together produce an answer with a file for each claim', w01, n01)
 
-p = Pic('Three layers: knowledge and agent code stay, the open model can be swapped for a better one')
-row(p, [('Knowledge', 'green', 'stays'), ('Agent code', 'blue', 'stays'), ('Open-weight|model', 'orange', 'not fine-tuned|swap for a better one')], y=65, h=120, gap=60, arrows=False)
-p.text(480, 240, 'Same files, same code, a different model', 17)
-pics['09-model'] = p
 
-p = Pic('Six steps of a first knowledge base: ten questions, one source note, digest, lint, ask, fix at the source')
-xs, w = row(p, [('Ten|questions', 'grey'), ('One source|note', 'grey'), ('Digest', 'green'), ('Lint', 'purple'), ('Ask the|ten', 'orange'), ('Fix at the|source', 'grey')], y=80, h=100, gap=22, left=20, right=20)
-p.path(f'M{xs[5] + w // 2} 182 L{xs[5] + w // 2} 225 L{xs[1] + w // 2} 225 L{xs[1] + w // 2} 188', dashed=True)
-p.text(480, 258, 'Repeat until the ten answers hold', 16)
-pics['10-first-base'] = p
+# 02
+def w02(p):
+    xs, w = row(p, [('Case', 'blue', 'question to facts'), ('Reading|plan', 'blue', 'which files'), ('Exact|tools', 'blue', 'numbers by code'), ('Model', 'orange', 'reads and writes'), ('Check', 'blue', 'answer vs files')], y=70, h=110, gap=34, left=24, right=24)
+    p.text(480, 235, 'Code runs the blue stages. The model reads and writes.', 17)
+
+
+def n02(p):
+    ys, end = column(p, [('1  Case', 'blue', 'question to facts'), ('2  Reading plan', 'blue', 'which files'), ('3  Exact tools', 'blue', 'numbers by code'), ('4  Model', 'orange', 'reads and writes'), ('5  Check', 'blue', 'answer vs files')], h=78, gap=30)
+    return caption(p, end + 34, ['Code runs the blue stages.', 'The model reads and writes.'])
+
+
+add('02-path-of-an-answer', 'Five stages in a fixed order: case, reading plan, exact tools, model, check. Code runs four of them.', w02, n02)
+
+
+# 03
+def w03(p):
+    p.w, p.h = W, 270
+    row_items = [('Sources', 'grey', 'input to|extraction'), ('Knowledge|for the model', 'green', 'read by|the model'), ('Review copy', 'purple', 'read by|the expert'), ("Author's Word|and Excel files", 'grey', 'input to|the Book'), ('The Book', 'blue', 'read by|the learner')]
+    n, gap, left = 5, 34, 24
+    w = round((W - 2 * left - gap * (n - 1)) / n)
+    xs = [round(left + i * (w + gap)) for i in range(n)]
+    for x, it in zip(xs, row_items):
+        p.box(x, 30, w, 130, it[0], it[1], it[2], size=17, subsize=14.5)
+    mid = 95
+    p.arrow([(xs[0] + w + 4, mid), (xs[1] - 4, mid)])
+    p.arrow([(xs[1] + w + 4, mid), (xs[2] - 4, mid)])
+    p.arrow([(xs[3] + w + 4, mid), (xs[4] - 4, mid)])
+    p.arrow([(xs[1] + w // 2, 162), (xs[1] + w // 2, 190), (xs[0] + w // 2, 190), (xs[0] + w // 2, 162)], dashed=True)
+    p.text(480, 225, 'A wrong answer is traced back to its source.', 17)
+    p.text(480, 252, 'Sources are extracted into knowledge. The expert reviews the review copy.', 15)
+
+
+def n03(p):
+    ys, end = column(p, [('Sources', 'grey', 'input to extraction'), ('Knowledge for the model', 'green', 'read by the model'), ('Review copy', 'purple', 'read by the expert')], h=78, gap=30)
+    y2 = end + 52
+    ys2, end2 = column(p, [("Author's Word and Excel files", 'grey', 'input to the Book'), ('The Book', 'blue', 'read by the learner')], y=y2, h=78, gap=30)
+    p.arrow([(BX + BW + 4, ys[1] + 39), (BX + BW + 22, ys[1] + 39), (BX + BW + 22, ys[0] + 39), (BX + BW + 4, ys[0] + 39)], dashed=True)
+    return caption(p, end2 + 36, ['A wrong answer is traced', 'back to its source.'])
+
+
+add('03-four-places', 'Four places of knowledge, each with one reader: sources, knowledge for the model, review copy, the Book. Sources are extracted into knowledge; the expert reviews the review copy; the Book is made from the Word and Excel files.', w03, n03)
+
+
+# 04
+def w04(p):
+    row(p, [('Expert', 'grey', 'tacit judgment'), ('Interview', 'grey', 'when a reading|misleads'), ('Source note', 'grey', 'claims tied|to evidence'), ('Knowledge|files', 'green', 'one fact each')], y=75, h=120, gap=46)
+    p.text(480, 245, 'The note stays in the sources folder. The model never reads it.', 17)
+
+
+def n04(p):
+    ys, end = column(p, [('Expert', 'grey', 'tacit judgment'), ('Interview', 'grey', 'when a reading misleads'), ('Source note', 'grey', 'claims tied to evidence'), ('Knowledge files', 'green', 'one fact each')], h=78, gap=30)
+    return caption(p, end + 34, ['The note stays in the sources folder.', 'The model never reads it.'])
+
+
+add('04-source-note', 'From the expert to a source note with evidence, then to knowledge files', w04, n04)
+
+
+# 05
+def w05(p):
+    row(p, [('Prose', 'green', 'the reason'), ('Misconception|line', 'purple', 'a wrong reading|and its fix'), ('Catalog row', 'blue', 'an exact number'), ('Numbered|steps', 'orange', 'the order|of checks')], y=70, h=130, gap=34, arrows=False)
+    p.text(480, 245, 'One fact in each bullet or row', 17)
+
+
+def n05(p):
+    ys, end = column(p, [('Prose', 'green', 'the reason'), ('Misconception line', 'purple', 'a wrong reading and its fix'), ('Catalog row', 'blue', 'an exact number'), ('Numbered steps', 'orange', 'the order of checks')], h=78, gap=22, arrows=False)
+    return caption(p, end + 34, ['One fact in each bullet or row'])
+
+
+add('05-forms', 'Four forms of knowledge: prose, misconception line, catalog row, numbered steps', w05, n05)
+
+
+# 06
+def w06(p):
+    p.box(360, 85, 240, 100, 'Knowledge file', 'green', 'one metric or topic')
+    p.box(30, 40, 250, 80, 'Tags', 'blue', 'filter search')
+    p.box(30, 150, 250, 80, 'Links', 'purple', 'read together')
+    p.box(680, 40, 250, 80, 'Tag examples', 'blue', 'technology, object, layer', size=16)
+    p.box(680, 150, 250, 80, 'Link kinds', 'purple', 'same name, same meaning|derived from, related', size=16, subsize=14)
+    p.arrow([(282, 80), (358, 120)])
+    p.arrow([(282, 190), (358, 150)])
+    p.arrow([(602, 120), (678, 80)])
+    p.arrow([(602, 150), (678, 190)])
+
+
+def n06(p):
+    ys, end = column(p, [('Knowledge file', 'green', 'one metric or topic'), ('Tags', 'blue', 'filter search: technology, object, layer'), ('Links', 'purple', 'read together: same name, same meaning,|derived from, related')], h=78, gap=30, arrows=False)
+    p.arrow([(NW // 2, ys[0] + 82), (NW // 2, ys[1] - 4)])
+    p.arrow([(BX - 4, ys[0] + 39), (20, ys[0] + 39), (20, ys[2] + 39), (BX - 4, ys[2] + 39)])
+    return end
+
+
+add('06-tags-links', 'A knowledge file carries tags that filter search and links that name the files read together', w06, n06)
+
+
+# 07
+def w07(p):
+    row(p, [('Lint', 'purple', 'every merge'), ('Retrieval check', 'purple', 'right files found?|no model needed'), ('Benchmark', 'purple', 'whole system|answers correctly?')], y=65, h=120, gap=60)
+    p.text(480, 240, 'Free checks first. The benchmark proves a release.', 17)
+
+
+def n07(p):
+    ys, end = column(p, [('1  Lint', 'purple', 'every merge'), ('2  Retrieval check', 'purple', 'right files found? no model needed'), ('3  Benchmark', 'purple', 'whole system answers correctly?')], h=84, gap=30)
+    return caption(p, end + 34, ['Free checks first.', 'The benchmark proves a release.'])
+
+
+add('07-checks', 'Three checks in order: lint on every merge, retrieval check without a model, benchmark of the whole system', w07, n07)
+
+
+# 08
+def w08(p):
+    xs, w = row(p, [('Knowledge|file', 'green', 'status draft'), ('Expert|review', 'purple', 'read as the|model sees it'), ('Reviewed', 'green', 'status reviewed')], y=50, h=110, gap=70)
+    p.arrow([(xs[2] + w // 2, 162), (xs[2] + w // 2, 215), (xs[0] + w // 2, 215), (xs[0] + w // 2, 162)], dashed=True)
+    p.text(480, 250, 'A wrong answer is traced to a missing fact, a retrieval miss or a model error.', 16)
+
+
+def n08(p):
+    ys, end = column(p, [('Knowledge file', 'green', 'status draft'), ('Expert review', 'purple', 'read as the model sees it'), ('Reviewed', 'green', 'status reviewed')], h=78, gap=30)
+    p.arrow([(BX + BW + 4, ys[2] + 39), (BX + BW + 22, ys[2] + 39), (BX + BW + 22, ys[0] + 39), (BX + BW + 4, ys[0] + 39)], dashed=True)
+    return caption(p, end + 34, ['A wrong answer is traced to a', 'missing fact, a retrieval miss', 'or a model error.'])
+
+
+add('08-review', 'Review loop: a knowledge file is read as the model sees it, reviewed, and a wrong answer is traced back to the source', w08, n08)
+
+
+# 09
+def w09(p):
+    row(p, [('Knowledge', 'green', 'stays'), ('Agent code', 'blue', 'stays'), ('Open-weight|model', 'orange', 'not fine-tuned|swap for a better one')], y=65, h=120, gap=60, arrows=False)
+    p.text(480, 240, 'Same files, same code, a different model', 17)
+
+
+def n09(p):
+    ys, end = column(p, [('Knowledge', 'green', 'stays'), ('Agent code', 'blue', 'stays'), ('Open-weight model', 'orange', 'not fine-tuned, swap for a better one')], h=78, gap=22, arrows=False)
+    return caption(p, end + 34, ['Same files, same code,', 'a different model'])
+
+
+add('09-model', 'Three layers: knowledge and agent code stay, the open model can be swapped for a better one', w09, n09)
+
+
+# 10
+def w10(p):
+    xs, w = row(p, [('Ten|questions', 'grey'), ('One source|note', 'grey'), ('Digest', 'green'), ('Lint', 'purple'), ('Ask the|ten', 'orange'), ('Fix at the|source', 'grey')], y=80, h=100, gap=22, left=20, right=20)
+    p.arrow([(xs[5] + w // 2, 182), (xs[5] + w // 2, 225), (xs[1] + w // 2, 225), (xs[1] + w // 2, 182)], dashed=True)
+    p.text(480, 262, 'Repeat until the ten answers hold', 16)
+
+
+def n10(p):
+    ys, end = column(p, [('1  Ten questions', 'grey'), ('2  One source note', 'grey'), ('3  Digest', 'green'), ('4  Lint', 'purple'), ('5  Ask the ten', 'orange'), ('6  Fix at the source', 'grey')], h=56, gap=26)
+    p.arrow([(BX + BW + 4, ys[5] + 28), (BX + BW + 22, ys[5] + 28), (BX + BW + 22, ys[1] + 28), (BX + BW + 4, ys[1] + 28)], dashed=True)
+    return caption(p, end + 34, ['Repeat until the ten answers hold'])
+
+
+add('10-first-base', 'Six steps of a first knowledge base: ten questions, one source note, digest, lint, ask, fix at the source', w10, n10)
 
 for name, pic in pics.items():
     open(f'{name}.svg', 'w').write(pic.svg())
