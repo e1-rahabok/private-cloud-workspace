@@ -44,7 +44,17 @@ The author, 2026-12-20, wrote: "Let's just do CPU flow first. So you have Guest 
 
 ## The second review of the VM CPU flow
 
-The author, 2026-12-21, reviewed `vm-cpu-contention-high` again and wrote: "Step 5 should be 2 different steps: VM Size and NUMA. A VM size may be large enough yet within a NUMA boundary. So it can still experience Ready and Co-Stop. NUMA will make it more severe. Step 6 should say 'a long downtime + stunned time after the memory precopy during vMotion' instead of just 'vMotion'. Reason is most vMotion is fast. Makes sense? There are VM level settings that can impact its performance. Find out from both Agent E2 repository and the Internet. For example: VM Latency Sensitivity. Missing VMware Tools. It provides storage and network drivers. Useful in high loads."
+The author, 2026-12-21, reviewed `vm-cpu-contention-high` again, sent its address, and wrote:
+
+> Step 5 should be 2 different steps: VM Size and NUMA.
+> A VM size may be large enough yet within a NUMA boundary. So it can still experience Ready and Co-Stop. NUMA will make it more severe.
+>
+> Step 6 should say "a long downtime + stunned time after the memory precopy during vMotion" instead of just "vMotion". Reason is most vMotion is fast. Makes sense?
+>
+> There are VM level settings that can impact its performance. Find out from both Agent E2 repository and the Internet. For example:
+>
+> * VM Latency Sensitivity.
+> * missing VMware Tools. It provides storage and network drivers. Useful in high loads.
 
 **Result:**
 - Step 5 becomes two steps, VM size and NUMA, in agent-e2's `vm-cpu-contention-high`.
