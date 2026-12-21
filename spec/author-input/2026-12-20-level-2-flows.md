@@ -41,3 +41,13 @@ The author, 2026-12-20, wrote: "Let's just do CPU flow first. So you have Guest 
 - Five CPU flows: Guest OS, VM, ESXi host, resource pool and cluster. No other technology and no other flow changes, except the hand-off lines that reach the new files.
 - Thresholds come from Agent E2's catalog, which holds the same numbers as the adapter's metric files (checked: VM Ready, Co-stop, Overlap and Run, the Guest OS run queue, the cluster Thread Utilization and Imbalance rows). A flow names a catalog row, never a number.
 - Not in force until the pull requests merge.
+
+## The second review of the VM CPU flow
+
+The author, 2026-12-21, reviewed `vm-cpu-contention-high` again and wrote: "Step 5 should be 2 different steps: VM Size and NUMA. A VM size may be large enough yet within a NUMA boundary. So it can still experience Ready and Co-Stop. NUMA will make it more severe. Step 6 should say 'a long downtime + stunned time after the memory precopy during vMotion' instead of just 'vMotion'. Reason is most vMotion is fast. Makes sense? There are VM level settings that can impact its performance. Find out from both Agent E2 repository and the Internet. For example: VM Latency Sensitivity. Missing VMware Tools. It provides storage and network drivers. Useful in high loads."
+
+**Result:**
+- Step 5 becomes two steps, VM size and NUMA, in agent-e2's `vm-cpu-contention-high`.
+- The vCenter events step names a vMotion with a long downtime or a long stun time after the memory precopy, not every vMotion.
+- VM-level settings: Latency Sensitivity, CPU affinity and VMware Tools become steps, each with its source. What rests on Internet sources only is marked in the pull request.
+- Not in force until the pull requests merge.
