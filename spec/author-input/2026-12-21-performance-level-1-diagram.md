@@ -16,7 +16,7 @@ The author, 2026-12-21, comment on the drawing: "2-way relationship, so show 2 a
 **Result:**
 - Two arrows between Datastore and ESXi host: IOPS and throughput from Datastore to ESXi host, latency from ESXi host to Datastore.
 - Claude also added an arrow from VM to ESXi host, "VM demand adds up", because the host's demand is the sum of its VMs' demand (Agent E2, `vsphere/architecture/provider-consumer.md`). Other pairs are left as they were until the author names them.
-- Files: [images/pillar-diagrams/](../../images/pillar-diagrams).
+- Files: the PNG, SVG and script were in `images/pillar-diagrams/`; the chart moved to Agent E2 on 2026-12-21 ([record](2026-12-21-level-1-in-agent-e2.md)).
 
 ## Direction of the arrows below the VM
 
