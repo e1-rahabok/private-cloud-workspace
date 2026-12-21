@@ -230,3 +230,4 @@ Four connected repositories make one product. A knowledge service answers like a
 | 12 | A pages-only pull request merges after its checks, with no QA pass and no question |
 | 12 | A diagram that code reads lives with the flows, as Mermaid, not as a picture |
 | 7 | Review a drawing on a live page; open one pull request at the end |
+| 11 | A rule the author states while reviewing a chart is written the same turn: ruling file, requirement and rules file; the audit of existing flows is a report, and no flow changes while the author edits it live |
