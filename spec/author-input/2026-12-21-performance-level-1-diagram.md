@@ -49,3 +49,10 @@ The author, 2026-12-21, comment on the drawing, pinned at 33% from the left and 
 
 **Result:**
 - The label on the arrow from Resource pool to VM, "which VMs starve", is now "(victim VMs, villain VMs)". Arrow direction unchanged; the label fits with no overlap.
+
+## Label from Distributed switch to Port group
+
+The author, 2026-12-21, comment on the drawing, pinned at 86% from the left and 32% from the top: "change to \"which port groups?\"".
+
+**Result:**
+- The label on the arrow from Distributed switch to Port group, "port groups", is now "which port groups?". Arrow direction unchanged; the label fits with no overlap.
