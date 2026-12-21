@@ -49,3 +49,18 @@ The author, 2026-12-21, comment on the drawing, pinned at 33% from the left and 
 
 **Result:**
 - The label on the arrow from Resource pool to VM, "which VMs starve", is now "(victim VMs, villain VMs)". Arrow direction unchanged; the label fits with no overlap.
+
+## Label from Distributed switch to Port group
+
+The author, 2026-12-21, comment on the drawing, pinned at 86% from the left and 32% from the top: "change to \"which port groups?\"".
+
+**Result:**
+- The label on the arrow from Distributed switch to Port group, "port groups", is now "which port groups?". Arrow direction unchanged; the label fits with no overlap.
+
+## Loop on Port group
+
+The author, 2026-12-21, comment on the drawing, pinned at 95% from the left and 49% from the top: "add a loop. Sibling port groups, especially the one in the same ESXi hosts."
+
+**Result:**
+- A loop arrow on Port group, labelled "sibling port groups: same hosts, shared uplinks", drawn like the loops on VM and Resource pool.
+- Weakly backed, listed for the author to confirm: Agent E2 says port groups on a host share its uplinks (`nic-teaming.md`, `netioc.md`) but does not state sibling port group contention in one sentence.
