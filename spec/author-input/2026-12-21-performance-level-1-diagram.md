@@ -79,3 +79,11 @@ The author, 2026-12-21, comment on the drawing, pinned at 44% from the left and 
 
 **Result:**
 - The label on the arrow from ESXi host to VM, "find the villain VM", is now "find victim VMs, then villain VMs", on two lines so it stays clear of the Datastore box. Arrow direction unchanged.
+
+## VM to Port group label
+
+The author, 2026-12-21, comment on the drawing, pinned at 66% from the left and 55% from the top: "change \"vNIC drops\" to \"Sibling + Rules\"".
+
+**Result:**
+- The label on the arrow from VM to Port group, "vNIC drops", is now "Sibling + Rules". Arrow direction unchanged; no overlap.
+- Gap in Agent E2, to add: that sibling VMs on one port group, and the port group's rules (traffic shaping, teaming), are what to check on a port group when a VM has network trouble. Agent E2 has the rules in `netioc.md` and `nic-teaming.md`, and one line on VMs sharing a port group in `network-characteristics.md`, but not this as a drill-down step.
