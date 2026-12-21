@@ -75,3 +75,16 @@ Sentence like "Today the model runs through a hosted gateway. Your own GPU is th
 - The result section presents the benchmark as one example of what is possible.
 - No sentence on the page or in a chapter says where isvara's model runs or what the design target is. A reader builds their own agent, in any field.
 - Written into R-CONTENT-033 in isvara's [content.md](https://github.com/e1-rahabok/isvara/blob/main/requirements/content.md). Not in force until built, checked by QA and merged.
+
+## Design and writing of the whole page
+
+The author, 2026-12-21, wrote: "Overall it's badly designed and badly written. Maybe you want to try Opus?"
+
+**Result:**
+- The thread moved to Opus 5.5 on this word.
+- The page opens with who it is for, a button to start the tutorial and a card with one example result.
+- The result is a bar chart of each open model alone and inside Agent E2, against the frontier model as a dashed line. The table stays, folded under the chart, for readers who cannot see it.
+- The ten steps are grouped in four phases, each step with one line on what it teaches.
+- The examples are labelled by what each form holds, and the page says the forms work in any field.
+- The ten chapters are rewritten from the reader's goal, in fuller sentences of at most 15 words.
+- Written into R-CONTENT-033 in isvara's [content.md](https://github.com/e1-rahabok/isvara/blob/main/requirements/content.md) and the page's requirement file. Not in force until built, checked by QA and merged.
