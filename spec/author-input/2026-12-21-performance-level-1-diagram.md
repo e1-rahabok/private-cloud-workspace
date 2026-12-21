@@ -64,3 +64,11 @@ The author, 2026-12-21, comment on the drawing, pinned at 95% from the left and 
 **Result:**
 - A loop arrow on Port group, labelled "sibling port groups: same hosts, shared uplinks", drawn like the loops on VM and Resource pool.
 - Weakly backed, listed for the author to confirm: Agent E2 says port groups on a host share its uplinks (`nic-teaming.md`, `netioc.md`) but does not state sibling port group contention in one sentence.
+
+## Loop on Guest OS
+
+The author, 2026-12-21, comment on the drawing, pinned at 56% from the left and 81% from the top: "Add a loop. Guest OS in the same business applications. If nothing found, check in the same vSphere VM Folder."
+
+**Result:**
+- A loop arrow on Guest OS, labelled "sibling Guest OS: same Business Application, then the same vSphere VM folder".
+- Backing: Agent E2 backs the grouping by Business Application and by vSphere VM folder (`vcf-operations/dashboards/business-applications.md`). It does not state the order "application first, then folder" as a search method. Listed for the author to confirm.
