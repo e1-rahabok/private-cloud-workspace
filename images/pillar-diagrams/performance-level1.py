@@ -121,6 +121,10 @@ label(x, y+h+18, "sibling pools: shares, across hosts")
 x, y, w, h = boxes["pg"]
 out.append(f'<path d="M {x+w} {y+30} C {x+w+70} {y+10}, {x+w+70} {y+h-30}, {x+w} {y+h-22}" fill="none" stroke="#444" stroke-width="2.4" marker-end="url(#a)"/>')
 out.append(f'<text x="{x+w+90}" y="{y+h+18}" text-anchor="end" font-family="{FONT}" font-size="14" font-style="italic" fill="#444">{e("sibling port groups: same hosts, shared uplinks")}</text>')
+x, y, w, h = boxes["gos"]
+out.append(f'<path d="M {x+w} {y+30} C {x+w+70} {y+10}, {x+w+70} {y+h-30}, {x+w} {y+h-22}" fill="none" stroke="#444" stroke-width="2.4" marker-end="url(#a)"/>')
+for i, t in enumerate(["sibling Guest OS: same Business Application,", "then the same vSphere VM folder"]):
+    label(x+w+90, y+h/2-4+i*20, t)
 # legend
 out.append(f'<rect x="1400" y="980" width="26" height="18" fill="{G[0]}" stroke="{G[1]}" stroke-width="2"/><text x="1436" y="995" font-family="{FONT}" font-size="15">object with a performance score</text>')
 out.append(f'<rect x="1400" y="1015" width="26" height="18" fill="{T[0]}" stroke="{T[1]}" stroke-width="2" stroke-dasharray="5 3"/><text x="1436" y="1030" font-family="{FONT}" font-size="15">object in the model, no score yet</text>')
