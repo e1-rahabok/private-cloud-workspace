@@ -228,4 +228,4 @@ Four connected repositories make one product. A knowledge service answers like a
 | 12 | After a merge of main, take the pages you did not change from main again |
 | 7 | After a rewrite, measure retrieval before and after and name each lost file |
 | 12 | A pages-only pull request merges after its checks, with no QA pass and no question |
-| 12 | A diagram that code will read belongs in the repository that owns the flows, as Mermaid, not as a picture in the workspace |
+| 12 | A diagram that code reads lives with the flows, as Mermaid, not as a picture |
