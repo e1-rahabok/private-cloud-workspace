@@ -87,3 +87,14 @@ The author, 2026-12-21, comment on the drawing, pinned at 66% from the left and 
 **Result:**
 - The label on the arrow from VM to Port group, "vNIC drops", is now "Sibling + Rules". Arrow direction unchanged; no overlap.
 - Gap in Agent E2, to add: that sibling VMs on one port group, and the port group's rules (traffic shaping, teaming), are what to check on a port group when a VM has network trouble. Agent E2 has the rules in `netioc.md` and `nic-teaming.md`, and one line on VMs sharing a port group in `network-characteristics.md`, but not this as a drill-down step.
+
+## "Sibling + Rules" on three more arrows
+
+The author, 2026-12-21, three comments on the drawing, each "change to \"Sibling + Rules\"": pinned at 25% from the left and 24% from the top; at 12% from the left and 32% from the top; at 79% from the left and 32% from the top.
+
+**Result:**
+- ESXi host to Cluster: "hot: cluster rules?" is now "Sibling + Rules" (sibling hosts, plus the cluster's rules).
+- Resource pool to Cluster: "VMs wait: cluster rules?" is now "Sibling + Rules" (sibling pools, plus the cluster's rules).
+- Port group to Distributed switch: "which switch" is now "Sibling + Rules" (sibling port groups, plus the switch's rules).
+- Arrow directions unchanged; no overlap.
+- The new label drops the older questions these arrows asked ("hot: cluster rules?", "VMs wait: cluster rules?", "which switch"). Listed for the author to confirm.
