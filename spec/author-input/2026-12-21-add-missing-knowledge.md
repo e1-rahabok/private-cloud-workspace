@@ -8,7 +8,7 @@ The author, 2026-12-21, asked to confirm the order of the Guest OS loop on the L
 
 **Result:**
 - When a diagram, flow or specification needs a fact that no Agent E2 knowledge file states, the same piece of work adds the fact to the right knowledge file, with its source. Flagging the gap for the author alone no longer closes the piece of work.
-- When the fact comes from the author, the knowledge file names the author's ruling as its source. When it comes from a vendor document, the file names the document and its version.
+- The pull request text and the commit record the ruling. The knowledge file states the fact plainly and keeps `source` to the knowledge base or a vendor document with its version.
 - A change to a knowledge file keeps the existing process: it goes through QA before it merges. The knowledge files are read by Agent E2, so they are not documentation only.
 - The rule is in [lab-vercel-domain.md](../../method/lab-vercel-domain.md), section Domain.
 - First use: the Guest OS sibling search order, added to agent-e2's `vcf-operations/dashboards/business-applications.md`.
