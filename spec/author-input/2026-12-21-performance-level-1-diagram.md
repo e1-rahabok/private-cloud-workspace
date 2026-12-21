@@ -71,7 +71,7 @@ The author, 2026-12-21, comment on the drawing, pinned at 56% from the left and 
 
 **Result:**
 - A loop arrow on Guest OS, labelled "sibling Guest OS: same Business Application, then the same vSphere VM folder".
-- Backing: Agent E2 backs the grouping by Business Application and by vSphere VM folder (`vcf-operations/dashboards/business-applications.md`). It does not state the order "application first, then folder" as a search method. Listed for the author to confirm.
+- Backing: Agent E2 backs the grouping by Business Application and by vSphere VM folder (`vcf-operations/dashboards/business-applications.md`). It did not state the order "application first, then folder" as a search method. The author confirmed it on 2026-12-21 ("confirm"), and the order is now in that file, in section Finding sibling Guest OS ([add-missing-knowledge record](2026-12-21-add-missing-knowledge.md)).
 
 ## ESXi host to VM label: victims first
 
