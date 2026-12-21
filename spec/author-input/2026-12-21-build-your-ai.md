@@ -45,3 +45,16 @@ The author, 2026-12-21, wrote: "No need the book. Reason is most Human Expert ar
 - The home band's picture and the page's picture hold three boxes: Messy files, Knowledge for the model, Review copy. The Book is not shown.
 - The tutorial's chapter on the input is about cleaning messy files into a clean source note, because bad input gives bad output.
 - Written into R-SITE-026 and R-CONTENT-033 in isvara's [site.md](https://github.com/e1-rahabok/isvara/blob/main/requirements/site.md) and [content.md](https://github.com/e1-rahabok/isvara/blob/main/requirements/content.md). Not in force until built, checked by QA and merged.
+
+## Voice and result table
+
+The author, 2026-12-21, reviewed the built page and wrote: "Make the sentences more personal and direct. Instead of 3rd person, talk to "you". An example is "Codify your expertise and experience. Part of your personal branding. Make your presence felt in the age of Agentic AI by building your own agent". Something like that.
+
+The column margin is not needed as it's duplicate. Replace with a sentence.
+Fix the AI-Speak and verbosity."
+
+**Result:**
+- The page and the ten chapters speak to the reader as "you".
+- The result table has three columns: Model, Setup, Final score. One sentence under it gives the margin.
+- The wording is shortened and the flagged phrases of generated text are removed.
+- Written into R-CONTENT-033 in isvara's [content.md](https://github.com/e1-rahabok/isvara/blob/main/requirements/content.md) and the page's requirement file. Not in force until built, checked by QA and merged.

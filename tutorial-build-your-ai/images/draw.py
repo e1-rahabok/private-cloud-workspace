@@ -109,7 +109,7 @@ def w01(p):
     p.text(xs[0] + w + 23, 133, '+', 30, True)
     p.text(xs[1] + w + 23, 133, '+', 30, True)
     p.arrow([(xs[2] + w + 4, 125), (xs[3] - 4, 125)])
-    p.text(480, 235, 'The model is called. It does not drive.', 17)
+    p.text(480, 235, 'Your code calls the model and decides the order.', 17)
 
 
 def n01(p):
@@ -117,7 +117,7 @@ def n01(p):
     for y in ys[:2]:
         p.text(NW // 2, y + 84 + 25, '+', 30, True)
     p.arrow([(NW // 2, ys[2] + 88), (NW // 2, ys[3] - 4)])
-    return caption(p, end + 36, ['The model is called.', 'It does not drive.'])
+    return caption(p, end + 36, ['Your code calls the model', 'and decides the order.'])
 
 
 add('01-small-model', 'Your knowledge, agent code and a small open model together produce an answer with a file for each claim', w01, n01)
@@ -140,7 +140,7 @@ add('02-path-of-an-answer', 'Five stages in a fixed order: case, reading plan, e
 # 03
 def w03(p):
     p.w, p.h = W, 270
-    row_items = [('Messy files', 'grey', 'cleaned into|source notes'), ('Knowledge|for the model', 'green', 'read by|the model'), ('Review copy', 'purple', 'read by|the expert')]
+    row_items = [('Messy files', 'grey', 'you clean them|into source notes'), ('Knowledge|for the model', 'green', 'read by|the model'), ('Review copy', 'purple', 'you review|this copy')]
     n, gap, left = 3, 70, 60
     w = round((W - 2 * left - gap * (n - 1)) / n)
     xs = [round(left + i * (w + gap)) for i in range(n)]
@@ -151,26 +151,26 @@ def w03(p):
     p.arrow([(xs[1] + w + 4, mid), (xs[2] - 4, mid)])
     p.arrow([(xs[1] + w // 2, 162), (xs[1] + w // 2, 190), (xs[0] + w // 2, 190), (xs[0] + w // 2, 162)], dashed=True)
     p.text(480, 225, 'A wrong answer is traced back to its source.', 17)
-    p.text(480, 252, 'Bad input gives bad output. Clean the files first.', 15)
+    p.text(480, 252, 'Clean your files first. A model repeats their mistakes.', 15)
 
 
 def n03(p):
-    ys, end = column(p, [('Messy files', 'grey', 'cleaned into source notes'), ('Knowledge for the model', 'green', 'read by the model'), ('Review copy', 'purple', 'read by the expert')], h=78, gap=30)
+    ys, end = column(p, [('Messy files', 'grey', 'you clean them into source notes'), ('Knowledge for the model', 'green', 'read by the model'), ('Review copy', 'purple', 'you review this copy')], h=78, gap=30)
     p.arrow([(BX + BW + 4, ys[1] + 39), (BX + BW + 22, ys[1] + 39), (BX + BW + 22, ys[0] + 39), (BX + BW + 4, ys[0] + 39)], dashed=True)
     return caption(p, end + 36, ['A wrong answer is traced', 'back to its source.'])
 
 
-add('03-three-places', 'Three places of knowledge, each with one reader: messy files, knowledge for the model, review copy. Messy files are cleaned into source notes and extracted into knowledge; the expert reviews the review copy.', w03, n03)
+add('03-three-places', 'Three places of knowledge, each with one reader: messy files, knowledge for the model, review copy. Messy files are cleaned into source notes and extracted into knowledge; you review the review copy.', w03, n03)
 
 
 # 04
 def w04(p):
-    row(p, [('Messy files', 'grey', 'notes, slides,|old reports'), ('Sort and cut', 'grey', 'keep what|the expert trusts'), ('Source note', 'grey', 'claims tied|to evidence'), ('Knowledge|files', 'green', 'one fact each')], y=75, h=120, gap=46)
+    row(p, [('Messy files', 'grey', 'notes, slides,|old reports'), ('Sort and cut', 'grey', 'keep what|you trust'), ('Source note', 'grey', 'claims tied|to evidence'), ('Knowledge|files', 'green', 'one fact each')], y=75, h=120, gap=46)
     p.text(480, 245, 'The note stays in the sources folder. The model never reads it.', 17)
 
 
 def n04(p):
-    ys, end = column(p, [('Messy files', 'grey', 'notes, slides, old reports'), ('Sort and cut', 'grey', 'keep what the expert trusts'), ('Source note', 'grey', 'claims tied to evidence'), ('Knowledge files', 'green', 'one fact each')], h=78, gap=30)
+    ys, end = column(p, [('Messy files', 'grey', 'notes, slides, old reports'), ('Sort and cut', 'grey', 'keep what you trust'), ('Source note', 'grey', 'claims tied to evidence'), ('Knowledge files', 'green', 'one fact each')], h=78, gap=30)
     return caption(p, end + 34, ['The note stays in the sources folder.', 'The model never reads it.'])
 
 
@@ -217,12 +217,12 @@ add('06-tags-links', 'A knowledge file carries tags that filter search and links
 # 07
 def w07(p):
     row(p, [('Lint', 'purple', 'every merge'), ('Retrieval check', 'purple', 'right files found?|no model needed'), ('Benchmark', 'purple', 'whole system|answers correctly?')], y=65, h=120, gap=60)
-    p.text(480, 240, 'Free checks first. The benchmark proves a release.', 17)
+    p.text(480, 240, 'Run the free checks first. Run the benchmark before a release.', 17)
 
 
 def n07(p):
     ys, end = column(p, [('1  Lint', 'purple', 'every merge'), ('2  Retrieval check', 'purple', 'right files found? no model needed'), ('3  Benchmark', 'purple', 'whole system answers correctly?')], h=84, gap=30)
-    return caption(p, end + 34, ['Free checks first.', 'The benchmark proves a release.'])
+    return caption(p, end + 34, ['Run the free checks first.', 'Run the benchmark before a release.'])
 
 
 add('07-checks', 'Three checks in order: lint on every merge, retrieval check without a model, benchmark of the whole system', w07, n07)
@@ -230,18 +230,18 @@ add('07-checks', 'Three checks in order: lint on every merge, retrieval check wi
 
 # 08
 def w08(p):
-    xs, w = row(p, [('Knowledge|file', 'green', 'status draft'), ('Expert|review', 'purple', 'read as the|model sees it'), ('Reviewed', 'green', 'status reviewed')], y=50, h=110, gap=70)
+    xs, w = row(p, [('Knowledge|file', 'green', 'status draft'), ('Your|review', 'purple', 'read as the|model sees it'), ('Reviewed', 'green', 'status reviewed')], y=50, h=110, gap=70)
     p.arrow([(xs[2] + w // 2, 162), (xs[2] + w // 2, 215), (xs[0] + w // 2, 215), (xs[0] + w // 2, 162)], dashed=True)
-    p.text(480, 250, 'A wrong answer is traced to a missing fact, a retrieval miss or a model error.', 16)
+    p.text(480, 250, 'Trace a wrong answer to a missing fact, a retrieval miss or a model error.', 16)
 
 
 def n08(p):
-    ys, end = column(p, [('Knowledge file', 'green', 'status draft'), ('Expert review', 'purple', 'read as the model sees it'), ('Reviewed', 'green', 'status reviewed')], h=78, gap=30)
+    ys, end = column(p, [('Knowledge file', 'green', 'status draft'), ('Your review', 'purple', 'read as the model sees it'), ('Reviewed', 'green', 'status reviewed')], h=78, gap=30)
     p.arrow([(BX + BW + 4, ys[2] + 39), (BX + BW + 22, ys[2] + 39), (BX + BW + 22, ys[0] + 39), (BX + BW + 4, ys[0] + 39)], dashed=True)
-    return caption(p, end + 34, ['A wrong answer is traced to a', 'missing fact, a retrieval miss', 'or a model error.'])
+    return caption(p, end + 34, ['Trace a wrong answer to a', 'missing fact, a retrieval miss', 'or a model error.'])
 
 
-add('08-review', 'Review loop: a knowledge file is read as the model sees it, reviewed, and a wrong answer is traced back to the source', w08, n08)
+add('08-review', 'Review loop: a knowledge file is read as the model sees it, reviewed, and you trace a wrong answer back to the source', w08, n08)
 
 
 # 09
