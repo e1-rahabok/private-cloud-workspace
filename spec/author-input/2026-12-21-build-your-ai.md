@@ -27,3 +27,12 @@ The author, 2026-12-21, wrote: "On the website layout, you decide. It should ope
 - The section is a page of its own at `/build-your-ai`, at the full width of the screen. `/Build-Your-AI` and `/codify` redirect to it.
 - A header entry "Build Your AI" after Tools, and a band on the home page between the application cards and Tools (R-SITE-026 in isvara's [site.md](https://github.com/e1-rahabok/isvara/blob/main/requirements/site.md)).
 - The author's word covers the section and the header entry. Not in force until built, checked by QA and merged.
+
+## Pages and length
+
+The author, 2026-12-21, wrote: "10 chapters? You meant 10 page? I assume you'll use infographics as human no longer enjoy reading long texts. Make sentences short."
+
+**Result:**
+- Yes: each chapter is one page.
+- Each page is led by one infographic, with at most 150 words of text and sentences of at most 15 words (R-CONTENT-033, T-CONTENT-033e in isvara's [content.md](https://github.com/e1-rahabok/isvara/blob/main/requirements/content.md)).
+- Not in force until built, checked by QA and merged.
