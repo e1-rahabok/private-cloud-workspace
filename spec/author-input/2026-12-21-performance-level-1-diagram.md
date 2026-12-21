@@ -138,3 +138,13 @@ Between the pull requests above and this sign-off, the author reviewed the drawi
 - Distributed switch to ESXi host "host NICs side"; the arrow back is removed.
 - No loops remain.
 - Wording that is Claude's and not yet backed by an Agent E2 file: the texts on the Kubernetes and Applications cards, "which object is hit", and "Siblings".
+
+## No record of each comment
+
+The author, 2026-12-21: "No need to record comments. We're in development stage."
+
+**Result:**
+- During development, a pin comment on a drawing is not recorded one by one.
+- A pin comment that states a rule is still recorded word for word, unless the author says otherwise. Core rule 11 stands.
+- The rule is in [project-chat-and-threads.md](../../method/project-chat-and-threads.md).
+- Not in force until the pull request merges.
