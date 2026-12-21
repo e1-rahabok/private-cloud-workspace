@@ -1,0 +1,29 @@
+# Build Your AI: a section for codifying knowledge
+
+The author's input from 2026-12-21, word for word, with what Claude made of it. IDs are explained in the [glossary](../glossary.md).
+
+## The request
+
+The author, 2026-12-21, in the project thread, wrote: "On the Isvara homepage, I think this neuro-symbolic expert system, how to build one, the tutorial of how to convert from human knowledge to AI knowledge while providing mechanism for human expert to review and average human to consume. It should be more prominent on isvara.io. What do you think? Would it benefit other people who wants to learn how to codify knowledge, experience using neuro-symbolic codes, logic, and LLM so that they can run it locally with smaller LLM? We learned that there are 3 folder structure: AI human review, normal human consumption, and one only for AI LLM. What do you think? If you think it's a good idea, design so it fits into isvara website."
+
+**Result:** Claude's opinion was yes, as a section one level below the hero. The design and mockup are in the project files, `designs/2026-12-21-codify-section/`.
+
+## The places of knowledge
+
+The author, 2026-12-21, wrote: "No, the 3 folders are: AI knowledge. Human knowledge is for reviews because that is with Agent E2 repository. The one for human is actually at Isvara repository, the HTML pages of Isvara, which is taken from the Microsoft Word and Excel with little transformation. Project sources are for knowledge extraction. It's an input not output. Does it make sense?"
+
+**Result:**
+- AI knowledge ([`ai-knowledge/`](https://github.com/e1-rahabok/agent-e2/tree/main/ai-knowledge) of agent-e2): read only by the model.
+- Human knowledge ([`human-knowledge/`](https://github.com/e1-rahabok/agent-e2/tree/main/human-knowledge) of agent-e2): the expert's review copy.
+- The learner's copy: the HTML pages of the isvara repository, made from the author's Word and Excel files with little change.
+- Project sources ([`project/sources/`](https://github.com/e1-rahabok/agent-e2/tree/main/project/sources)): the input to extraction, never an output.
+- Written into R-CONTENT-033 in isvara's [content.md](https://github.com/e1-rahabok/isvara/blob/main/requirements/content.md).
+
+## The layout and the address
+
+The author, 2026-12-21, wrote: "On the website layout, you decide. It should open its own page so you have full screen. Maybe a short URL like isvara.io/Build-Your-AI so I can share it around"
+
+**Result:**
+- The section is a page of its own at `/build-your-ai`, at the full width of the screen. `/Build-Your-AI` and `/codify` redirect to it.
+- A header entry "Build Your AI" after Tools, and a band on the home page between the application cards and Tools (R-SITE-026 in isvara's [site.md](https://github.com/e1-rahabok/isvara/blob/main/requirements/site.md)).
+- The author's word covers the section and the header entry. Not in force until built, checked by QA and merged.
