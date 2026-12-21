@@ -109,7 +109,7 @@ def w01(p):
     p.text(xs[0] + w + 23, 133, '+', 30, True)
     p.text(xs[1] + w + 23, 133, '+', 30, True)
     p.arrow([(xs[2] + w + 4, 125), (xs[3] - 4, 125)])
-    p.text(480, 235, 'The model is called. It does not drive.', 17)
+    p.text(480, 235, 'Your code calls the model and decides the order.', 17)
 
 
 def n01(p):
@@ -117,7 +117,7 @@ def n01(p):
     for y in ys[:2]:
         p.text(NW // 2, y + 84 + 25, '+', 30, True)
     p.arrow([(NW // 2, ys[2] + 88), (NW // 2, ys[3] - 4)])
-    return caption(p, end + 36, ['The model is called.', 'It does not drive.'])
+    return caption(p, end + 36, ['Your code calls the model', 'and decides the order.'])
 
 
 add('01-small-model', 'Your knowledge, agent code and a small open model together produce an answer with a file for each claim', w01, n01)
@@ -151,7 +151,7 @@ def w03(p):
     p.arrow([(xs[1] + w + 4, mid), (xs[2] - 4, mid)])
     p.arrow([(xs[1] + w // 2, 162), (xs[1] + w // 2, 190), (xs[0] + w // 2, 190), (xs[0] + w // 2, 162)], dashed=True)
     p.text(480, 225, 'A wrong answer is traced back to its source.', 17)
-    p.text(480, 252, 'Bad input gives bad output. Clean the files first.', 15)
+    p.text(480, 252, 'Clean your files first. A model repeats their mistakes.', 15)
 
 
 def n03(p):
@@ -217,12 +217,12 @@ add('06-tags-links', 'A knowledge file carries tags that filter search and links
 # 07
 def w07(p):
     row(p, [('Lint', 'purple', 'every merge'), ('Retrieval check', 'purple', 'right files found?|no model needed'), ('Benchmark', 'purple', 'whole system|answers correctly?')], y=65, h=120, gap=60)
-    p.text(480, 240, 'Free checks first. The benchmark proves a release.', 17)
+    p.text(480, 240, 'Run the free checks first. Run the benchmark before a release.', 17)
 
 
 def n07(p):
     ys, end = column(p, [('1  Lint', 'purple', 'every merge'), ('2  Retrieval check', 'purple', 'right files found? no model needed'), ('3  Benchmark', 'purple', 'whole system answers correctly?')], h=84, gap=30)
-    return caption(p, end + 34, ['Free checks first.', 'The benchmark proves a release.'])
+    return caption(p, end + 34, ['Run the free checks first.', 'Run the benchmark before a release.'])
 
 
 add('07-checks', 'Three checks in order: lint on every merge, retrieval check without a model, benchmark of the whole system', w07, n07)
