@@ -36,3 +36,12 @@ The author, 2026-12-21, wrote: "10 chapters? You meant 10 page? I assume you'll 
 - Yes: each chapter is one page.
 - Each page is led by one infographic, with at most 150 words of text and sentences of at most 15 words (R-CONTENT-033, T-CONTENT-033e in isvara's [content.md](https://github.com/e1-rahabok/isvara/blob/main/requirements/content.md)).
 - Not in force until built, checked by QA and merged.
+
+## No Book in the picture: the input is messy files
+
+The author, 2026-12-21, wrote: "No need the book. Reason is most Human Expert are not authors. Their knowledge does not reside on a book. They have messy files. It's classic GIGO problem."
+
+**Result:**
+- The home band's picture and the page's picture hold three boxes: Messy files, Knowledge for the model, Review copy. The Book is not shown.
+- The tutorial's chapter on the input is about cleaning messy files into a clean source note, because bad input gives bad output.
+- Written into R-SITE-026 and R-CONTENT-033 in isvara's [site.md](https://github.com/e1-rahabok/isvara/blob/main/requirements/site.md) and [content.md](https://github.com/e1-rahabok/isvara/blob/main/requirements/content.md). Not in force until built, checked by QA and merged.
