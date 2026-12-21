@@ -98,3 +98,14 @@ The author, 2026-12-21, three comments on the drawing, each "change to \"Sibling
 - Port group to Distributed switch: "which switch" is now "Sibling + Rules" (sibling port groups, plus the switch's rules).
 - Arrow directions unchanged; no overlap.
 - The new label drops the older questions these arrows asked ("hot: cluster rules?", "VMs wait: cluster rules?", "which switch"). Listed for the author to confirm.
+
+## More changes on the drawing
+
+The author, 2026-12-21, comment pinned at 39% from the left and 50% from the top: "change to \"Parent Saturation, Sibling + Rules\"".
+The author, 2026-12-21, comment pinned at 55% from the left and 23% from the top: "remove this relationship. Only keep Switch to Host."
+The author, 2026-12-21, comment pinned at 62% from the left and 91% from the top: "Add a new card called \"vSphere VM Folder\", next to Business Application. It's also pointing to Guest OS"
+
+**Result:**
+- VM to ESXi host: "look for host saturation" is now "Parent Saturation, Sibling + Rules", on two lines.
+- The pin at 55% and 23% sits on the label "uplinks (physical NICs)", the arrow from ESXi host to Distributed switch. Claude read the comment as: remove that arrow, keep the arrow from Distributed switch to ESXi host ("host NICs side"). Removed: ESXi host to Distributed switch. Kept: Distributed switch to ESXi host. The ESXi host and Port group pair (red) is untouched. To confirm by the author.
+- New box "vSphere VM Folder" (thin: no performance score) to the right of Business Application, with an arrow to Guest OS labelled "Is OS slow?", the same drill-down direction as Business Application to Guest OS. The loop on Guest OS already names the folder. A reverse arrow from Guest OS to the folder is not added: to confirm by the author.
