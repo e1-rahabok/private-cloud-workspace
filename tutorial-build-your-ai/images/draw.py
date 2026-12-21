@@ -260,18 +260,18 @@ add('09-model', 'Three layers: knowledge and agent code stay, the open model can
 
 # 10
 def w10(p):
-    xs, w = row(p, [('Ten|questions', 'grey'), ('One source|note', 'grey'), ('Digest', 'green'), ('Lint', 'purple'), ('Ask the|ten', 'orange'), ('Fix at the|source', 'grey')], y=80, h=100, gap=22, left=20, right=20)
+    xs, w = row(p, [('Ten|questions', 'grey'), ('One source|note', 'grey'), ('Knowledge|files', 'green'), ('Lint', 'purple'), ('Ask the|ten', 'orange'), ('Fix at the|source', 'grey')], y=80, h=100, gap=22, left=20, right=20)
     p.arrow([(xs[5] + w // 2, 182), (xs[5] + w // 2, 225), (xs[1] + w // 2, 225), (xs[1] + w // 2, 182)], dashed=True)
     p.text(480, 262, 'Repeat until the ten answers hold', 16)
 
 
 def n10(p):
-    ys, end = column(p, [('1  Ten questions', 'grey'), ('2  One source note', 'grey'), ('3  Digest', 'green'), ('4  Lint', 'purple'), ('5  Ask the ten', 'orange'), ('6  Fix at the source', 'grey')], h=56, gap=26)
+    ys, end = column(p, [('1  Ten questions', 'grey'), ('2  One source note', 'grey'), ('3  Knowledge files', 'green'), ('4  Lint', 'purple'), ('5  Ask the ten', 'orange'), ('6  Fix at the source', 'grey')], h=56, gap=26)
     p.arrow([(BX + BW + 4, ys[5] + 28), (BX + BW + 22, ys[5] + 28), (BX + BW + 22, ys[1] + 28), (BX + BW + 4, ys[1] + 28)], dashed=True)
     return caption(p, end + 34, ['Repeat until the ten answers hold'])
 
 
-add('10-first-base', 'Six steps of a first knowledge base: ten questions, one source note, digest, lint, ask, fix at the source', w10, n10)
+add('10-first-base', 'Six steps of a first knowledge base: ten questions, one source note, knowledge files, lint, ask, fix at the source', w10, n10)
 
 for name, pic in pics.items():
     open(f'{name}.svg', 'w').write(pic.svg())
