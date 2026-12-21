@@ -140,44 +140,41 @@ add('02-path-of-an-answer', 'Five stages in a fixed order: case, reading plan, e
 # 03
 def w03(p):
     p.w, p.h = W, 270
-    row_items = [('Sources', 'grey', 'input to|extraction'), ('Knowledge|for the model', 'green', 'read by|the model'), ('Review copy', 'purple', 'read by|the expert'), ("Author's Word|and Excel files", 'grey', 'input to|the Book'), ('The Book', 'blue', 'read by|the learner')]
-    n, gap, left = 5, 34, 24
+    row_items = [('Messy files', 'grey', 'cleaned into|source notes'), ('Knowledge|for the model', 'green', 'read by|the model'), ('Review copy', 'purple', 'read by|the expert')]
+    n, gap, left = 3, 70, 60
     w = round((W - 2 * left - gap * (n - 1)) / n)
     xs = [round(left + i * (w + gap)) for i in range(n)]
     for x, it in zip(xs, row_items):
-        p.box(x, 30, w, 130, it[0], it[1], it[2], size=17, subsize=14.5)
+        p.box(x, 30, w, 130, it[0], it[1], it[2], size=19, subsize=15.5)
     mid = 95
     p.arrow([(xs[0] + w + 4, mid), (xs[1] - 4, mid)])
     p.arrow([(xs[1] + w + 4, mid), (xs[2] - 4, mid)])
-    p.arrow([(xs[3] + w + 4, mid), (xs[4] - 4, mid)])
     p.arrow([(xs[1] + w // 2, 162), (xs[1] + w // 2, 190), (xs[0] + w // 2, 190), (xs[0] + w // 2, 162)], dashed=True)
     p.text(480, 225, 'A wrong answer is traced back to its source.', 17)
-    p.text(480, 252, 'Sources are extracted into knowledge. The expert reviews the review copy.', 15)
+    p.text(480, 252, 'Bad input gives bad output. Clean the files first.', 15)
 
 
 def n03(p):
-    ys, end = column(p, [('Sources', 'grey', 'input to extraction'), ('Knowledge for the model', 'green', 'read by the model'), ('Review copy', 'purple', 'read by the expert')], h=78, gap=30)
-    y2 = end + 52
-    ys2, end2 = column(p, [("Author's Word and Excel files", 'grey', 'input to the Book'), ('The Book', 'blue', 'read by the learner')], y=y2, h=78, gap=30)
+    ys, end = column(p, [('Messy files', 'grey', 'cleaned into source notes'), ('Knowledge for the model', 'green', 'read by the model'), ('Review copy', 'purple', 'read by the expert')], h=78, gap=30)
     p.arrow([(BX + BW + 4, ys[1] + 39), (BX + BW + 22, ys[1] + 39), (BX + BW + 22, ys[0] + 39), (BX + BW + 4, ys[0] + 39)], dashed=True)
-    return caption(p, end2 + 36, ['A wrong answer is traced', 'back to its source.'])
+    return caption(p, end + 36, ['A wrong answer is traced', 'back to its source.'])
 
 
-add('03-four-places', 'Four places of knowledge, each with one reader: sources, knowledge for the model, review copy, the Book. Sources are extracted into knowledge; the expert reviews the review copy; the Book is made from the Word and Excel files.', w03, n03)
+add('03-three-places', 'Three places of knowledge, each with one reader: messy files, knowledge for the model, review copy. Messy files are cleaned into source notes and extracted into knowledge; the expert reviews the review copy.', w03, n03)
 
 
 # 04
 def w04(p):
-    row(p, [('Expert', 'grey', 'tacit judgment'), ('Interview', 'grey', 'when a reading|misleads'), ('Source note', 'grey', 'claims tied|to evidence'), ('Knowledge|files', 'green', 'one fact each')], y=75, h=120, gap=46)
+    row(p, [('Messy files', 'grey', 'notes, slides,|old reports'), ('Sort and cut', 'grey', 'keep what|the expert trusts'), ('Source note', 'grey', 'claims tied|to evidence'), ('Knowledge|files', 'green', 'one fact each')], y=75, h=120, gap=46)
     p.text(480, 245, 'The note stays in the sources folder. The model never reads it.', 17)
 
 
 def n04(p):
-    ys, end = column(p, [('Expert', 'grey', 'tacit judgment'), ('Interview', 'grey', 'when a reading misleads'), ('Source note', 'grey', 'claims tied to evidence'), ('Knowledge files', 'green', 'one fact each')], h=78, gap=30)
+    ys, end = column(p, [('Messy files', 'grey', 'notes, slides, old reports'), ('Sort and cut', 'grey', 'keep what the expert trusts'), ('Source note', 'grey', 'claims tied to evidence'), ('Knowledge files', 'green', 'one fact each')], h=78, gap=30)
     return caption(p, end + 34, ['The note stays in the sources folder.', 'The model never reads it.'])
 
 
-add('04-source-note', 'From the expert to a source note with evidence, then to knowledge files', w04, n04)
+add('04-messy-files', 'From messy files to a clean source note with evidence, then to knowledge files', w04, n04)
 
 
 # 05
