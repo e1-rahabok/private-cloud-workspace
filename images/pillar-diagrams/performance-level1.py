@@ -29,7 +29,7 @@ def edge(a, b, t="", fa=0.5, fb=0.5, **kw):
 box("pillar", 20, 16, 1880, 112, "Performance Management  (pillar: performance), Level 1: object types",
     ["Level 1 is a relationship diagram, not a flow. Arrow rule: from the object that impacts to the object that is impacted.",
      "Cluster and ESXi Performance (%) are scored from the contention of their VMs. That is how they are read, not how they impact.",
-     "Performance is contention: a consumer waiting for a resource."], B)
+     "Performance is contention: a consumer waiting for a resource. Below the VM the arrows are drill-down: Business Application to Guest OS to VM."], B)
 box("cluster", 100, 170, 480, 112, "Cluster", ["ClusterComputeResource", "Places the load of its hosts and pools (DRS).", "src: vsphere/object-types/cluster/cluster-vm-contention.md"], G)
 box("dvs", 1300, 170, 520, 112, "Distributed switch", ["VmwareDistributedVirtualSwitch. No score, no charts.", "Two sides: port groups (VM), host NICs (ESXi).", "src: catalog/objects.yaml"], T)
 box("esxi", 500, 380, 520, 124, "ESXi host", ["HostSystem. Provider: no contention of its own.", "A hot host or bad physical network hurts VMs.", "src: vsphere/architecture/provider-consumer.md"], G)
@@ -54,8 +54,8 @@ edge("dvs", "pg", "port groups", fa=0.5, fb=0.75, lx=8)
 edge("rp", "vm", "limits, shares", fa=0.6, fb=0.15, lx=-100, ly=50)
 edge("ds", "vm", "disk latency", fa=0.4, fb=0.75, lx=10, ly=10)
 edge("pg", "vm", "vNIC drops", fa=0.3, fb=0.95, lx=40, ly=40)
-edge("vm", "gos", "contention seen as OS wait", lx=10)
-edge("gos", "app", "slow OS", lx=10)
+line(820, 1080, 820, 1024, "drill down: contention seen as OS wait", lx=10)
+line(820, 1240, 820, 1182, "drill down: slow OS", lx=10)
 # red: relationship the host knows, not exposed in VCF Operations
 line(560, 506, 330, 618, "pools run on the host", lx=-190, ly=-30, col=RED, mk="r")
 line(1020, 450, 1540, 618, "port groups run on the host", lx=-20, ly=-30, col=RED, mk="r")
