@@ -3,7 +3,7 @@
 Each picture is self-contained: light boxes with dark text and grey lines read on a light and a dark page."""
 from xml.sax.saxutils import escape
 
-INK, LINE = '#1c2430', '#6b7785'
+INK, LINE, CAP = '#1c2430', '#6b7785', '#8693a3'
 FILL = {'grey': ('#e8ecf1', '#8a97a6'), 'green': ('#d8f0e0', '#2e9e5b'), 'blue': ('#dbe8fb', '#3b7dd8'),
         'orange': ('#fde6cf', '#d9822b'), 'purple': ('#e9defa', '#8a5cc7')}
 W, H = 960, 280
@@ -27,7 +27,7 @@ class Pic:
             self.parts.append(f'<text x="{x + w / 2}" y="{base + i * 17}" text-anchor="middle" font-size="14.5" fill="{INK}">{escape(t)}</text>')
 
     def text(self, x, y, t, size=15, anchor='middle', bold=False):
-        self.parts.append(f'<text x="{x}" y="{y}" text-anchor="{anchor}" font-size="{size}" {"font-weight=\"700\" " if bold else ""}fill="{LINE if not bold else INK}">{escape(t)}</text>')
+        self.parts.append(f'<text x="{x}" y="{y}" text-anchor="{anchor}" font-size="{size}" {"font-weight=\"700\" " if bold else ""}fill="{CAP}">{escape(t)}</text>')
 
     def arrow(self, x1, y1, x2, y2, dashed=False):
         d = ' stroke-dasharray="7 6"' if dashed else ''
