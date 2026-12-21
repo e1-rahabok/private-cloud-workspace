@@ -16,3 +16,10 @@ The author, 2026-12-21: "The diagram ultimate goal is for the code, not for huma
 
 **Result:**
 - One Markdown master for each flow, with its steps as data in its Metadata; the kinds of check; the pillar map with an id for each relationship. Written as R-E2-055 to R-E2-057 in Agent E2's [flow-structure.md](https://github.com/e1-rahabok/agent-e2/blob/main/project/requirements/flow-structure.md), specification only. Detail flows stay in the technology folders and are linked by id.
+
+## Answer to the three design decisions
+
+The author, 2026-12-21, in the project thread, after Claude's three decisions (one Markdown master with its steps as a YAML block, detail flows in the technology folders, a relationship id named by each hand-off): "I agree."
+
+**Result:**
+- R-E2-055 to R-E2-057 stand as written.
