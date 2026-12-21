@@ -72,3 +72,10 @@ The author, 2026-12-21, comment on the drawing, pinned at 56% from the left and 
 **Result:**
 - A loop arrow on Guest OS, labelled "sibling Guest OS: same Business Application, then the same vSphere VM folder".
 - Backing: Agent E2 backs the grouping by Business Application and by vSphere VM folder (`vcf-operations/dashboards/business-applications.md`). It does not state the order "application first, then folder" as a search method. Listed for the author to confirm.
+
+## ESXi host to VM label: victims first
+
+The author, 2026-12-21, comment on the drawing, pinned at 44% from the left and 50% from the top: "victim + villain, not just villain. Troubleshooting begins with defining the problems. This includes finding which VMs are affected."
+
+**Result:**
+- The label on the arrow from ESXi host to VM, "find the villain VM", is now "find victim VMs, then villain VMs", on two lines so it stays clear of the Datastore box. Arrow direction unchanged.

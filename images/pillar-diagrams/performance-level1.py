@@ -92,14 +92,15 @@ def arrow(a, b, t, off, col="#444", mk="a", dx=0, dy=0, shrink=2):
     side = 1 if off > 0 else -1
     anchor = "start" if n[0]*side > 0 else "end"
     lx, ly = mx + n[0]*side*10 + dx, my + n[1]*side*10 + dy + 5
-    out.append(f'<text x="{lx:.0f}" y="{ly:.0f}" text-anchor="{anchor}" font-family="{FONT}" font-size="14" font-style="italic" fill="{col}" stroke="#fafafa" stroke-width="5" paint-order="stroke">{e(t)}</text>')
+    for i, part in enumerate(t.split("|")):
+        out.append(f'<text x="{lx:.0f}" y="{ly+i*18:.0f}" text-anchor="{anchor}" font-family="{FONT}" font-size="14" font-style="italic" fill="{col}" stroke="#fafafa" stroke-width="5" paint-order="stroke">{e(part)}</text>')
 def pair(a, b, ab, ba, col="#444", mk="a", o=14, d1=(0, 0), d2=(0, 0)):
     arrow(a, b, ab, -o, col, mk, *d1)
     arrow(b, a, ba, -o, col, mk, *d2)
 pair("cluster", "esxi", "find the hot host", "hot: cluster rules?")
 pair("cluster", "rp", "pool tree, shares", "VMs wait: cluster rules?")
 pair("esxi", "rp", "pools on this host", "limit set: room on hosts?", RED, "r")
-pair("esxi", "vm", "find the villain VM", "look for host saturation")
+pair("esxi", "vm", "find victim VMs,|then villain VMs", "look for host saturation")
 pair("esxi", "ds", "latency", "IOPS, throughput")
 pair("esxi", "dvs", "uplinks (physical NICs)", "host NICs side")
 pair("dvs", "pg", "which port groups?", "which switch")
