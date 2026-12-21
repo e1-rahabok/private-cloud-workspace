@@ -33,3 +33,12 @@ The author, 2026-12-21: "Many of the relationships are 2-way. You need 2 arrows,
 - An arrow runs from the object you look at to the object you look at next. Its label says what you look for there. This reading fits the author's earlier ruling on Datastore and ESXi host.
 - Every pair has two arrows, each with its own label. Sources: `vsphere/object-types/cluster/cluster-vm-contention.md` (cluster, hosts, pools), `vsphere/object-types/resource-pool/resource-pool-design.md` (pool limits and hosts), `vsphere/architecture/provider-consumer.md` (ESXi and VMs), `vsphere/technology/storage/troubleshooting/vm-storage-performance-checks.md` (datastore and VMs), `vsphere/object-types/vm/vm-performance.md` and `guest-os/system/guest-os-performance.md` (VM and Guest OS), `sp5-framework/performance/business-application-kpi.md` (application and Guest OS).
 - Port group and distributed switch pairs rest on `catalog/objects.yaml` and `vnic-rx-drops.md`; Agent E2 does not state the reverse questions there. Listed for the author to confirm.
+
+## Labels between Business Application, Guest OS and VM
+
+The author, 2026-12-21, comment on the drawing, pinned at 40% from the left and 87% from the top: "replace with 'Is OS slow?'". A second comment, pinned at 39% from the left and 75% from the top: "replace with \"Is VM slow?\"".
+
+**Result:**
+- The label on the arrow from Business Application to Guest OS, "which OS is slow", is now "Is OS slow?".
+- The label on the arrow from Guest OS to VM, "from the OS to its VM", is now "Is VM slow?".
+- Arrow directions are unchanged. Both labels fit with no overlap.

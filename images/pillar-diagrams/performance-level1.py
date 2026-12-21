@@ -107,8 +107,8 @@ pair("esxi", "pg", "port groups on this host", "hosts of its VMs", RED, "r")
 pair("rp", "vm", "which VMs starve", "limits, shares")
 pair("ds", "vm", "who drives the IOPS", "disk latency", d1=(60, -40))
 pair("pg", "vm", "who drops packets", "vNIC drops", d1=(30, 10), d2=(112, -48))
-pair("gos", "vm", "from the OS to its VM", "VM green: look in the OS")
-pair("app", "gos", "which OS is slow", "which application is hit")
+pair("gos", "vm", "Is VM slow?", "VM green: look in the OS")
+pair("app", "gos", "Is OS slow?", "which application is hit")
 for i, t in enumerate(["Cluster to ESXi host. Hosts get unequal load because of:", "DRS balance settings", "VM-host and VM-VM affinity rules", "Resource pools (shares, limits)", "EVC (CPU mode of the cluster)"]):
     label(610, 196 + i*20, t, "#222")
 # self loop
