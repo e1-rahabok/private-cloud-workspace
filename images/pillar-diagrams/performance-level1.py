@@ -39,6 +39,7 @@ box("pg", 1400, 620, 420, 136, "Port group", ["DistributedVirtualPortgroup. No s
 box("vm", 560, 900, 520, 122, "VM  (virtual motherboard)", ["VirtualMachine. VM Performance (%).", "Contention of vCPU, memory, disk and network.", "src: vsphere/object-types/vm/vm-performance.md"], G)
 box("gos", 560, 1080, 520, 112, "Guest OS", ["Windows or Linux. Guest OS Performance (%).", "Slow inside the OS, or caused by the VM.", "src: guest-os/system/guest-os-performance.md"], G)
 box("app", 560, 1240, 520, 112, "Business Application", ["Business application KPI.", "Tier: average of members. Business Application: worst tier.", "src: sp5-framework/performance/business-application-kpi.md"], G)
+box("folder", 1160, 1240, 520, 112, "vSphere VM Folder", ["Folder. No performance score of its own.", "Groups VMs: unit, department, application, tier.", "src: vcf-operations/dashboards/business-applications.md"], T)
 # arrows: from the object you look at to the object you look at next; the label says what you look for there
 import math
 def clip(c, d, r, inv=False):
@@ -97,19 +98,20 @@ def arrow(a, b, t, off, col="#444", mk="a", dx=0, dy=0, shrink=2):
 def pair(a, b, ab, ba, col="#444", mk="a", o=14, d1=(0, 0), d2=(0, 0)):
     arrow(a, b, ab, -o, col, mk, *d1)
     arrow(b, a, ba, -o, col, mk, *d2)
-pair("cluster", "esxi", "find the hot host", "hot: cluster rules?")
-pair("cluster", "rp", "pool tree, shares", "VMs wait: cluster rules?")
+pair("cluster", "esxi", "find the hot host", "Sibling + Rules")
+pair("cluster", "rp", "pool tree, shares", "Sibling + Rules")
 pair("esxi", "rp", "pools on this host", "limit set: room on hosts?", RED, "r")
-pair("esxi", "vm", "find victim VMs,|then villain VMs", "look for host saturation")
+pair("esxi", "vm", "find victim VMs,|then villain VMs", "Parent Saturation,|Sibling + Rules")
 pair("esxi", "ds", "latency", "IOPS, throughput")
-pair("esxi", "dvs", "uplinks (physical NICs)", "host NICs side")
-pair("dvs", "pg", "which port groups?", "which switch")
+arrow("dvs", "esxi", "host NICs side", -14)
+pair("dvs", "pg", "which port groups?", "Sibling + Rules")
 pair("esxi", "pg", "port groups on this host", "hosts of its VMs", RED, "r")
 pair("rp", "vm", "(victim VMs, villain VMs)", "limits, shares")
 pair("ds", "vm", "who drives the IOPS", "disk latency", d1=(60, -40))
-pair("pg", "vm", "who drops packets", "vNIC drops", d1=(30, 10), d2=(112, -48))
+pair("pg", "vm", "who drops packets", "Sibling + Rules", d1=(30, 10), d2=(112, -48))
 pair("gos", "vm", "Is VM slow?", "VM green: look in the OS")
 pair("app", "gos", "Is OS slow?", "which application is hit")
+arrow("folder", "gos", "Is OS slow?", -14, dx=40, dy=-26)
 for i, t in enumerate(["Cluster to ESXi host. Hosts get unequal load because of:", "DRS balance settings", "VM-host and VM-VM affinity rules", "Resource pools (shares, limits)", "EVC (CPU mode of the cluster)", "Hosts set up differently (BIOS, power policy, drivers, firmware)"]):
     label(610, 196 + i*20, t, "#222")
 # self loop
