@@ -109,3 +109,32 @@ The author, 2026-12-21, comment pinned at 62% from the left and 91% from the top
 - VM to ESXi host: "look for host saturation" is now "Parent Saturation, Sibling + Rules", on two lines.
 - The pin at 55% and 23% sits on the label "uplinks (physical NICs)", the arrow from ESXi host to Distributed switch. Claude read the comment as: remove that arrow, keep the arrow from Distributed switch to ESXi host ("host NICs side"). Removed: ESXi host to Distributed switch. Kept: Distributed switch to ESXi host. The ESXi host and Port group pair (red) is untouched. To confirm by the author.
 - New box "vSphere VM Folder" (thin: no performance score) to the right of Business Application, with an arrow to Guest OS labelled "Is OS slow?", the same drill-down direction as Business Application to Guest OS. The loop on Guest OS already names the folder. A reverse arrow from Guest OS to the folder is not added: to confirm by the author.
+
+## Review on the live page, and sign-off
+
+The author, 2026-12-21: "Diagram is correct now. Update documentation and merge."
+
+Between the pull requests above and this sign-off, the author reviewed the drawing on a live page and commented on it. Each comment, word for word, with what Claude did:
+
+1. "Add 2 more cards: Kubernetes and Applications. Both are greyed out, like Datastore". Two thin cards added. Their one-line texts are Claude's wording.
+2. On the Kubernetes card: "add a pair of arrows to Guest OS". Kubernetes to Guest OS "Is OS slow?"; Guest OS to Kubernetes "which object is hit". Both labels are Claude's wording.
+3. On the Applications card: "Add an arrow to Guest OS". Applications to Guest OS "Is OS slow?". No reverse arrow.
+4. On "which application is hit": "change to \"Siblings\"".
+5. On the loop of Guest OS: "remove". The loop and its label are gone.
+6. On the loop of VM: "remove". The loop and its label are gone.
+7. On "which port groups?": "change to \"Sibling + Rules\"".
+8. On the loop of Port group: "remove". The loop and its label are gone. This reverses the author's earlier "add a loop" comment on that card.
+9. On "who drops packets": "change to \"Victims, Villains\"".
+10. On "(victim VMs, villain VMs)": "change to Victims, Villains".
+11. On "find victim VMs, then villain VMs": "change to Victims, Villains".
+12. On "who drives the IOPS": "change to Victims, Villains".
+13. On "VM green: look in the OS": "change to: Is OS slow?".
+14. One "remove" landed on the blank page background; Claude changed nothing.
+
+**Result: the drawing as signed off**
+- Into VM, "Victims, Villains" from ESXi host, Resource pool, Datastore and Port group. VM to Guest OS "Is VM slow?"; Guest OS to VM "Is OS slow?".
+- Into Guest OS, "Is OS slow?" from Business Application, vSphere VM Folder, Kubernetes and Applications. Guest OS to Business Application "Siblings"; Guest OS to Kubernetes "which object is hit".
+- "Sibling + Rules" on ESXi host to Cluster, Resource pool to Cluster, VM to ESXi host (as "Parent Saturation, Sibling + Rules"), VM to Port group, and both arrows between Distributed switch and Port group.
+- Distributed switch to ESXi host "host NICs side"; the arrow back is removed.
+- No loops remain.
+- Wording that is Claude's and not yet backed by an Agent E2 file: the texts on the Kubernetes and Applications cards, "which object is hit", and "Siblings".

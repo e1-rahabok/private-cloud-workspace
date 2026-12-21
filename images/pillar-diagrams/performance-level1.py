@@ -40,6 +40,8 @@ box("vm", 560, 900, 520, 122, "VM  (virtual motherboard)", ["VirtualMachine. VM 
 box("gos", 560, 1080, 520, 112, "Guest OS", ["Windows or Linux. Guest OS Performance (%).", "Slow inside the OS, or caused by the VM.", "src: guest-os/system/guest-os-performance.md"], G)
 box("app", 560, 1240, 520, 112, "Business Application", ["Business application KPI.", "Tier: average of members. Business Application: worst tier.", "src: sp5-framework/performance/business-application-kpi.md"], G)
 box("folder", 1160, 1240, 520, 112, "vSphere VM Folder", ["Folder. No performance score of its own.", "Groups VMs: unit, department, application, tier.", "src: vcf-operations/dashboards/business-applications.md"], T)
+box("k8s", 20, 1080, 300, 112, "Kubernetes", ["Kubernetes cluster and its objects.", "No performance score yet."], T)
+box("apps", 20, 1240, 300, 112, "Applications", ["Applications on VMs and Kubernetes.", "No performance score yet."], T)
 # arrows: from the object you look at to the object you look at next; the label says what you look for there
 import math
 def clip(c, d, r, inv=False):
@@ -101,33 +103,25 @@ def pair(a, b, ab, ba, col="#444", mk="a", o=14, d1=(0, 0), d2=(0, 0)):
 pair("cluster", "esxi", "find the hot host", "Sibling + Rules")
 pair("cluster", "rp", "pool tree, shares", "Sibling + Rules")
 pair("esxi", "rp", "pools on this host", "limit set: room on hosts?", RED, "r")
-pair("esxi", "vm", "find victim VMs,|then villain VMs", "Parent Saturation,|Sibling + Rules")
+pair("esxi", "vm", "Victims, Villains", "Parent Saturation,|Sibling + Rules")
 pair("esxi", "ds", "latency", "IOPS, throughput")
 arrow("dvs", "esxi", "host NICs side", -14)
-pair("dvs", "pg", "which port groups?", "Sibling + Rules")
+pair("dvs", "pg", "Sibling + Rules", "Sibling + Rules")
 pair("esxi", "pg", "port groups on this host", "hosts of its VMs", RED, "r")
-pair("rp", "vm", "(victim VMs, villain VMs)", "limits, shares")
-pair("ds", "vm", "who drives the IOPS", "disk latency", d1=(60, -40))
-pair("pg", "vm", "who drops packets", "Sibling + Rules", d1=(30, 10), d2=(112, -48))
-pair("gos", "vm", "Is VM slow?", "VM green: look in the OS")
-pair("app", "gos", "Is OS slow?", "which application is hit")
+pair("rp", "vm", "Victims, Villains", "limits, shares")
+pair("ds", "vm", "Victims, Villains", "disk latency", d1=(60, -40))
+pair("pg", "vm", "Victims, Villains", "Sibling + Rules", d1=(30, 10), d2=(112, -48))
+pair("gos", "vm", "Is VM slow?", "Is OS slow?")
+pair("app", "gos", "Is OS slow?", "Siblings")
 arrow("folder", "gos", "Is OS slow?", -14, dx=40, dy=-26)
+pair("k8s", "gos", "Is OS slow?", "which object is hit", d2=(24, 0))
+arrow("apps", "gos", "Is OS slow?", -14)
 for i, t in enumerate(["Cluster to ESXi host. Hosts get unequal load because of:", "DRS balance settings", "VM-host and VM-VM affinity rules", "Resource pools (shares, limits)", "EVC (CPU mode of the cluster)", "Hosts set up differently (BIOS, power policy, drivers, firmware)"]):
     label(610, 196 + i*20, t, "#222")
 # self loop
-x, y, w, h = boxes["vm"]
-out.append(f'<path d="M {x} {y+30} C {x-110} {y+10}, {x-110} {y+90}, {x} {y+h-22}" fill="none" stroke="#444" stroke-width="2.4" marker-end="url(#a)"/>')
-label(x-300, y+h+2, "noisy neighbour: other VMs")
 x, y, w, h = boxes["rp"]
 out.append(f'<path d="M {x} {y+30} C {x-40} {y+10}, {x-40} {y+h-30}, {x} {y+h-22}" fill="none" stroke="#444" stroke-width="2.4" marker-end="url(#a)"/>')
 label(x, y+h+18, "sibling pools: shares, across hosts")
-x, y, w, h = boxes["pg"]
-out.append(f'<path d="M {x+w} {y+30} C {x+w+70} {y+10}, {x+w+70} {y+h-30}, {x+w} {y+h-22}" fill="none" stroke="#444" stroke-width="2.4" marker-end="url(#a)"/>')
-out.append(f'<text x="{x+w+90}" y="{y+h+18}" text-anchor="end" font-family="{FONT}" font-size="14" font-style="italic" fill="#444">{e("sibling port groups: same hosts, shared uplinks")}</text>')
-x, y, w, h = boxes["gos"]
-out.append(f'<path d="M {x+w} {y+30} C {x+w+70} {y+10}, {x+w+70} {y+h-30}, {x+w} {y+h-22}" fill="none" stroke="#444" stroke-width="2.4" marker-end="url(#a)"/>')
-for i, t in enumerate(["sibling Guest OS: same Business Application,", "then the same vSphere VM folder"]):
-    label(x+w+90, y+h/2-4+i*20, t)
 # legend
 out.append(f'<rect x="1400" y="980" width="26" height="18" fill="{G[0]}" stroke="{G[1]}" stroke-width="2"/><text x="1436" y="995" font-family="{FONT}" font-size="15">object with a performance score</text>')
 out.append(f'<rect x="1400" y="1015" width="26" height="18" fill="{T[0]}" stroke="{T[1]}" stroke-width="2" stroke-dasharray="5 3"/><text x="1436" y="1030" font-family="{FONT}" font-size="15">object in the model, no score yet</text>')
