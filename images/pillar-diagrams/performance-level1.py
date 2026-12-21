@@ -45,8 +45,10 @@ for i, t in enumerate(["Hosts get unequal load because of:", "DRS balance settin
     label(625, 300 + i*18, t, "#222")
     if i == 0: pass
 edge("cluster", "rp", "root of the pool tree", fa=0.3, fb=0.6, lx=-150, ly=10)
-edge("esxi", "ds", "IOPS, throughput", fa=0.85, fb=0.35, lx=12, ly=0)
+edge("esxi", "ds", "latency", fa=0.9, fb=0.45, lx=14, ly=0)
+line(923, 620, 890, 506, "IOPS, throughput", lx=-130, ly=0)
 edge("esxi", "vm", "shared host", fa=0.45, fb=0.3, lx=14, ly=130)
+line(650, 900, 640, 506, "VM demand adds up", lx=-150, ly=0)
 line(1020, 392, 1340, 284, "physical NICs (uplinks)", lx=-20, ly=-26)
 edge("dvs", "pg", "port groups", fa=0.5, fb=0.75, lx=8)
 edge("rp", "vm", "limits, shares", fa=0.6, fb=0.15, lx=-100, ly=50)
