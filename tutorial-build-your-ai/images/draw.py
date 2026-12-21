@@ -95,8 +95,8 @@ row(p, [('Expert', 'grey', 'tacit judgment'), ('Interview', 'grey', 'when a read
 p.text(480, 245, 'The note stays in the sources folder. The model never reads it.', 17)
 pics['04-source-note'] = p
 
-p = Pic('Four forms of knowledge: prose, misconception line, YAML row, numbered steps')
-row(p, [('Prose', 'green', 'the reason'), ('Misconception|line', 'purple', 'a wrong reading|and its fix'), ('YAML row', 'blue', 'an exact number'), ('Numbered|steps', 'orange', 'the order|of checks')], y=70, h=130, gap=34, arrows=False)
+p = Pic('Four forms of knowledge: prose, misconception line, catalog row, numbered steps')
+row(p, [('Prose', 'green', 'the reason'), ('Misconception|line', 'purple', 'a wrong reading|and its fix'), ('Catalog row', 'blue', 'an exact number'), ('Numbered|steps', 'orange', 'the order|of checks')], y=70, h=130, gap=34, arrows=False)
 p.text(480, 245, 'One fact in each bullet or row', 17)
 pics['05-forms'] = p
 
