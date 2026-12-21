@@ -144,6 +144,7 @@ Between the pull requests above and this sign-off, the author reviewed the drawi
 The author, 2026-12-21: "No need to record comments. We're in development stage."
 
 **Result:**
-- Pin comments on a drawing under review are not recorded one by one. The thread keeps a running list, and one record holds the drawing as the author signs it off.
+- During development, a pin comment on a drawing is not recorded one by one.
+- A pin comment that states a rule is still recorded word for word, unless the author says otherwise. Core rule 11 stands.
 - The rule is in [project-chat-and-threads.md](../../method/project-chat-and-threads.md).
 - Not in force until the pull request merges.
