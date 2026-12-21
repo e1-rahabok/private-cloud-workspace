@@ -20,11 +20,16 @@ class Pic:
         lines, subs = text.split('|'), (sub.split('|') if sub else [])
         total = len(lines) * size * 1.2 + (len(subs) * subsize * 1.2 + 6 if subs else 0)
         top = y + h / 2 - total / 2 + size * 0.9
-        for i, t in enumerate(lines):
-            self.parts.append(f'<text x="{x + w / 2:g}" y="{top + i * size * 1.2:g}" text-anchor="middle" font-size="{size}" font-weight="bold" fill="{INK}">{escape(t)}</text>')
+        cx = x + w / 2
+        self.parts.append(self._lines(cx, top, lines, size, ' font-weight="bold"'))
         base = top + (len(lines) - 1) * size * 1.2 + subsize * 1.5
-        for i, t in enumerate(subs):
-            self.parts.append(f'<text x="{x + w / 2:g}" y="{base + i * subsize * 1.2:g}" text-anchor="middle" font-size="{subsize}" fill="{INK}">{escape(t)}</text>')
+        if subs:
+            self.parts.append(self._lines(cx, base, subs, subsize, ''))
+
+    def _lines(self, cx, y, lines, size, weight):
+        """One text element for the lines of a label, so that the text twin reads them as one phrase."""
+        spans = ''.join(f'<tspan x="{cx:g}" dy="{0 if i == 0 else round(size * 1.2, 1)}">{escape(t + (" " if i < len(lines) - 1 else ""))}</tspan>' for i, t in enumerate(lines))
+        return f'<text x="{cx:g}" y="{y:g}" text-anchor="middle" font-size="{size}"{weight} fill="{INK}">{spans}</text>'
 
     def text(self, x, y, t, size=16, bold=False):
         self.parts.append(f'<text x="{x}" y="{y}" text-anchor="middle" font-size="{size}" {"font-weight=\"bold\" " if bold else ""}fill="{CAP}">{escape(t)}</text>')
@@ -195,7 +200,7 @@ def w06(p):
     p.box(30, 40, 250, 80, 'Tags', 'blue', 'filter search')
     p.box(30, 150, 250, 80, 'Links', 'purple', 'read together')
     p.box(680, 40, 250, 80, 'Tag examples', 'blue', 'technology, object, layer', size=16)
-    p.box(680, 150, 250, 80, 'Link kinds', 'purple', 'same name, same meaning|derived from, related', size=16, subsize=14)
+    p.box(680, 150, 250, 80, 'Link kinds', 'purple', 'same name, same meaning,|derived from, related', size=16, subsize=14)
     p.arrow([(282, 80), (358, 120)])
     p.arrow([(282, 190), (358, 150)])
     p.arrow([(602, 120), (678, 80)])
@@ -244,7 +249,7 @@ add('08-review', 'Review loop: a knowledge file is read as the model sees it, re
 
 # 09
 def w09(p):
-    row(p, [('Knowledge', 'green', 'stays'), ('Agent code', 'blue', 'stays'), ('Open-weight|model', 'orange', 'not fine-tuned|swap for a better one')], y=65, h=120, gap=60, arrows=False)
+    row(p, [('Knowledge', 'green', 'stays'), ('Agent code', 'blue', 'stays'), ('Open-weight|model', 'orange', 'not fine-tuned,|swap for a better one')], y=65, h=120, gap=60, arrows=False)
     p.text(480, 240, 'Same files, same code, a different model', 17)
 
 
