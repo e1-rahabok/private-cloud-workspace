@@ -148,3 +148,13 @@ The author, 2026-12-21: "No need to record comments. We're in development stage.
 - A pin comment that states a rule is still recorded word for word, unless the author says otherwise. Core rule 11 stands.
 - The rule is in [project-chat-and-threads.md](../../method/project-chat-and-threads.md).
 - Not in force until the pull request merges.
+
+## Labels and the arrows from parent to children
+
+The author, 2026-12-21, in the project thread: "remove the grey background color from the text in the connector. Remove self loop from Resource Pool. Rename the arrow from switch to port group to \"Victims, Villains\". Basically, when drilling down from parent to children, it's about finding out which children causes the issue, and which children had the issue."
+
+**Result:**
+- The connector labels of the chart have no grey background.
+- The loop on Resource pool (`rp-rp`, "sibling pools: shares, across hosts") is removed from the chart, the Relationships table and the Metadata list. The chart has 29 arrows.
+- The arrow from Distributed switch to Port group (`dvs-pg`) reads "Victims, Villains".
+- Rule read from the last sentence: an arrow from a parent to its children asks which children cause the issue and which children had it. Other parent-to-child arrows keep their labels until the author names them; they are listed in the pull request.
