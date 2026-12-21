@@ -59,7 +59,7 @@ method:
     sha: 8e7260e6460a
     skip: "this project's porting of drawings and pages to its website"
   git-and-merging.md:
-    sha: fba52fe702f2
+    sha: 7be2a2cf5a3d
     taught:
       - [12-slices-and-sessions.md, "Merge in order of ownership"]
   lab-vercel-domain.md:
