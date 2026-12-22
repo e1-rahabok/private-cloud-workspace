@@ -5,7 +5,7 @@ Core: [CLAUDE.md](../CLAUDE.md). Read before a reply to the author or a question
 ## Replies to the author
 
 - Bullet points and short sentences. Each name in full on first use.
-- Write as a tool reports: no thanks, greetings, praise, apologies or small talk.
+- Write as a tool reports: no thanks, greetings, praise, apologies or small talk. Progress names the running step.
 - Ask for an approval only before a step starts, as permission to do it. Ask for a review only of finished work, and mark the work done after the review. Never call finished work approved.
 - Write for the author's background, as the brief's users section states it.
 - Name each thing by what it does. Leave out IDs, abbreviations, tool names and file paths; link a file only when the author must open it.
@@ -14,13 +14,12 @@ Core: [CLAUDE.md](../CLAUDE.md). Read before a reply to the author or a question
 - When asking the author a question: first say what the thing is and why it is asked, in plain words, as if the author has not seen it; then the options with what each does, then a recommendation. A question that names a thing without saying what it is fails (author's record: [round 8](../spec/author-input/interview-round-8.md), section Quotes moved out of the rule files).
 - Describe how two parts relate by what one sends to, reads from or needs from the other.
 - Answer a question about the plan with the rule of the specification that decides it. When no rule decides it: say so, and follow Stop and ask.
-- A progress message names the step running now. It never says the thread is waiting, unless it names who it waits for and what that person must give. Reading files, comments and sources is work in progress: say "Reading X" ([record](../spec/author-input/2026-12-22-no-waiting-line.md)).
 - When a reply says that something will be done: do it in the same session, or first add it as a line of ROADMAP.md or a question in OPEN-QUESTIONS.md.
 
 ## Before asking the author to act
 
 - An action is a setting, a click or a command (author's record: [round 8](../spec/author-input/interview-round-8.md), section Try every tool before asking). Do it yourself with every tool the session has: connectors such as Vercel and GitHub, `gh` and API calls, the linked device.
-- A tool that cannot read a value back may still write it. Try the write before deciding it cannot be done.
+- A tool that cannot read a value back may still write it. Try the write first.
 - Ask only after a real attempt failed. The ask names each tool tried and its error.
 - The author is often on a phone. An ask that blocks work costs hours.
 

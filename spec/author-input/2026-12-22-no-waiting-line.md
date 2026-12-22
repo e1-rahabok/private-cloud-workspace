@@ -1,4 +1,4 @@
-# 2026-12-22: no "waiting" status in a first reply
+# 2026-12-22: no "waiting" status in a progress message
 
 E1, in the thread "Update live Level 2 page to rebuilt flows", after a reply that said "Waiting on nothing yet.":
 
