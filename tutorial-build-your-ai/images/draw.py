@@ -240,7 +240,7 @@ add('07-tags-links', 'A knowledge file carries tags that filter search and links
 # 06, the order of checks in a flow
 def wflow(p):
     p.h = 290
-    xs, w = row(p, [('Problem', 'blue', 'one metric a step,|read in parallel'), ('Cause', 'orange', 'alerts first, then|settings and events'), ('Closing', 'grey', 'the same for|every object')], y=30, h=110, gap=70, left=60, right=60)
+    xs, w = row(p, [('Problem', 'blue', 'one measurement a step,|read in parallel'), ('Cause', 'orange', 'warnings first, then|settings and changes'), ('Closing', 'grey', 'the same for|every kind of thing')], y=30, h=110, gap=70, left=60, right=60)
     bx, bw = xs[0] + w // 2 - 40, xs[1] + w // 2 + 40 - (xs[0] + w // 2 - 40)
     p.box(bx, 195, bw, 62, 'Flow of one part', 'green', 'a step can open it', size=17, subsize=14)
     p.arrow([(xs[0] + w // 2, 142), (xs[0] + w // 2, 193)], dashed=True)
@@ -248,7 +248,7 @@ def wflow(p):
 
 
 def nflow(p):
-    ys, end = column(p, [('Problem', 'blue', 'one metric a step, read in parallel'), ('Cause', 'orange', 'alerts first, then settings and events'), ('Closing', 'grey', 'the same for every object')], h=78, gap=30)
+    ys, end = column(p, [('Problem', 'blue', 'one measurement a step, read in parallel'), ('Cause', 'orange', 'warnings first, then settings and changes'), ('Closing', 'grey', 'the same for every kind of thing')], h=78, gap=30)
     return caption(p, end + 36, ['A step can open the flow', 'of one part.'])
 
 
