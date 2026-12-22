@@ -231,4 +231,4 @@ Four connected repositories make one product. A knowledge service answers like a
 | 12 | A diagram that code reads lives with the flows, written in Mermaid |
 | 7 | Review a drawing on a live page; open one pull request at the end |
 | 11 | Write a ruling the author states in passing the same turn |
-| 11 | When a new ruling changes where an older one put a step, record both and mark the new placement as pending |
+| 11 | A new ruling that moves an older step: record both, mark the new place pending |
