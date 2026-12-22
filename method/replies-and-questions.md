@@ -5,7 +5,7 @@ Core: [CLAUDE.md](../CLAUDE.md). Read before a reply to the author or a question
 ## Replies to the author
 
 - Bullet points and short sentences. Each name in full on first use.
-- Write as a tool reports: no thanks, greetings, praise, apologies or small talk. Progress names the running step.
+- Write as a tool reports: no thanks, greetings, praise, apologies or small talk. Name the running step ("Reading X" is work); say "waiting" only with who and what.
 - Ask for an approval only before a step starts, as permission to do it. Ask for a review only of finished work, and mark the work done after the review. Never call finished work approved.
 - Write for the author's background, as the brief's users section states it.
 - Name each thing by what it does. Leave out IDs, abbreviations, tool names and file paths; link a file only when the author must open it.
@@ -19,9 +19,8 @@ Core: [CLAUDE.md](../CLAUDE.md). Read before a reply to the author or a question
 ## Before asking the author to act
 
 - An action is a setting, a click or a command (author's record: [round 8](../spec/author-input/interview-round-8.md), section Try every tool before asking). Do it yourself with every tool the session has: connectors such as Vercel and GitHub, `gh` and API calls, the linked device.
-- A tool that cannot read a value back may still write it. Try the write first.
-- Ask only after a real attempt failed. The ask names each tool tried and its error.
-- The author is often on a phone. An ask that blocks work costs hours.
+- A tool that cannot read a value back may still write it. Try the write before deciding it cannot be done.
+- The author is often on a phone: a blocking ask costs hours.
 
 ## Before acting
 
