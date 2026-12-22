@@ -56,3 +56,12 @@ I notice you keep my English as it is. Go ahead and optimize for LLM consumption
 **Result:**
 - The editable drawing is the author's own drawing, with no link cards. The box links are in the text version only.
 - Agent E2's Level 0 file is rewritten for the model: each box has a pillar, a question and a meaning, in short plain statements. The meaning of the author's words is kept. Done in [agent-e2 pull request 636](https://github.com/e1-rahabok/agent-e2/pull/636).
+
+## The six box links are confirmed
+
+The author, 2026-12-22, in the project thread, answering Claude's request: "Confirm the six box links. They are in the text only: Present and Future Health open Health, and up, fast, safe and Capacity open their pillar sections. Comment on the live page if any is wrong." The author's answer: "Confirm."
+
+**Result:**
+- The six box links in Agent E2's Level 0 file are the author's: Present Health and Future Health open the Health section; Is it up?, Is it fast?, Is it safe? and Capacity open their pillar sections.
+- The markers "pending the author's confirmation" in that file change to "confirmed by the author, 2026-12-22".
+- The isvara build of R-DIAGRAM-007 starts.
