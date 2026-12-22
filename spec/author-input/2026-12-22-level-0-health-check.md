@@ -36,3 +36,12 @@ Makes sense? Questions?"
 - Open, for the author: Agent E2's [health-check.md](https://github.com/e1-rahabok/agent-e2/blob/main/ai-knowledge/sp5-framework/concepts/health-check.md) says the check also runs on request (before a change, after a migration) and weekly and monthly with a longer data range, and [proactive-operations.md](https://github.com/e1-rahabok/agent-e2/blob/main/ai-knowledge/sp5-framework/concepts/proactive-operations.md) says it runs twice a day. These differ from the author's words. Not changed until the author answers.
 - Claude's reading, for the author to confirm: the box links. Present Health and Future Health open the Health section; Is it up?, Is it fast?, Is it safe? and Capacity open the pillar sections Availability, Performance, Compliance and Security, and Capacity.
 - Written as R-DIAGRAM-007 in isvara's [diagrams.md](https://github.com/e1-rahabok/isvara/blob/main/requirements/diagrams.md).
+
+## Level 0 is concept only
+
+Claude's question, 2026-12-22: "Does the human-expert point belong in the Level 0 drawing text?"
+
+The author, 2026-12-22, in the project thread: "Level 0 is just concept. It's not showing actual task. Man or Machine is rather irrelevant. Am I missing something?"
+
+**Result:**
+- The drawing's text holds the concept only: no task, and no word on whether a person or a machine does it. Claude agrees. The daily, snapshot, trend and human-expert points belong to the Daily Health Check section and to Agent E2's health check file, not to Level 0.
