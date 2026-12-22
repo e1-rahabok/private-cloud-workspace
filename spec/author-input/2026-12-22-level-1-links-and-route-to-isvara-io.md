@@ -14,12 +14,12 @@ The author, 2026-12-22, in the project thread, with a picture of the Level 1 cha
 
 The author, 2026-12-22, in the project thread, answering whether Level 1 and Level 2 pages are also built on the parallel site: "I already replied. Direct to isvara.io."
 
-The author, 2026-12-22, in the project thread: "The only work in the parallel site is the Build Your AI, as that's is not good yet."
-
 **Result:**
-- Every page except Build Your AI goes to isvara.io. The parallel site `isvara-next` keeps only Build Your AI. This follows the author's ruling in [the parallel site is not needed](2026-12-22-isvara-next-not-needed.md).
+- Every page except Build Your AI goes to isvara.io. The author's words on the parallel site are recorded once, in [the parallel site is not needed](2026-12-22-isvara-next-not-needed.md).
 
-## The route to isvara.io, as far as Claude can read it
+## The route to isvara.io, as far as Claude has read it
+
+Each fact below was read on 2026-12-22 from the Vercel connector or from the repository's rules; none is a guess.
 
 - Vercel project `isvara`, team Agent ISV. Domains: isvara.io and three Vercel addresses. Built from the repository agent-isv/isvara, branch `main`. Read through the Vercel connector on 2026-12-22.
 - The last production deployments are commits on `main`: a feature commit and the bot commit "chore: auto-refresh content from Blob". Each commit to `main` deploys to isvara.io.
