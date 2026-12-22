@@ -19,8 +19,20 @@ Claude's recommendation, 2026-12-22: "My recommendation: the Book's Proactive Op
 
 The author, 2026-12-22, in the project thread: "Review the content. Decide where to place."
 
+**Result, first reading (replaced below):**
+- Claude decided on the Health section only and read Daily Health Check as a dashboard routine. The author's next message corrects that reading.
+
+## Daily Health Check is the one Health Check
+
+The author, 2026-12-22, in the project thread, replying to Claude's first reading: "There is only 1 Health Check. It's done daily, not on-demand and not weekly. So it's a periodic, predictable, snapshot of the environment. Over time, the results themselves can be input to a trend check.
+
+Health Check should be automated as much as possible. Since VCF Operations have no awareness of the real world context (e.g. human is doing planned migration or upgrade), human expert health check is necessary. Human uses dashboards and pages.
+
+Makes sense? Questions?"
+
 **Result:**
-- Claude reviewed the content and the Book's pages, and decided: a seventh drawing at `/infographics/health-check-level-0`, opened from the Book's Health section (Part 1, SP5 Framework), not from Daily Health Check.
-- Reason: the Book's Health section already defines Present Health and Future Health, and its boxes map to the four pillar sections. Daily Health Check is a routine for dashboards, where the question order is not the topic.
+- The Health Check is the Daily Health Check: one check, daily, a snapshot of the environment; its results feed a trend check over time. Automated as far as possible; a human expert still reviews it with dashboards and pages, because VCF Operations does not know the real-world context.
+- Claude's reading, for the author to confirm: Level 0 is the starting line of that one check, so it belongs with both the Book's Health section (where health is defined) and the Daily Health Check section (where the check is run each day). The drawing page is the same for both.
+- Open, for the author: Agent E2's [health-check.md](https://github.com/e1-rahabok/agent-e2/blob/main/ai-knowledge/sp5-framework/concepts/health-check.md) says the check also runs on request (before a change, after a migration) and weekly and monthly with a longer data range, and [proactive-operations.md](https://github.com/e1-rahabok/agent-e2/blob/main/ai-knowledge/sp5-framework/concepts/proactive-operations.md) says it runs twice a day. These differ from the author's words. Not changed until the author answers.
 - Claude's reading, for the author to confirm: the box links. Present Health and Future Health open the Health section; Is it up?, Is it fast?, Is it safe? and Capacity open the pillar sections Availability, Performance, Compliance and Security, and Capacity.
 - Written as R-DIAGRAM-007 in isvara's [diagrams.md](https://github.com/e1-rahabok/isvara/blob/main/requirements/diagrams.md).
