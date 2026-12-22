@@ -32,3 +32,16 @@ The author, 2026-12-22, in the project thread: "Yes. Agree. Guest to VM is a 1:1
 **Result:**
 - The proposed labels are accepted.
 - Guest OS to VM reads "Contention, Rules": the VM is not the parent of the Guest OS, it is its 1:1 counterpart. Claude wrote the label with a comma, like the other labels; the author's "&" and singular "Rule" are read as the same two reasons.
+
+## Resource pool to ESXi host, and wording
+
+The author, 2026-12-22, in the project thread: "Resource Pool to ESXi, it is a parent, so make it consistent. Rules, saturation.
+
+guest OS to VM, use yours.
+
+Do not follow what I said word by word, including the punctuation. Use your judgement and understanding."
+
+**Result:**
+- Resource pool to ESXi host is a child-to-parent arrow and reads "Saturation, Rules", in the order of the other labels. The Definition no longer calls it an exception.
+- Guest OS to VM keeps "Contention, Rules".
+- Claude reads the author's wording as intent, not as exact text or punctuation.
