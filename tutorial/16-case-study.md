@@ -232,3 +232,4 @@ Four connected repositories make one product. A knowledge service answers like a
 | 7 | Review a drawing on a live page; open one pull request at the end |
 | 11 | Write a ruling the author states in passing the same turn |
 | 11 | A new ruling that moves an older step: record both, mark the new place pending |
+| 11 | A table measured at a commit moves with the files: re-measure at each new commit |
