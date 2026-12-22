@@ -17,4 +17,4 @@ The author, 2026-12-22, in the project thread, answering that proposal: "Agree"
 - The drawing is built from Agent E2's export; the author's box texts are the detail under it; Claude writes no new text for the page.
 - This replaces, for this one drawing, the rule that no Book page links a diagram before the author's review (R-DIAGRAM-004): the author placed it. The Book's own sentences stay unchanged (CONSTRAINT-11).
 - Claude's reading of the drawing (Present Health is availability, performance and security; Future Health is capacity) stands as a draft: the author saw it as a picture and raised no objection.
-- Written as R-DIAGRAM-008 in isvara's [diagrams.md](https://github.com/e1-rahabok/isvara/blob/main/requirements/diagrams.md) and as a line of ROADMAP.md, milestone M4.5.
+- Written as R-DIAGRAM-009 in isvara's [diagrams.md](https://github.com/e1-rahabok/isvara/blob/main/requirements/diagrams.md) and as a line of ROADMAP.md, milestone M4.5.
