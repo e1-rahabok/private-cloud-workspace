@@ -61,9 +61,9 @@ Plan, in order:
 
 What changes after the move:
 
-- The weekly sync with agent-isv/isvara is deleted: the new isvara shares no history with it. At M7 the live project's Git source changes to this repository (R-DEPLOY-004 in isvara).
-- Actions secrets are not copied. The pull-request checks use none. `refresh-content.yml` runs only in agent-isv/isvara.
-- The M7 switch-over of DESIGN-29 was a pull request from the fork into agent-isv/isvara. A repository that is not a fork cannot open one, so the switch-over becomes a reconnection of the Vercel project `isvara` to the new repository, on the author's approval (CONSTRAINT-10). Claude writes that change into DESIGN-29, M7 and R-DEPLOY-004 in the pull request of step 7.
+- The weekly sync with agent-isv/isvara is deleted: the new isvara shares no history with it. At M7 the live project's Git source was to change to this repository (R-DEPLOY-004 in isvara); since 2026-12-08 the domain isvara.io is on `isvara-next` instead, which builds this repository.
+- Actions secrets are not copied. The pull-request checks use none. `refresh-content.yml` runs only in agent-isv/isvara; its gate has not moved since isvara.io changed project.
+- The M7 switch-over of DESIGN-29 was a pull request from the fork into agent-isv/isvara. A repository that is not a fork cannot open one, so the switch-over was planned as a reconnection of the Vercel project `isvara` to the new repository, on the author's approval (CONSTRAINT-10). It did not happen that way: on 2026-12-08 the author had the domain moved to `isvara-next` (DESIGN-29).
 - Pull request numbers restart in the new repository.
 
 Steps for the author, in one list:

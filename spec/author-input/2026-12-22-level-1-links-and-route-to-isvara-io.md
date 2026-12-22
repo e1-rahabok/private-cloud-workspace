@@ -19,7 +19,7 @@ The author, 2026-12-22, in the project thread, answering whether Level 1 and Lev
 
 ## The route to isvara.io, as far as Claude has read it
 
-Each fact below was read on 2026-12-22 from the Vercel connector or from the repository's rules; none is a guess.
+Correction, 2026-12-22: the facts below describe the old project `isvara`, which stopped serving isvara.io on 2026-12-08. isvara.io is served by the project `isvara-next`, built from `main` of e1-rahabok/isvara, so the route is: branch, pull request, checks and QA, merge, Vercel serves it ([interview round 10](interview-round-10.md#release-the-new-site-as-isvaraio); isvara's CLAUDE-PROJECT.md, section Deploy). The last line, "Not written: the route itself", is withdrawn. The list below is kept as the record of what the first reading said.
 
 - Vercel project `isvara`, team Agent ISV. Domains: isvara.io and three Vercel addresses. Built from the repository agent-isv/isvara, branch `main`. Read through the Vercel connector on 2026-12-22.
 - The last production deployments are commits on `main`: a feature commit and the bot commit "chore: auto-refresh content from Blob". Each commit to `main` deploys to isvara.io.

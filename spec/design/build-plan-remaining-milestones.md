@@ -4,8 +4,8 @@ It orders the work left in [ROADMAP.md](../../ROADMAP.md) into build threads, an
 
 ## Limits that hold for every task
 
-- isvara.io (the Vercel project `isvara`), its live store and its domain are never touched. Every build lands on isvara's `main`, the parallel site `isvara-next` (DESIGN-29).
-- The switch-over of M7, the reconnection of the live project's Git source to e1-rahabok/isvara (R-DEPLOY-004), is not made. Everything else in M7 is built on the parallel site.
+- Written before 2026-12-08: isvara.io (the Vercel project `isvara`), its live store and its domain are never touched. Every build lands on isvara's `main`, the parallel site `isvara-next` (DESIGN-29). Since 2026-12-08 `isvara-next` serves isvara.io, so a build that lands on `main` reaches isvara.io.
+- The switch-over of M7, the reconnection of the live project's Git source to e1-rahabok/isvara (R-DEPLOY-004), is not made: the domain move of 2026-12-08 replaced it.
 - No upload to the live store before the author's go. The author has not given it.
 - A repository's visibility never changes in a build task.
 - Builds use Sonnet 5.5 (method/project-chat-and-threads.md). QA is a separate thread for each pull request.
