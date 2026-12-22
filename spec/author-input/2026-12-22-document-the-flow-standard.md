@@ -23,3 +23,13 @@ The author, 2026-12-22, answered: "yes"
 - The tutorial has eleven chapters. The new chapter 6, the order of checks in a flow, follows chapter 5, one form for each kind of judgment. The old chapters 6 to 10 are now 7 to 11 ([tutorial-build-your-ai](../../tutorial-build-your-ai)).
 - The chapter has no level number in its words (the author's reader rules, [Level 0 in the Book](2026-12-22-level-0-in-the-book.md)).
 - Written into R-CONTENT-033 in isvara's [content.md](https://github.com/e1-rahabok/isvara/blob/main/requirements/content.md) and R-SITE-026 where it names the number of steps. Not in force until built, checked by QA and merged.
+
+## The chapter is generic
+
+Claude wrote, 2026-12-22, that the chapter did not yet name the object-type and technology flows as such, and offered to add them.
+
+The author, 2026-12-22, answered: "you got it wrong. This is a generic methodology. Nothing to do with VMware."
+
+**Result:**
+- The chapter and its picture use no VMware word. The example is a slow car, with a step called engine that opens the flow for the engine.
+- Written into R-CONTENT-033 in isvara's [content.md](https://github.com/e1-rahabok/isvara/blob/main/requirements/content.md). Not in force until built, checked by QA and merged.
