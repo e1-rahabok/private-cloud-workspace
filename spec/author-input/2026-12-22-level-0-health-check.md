@@ -22,4 +22,5 @@ The author, 2026-12-22, in the project thread: "Review the content. Decide where
 **Result:**
 - Claude reviewed the content and the Book's pages, and decided: a seventh drawing at `/infographics/health-check-level-0`, opened from the Book's Health section (Part 1, SP5 Framework), not from Daily Health Check.
 - Reason: the Book's Health section already defines Present Health and Future Health, and its boxes map to the four pillar sections. Daily Health Check is a routine for dashboards, where the question order is not the topic.
+- Claude's reading, for the author to confirm: the box links. Present Health and Future Health open the Health section; Is it up?, Is it fast?, Is it safe? and Capacity open the pillar sections Availability, Performance, Compliance and Security, and Capacity.
 - Written as R-DIAGRAM-007 in isvara's [diagrams.md](https://github.com/e1-rahabok/isvara/blob/main/requirements/diagrams.md).
