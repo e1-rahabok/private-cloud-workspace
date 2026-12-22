@@ -45,3 +45,14 @@ The author, 2026-12-22, in the project thread: "Level 0 is just concept. It's no
 
 **Result:**
 - The drawing's text holds the concept only: no task, and no word on whether a person or a machine does it. Claude agrees. The daily, snapshot, trend and human-expert points belong to the Daily Health Check section and to Agent E2's health check file, not to Level 0.
+
+## Box links stay in the text; wording for the model
+
+The author, 2026-12-22, in the project thread, after seeing the editable drawing with the green boxes: "Remove all the "Opens:" cards.
+The content simply exist in the text version, as it's for code, not human.
+
+I notice you keep my English as it is. Go ahead and optimize for LLM consumption."
+
+**Result:**
+- The editable drawing is the author's own drawing, with no link cards. The box links are in the text version only.
+- Agent E2's Level 0 file is rewritten for the model: each box has a pillar, a question and a meaning, in short plain statements. The meaning of the author's words is kept. Done in [agent-e2 pull request 636](https://github.com/e1-rahabok/agent-e2/pull/636).
