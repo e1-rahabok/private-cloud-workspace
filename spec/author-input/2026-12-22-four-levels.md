@@ -17,4 +17,8 @@ Answers to four questions:
 
 > Gap 4: Windows and Linux slow. They are the guest layer of a VM. Level 2 or Level 3? — Level 2
 
-Changes: the Level 2 page marks technology hand-offs as Level 3. No requirement or roadmap line changed yet; renaming Level 3 files in agent-e2 waits for E1's word.
+Changes: the Level 2 page marks technology hand-offs as Level 3. The rename of the Level 3 flow files and titles in agent-e2 is approved; it needs a requirement and a hand-off before the build.
+
+On renaming the Level 3 files (agent-e2), E1 wrote:
+
+> BTW, go ahead rename them
