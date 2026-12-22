@@ -214,22 +214,45 @@ def n06(p):
 add('07-tags-links', 'A knowledge file carries tags that filter search and links that name the files read together', w06, n06)
 
 
+# 07, tags and links
+def w06(p):
+    p.box(360, 85, 240, 100, 'Knowledge file', 'green', 'one metric or topic')
+    p.box(30, 40, 250, 80, 'Tags', 'blue', 'filter search')
+    p.box(30, 150, 250, 80, 'Links', 'purple', 'read together')
+    p.box(680, 40, 250, 80, 'Tag examples', 'blue', 'technology, object, layer', size=16)
+    p.box(680, 150, 250, 80, 'Link kinds', 'purple', 'same name, same meaning,|derived from, related', size=16, subsize=14)
+    p.arrow([(282, 80), (358, 120)])
+    p.arrow([(282, 190), (358, 150)])
+    p.arrow([(602, 120), (678, 80)])
+    p.arrow([(602, 150), (678, 190)])
+
+
+def n06(p):
+    ys, end = column(p, [('Knowledge file', 'green', 'one metric or topic'), ('Tags', 'blue', 'filter search: technology, object, layer'), ('Links', 'purple', 'read together: same name, same meaning,|derived from, related')], h=78, gap=30, arrows=False)
+    p.arrow([(NW // 2, ys[0] + 82), (NW // 2, ys[1] - 4)])
+    p.arrow([(BX - 4, ys[0] + 39), (20, ys[0] + 39), (20, ys[2] + 39), (BX - 4, ys[2] + 39)])
+    return end
+
+
+add('07-tags-links', 'A knowledge file carries tags that filter search and links that name the files read together', w06, n06)
+
+
 # 06, the order of checks in a flow
 def wflow(p):
     p.h = 290
     xs, w = row(p, [('Problem', 'blue', 'one metric a step,|read in parallel'), ('Cause', 'orange', 'alerts first, then|settings and events'), ('Closing', 'grey', 'the same for|every object')], y=30, h=110, gap=70, left=60, right=60)
     bx, bw = xs[0] + w // 2 - 40, xs[1] + w // 2 + 40 - (xs[0] + w // 2 - 40)
-    p.box(bx, 195, bw, 62, 'Flow of one technology', 'green', 'a step can open it', size=17, subsize=14)
+    p.box(bx, 195, bw, 62, 'Flow of one part', 'green', 'a step can open it', size=17, subsize=14)
     p.arrow([(xs[0] + w // 2, 142), (xs[0] + w // 2, 193)], dashed=True)
     p.arrow([(xs[1] + w // 2, 142), (xs[1] + w // 2, 193)], dashed=True)
 
 
 def nflow(p):
     ys, end = column(p, [('Problem', 'blue', 'one metric a step, read in parallel'), ('Cause', 'orange', 'alerts first, then settings and events'), ('Closing', 'grey', 'the same for every object')], h=78, gap=30)
-    return caption(p, end + 36, ['A step can open the flow', 'of one technology.'])
+    return caption(p, end + 36, ['A step can open the flow', 'of one part.'])
 
 
-add('06-flow-order', 'A flow has three parts in order: problem, cause and closing. A step can open the flow of one technology.', wflow, nflow)
+add('06-flow-order', 'A flow has three parts in order: problem, cause and closing. A step can open the flow of one part.', wflow, nflow)
 
 
 # 08, checks
