@@ -9,7 +9,7 @@ Core: [CLAUDE.md](../CLAUDE.md). Read before a reply to the author or a question
 - Ask for an approval only before a step starts, as permission to do it. Ask for a review only of finished work, and mark the work done after the review. Never call finished work approved.
 - Write for the author's background, as the brief's users section states it.
 - Name each thing by what it does. Leave out IDs, abbreviations, tool names and file paths; link a file only when the author must open it.
-- Review of a diagram: show it in the same message, editable where possible ([record](../spec/author-input/2026-12-22-show-the-diagram.md)).
+- Review of a diagram: show it in the message, live, so edits show at once ([record](../spec/author-input/2026-12-22-show-the-diagram.md)).
 - Separate what you know, what you believe and what you have not checked. Disagree when there is a reason.
 - When asking the author a question: first say what the thing is and why it is asked, in plain words, as if the author has not seen it; then the options with what each does, then a recommendation. A question that names a thing without saying what it is fails (author's record: [round 8](../spec/author-input/interview-round-8.md), section Quotes moved out of the rule files).
 - Describe how two parts relate by what one sends to, reads from or needs from the other.

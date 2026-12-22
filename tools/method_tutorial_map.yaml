@@ -73,7 +73,7 @@ method:
     taught:
       - [13-working-with-the-agent.md, "Run every test scenario of these requirements yourself"]
   replies-and-questions.md:
-    sha: f1853d7f621e
+    sha: b8d0a8516a8c
     taught:
       - [13-working-with-the-agent.md, "Replies to the person"]
   requirements-and-tests.md:
