@@ -10,5 +10,16 @@ The author, 2026-12-22, in the project thread: "Document this standard or approa
 
 **Result:**
 - Agent E2: R-E2-061 in [flow-structure.md](https://github.com/e1-rahabok/agent-e2/blob/main/project/requirements/flow-structure.md) and the page [flow-standard.md](https://github.com/e1-rahabok/agent-e2/blob/main/project/knowledge-rules/flow-standard.md).
-- Isvara.io: Claude's reading is a chapter of the Build Your AI tutorial. The author has not yet confirmed the placement, which makes the tutorial eleven chapters in place of ten.
+- Isvara.io: Claude's reading is a chapter of the Build Your AI tutorial, after the chapter on the forms of knowledge. That makes the tutorial eleven chapters in place of ten.
 - Not in force until the pull request that holds it has merged.
+
+## The eleventh chapter
+
+Claude asked the author, 2026-12-22: "Waiting on you: say whether Build Your AI gets an eleventh chapter after step 5. That changes your ten-chapter list of 2026-12-21. If yes, I write the isvara requirement and the chapter files. If no, tell me which chapter should hold it."
+
+The author, 2026-12-22, answered: "yes"
+
+**Result:**
+- The tutorial has eleven chapters. The new chapter 6, the order of checks in a flow, follows chapter 5, one form for each kind of judgment. The old chapters 6 to 10 are now 7 to 11 ([tutorial-build-your-ai](../../tutorial-build-your-ai)).
+- The chapter has no level number in its words (the author's reader rules, [Level 0 in the Book](2026-12-22-level-0-in-the-book.md)).
+- Written into R-CONTENT-033 in isvara's [content.md](https://github.com/e1-rahabok/isvara/blob/main/requirements/content.md) and R-SITE-026 where it names the number of steps. Not in force until built, checked by QA and merged.
