@@ -34,3 +34,15 @@ The drawing says: Present Health (Now): "Reality. Actual."; "1. Is is up? Availa
 - Agent E2's files and the Level 0 page follow this drawing, copied as drawn. The typo "Is is up?" is written "Is it up?".
 - The grouping of health, risk and efficiency, and its picture, are removed.
 - Kept for the author to rule: the Efficiency section of the file on present and future health.
+
+## The author gives the meaning, Claude designs the look
+
+The author, 2026-12-23, in the project thread, after Claude drew the Level 0 page as plain text in the author's own positions: "For isvara, since visual is important, format it professionally.
+
+When I give you a diagram, I only focus on the functional or meaning. I don't make it beautiful. You do that part as you're the UX designer."
+
+**Result:**
+- The meaning of a given diagram is fixed: its words, groups, order and arrows. Its look is Claude's to design, as the UX designer.
+- The Level 0 page keeps the same words and one arrow from Now to Future, and gets a designed layout: two cards, a clear arrow, the steps as numbered rows, the note set apart.
+- Written in [conversions.md](../../method/conversions.md); the rule is in force once that pull request merges.
+- The isvara check keeps comparing words and arrows. It no longer compares positions.
