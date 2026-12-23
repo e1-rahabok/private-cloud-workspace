@@ -28,9 +28,13 @@ The author, 2026-12-23, in the project thread on `vm-slow.md` in agent-e2:
 >
 > Thoughts?
 
+The author, 2026-12-23, 4:52 PM Singapore time, on the same thread, answering Claude's note that the template puts metrics first, then alerts, then Guest OS:
+
+> It should be alert first. Easier to check for the past as alerts are event based and already analyzed.
+
 ## Claude's reading (not the author's words)
 
-- The numbers in the input repeat (two "Step 2"). Read as: 1 Guest OS flows, 2 Active alerts, 3 VM Performance (%), then the five parallel checks.
+- The numbers in the input repeat (two "Step 2"). Read as: 1 Active alerts, 2 Guest OS flows, 3 VM Performance (%), then the five parallel checks. The later ruling puts the alerts first, ahead of the Guest OS flows.
 - "Others" holds three checks in this file: VMware Tools, Virtual hardware version, and the events and tasks of known impact.
 - The Guest OS version step is removed from VM slow.
 - The closing group keeps the order of the standard (catch-all events and tasks, log, known bug). "Catch all should be the last step" can also mean that the catch-all comes after the log and the known bug. Open until the author says which.
