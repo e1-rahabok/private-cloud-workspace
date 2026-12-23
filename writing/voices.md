@@ -1,6 +1,6 @@
 # Voices
 
-How a text of the five repositories sounds, in three voices. The rules for every document, such as headings, links and tables, are in [README.md](README.md). Claude reads this file through the skill [technical-writing](../.claude/skills/technical-writing/SKILL.md), which only points here.
+How a text for a person sounds. The rules for every document, such as headings, links and tables, are in [README.md](README.md).
 
 ## The choice of voice
 
@@ -8,12 +8,10 @@ How a text of the five repositories sounds, in three voices. The rules for every
 |---|---|---|
 | A chapter that explains an idea to a person | Voice A: personal | Build Your AI chapters |
 | Technical text for a person | Voice B: technical, for people | The root documents of a repository, a flow, an install guide |
-| Knowledge that a model gets in pieces | Voice C: technical, for a model | The metric and concept files in agent-e2's [`ai-knowledge/`](https://github.com/e1-rahabok/agent-e2/tree/main/ai-knowledge) |
 
 - The Book is the author's own text. Never edit it. It is the example for Voice A.
 - One text has one voice. When a flow needs an idea explained, link the file that explains it.
-- A flow has two readers: the author checks it, and the model follows it. It takes Voice B, and each step also meets the rules of Voice C.
-- Voice B and Voice C use the same words. They differ in shape, because a person reads a document from top to bottom and a model gets one piece of it.
+- Voice C, technical for a model, exists only in agent-e2, the one repository with text for a model. Its rules are only in agent-e2's [writing.md](https://github.com/e1-rahabok/agent-e2/blob/main/project/knowledge-rules/writing.md).
 
 ## The cause of generated text
 
@@ -59,7 +57,7 @@ Most of the bad lines come from one chapter about a slow car.
 
 ## Groups and their members
 
-This rule holds in all three voices. The author explains by grouping: the things that belong together stand together, and the difference between them is plain. The author's own example is the message that named these voices:
+The author explains by grouping: the things that belong together stand together, and the difference between them is plain. The author's own example is the message that named these voices:
 
 > Voice A: Personal. E1's explaining to you.
 > Voice B: Technical. For Human.
@@ -80,10 +78,9 @@ It sounds like the author explaining something to you across a table. Read [Part
 4. Work one example with real quantities, from start to end. The Book computes an availability of 99.58% from 3 hours of downtime in 720 hours.
 5. Give a plain verdict. The Book: "It is correct for availability. It is not correct for performance."
 6. Talk to one reader as "you". Contractions are fine. Use "I" only in the author's own text.
-7. Use one word for one meaning. The Book: "1 English word shall give 1 meaning, regardless of the perspective."
-8. Mix sentence lengths. The limit is 25 words. A three-word sentence works after a long one.
-9. Stay on one example through the chapter.
-10. Never invent an experience, a customer or a number for the author. An invented example is an everyday one, such as a car, and a reader can see that.
+7. Mix sentence lengths. The limit is 25 words. A three-word sentence works after a long one.
+8. Stay on one example through the chapter.
+9. Never invent an experience, a customer or a number for the author. An invented example is an everyday one, such as a car, and a reader can see that.
 
 ## Voice B: technical, for people
 
@@ -96,7 +93,7 @@ It follows ASD-STE100 Simplified Technical English, issue 9. The number of the S
 3. Write at most 20 words in an instruction [5.1] and 25 in a reason [6.3]. Text in parentheses counts as one word [8.5].
 4. Put the condition first, then a comma, then the instruction or the finding [5.4]: "If VM CPU Ready is not green, → step 2."
 5. Give every result that the reader can get its own line. The reader must never ask what to do next.
-6. Name the object and the metric in full, each time: "VM CPU Ready" [1.11, 9.4]. Do not write "it", "this counter" or "Ready".
+6. Repeat the full name of the metric in each sentence [1.11, 9.4]. Do not write "it" or "this counter".
 7. Use the same verb for the same action in all flows [9.4]:
 
 | Verb | Action |
@@ -108,7 +105,7 @@ It follows ASD-STE100 Simplified Technical English, issue 9. The number of the S
 | Stop | End the flow |
 
 8. Use the active voice [3.6] and the simple present [3.2]. Write "can" for a possibility. Do not write may, might, could or should.
-9. Write whole sentences, with their articles [4.2, 4.5]. Do not use contractions or semicolons [4.2, 8.1].
+9. Keep the articles [4.2, 4.5]. Do not use contractions or semicolons [4.2, 8.1].
 10. Write at most three nouns in a row, unless it is the name of a metric or a product [2.1].
 11. Put the reason after the instruction, in a sentence that starts with "Reason:". Give no instruction in it [5.5].
 12. Leave out the author, the story and the opinion.
@@ -117,14 +114,13 @@ It follows ASD-STE100 Simplified Technical English, issue 9. The number of the S
 
 1. Write about one topic in each paragraph [6.4], and say in its first sentence what the paragraph is about.
 2. Write at most 25 words in a sentence [6.3] and at most six sentences in a paragraph [6.6].
-3. Give the reason in the same paragraph as the fact.
-4. Use paragraphs for an explanation, and a list only for items of the same kind. A page of bullets loses the words that connect one idea to the next.
-5. Introduce a term before you use it, and use the same term after that [1.11].
-6. Rules 6, 8, 9, 10 and 12 of the procedure apply here too.
+3. Use paragraphs for an explanation, and a list only for items of the same kind. A page of bullets loses the words that connect one idea to the next.
+4. Introduce a term before you use it.
+5. Rules 6, 8, 9, 10 and 12 of the procedure apply here too.
 
 ### Limits of this voice
 
-- The names of metrics, settings, events and products come from agent-e2's [glossary](https://github.com/e1-rahabok/agent-e2/blob/main/ai-knowledge/glossary.md) and stay as they are. STE calls them technical nouns [1.5, 1.8].
+- The names of metrics, settings, events and products stay as they are. STE calls them technical nouns [1.5, 1.8].
 - Search, open and compare are used as computer verbs [1.12]. The 900-word STE dictionary is not checked word by word, so do not call a text STE compliant.
 - "→ step 3" and "→" before a flow link are read by code. Keep them.
 
@@ -138,15 +134,6 @@ An example, first as it was and then as a procedure:
 >    - If VM CPU Usage stays at or near the CPU Limit, the limit is the cause.
 >    - Reason: VM CPU Ready includes the time that a limit holds the VM back.
 
-## Voice C: technical, for a model
-
-The harness cuts a knowledge file at its headings and gives the model some of the pieces. The model does not see the page, so the order of the page cannot explain anything. The rules are in agent-e2's [writing.md](https://github.com/e1-rahabok/agent-e2/blob/main/project/knowledge-rules/writing.md), section Editing a knowledge file, and this file does not repeat them all. The ones that make it differ from Voice B:
-
-1. Each bullet makes sense alone. Write the name of the object and the metric again in each bullet. A person finds that repetitive, and a model needs it.
-2. Use the fixed section names of the file's template, because code reads them.
-3. Write no introduction, transition or summary. They take up the model's context and state no fact.
-4. Write a misconception in the words that users type, because search finds it by those words.
-
 ## The reader test
 
 Run it on every new or rewritten chapter and flow, before the merge.
@@ -154,7 +141,7 @@ Run it on every new or rewritten chapter and flow, before the merge.
 1. Give the text to a fresh reader: a person or a model session that has seen neither the request nor the sources.
 2. The reader writes one sentence for each paragraph or step: what it tells me to do or to believe. The reader marks each line that needs a guess.
 3. Compare each sentence with the fact that the writer meant.
-4. A wrong sentence or a guess fails the paragraph. Rewrite it from the facts, and give it to another fresh reader.
+4. A wrong sentence or a guess fails the paragraph. Rewrite it, and give it to another fresh reader.
 5. For a rewrite, compare the numbers, names, links and branches of both versions. A difference fails.
 
 ## Sources
