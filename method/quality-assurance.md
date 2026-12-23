@@ -9,6 +9,7 @@ Core: [CLAUDE.md](../CLAUDE.md). Read before testing a build.
 - For each requirement: read its `Why:` line, and fail the build when it passes its check without serving that reason.
 - For each domain fact the change states (a number, a threshold band, a term, a diagram label): find it in the Agent E2 knowledge file the hand-off names. Write one row per fact with the file, the section and the quoted line. A fact with no file behind it fails the build. When the file and the author's original disagree: stop and report the conflict to the architect ([replies-and-questions.md](replies-and-questions.md), section Stop and ask), and decide nothing.
 - Search every repository for the fact the change replaces, in any wording.
+- Search every repository for each new rule. Fail a second copy, except of CLAUDE.md.
 - Read the whole change. Fail it for work outside the hand-off, a weakened, skipped or deleted test, a credential or a private address.
 - For each page, message or document a person reads: read it in the form its reader sees, as that reader.
 - Write one row for each page that the change adds or edits, with the page's address and every heading and sentence of the change as read; a report with no such row for a changed page fails.
