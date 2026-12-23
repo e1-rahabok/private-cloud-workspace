@@ -76,3 +76,28 @@ E1, word for word, answering Claude's reading "Red means not green":
 > In this case, yes.
 
 Effect: in VM CPU slow, step 2, any contention row that is not green leads to step 3. Already so in the flow file.
+
+## Answer on Share and the host levels (2026-12-23, 21:39 Singapore time)
+
+E1, word for word:
+
+> Share follows a busy host only. Your text also says “Check VM Share” for a free host. A free host goes to Resource pool CPU slow and VM size.
+>
+> ESXi Host has 3 levels:
+> Busy: 75% Thread Util.
+> Not Busy: < 25% Thread Util.
+> Somewhat Busy: 25 - 75
+>
+> We do not need to use Core Util at all.
+
+Effect: VM CPU slow step 4 reads only the ESXi CPU Thread Utilization, with the rows flow-vm-host-busy (75% or more) and flow-vm-host-free (below 25%) in the performance catalog. Between them the host is somewhat busy.
+
+## Answer on cores and vCPUs (2026-12-23, 21:40 Singapore time)
+
+E1, word for word:
+
+> The capacity row monster-vm-cpu still says cores. It is not used here.
+>
+> For VM, the terminology is vCPU. A VM is virtual. Does it explain?
+
+Effect: VM CPU slow does not use the row monster-vm-cpu. It counts vCPUs of the VM against physical threads of one L3 domain.
