@@ -27,3 +27,12 @@ The author, 2026-12-23, in the project thread, with a screenshot of both drawing
 **Result:**
 - No box of either drawing has an outline of its own colour: "Build" in Spec-driven Development and "Knowledge for the model" in Build Your AI look like the others.
 - Not in force until built, checked by QA and merged.
+
+## The Big Picture keeps its outline
+
+Claude asked the author, 2026-12-23, in the project thread, whether "remove" also applies to the green outline of "The AI Brain" in the Big Picture. The author answered: "Keep as that's highlighting the key value. It's different purpose."
+
+**Result:**
+- The outline on The AI Brain stays. It marks the key value of the Big Picture (requirements/pages/home.md item 8).
+- The two lower drawings, Spec-driven Development and Build Your AI, have no outlined box.
+- Not in force until merged.
