@@ -1085,3 +1085,28 @@ Test scenarios:
   - Why: a smoother sentence that lost a condition is worse than the sentence it replaced.
 - T-WS-050c (anywhere, manual by QA): QA reads [writing/README.md](../../writing/README.md), [writing/voices.md](../../writing/voices.md) and agent-e2's [writing.md](https://github.com/e1-rahabok/agent-e2/blob/main/project/knowledge-rules/writing.md) side by side, and finds no rule in two of them.
   - Why: two copies of a rule drift apart, and the reader does not know which one holds.
+
+### R-WS-051 A change of the tutorial reaches isvara's copy by itself
+
+Why: isvara.io shows a copy of the tutorial, pinned to one workspace commit, and isvara's CI fails when the pin is not the newest commit that changed the tutorial (R-WS-034, T-WS-034d). Each tutorial change in the workspace therefore turns the check red in isvara at once, and it stays red for every isvara pull request until someone runs the sync. On 2026-12-23 the pin went stale twice in one morning (after 2e119ee, then after 23efd34), and it blocked three pull requests that did not touch the tutorial: the site wording, and two Dependabot updates. Nothing in the method names who re-pins, so the gap showed only as a red check.
+
+Source: the author, 2026-12-23, in the project thread: "There should be no gaps that is unmanaged as we can forget them."; R-WS-034; R-WS-024; DESIGN-34.
+
+Milestone: M4.6.
+
+- Given a pull request that changes [tutorial/](../../tutorial) or [images/](../../images) merges into the workspace's `main`
+- When isvara's pin names an older commit than the newest one that changed those folders
+- Then within one hour a pull request exists in isvara that runs `npm run sync:tutorial` at that commit, and changes only `book/tutorial/` (the chapters and `pin.json`) and `public/tutorial/`
+- And isvara's own workflow opens it, with isvara's own token and no credential of the workspace, from a scheduled run, a run on demand and a run on each push to isvara's `main`
+- And it opens no second pull request while one is open, and it moves that one to the newer commit instead
+- And the pull request names its roadmap line, and links the workspace commit it pins
+- And it merges when its checks pass, with no QA pass: the hash check of T-WS-034d is the proof, and no file in it is written by hand
+- And the check of T-WS-034d stays as it is, with no clause that accepts an older pin
+
+Test scenarios:
+- T-WS-051a (anywhere, automated in a test repository pair): after a commit changes a tutorial chapter in the workspace, the workflow opens one pull request in isvara within one hour, with the pinned commit named in its title and body; a pull request whose files lie outside `book/tutorial/` and `public/tutorial/` fails the run.
+  - Why: the fault is a gap in time with no owner, so the test measures the time and the files.
+- T-WS-051b (anywhere, automated): a second tutorial change while the pull request is open moves it to the newer commit and opens no other; with no change, no pull request opens.
+  - Why: a pull request for each change would crowd the list and conflict with one another.
+- T-WS-051c (anywhere, automated in isvara's CI): the pull request of T-WS-051a passes T-WS-034d on its own head.
+  - Why: a re-pin that still fails the check solves nothing.
