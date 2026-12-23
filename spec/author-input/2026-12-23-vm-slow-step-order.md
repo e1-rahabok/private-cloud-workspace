@@ -39,10 +39,24 @@ The author, 2026-12-23, 4:54 PM Singapore time, on the same thread, on where the
 >
 > Make sense?
 
+The author, 2026-12-23, 5:11 PM Singapore time, on the same thread, on the chart Claude showed (the four boxes of the Level 3 flows marked with a red cross):
+
+> The boxes marked with red X are not needed. The actual step itself is clickable. That's what you've built in the past, so why regression?
+
+The author, 2026-12-23, 5:12 PM Singapore time, on the closing steps:
+
+> Step 11: known bugs.
+> Step 12: known vCenter events & tasks
+> Step 13: known logs
+> Step 14: unknown bugs, vCenter events, vCenter tasks, logs.
+
 ## Claude's reading (not the author's words)
 
 - The numbers in the input repeat (two "Step 2"). Read as: 1 Active alerts, 2 Guest OS flows, 3 VM Performance (%), then the five parallel checks. The later ruling puts the alerts first, ahead of the Guest OS flows.
 - "Others" holds three checks in this file: VMware Tools, Virtual hardware version, and the events and tasks of known impact.
 - The Guest OS version step is removed from VM slow.
-- Known first, unknown last. VM slow closes with the known-bug search (it has a remediation), then the catch-all events and tasks, then the catch-all log, which the flow presents to the VMware admin to interpret. Known log entries with a remediation have no step yet: the knowledge for them is not written.
+- Known first, unknown last. VM slow closes with known bugs, known vCenter events and tasks, known logs, then one step for the unknown, which the flow presents to the VMware admin to interpret.
+- The author's numbers 11 to 14 assume the chart that still had the known-events check at step 10. With it moved to step 12, the steps run 10 to 13 with no gap. Same order.
+- The known logs step reads the log entries that the known-bug articles name. No list of known log entries is written yet.
+- The step of a technology is clickable and opens the Level 3 flow. The four separate boxes are removed. The Windows and Linux boxes stay, because one step cannot open two files.
 - The Stop box is removed from VM slow. The other seven flows still have one.
