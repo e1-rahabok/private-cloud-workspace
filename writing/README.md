@@ -2,6 +2,10 @@
 
 The general writing rules of every repository of Private Cloud Manager, held once, here (R-WS-006 in [workspace.md](../spec/requirements/workspace.md); DESIGN-7 in the [system design](../spec/design/system.md)). They apply to documents, commit messages and pull request text. Agent E2's knowledge files follow these rules plus the rules particular to them, in agent-e2's [writing.md](https://github.com/e1-rahabok/agent-e2/blob/main/project/knowledge-rules/writing.md).
 
+## Three voices
+
+The skill [technical-writing](../.claude/skills/technical-writing/SKILL.md) says how a text sounds, and it is read before any text is written or rewritten (R-WS-050 in [workspace.md](../spec/requirements/workspace.md)). It has a concept voice for chapters that explain, a flow voice for steps, and a reference voice, whose rules are on this page.
+
 ## Two kinds of document
 
 - Documents for people: plain prose for a reader on GitHub.
