@@ -105,7 +105,7 @@ It follows ASD-STE100 Simplified Technical English, issue 9. The number of the S
 | Stop | End the flow |
 
 8. Use the active voice [3.6] and the simple present [3.2]. Write "can" for a possibility. Do not write may, might, could or should.
-9. Write whole sentences, with their articles [4.2, 4.5]. Do not use contractions or semicolons [4.2, 8.1].
+9. Keep the articles [4.2, 4.5]. Do not use contractions or semicolons [4.2, 8.1].
 10. Write at most three nouns in a row, unless it is the name of a metric or a product [2.1].
 11. Put the reason after the instruction, in a sentence that starts with "Reason:". Give no instruction in it [5.5].
 12. Leave out the author, the story and the opinion.
