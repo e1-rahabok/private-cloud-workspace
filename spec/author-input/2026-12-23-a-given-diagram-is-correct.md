@@ -63,3 +63,24 @@ For efficiency, we will point to VM Capacity file."
 - The Efficiency steps of the VM, cluster and ESXi checks and of the check template become reading of waste inside capacity.
 - The VM health check points its whole Performance part to the VM Performance file and its sizing part to a VM Capacity file. The cluster and ESXi checks are looked at for the same pattern.
 
+## A health check always checks five things
+
+The author, 2026-12-23, in the project thread, commenting on the picture of the three health check charts: "Change to Availability Check", "change to Performance Check", "Change to Capacity Check" (pinned on the first, second and capacity boxes), and "Remove" on two boxes of the VM chart (the box that reads the sub-metrics in the performance file, and the box on downsizing a large, idle VM).
+
+The author, 2026-12-23, in the project thread: "A health check always check these 5
+
+1. availability
+2. performance
+3. security & compliance.
+4. capacity
+5. configuration. Most have been covered by the first 4. So only minor items. Example is VM OS does not match Guest OS. 
+
+
+Health check does not include Cost/Value and Sustainability. These 2 are done separately, typically by different team.
+
+Make sense? Thoughts?"
+
+**Result:**
+- An object health check has five checks in this order: availability, performance, security and compliance, capacity, configuration. Configuration is last and holds the minor items the first four do not cover, such as a VM operating system setting that does not match the Guest OS.
+- Cost, value and sustainability are not part of a health check.
+
