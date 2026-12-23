@@ -101,3 +101,11 @@ E1, word for word:
 > For VM, the terminology is vCPU. A VM is virtual. Does it explain?
 
 Effect: VM CPU slow does not use the row monster-vm-cpu. It counts vCPUs of the VM against physical threads of one L3 domain.
+
+## Answer on Net Run and Run (2026-12-23, 21:41 Singapore time)
+
+E1, word for word, answering Claude's reading "Net Run read as Run":
+
+> Net Run and Run are fairly similar. vSphere uses Run, while VCF Operations uses Net Run.
+
+Effect: VM CPU slow step 1 may name the metric Run (vSphere) and Net Run (VCF Operations) as the same reading, compared with Usage. The adapter row is CPU Run (stat cpu|net_run).
