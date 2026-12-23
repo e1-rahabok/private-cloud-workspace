@@ -32,10 +32,17 @@ The author, 2026-12-23, 4:52 PM Singapore time, on the same thread, answering Cl
 
 > It should be alert first. Easier to check for the past as alerts are event based and already analyzed.
 
+The author, 2026-12-23, 4:54 PM Singapore time, on the same thread, on where the catch-all steps belong:
+
+> There are known and unknown. Known log entries, events, tasks means the remediation action must be supplied so the Agent E2 knows what to do.
+> Unknown means Agent E2 presents back some results to VMware Admin to manually interpret.
+>
+> Make sense?
+
 ## Claude's reading (not the author's words)
 
 - The numbers in the input repeat (two "Step 2"). Read as: 1 Active alerts, 2 Guest OS flows, 3 VM Performance (%), then the five parallel checks. The later ruling puts the alerts first, ahead of the Guest OS flows.
 - "Others" holds three checks in this file: VMware Tools, Virtual hardware version, and the events and tasks of known impact.
 - The Guest OS version step is removed from VM slow.
-- The closing group keeps the order of the standard (catch-all events and tasks, log, known bug). "Catch all should be the last step" can also mean that the catch-all comes after the log and the known bug. Open until the author says which.
+- Known first, unknown last. VM slow closes with the known-bug search (it has a remediation), then the catch-all events and tasks, then the catch-all log, which the flow presents to the VMware admin to interpret. Known log entries with a remediation have no step yet: the knowledge for them is not written.
 - The Stop box is removed from VM slow. The other seven flows still have one.
