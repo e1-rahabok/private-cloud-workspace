@@ -68,3 +68,11 @@ The author's order for the VM CPU slow flow:
 
 - agent-e2: the flow files under `ai-knowledge/vsphere/technology/` and `ai-knowledge/vsphere/object-types/`.
 - Not in force until the agent-e2 pull request that holds them has merged.
+
+## Answer on the reading of "red" (2026-12-23, 21:36 Singapore time)
+
+E1, word for word, answering Claude's reading "Red means not green":
+
+> In this case, yes.
+
+Effect: in VM CPU slow, step 2, any contention row that is not green leads to step 3. Already so in the flow file.
