@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Draws the ten infographics of the Build Your AI chapters, each in a wide and a narrow (phone) layout:
+"""Draws the eleven infographics of the Build Your AI chapters, each in a wide and a narrow (phone) layout:
 python3 draw.py (from this folder). The files follow the conventions of agent-e2's diagram_text.py (width and height
 on the root, boxes as rects, arrows as paths with a marker, bold titles), so tools/docs.py writes each picture's text twin.
 Boxes are light with dark text and the lines are mid grey, so a picture reads on a light and on a dark page."""
@@ -191,7 +191,7 @@ def n05(p):
 add('05-forms', 'Four forms of knowledge: prose, misconception line, catalog row, numbered steps', w05, n05)
 
 
-# 06
+# 07, tags and links
 def w06(p):
     p.box(360, 85, 240, 100, 'Knowledge file', 'green', 'one metric or topic')
     p.box(30, 40, 250, 80, 'Tags', 'blue', 'filter search')
@@ -211,10 +211,51 @@ def n06(p):
     return end
 
 
-add('06-tags-links', 'A knowledge file carries tags that filter search and links that name the files read together', w06, n06)
+add('07-tags-links', 'A knowledge file carries tags that filter search and links that name the files read together', w06, n06)
 
 
-# 07
+# 07, tags and links
+def w06(p):
+    p.box(360, 85, 240, 100, 'Knowledge file', 'green', 'one metric or topic')
+    p.box(30, 40, 250, 80, 'Tags', 'blue', 'filter search')
+    p.box(30, 150, 250, 80, 'Links', 'purple', 'read together')
+    p.box(680, 40, 250, 80, 'Tag examples', 'blue', 'technology, object, layer', size=16)
+    p.box(680, 150, 250, 80, 'Link kinds', 'purple', 'same name, same meaning,|derived from, related', size=16, subsize=14)
+    p.arrow([(282, 80), (358, 120)])
+    p.arrow([(282, 190), (358, 150)])
+    p.arrow([(602, 120), (678, 80)])
+    p.arrow([(602, 150), (678, 190)])
+
+
+def n06(p):
+    ys, end = column(p, [('Knowledge file', 'green', 'one metric or topic'), ('Tags', 'blue', 'filter search: technology, object, layer'), ('Links', 'purple', 'read together: same name, same meaning,|derived from, related')], h=78, gap=30, arrows=False)
+    p.arrow([(NW // 2, ys[0] + 82), (NW // 2, ys[1] - 4)])
+    p.arrow([(BX - 4, ys[0] + 39), (20, ys[0] + 39), (20, ys[2] + 39), (BX - 4, ys[2] + 39)])
+    return end
+
+
+add('07-tags-links', 'A knowledge file carries tags that filter search and links that name the files read together', w06, n06)
+
+
+# 06, the order of checks in a flow
+def wflow(p):
+    p.h = 290
+    xs, w = row(p, [('Problem', 'blue', 'one measurement a step,|read in parallel'), ('Cause', 'orange', 'warnings first, then|settings and changes'), ('Closing', 'grey', 'the same for|every kind of thing')], y=30, h=110, gap=70, left=60, right=60)
+    bx, bw = xs[0] + w // 2 - 40, xs[1] + w // 2 + 40 - (xs[0] + w // 2 - 40)
+    p.box(bx, 195, bw, 62, 'Flow of one part', 'green', 'a step can open it', size=17, subsize=14)
+    p.arrow([(xs[0] + w // 2, 142), (xs[0] + w // 2, 193)], dashed=True)
+    p.arrow([(xs[1] + w // 2, 142), (xs[1] + w // 2, 193)], dashed=True)
+
+
+def nflow(p):
+    ys, end = column(p, [('Problem', 'blue', 'one measurement a step, read in parallel'), ('Cause', 'orange', 'warnings first, then settings and changes'), ('Closing', 'grey', 'the same for every kind of thing')], h=78, gap=30)
+    return caption(p, end + 36, ['A step can open the flow', 'of one part.'])
+
+
+add('06-flow-order', 'A flow has three parts in order: problem, cause and closing. A step can open the flow of one part.', wflow, nflow)
+
+
+# 08, checks
 def w07(p):
     row(p, [('Lint', 'purple', 'every merge'), ('Retrieval check', 'purple', 'right files found?|no model needed'), ('Benchmark', 'purple', 'whole system|answers correctly?')], y=65, h=120, gap=60)
     p.text(480, 240, 'Run the free checks first. Run the benchmark before a release.', 17)
@@ -225,10 +266,10 @@ def n07(p):
     return caption(p, end + 34, ['Run the free checks first.', 'Run the benchmark before a release.'])
 
 
-add('07-checks', 'Three checks in order: lint on every merge, retrieval check without a model, benchmark of the whole system', w07, n07)
+add('08-checks', 'Three checks in order: lint on every merge, retrieval check without a model, benchmark of the whole system', w07, n07)
 
 
-# 08
+# 09, review
 def w08(p):
     xs, w = row(p, [('Knowledge|file', 'green', 'status draft'), ('Your|review', 'purple', 'read as the|model sees it'), ('Reviewed', 'green', 'status reviewed')], y=50, h=110, gap=70)
     p.arrow([(xs[2] + w // 2, 162), (xs[2] + w // 2, 215), (xs[0] + w // 2, 215), (xs[0] + w // 2, 162)], dashed=True)
@@ -241,10 +282,10 @@ def n08(p):
     return caption(p, end + 34, ['Trace a wrong answer to a', 'missing fact, a retrieval miss', 'or a model error.'])
 
 
-add('08-review', 'Review loop: a knowledge file is read as the model sees it, reviewed, and you trace a wrong answer back to the source', w08, n08)
+add('09-review', 'Review loop: a knowledge file is read as the model sees it, reviewed, and you trace a wrong answer back to the source', w08, n08)
 
 
-# 09
+# 10, model
 def w09(p):
     row(p, [('Knowledge', 'green', 'stays'), ('Agent code', 'blue', 'stays'), ('Open-weight|model', 'orange', 'not fine-tuned,|swap for a better one')], y=65, h=120, gap=60, arrows=False)
     p.text(480, 240, 'Same files, same code, a different model', 17)
@@ -255,10 +296,10 @@ def n09(p):
     return caption(p, end + 34, ['Same files, same code,', 'a different model'])
 
 
-add('09-model', 'Three layers: knowledge and agent code stay, the open model can be swapped for a better one', w09, n09)
+add('10-model', 'Three layers: knowledge and agent code stay, the open model can be swapped for a better one', w09, n09)
 
 
-# 10
+# 11, first base
 def w10(p):
     xs, w = row(p, [('Ten|questions', 'grey'), ('One source|note', 'grey'), ('Knowledge|files', 'green'), ('Lint', 'purple'), ('Ask the|ten', 'orange'), ('Fix at the|source', 'grey')], y=80, h=100, gap=22, left=20, right=20)
     p.arrow([(xs[5] + w // 2, 182), (xs[5] + w // 2, 225), (xs[1] + w // 2, 225), (xs[1] + w // 2, 182)], dashed=True)
@@ -271,7 +312,7 @@ def n10(p):
     return caption(p, end + 34, ['Repeat until the ten answers hold'])
 
 
-add('10-first-base', 'Six steps of a first knowledge base: ten questions, one source note, knowledge files, lint, ask, fix at the source', w10, n10)
+add('11-first-base', 'Six steps of a first knowledge base: ten questions, one source note, knowledge files, lint, ask, fix at the source', w10, n10)
 
 for name, pic in pics.items():
     open(f'{name}.svg', 'w').write(pic.svg())
