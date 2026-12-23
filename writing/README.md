@@ -1,28 +1,38 @@
 # Writing rules
 
-The general writing rules of every repository of Private Cloud Manager, held once, here (R-WS-006 in [workspace.md](../spec/requirements/workspace.md); DESIGN-7 in the [system design](../spec/design/system.md)). They apply to documents, commit messages and pull request text. Agent E2's knowledge files follow these rules plus the rules particular to them, in agent-e2's [writing.md](https://github.com/e1-rahabok/agent-e2/blob/main/project/knowledge-rules/writing.md).
+The general writing rules of every repository of Private Cloud Manager, held once, here (R-WS-006 in [workspace.md](../spec/requirements/workspace.md); DESIGN-7 in the [system design](../spec/design/system.md)). They apply to documents, commit messages and pull request text.
 
-## Two kinds of document
+## The files
+
+- This file: the rules for every document.
+- [voices.md](voices.md): how a text for a person sounds. Read it before you write or rewrite one (R-WS-050 in [workspace.md](../spec/requirements/workspace.md)).
+- agent-e2's [writing.md](https://github.com/e1-rahabok/agent-e2/blob/main/project/knowledge-rules/writing.md): the rules that only a text for a model needs. Agent E2 is the only repository that has such text.
+
+## Kinds of document
 
 - Documents for people: plain prose for a reader on GitHub.
-- Documents for machines: CLAUDE.md, CLAUDE-PROJECT.md, requirement files, templates and Agent E2's knowledge files. They are written for an agent or a model to follow: one rule or fact per bullet, the trigger before the action, exact names. A requirement title may state a claim, as it states a behaviour; the headings of knowledge files follow agent-e2's [writing.md](https://github.com/e1-rahabok/agent-e2/blob/main/project/knowledge-rules/writing.md), which allows no claims.
+- Rule files: CLAUDE.md, CLAUDE-PROJECT.md, requirement files and templates. The author and Claude both read them, and each reads the whole file. One rule for each bullet, the trigger before the action, exact names. A requirement title may state a claim, as it states a behaviour.
+- Knowledge files: agent-e2's [`ai-knowledge/`](https://github.com/e1-rahabok/agent-e2/tree/main/ai-knowledge), written for a model.
 - Records kept as they were said, such as the interview's answers, are not rewritten.
 - Pages a person reads inside a product, such as a website, are documents for people. They also hold no internal ID, code name or milestone number. isvara's build is to check its pages against the lists of [flagged-phrases.yaml](flagged-phrases.yaml) (R-WS-039); QA reads the pages of PCM's public demo as their reader.
 
 ## Rules for every document
 
 - One fact per bullet or table row, so a mistake sits on one line.
+- One word for one meaning: the same thing has the same name in every text. Name a metric with its object, such as "VM CPU Ready".
 - One paragraph is one source line. GitHub joins wrapped lines into one sentence.
 - Plain words and short sentences that state the fact itself: no filler, no praise, no hedging, no summary lines.
 - No adjective where a number or a mechanism can stand. Name the thing before saying what it does: verbs such as covers, serves and uses with nothing named read as generated text.
 - Full sentences. No slogans, no aphorism in place of the mechanism, no "X, not Y" where a plain statement says it. Judge a line with the lines around it.
 - Quotation marks only for verbatim text.
-- A document states the rule and does not say who ruled it or when. No "the author decided on <date>", "said", "ordered" or "approved on <date>", and no dated quote of a ruling. The ruling, word for word with its date, lives in [spec/author-input/](../spec/author-input); a requirement names it by its ID in its Source line. Dated records keep their dates: author input, answered questions, a decision log, QA reports, and vendor document revisions.
+- A document states the rule and does not say who ruled it or when. No "the author decided on <date>", "said", "ordered" or "approved on <date>", and no dated quote of a ruling, and no date used as a source label inside a sentence ("The author's drawing of 2026-12-23 sets two times." becomes "The drawing sets two times."). Neither the reader nor the model needs the date. The ruling, word for word with its date, lives in [spec/author-input/](../spec/author-input); a requirement names it by its ID in its Source line. Dated records keep their dates: author input, answered questions, a decision log, QA reports, and vendor document revisions.
 - No tagline: a short line that sets one counted group beside another, such as "Six parts, one body of knowledge", "Many questions, one answer" or "One book. Three paths.", and no two verbs joined by "&" or chained with arrows ("Measure & operate"), reads as a poster. Write the fact: what the thing is, what it holds or what the reader does with it.
 - Every file reference is a link, and every ID is given its meaning or a glossary link on first use.
 - The flagged phrases of generated text, each with its plain replacement: [flagged-phrases.yaml](flagged-phrases.yaml).
 
-## Rules for documents for people
+## Rules for headings, tables and labels
+
+The rules for titles, headings and tables hold for documents for people and for knowledge files. Rule files are exempt. The exceptions for knowledge files are in agent-e2's [writing.md](https://github.com/e1-rahabok/agent-e2/blob/main/project/knowledge-rules/writing.md).
 
 - Titles and headings are noun phrases that name the topic, as in a reference book: "Sub-metric formulas" names a topic, where "How each sub-metric is calculated" asks a question.
 - No questions, no openers How, Why, What, When, Where, Which or Who, no commands and no claims in a heading. A claim is a fact: it goes in a bullet under the heading.

@@ -1058,3 +1058,30 @@ Test scenarios:
 - T-WS-049b (anywhere, manual by QA): QA reads every page of one page group as a visitor and lists each line that adds nothing; the list is empty, or each line is in the pull request as left on purpose with its reason.
   - Why: no pattern finds a line that merely restates its heading.
 
+### R-WS-050 A text is written in the voice of its kind, and a fresh reader tests it
+
+Why: the author marked the same fault about ten times in a few months. Each fix removed the lines the author quoted, or added a word to a list, and the next text had the same fault. The cause is a draft cut to a word limit: the subject, the reason and the example go first, every sentence that stays is correct, and the reader cannot say what the paragraph tells them to do. No pattern finds that. A reader does.
+
+Source: the author, 2026-12-23 ([record](../author-input/2026-12-23-writing-voices.md)): "Can you acquire a Technical Manual skills first before making yet another attempt?", "I made it sound like E1 himself is explaining face to face." and "The flow flies should not be a conversation. It's closer to a step by step technical guide."; "Why do you think a documentation for human and for LLM should be written with the same English language style?"; "Ensure they do not duplicate."; "Agent E2 is the only repo with markdown files for LLM. All other repositories do not need as they only serve human readers."; R-WS-006; R-WS-039; R-WS-049; DESIGN-7.
+
+Milestone: M4.
+
+- Given a new or rewritten chapter, flow or document of the five repositories
+- When it is written
+- Then it follows the voice that [writing/voices.md](../../writing/voices.md) names for its kind: Voice A (personal, the author explaining to you) for a chapter that explains an idea, Voice B (technical, for people) for technical text that a person reads, with its procedure rules for steps and its description rules for the rest, and Voice C (technical, for a model) for a knowledge file that a model gets in pieces; the steps of a flow take Voice B, because the author checks them, and each bullet still makes sense alone, because the model follows them
+- And [writing/voices.md](../../writing/voices.md) is the only place that holds the rules of Voice A and Voice B, and agent-e2's [writing.md](https://github.com/e1-rahabok/agent-e2/blob/main/project/knowledge-rules/writing.md) is the only place that holds the rules of Voice C, because Agent E2 is the only repository with text for a model
+- And no rule stands in two of these three files: a rule for every text is in [writing/README.md](../../writing/README.md), and the other two hold only what is particular to their text
+- And Claude is sent to the voices by the task file [method/writing.md](../../method/writing.md), which CLAUDE.md names, and by [writing/README.md](../../writing/README.md); the repositories hold no skill for it
+- And things that belong together stand in one group, with one line for each member, and the line says what separates it from the others
+- And the file copies no text of the ASD-STE100 standard, whose owner forbids it; it gives rule numbers and its own wording
+- And a chapter or a flow is read before its merge by a fresh reader, who has seen neither the request nor the sources and writes one sentence for each paragraph or step
+- And a paragraph whose sentence is wrong, or that the reader had to guess, is rewritten and read again
+- And a rewrite keeps every number, name, condition, link and branch of the text it replaces
+
+Test scenarios:
+- T-WS-050a (anywhere, a fresh reader for each changed chapter or flow): the reader's sentence for each paragraph matches what the writer meant, and the reader's list of guesses is empty.
+  - Why: the fault is a paragraph that reads well and tells the reader nothing, which only a reader can show.
+- T-WS-050b (anywhere, manual by QA): QA compares the numbers, names, links and branches of the old and the new text, and finds no difference outside the ones the pull request names.
+  - Why: a smoother sentence that lost a condition is worse than the sentence it replaced.
+- T-WS-050c (anywhere, manual by QA): QA reads [writing/README.md](../../writing/README.md), [writing/voices.md](../../writing/voices.md) and agent-e2's [writing.md](https://github.com/e1-rahabok/agent-e2/blob/main/project/knowledge-rules/writing.md) side by side, and finds no rule in two of them.
+  - Why: two copies of a rule drift apart, and the reader does not know which one holds.
