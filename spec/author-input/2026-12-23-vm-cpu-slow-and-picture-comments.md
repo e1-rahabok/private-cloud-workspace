@@ -66,7 +66,7 @@ The author's order for the VM CPU slow flow:
 
 ## Where it is written
 
-- agent-e2: the flow files under `ai-knowledge/vsphere/technology/` and `ai-knowledge/vsphere/object-types/`.
+- agent-e2: the flow files under [`ai-knowledge/vsphere/technology/`](https://github.com/e1-rahabok/agent-e2/tree/main/ai-knowledge/vsphere/technology) and [`ai-knowledge/vsphere/object-types/`](https://github.com/e1-rahabok/agent-e2/tree/main/ai-knowledge/vsphere/object-types).
 - Not in force until the agent-e2 pull request that holds them has merged.
 
 ## Answer on the reading of "red" (2026-12-23, 21:36 Singapore time)
