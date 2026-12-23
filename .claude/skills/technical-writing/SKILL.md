@@ -32,17 +32,33 @@ Most bad drafts are too short, and the reader has to guess the rest. The writer 
 
 The bad lines come from one chapter about a slow car.
 
-| Pattern | Bad | Better |
-|---|---|---|
-| An idea does the work of a person | A measurement puts a number on the problem. | Drive the car and read the speed. It reaches 60 km/h, and last month it reached 100. |
-| A rule without its reason | A change never starts a flow. | Do not start with last week's repair. You do not know yet what is slow, so you cannot tell if the repair matters. |
-| A category in place of the things | The same for every kind of thing. | End every flow with the same two searches: the other recent changes, then the known faults of that model. |
-| A term that nobody explained | Changes and logs of known effect. | Then read the repairs that you know can slow a car, such as a new gearbox. |
-| A command without its object | Read them in parallel. | Read the speed, the fuel use and the engine temperature. The order does not matter. |
-| A label, then a fragment | Closing: the same for all. | Write a sentence with a subject and a verb. |
-| A figure of speech for a relation | The counter pulls the score down. | The score is low because CPU Ready is high. |
-| "It" or "this" with two possible meanings | It opens the engine flow. | The step called Engine opens the engine flow. |
-| A row of sentences with the same length | Five sentences of six words. | Join the ones that belong together with because, so, but or then. |
+- **An idea does the work of a person**
+  - Bad: A measurement puts a number on the problem.
+  - Better: Drive the car and read the speed. It reaches 60 km/h, and last month it reached 100.
+- **A rule without its reason**
+  - Bad: A change never starts a flow.
+  - Better: Do not start with last week's repair. You do not know yet what is slow, so you cannot tell if the repair matters.
+- **A category in place of the things**
+  - Bad: The same for every kind of thing.
+  - Better: End every flow with the same two searches: the other recent changes, then the known faults of that model.
+- **A term that nobody explained**
+  - Bad: Changes and logs of known effect.
+  - Better: Then read the repairs that you know can slow a car, such as a new gearbox.
+- **A command without its object**
+  - Bad: Read them in parallel.
+  - Better: Read the speed, the fuel use and the engine temperature. The order does not matter.
+- **A label, then a fragment**
+  - Bad: Closing: the same for all.
+  - Better: Write a sentence with a subject and a verb.
+- **A figure of speech for a relation**
+  - Bad: The counter pulls the score down.
+  - Better: The score is low because CPU Ready is high.
+- **"It" or "this" with two possible meanings**
+  - Bad: It opens the engine flow.
+  - Better: The step called Engine opens the engine flow.
+- **A row of sentences with the same length**
+  - Bad: Five sentences of six words.
+  - Better: Join the ones that belong together with because, so, but or then.
 
 ## Concept voice
 
