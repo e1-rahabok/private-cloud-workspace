@@ -1,6 +1,6 @@
 ---
 name: technical-writing
-description: Use before writing or rewriting any text of these repositories that a person or a model reads. Picks one of three voices (concept chapter, flow, reference) and gives its rules, bad examples and the reader test.
+description: Use before writing or rewriting any text of these repositories that a person or a model reads. Picks one of three voices (personal, technical for people, technical for a model) and gives its rules, bad examples and the reader test.
 ---
 
 # Technical writing
@@ -11,12 +11,14 @@ Rules for the text of the five repositories, in three voices. The rules for ever
 
 | Text | Voice | Example |
 |---|---|---|
-| A chapter that explains an idea to a person | Concept voice | Build Your AI chapters |
-| Steps that a person or a model follows in order | Flow voice | VM slow, ESXi CPU slow |
-| Text that a reader looks things up in | Reference voice | agent-e2's root documents, metric and concept files |
+| A chapter that explains an idea to a person | Voice A: personal | Build Your AI chapters |
+| Technical text for a person | Voice B: technical, for people | The root documents of a repository, a flow, an install guide |
+| Knowledge that a model gets in pieces | Voice C: technical, for a model | The metric and concept files in agent-e2's [`ai-knowledge/`](https://github.com/e1-rahabok/agent-e2/tree/main/ai-knowledge) |
 
-- The Book is the author's own text. Never edit it. It is the model for the concept voice.
+- The Book is the author's own text. Never edit it. It is the example for Voice A.
 - One text has one voice. When a flow needs an idea explained, link the file that explains it.
+- A flow has two readers: the author checks it, and the model follows it. It takes Voice B, and each step also meets the rules of Voice C.
+- Voice B and Voice C use the same words. They differ in shape, because a person reads a document from top to bottom and a model gets one piece of it.
 
 ## The cause of generated text
 
@@ -60,7 +62,20 @@ Most of the bad lines come from one chapter about a slow car.
   - Bad: Five sentences of six words.
   - Better: Join the ones that belong together with because, so, but or then.
 
-## Concept voice
+## Groups and their members
+
+This rule holds in all three voices. The author explains by grouping: the things that belong together stand together, and the difference between them is plain. The author's own example is the message that named these voices:
+
+> Voice A: Personal. E1's explaining to you.
+> Voice B: Technical. For Human.
+> Voice C: Technical. For LLM.
+
+- Put things in one group only when they answer the same question. Here the question is who speaks, and to whom.
+- Give each member one line, in the same order of parts. The reader then compares the lines and sees what differs.
+- Say the difference in the line itself. B and C are both technical, and the reader is what separates them.
+- When two members read the same, merge them, or find the difference and write it.
+
+## Voice A: personal
 
 It sounds like the author explaining something to you across a table. Read [Part 1](https://github.com/e1-rahabok/isvara/blob/main/build/website/book/books/part-1.md) before you write, for example Purpose-Driven Architecture, Service Level Agreement, and Cost versus Price.
 
@@ -75,9 +90,11 @@ It sounds like the author explaining something to you across a table. Read [Part
 9. Stay on one example through the chapter.
 10. Never invent an experience, a customer or a number for the author. An invented example is an everyday one, such as a car, and a reader can see that.
 
-## Flow voice
+## Voice B: technical, for people
 
-It follows ASD-STE100 Simplified Technical English, issue 9. The number of the STE rule is in brackets.
+It follows ASD-STE100 Simplified Technical English, issue 9. The number of the STE rule is in brackets. STE has two kinds of text, and so has this voice: a procedure tells the reader what to do, and a description tells the reader how something is or works.
+
+### Procedure
 
 1. Start each step with its name and its object type: "2. Limit (VirtualMachine)." Then write one bullet for each instruction, result or reason.
 2. Write one instruction in each sentence [5.2]. Start it with the verb [5.3]: "Read the CPU Limit in the VM settings."
@@ -101,13 +118,22 @@ It follows ASD-STE100 Simplified Technical English, issue 9. The number of the S
 11. Put the reason after the instruction, in a sentence that starts with "Reason:". Give no instruction in it [5.5].
 12. Leave out the author, the story and the opinion.
 
-Limits of this voice:
+### Description
+
+1. Write about one topic in each paragraph [6.4], and say in its first sentence what the paragraph is about.
+2. Write at most 25 words in a sentence [6.3] and at most six sentences in a paragraph [6.6].
+3. Give the reason in the same paragraph as the fact.
+4. Use paragraphs for an explanation, and a list only for items of the same kind. A page of bullets loses the words that connect one idea to the next.
+5. Introduce a term before you use it, and use the same term after that [1.11].
+6. Rules 6, 8, 9, 10 and 12 of the procedure apply here too.
+
+### Limits of this voice
 
 - The names of metrics, settings, events and products come from agent-e2's [glossary](https://github.com/e1-rahabok/agent-e2/blob/main/ai-knowledge/glossary.md) and stay as they are. STE calls them technical nouns [1.5, 1.8].
 - Search, open and compare are used as computer verbs [1.12]. The 900-word STE dictionary is not checked word by word, so do not call a text STE compliant.
 - "→ step 3" and "→" before a flow link are read by code. Keep them.
 
-An example, first as it was and then in the flow voice:
+An example, first as it was and then as a procedure:
 
 > Limit (VirtualMachine). A limit caps CPU Usage (MHz), so Usage flat at or near the Limit in the Ready window → the limit caused Ready.
 
@@ -117,13 +143,14 @@ An example, first as it was and then in the flow voice:
 >    - If VM CPU Usage stays at or near the CPU Limit, the limit is the cause.
 >    - Reason: VM CPU Ready includes the time that a limit holds the VM back.
 
-## Reference voice
+## Voice C: technical, for a model
 
-Its rules are written already, and this skill adds none:
+The harness cuts a knowledge file at its headings and gives the model some of the pieces. The model does not see the page, so the order of the page cannot explain anything. The rules are in agent-e2's [writing.md](https://github.com/e1-rahabok/agent-e2/blob/main/project/knowledge-rules/writing.md), section Editing a knowledge file, and this skill does not repeat them all. The ones that make it differ from Voice B:
 
-- Documents for people: [writing/README.md](../../../writing/README.md).
-- Agent E2's knowledge files: agent-e2's [writing.md](https://github.com/e1-rahabok/agent-e2/blob/main/project/knowledge-rules/writing.md).
-- The bad patterns above apply here too.
+1. Each bullet makes sense alone. Write the name of the object and the metric again in each bullet. A person finds that repetitive, and a model needs it.
+2. Use the fixed section names of the file's template, because code reads them.
+3. Write no introduction, transition or summary. They take up the model's context and state no fact.
+4. Write a misconception in the words that users type, because search finds it by those words.
 
 ## The reader test
 

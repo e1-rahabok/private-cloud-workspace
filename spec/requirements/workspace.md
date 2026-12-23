@@ -1062,14 +1062,15 @@ Test scenarios:
 
 Why: the author marked the same fault about ten times in a few months. Each fix removed the lines the author quoted, or added a word to a list, and the next text had the same fault. The cause is a draft cut to a word limit: the subject, the reason and the example go first, every sentence that stays is correct, and the reader cannot say what the paragraph tells them to do. No pattern finds that. A reader does.
 
-Source: the author, 2026-12-23 ([record](../author-input/2026-12-23-writing-voices.md)): "Can you acquire a Technical Manual skills first before making yet another attempt?", "I made it sound like E1 himself is explaining face to face." and "The flow flies should not be a conversation. It's closer to a step by step technical guide."; R-WS-006; R-WS-039; R-WS-049; DESIGN-7.
+Source: the author, 2026-12-23 ([record](../author-input/2026-12-23-writing-voices.md)): "Can you acquire a Technical Manual skills first before making yet another attempt?", "I made it sound like E1 himself is explaining face to face." and "The flow flies should not be a conversation. It's closer to a step by step technical guide."; "Why do you think a documentation for human and for LLM should be written with the same English language style?"; R-WS-006; R-WS-039; R-WS-049; DESIGN-7.
 
 Milestone: M4.
 
 - Given a new or rewritten chapter, flow or document of the five repositories
 - When it is written
-- Then it follows the voice that the skill [technical-writing](../../.claude/skills/technical-writing/SKILL.md) names for its kind: the concept voice for a chapter that explains, the flow voice for steps, the reference voice for the rest
-- And the skill is the only place that holds the rules of the concept voice and the flow voice; [writing/README.md](../../writing/README.md) links to it
+- Then it follows the voice that the skill [technical-writing](../../.claude/skills/technical-writing/SKILL.md) names for its kind: Voice A (personal, the author explaining to you) for a chapter that explains an idea, Voice B (technical, for people) for technical text that a person reads, with its procedure rules for steps and its description rules for the rest, and Voice C (technical, for a model) for a knowledge file that a model gets in pieces
+- And the skill is the only place that holds the rules of Voice A and Voice B, and it points to agent-e2's writing rules for Voice C; [writing/README.md](../../writing/README.md) links to it
+- And things that belong together stand in one group, with one line for each member, and the line says what separates it from the others
 - And the skill copies no text of the ASD-STE100 standard, whose owner forbids it; it gives rule numbers and its own wording
 - And a chapter or a flow is read before its merge by a fresh reader, who has seen neither the request nor the sources and writes one sentence for each paragraph or step
 - And a paragraph whose sentence is wrong, or that the reader had to guess, is rewritten and read again
