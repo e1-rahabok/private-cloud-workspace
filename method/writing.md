@@ -3,11 +3,11 @@
 Core: [CLAUDE.md](../CLAUDE.md). Read before writing text.
 
 - Rule files: CLAUDE.md, CLAUDE-PROJECT.md and the requirement files. One rule or fact per bullet, trigger before action, exact names, no history.
-- All other documents, commit messages and pull request text: follow the writing rules named in CLAUDE-PROJECT.md. Reread each changed line for slogans and "X, not Y".
+- All other documents, commit messages and pull request text: follow the writing rules named in CLAUDE-PROJECT.md.
 - Text a person reads (a page, a message, a report to the author) uses only words that reader was given.
 - It holds no ID, code name, milestone number or abbreviation that the reader was not given on the page.
 - It explains each term where it first appears.
-- It holds no slogan and no sentence about the text itself.
+- It holds no sentence about the text itself.
 - Before it goes out: read it once as that reader, and rewrite each line the reader could not follow (author's record: [round 8](../spec/author-input/interview-round-8.md), section Quotes moved out of the rule files).
 - A new ID prefix, term or heading must be guessable from itself and overlap no existing one. When a name stops being true: rename it in every file.
 

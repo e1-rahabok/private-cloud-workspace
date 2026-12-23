@@ -12,7 +12,6 @@ How a text for a person sounds. The rules for every document, such as headings, 
 - The Book is the author's own text. Never edit it. It is the example for Voice A.
 - One text has one voice. When a flow needs an idea explained, link the file that explains it.
 - Voice C, technical for a model, exists only in agent-e2, the one repository with text for a model. Its rules are only in agent-e2's [writing.md](https://github.com/e1-rahabok/agent-e2/blob/main/project/knowledge-rules/writing.md).
-- A flow of agent-e2 has two readers: the author checks it, and the model follows it. Its steps take Voice B.
 
 ## The cause of generated text
 
@@ -121,7 +120,7 @@ It follows ASD-STE100 Simplified Technical English, issue 9. The number of the S
 
 ### Limits of this voice
 
-- The names of metrics, settings, events and products come from agent-e2's [glossary](https://github.com/e1-rahabok/agent-e2/blob/main/ai-knowledge/glossary.md) and stay as they are. STE calls them technical nouns [1.5, 1.8].
+- The names of metrics, settings, events and products stay as they are. STE calls them technical nouns [1.5, 1.8].
 - Search, open and compare are used as computer verbs [1.12]. The 900-word STE dictionary is not checked word by word, so do not call a text STE compliant.
 - "→ step 3" and "→" before a flow link are read by code. Keep them.
 
@@ -142,7 +141,7 @@ Run it on every new or rewritten chapter and flow, before the merge.
 1. Give the text to a fresh reader: a person or a model session that has seen neither the request nor the sources.
 2. The reader writes one sentence for each paragraph or step: what it tells me to do or to believe. The reader marks each line that needs a guess.
 3. Compare each sentence with the fact that the writer meant.
-4. A wrong sentence or a guess fails the paragraph. Rewrite it from the facts, and give it to another fresh reader.
+4. A wrong sentence or a guess fails the paragraph. Rewrite it, and give it to another fresh reader.
 5. For a rewrite, compare the numbers, names, links and branches of both versions. A difference fails.
 
 ## Sources

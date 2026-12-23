@@ -74,6 +74,19 @@ The author, 2026-12-23, in the project thread:
 
 > Where do you think you should document these voices? I think https://github.com/e1-rahabok/private-cloud-workspace/tree/main/writing makes sense
 
+**Result:**
+- The voices moved from a skill to [writing/voices.md](../../writing/voices.md). The section below changes where Voice C stands.
+- The voices are three (R-WS-050 in [workspace.md](../requirements/workspace.md)). Voice A is for chapters that explain an idea. Voice B is for technical text that a person reads, and has the two kinds of text that Simplified Technical English has: procedure and description. Voice C is for knowledge that a model gets in pieces.
+- The file has a section on groups and their members, with the author's message as its example.
+- Claude's reading for the flows: the author reviews them and the model follows them, so a flow takes Voice B, and each step also makes sense alone, as Voice C needs.
+- The first version had a reference voice for people and model together. It is gone.
+- No document of agent-e2 other than the flows is rewritten for this.
+- The Build Your AI chapters take Voice A (R-CONTENT-033 in isvara's [content.md](https://github.com/e1-rahabok/isvara/blob/main/requirements/content.md)).
+- The performance troubleshooting flows of Agent E2 take Voice B (R-E2-065 in agent-e2's [flow-structure.md](https://github.com/e1-rahabok/agent-e2/blob/main/project/requirements/flow-structure.md)).
+- Claude's reading of the merge order: it covers the skill, the chapters and the flows, and no review by the author stands before the merge. It covers wording only. A fact, a threshold or the order of a flow does not change under it.
+- Claude's design, for the author to correct: a chapter of Build Your AI has at most 250 words and sentences of at most 25 words. The earlier limits of 150 and 15 words were Claude's too, and they forced out the reasons and the examples. The author's wish for short sentences and pictures (2026-12-21) stands.
+- Not in force until the pull requests that hold it have merged.
+
 ## No duplicate, and no skill
 
 The author, 2026-12-23, in the project thread:
@@ -91,13 +104,3 @@ The author, 2026-12-23, in the project thread:
 - [writing/voices.md](../../writing/voices.md) holds Voice A and Voice B. Voice C is only in agent-e2's [writing.md](https://github.com/e1-rahabok/agent-e2/blob/main/project/knowledge-rules/writing.md). A rule for every text is in [writing/README.md](../../writing/README.md).
 - The skill folder is removed. It only pointed to the voices, and the task file [method/writing.md](../../method/writing.md) now does that. CLAUDE.md names the task file.
 - Claude's reading: CLAUDE.md, CLAUDE-PROJECT.md and the requirement files keep their form, one rule for each bullet. The author and Claude both read them whole, so they are no text for a model in pieces.
-- The voices are three (R-WS-050 in [workspace.md](../requirements/workspace.md)). Voice A is for chapters that explain an idea. Voice B is for technical text that a person reads, and has the two kinds of text that Simplified Technical English has: procedure and description. Voice C is for knowledge that a model gets in pieces.
-- The file has a section on groups and their members, with the author's message as its example. 
-- Claude's reading for the flows: the author reviews them and the model follows them, so a flow takes Voice B, and each step also makes sense alone, as Voice C needs.
-- The first version had a reference voice for people and model together. It is gone.
-- No document of agent-e2 other than the flows is rewritten for this.
-- The Build Your AI chapters take Voice A (R-CONTENT-033 in isvara's [content.md](https://github.com/e1-rahabok/isvara/blob/main/requirements/content.md)).
-- The performance troubleshooting flows of Agent E2 take Voice B (R-E2-065 in agent-e2's [flow-structure.md](https://github.com/e1-rahabok/agent-e2/blob/main/project/requirements/flow-structure.md)).
-- Claude's reading of the merge order: it covers the skill, the chapters and the flows, and no review by the author stands before the merge. It covers wording only. A fact, a threshold or the order of a flow does not change under it.
-- Claude's design, for the author to correct: a chapter of Build Your AI has at most 250 words and sentences of at most 25 words. The earlier limits of 150 and 15 words were Claude's too, and they forced out the reasons and the examples. The author's wish for short sentences and pictures (2026-12-21) stands.
-- Not in force until the pull requests that hold it have merged.

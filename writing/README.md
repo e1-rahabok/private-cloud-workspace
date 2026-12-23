@@ -32,7 +32,7 @@ The general writing rules of every repository of Private Cloud Manager, held onc
 
 ## Rules for headings, tables and labels
 
-The rules for titles, headings and tables hold for documents for people and for knowledge files. Rule files are exempt.
+The rules for titles, headings and tables hold for documents for people and for knowledge files. Rule files are exempt. The exceptions for knowledge files are in agent-e2's [writing.md](https://github.com/e1-rahabok/agent-e2/blob/main/project/knowledge-rules/writing.md).
 
 - Titles and headings are noun phrases that name the topic, as in a reference book: "Sub-metric formulas" names a topic, where "How each sub-metric is calculated" asks a question.
 - No questions, no openers How, Why, What, When, Where, Which or Who, no commands and no claims in a heading. A claim is a fact: it goes in a bullet under the heading.

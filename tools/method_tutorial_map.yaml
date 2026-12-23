@@ -96,6 +96,6 @@ method:
     taught:
       - [13-working-with-the-agent.md, "Place of rules and facts"]
   writing.md:
-    sha: 149584bf620b
+    sha: d7dfc31a3235
     taught:
       - [13-working-with-the-agent.md, "Documents for people and machines"]
