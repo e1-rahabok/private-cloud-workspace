@@ -1068,10 +1068,10 @@ Milestone: M4.
 
 - Given a new or rewritten chapter, flow or document of the five repositories
 - When it is written
-- Then it follows the voice that the skill [technical-writing](../../.claude/skills/technical-writing/SKILL.md) names for its kind: Voice A (personal, the author explaining to you) for a chapter that explains an idea, Voice B (technical, for people) for technical text that a person reads, with its procedure rules for steps and its description rules for the rest, and Voice C (technical, for a model) for a knowledge file that a model gets in pieces
-- And the skill is the only place that holds the rules of Voice A and Voice B, and it points to agent-e2's writing rules for Voice C; [writing/README.md](../../writing/README.md) links to it
+- Then it follows the voice that [writing/voices.md](../../writing/voices.md) names for its kind: Voice A (personal, the author explaining to you) for a chapter that explains an idea, Voice B (technical, for people) for technical text that a person reads, with its procedure rules for steps and its description rules for the rest, and Voice C (technical, for a model) for a knowledge file that a model gets in pieces
+- And [writing/voices.md](../../writing/voices.md) is the only place that holds the rules of Voice A and Voice B; the skill [technical-writing](../../.claude/skills/technical-writing/SKILL.md) only opens that file for Claude, as the author asked on 2026-12-23. The file points to agent-e2's writing rules for Voice C; [writing/README.md](../../writing/README.md) links to it
 - And things that belong together stand in one group, with one line for each member, and the line says what separates it from the others
-- And the skill copies no text of the ASD-STE100 standard, whose owner forbids it; it gives rule numbers and its own wording
+- And the file copies no text of the ASD-STE100 standard, whose owner forbids it; it gives rule numbers and its own wording
 - And a chapter or a flow is read before its merge by a fresh reader, who has seen neither the request nor the sources and writes one sentence for each paragraph or step
 - And a paragraph whose sentence is wrong, or that the reader had to guess, is rewritten and read again
 - And a rewrite keeps every number, name, condition, link and branch of the text it replaces

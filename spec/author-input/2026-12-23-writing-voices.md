@@ -68,11 +68,18 @@ The author, 2026-12-23, two minutes later:
 >
 > BTW, above is also a good example of how E1 explains. I tend to organise information so they are grouped logically, yet the distinction between members are clear.
 
+## The home of the voices
+
+The author, 2026-12-23, in the project thread:
+
+> Where do you think you should document these voices? I think https://github.com/e1-rahabok/private-cloud-workspace/tree/main/writing makes sense
+
 **Result:**
-- The skill [technical-writing](../../.claude/skills/technical-writing/SKILL.md) holds three voices (R-WS-050 in [workspace.md](../requirements/workspace.md)). Voice A is for chapters that explain an idea. Voice B is for technical text that a person reads, and has the two kinds of text that Simplified Technical English has: procedure and description. Voice C is for knowledge that a model gets in pieces.
-- The skill has a section on groups and their members, with the author's message as its example. The section holds in all three voices.
+- [writing/voices.md](../../writing/voices.md) holds the voices, and the skill [technical-writing](../../.claude/skills/technical-writing/SKILL.md) only points there.
+- The voices are three (R-WS-050 in [workspace.md](../requirements/workspace.md)). Voice A is for chapters that explain an idea. Voice B is for technical text that a person reads, and has the two kinds of text that Simplified Technical English has: procedure and description. Voice C is for knowledge that a model gets in pieces.
+- The file has a section on groups and their members, with the author's message as its example. The section holds in all three voices.
 - Claude's reading for the flows: the author reviews them and the model follows them, so a flow takes Voice B, and each step also makes sense alone, as Voice C needs.
-- The first version of the skill had a reference voice for people and model together. It is gone.
+- The first version had a reference voice for people and model together. It is gone.
 - No document of agent-e2 other than the flows is rewritten for this.
 - The Build Your AI chapters take Voice A (R-CONTENT-033 in isvara's [content.md](https://github.com/e1-rahabok/isvara/blob/main/requirements/content.md)).
 - The performance troubleshooting flows of Agent E2 take Voice B (R-E2-065 in agent-e2's [flow-structure.md](https://github.com/e1-rahabok/agent-e2/blob/main/project/requirements/flow-structure.md)).
