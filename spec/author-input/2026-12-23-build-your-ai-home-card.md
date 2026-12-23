@@ -11,3 +11,11 @@ The author, 2026-12-23, in the project thread, with a screenshot of isvara.io: "
 - Claude's design: two boxes, because the topics differ. The Build Your AI box stands directly under the Spec-driven Development box (R-SITE-026, requirements/pages/home.md item 12 in isvara).
 - The earlier place, a band between the application cards and Tools (2026-12-21), is replaced. The band was never built, so the author did not find it.
 - Not in force until built, checked by QA and merged.
+
+## The welcome box
+
+The author, 2026-12-23, in the project thread, with a screenshot of the first-visit box circled: "Why do we even need this card? The whole site is about Isvara"
+
+**Result:**
+- Claude's reading: the box is not needed, because the hero and the Search and Ask boxes already say what the site is. It is removed from the home page (R-SITE-009 and requirements/pages/home.md in isvara). The Spec-driven Development box takes the full width of its row.
+- Not in force until built, checked by QA and merged.
