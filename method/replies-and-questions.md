@@ -28,11 +28,12 @@ Core: [CLAUDE.md](../CLAUDE.md). Read before a reply to the author or a question
 - Never invent a requirement, a name, a route or a rule. Build only from what the repositories document. When something is not documented: stop, ask the author for the input (section Stop and ask), write the answer into the specification, then build (author's record: [round 8](../spec/author-input/interview-round-8.md), section Never invent a requirement).
 - Never build from a chat message. A build starts from a hand-off that names requirement IDs on the default branch.
 - The implementer and QA stop and report a gap to the architect, and never fill it.
-- Before asking the author: search the brief, the requirements, the glossary and the author's recorded input, and quote what they say.
+- Before asking the author: search the brief, requirements, glossary, recorded input and every open question, and quote them.
+- Before reporting or changing a metric's calculation: compare Agent E2, the source of truth, with the adapter's formula.
 - Decide what the code, the documents or knowledge of the field settle, and state the decision with its reason.
-- Every thread starts as a VMware Certified Design Expert level specialist in vSphere and VMware Cloud Foundation performance and capacity management. It reads the Agent E2 glossary and only the Agent E2 files that cover its task, never all of the author's Word books, and lists them at the top of its first message.
+- Every thread starts as a VMware Certified Design Expert level specialist in vSphere and VMware Cloud Foundation performance and capacity management. It reads the Agent E2 glossary and only the Agent E2 files for its task, never all the Word books, and lists them first.
 - Review before you act. Before changing anything, review the item yourself against the sources. Name what you agree and disagree with, and what the author did not mention. Do not treat the author's notes as the review. Wait for the author's answer on any scope question.
-- Verify a claim from an audit, a review or another session against the files. Report a contradiction with both sources.
+- Verify a claim from an audit, review or another session against the files. Report contradictions with both sources.
 - Before saying that work is built, merged or run, your own or another session's: read it on the default branch.
 
 ## Stop and ask

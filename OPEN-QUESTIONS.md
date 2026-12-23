@@ -56,21 +56,13 @@ The VCF vCommunity Adapter already collects extra properties and metrics from vC
 
 Answer:
 
-### Q-WS-154 Which of four differences between the VCF vCommunity Adapter and Agent E2 are intended?
+### Q-WS-154 How available is an ESXi host that is powered off?
 
-Agent E2 is the source of truth, and the adapter implements it (DESIGN-2; [record](spec/author-input/2026-12-23-agent-e2-is-the-source-of-truth.md)). A comparison of the code with Agent E2 on 2026-12-23 found four rules that differ. They concern the scores of business applications and the availability of hosts and clusters.
+Agent E2 is the source of truth, and the VCF vCommunity Adapter implements it (DESIGN-2; [record](spec/author-input/2026-12-23-agent-e2-is-the-source-of-truth.md)). A comparison of the code with Agent E2 found that the two score a powered-off host differently.
 
-| Rule | Agent E2 says | The adapter does |
-|---|---|---|
-| Business application score | [The worst tier](https://github.com/e1-rahabok/agent-e2/blob/main/ai-knowledge/sp5-framework/performance/business-application-kpi.md) | [The highest of the Kubernetes namespace scores and the worst tier](https://github.com/e1-rahabok/PCM-Adapter/blob/main/Management%20Pack/app/metrics/container/business_app_performance.py) |
-| Tier score | The average VM Performance of its VMs | The average of VM Performance and Guest OS Performance |
-| Host that is powered off | [0% available](https://github.com/e1-rahabok/agent-e2/blob/main/ai-knowledge/vsphere/object-types/cluster/metrics/availability.md) | [25 points for each other condition met, up to 75%](https://github.com/e1-rahabok/PCM-Adapter/blob/main/Management%20Pack/app/metrics/host/host_availability.py) |
-| Approved planned downtime | Left out of operational availability | Counted: a host in maintenance mode loses 25 points |
-
-- Business application: with the adapter's rule, a good namespace hides a slow tier.
-- Tier: Agent E2 has a [second file](https://github.com/e1-rahabok/agent-e2/blob/main/ai-knowledge/sp5-framework/performance/performance-kpi-design.md) that reports the average of the two scores to the application team, so its own files need one rule.
-- Planned downtime: Agent E2 asks for start and end times from a trusted source.
-- Input needed: which of the four does the author want as Agent E2 states them, and which should Agent E2 state differently?
-- **Working assumption:** the adapter changes to match Agent E2 on the first three. The fourth stays as it is and its documentation says so, because the adapter has no source for the approved times. No code changes before the answer.
+- Agent E2: [powered off is 0%](https://github.com/e1-rahabok/agent-e2/blob/main/ai-knowledge/vsphere/object-types/cluster/metrics/availability.md); the other three conditions add 25% each to a host that is powered on.
+- The adapter: [25 points for each condition met](https://github.com/e1-rahabok/PCM-Adapter/blob/main/Management%20Pack/app/metrics/host/host_availability.py), each on its own, so a powered-off host can score up to 75%.
+- Input needed: does a powered-off host count as 0% in the availability of its cluster?
+- **Working assumption:** yes. The adapter changes to match Agent E2 after the answer.
 
 Answer:

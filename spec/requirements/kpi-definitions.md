@@ -1,12 +1,12 @@
 # Requirements: KPI definitions
 
-Contract [C1, KPI definitions](../glossary.md#c1): the KPI tables in the VCF vCommunity Adapter's code equal the rows of Agent E2's catalog, and a workspace check compares them. The catalog holds data: for each part of a KPI, its name, key, unit, interval, five limits and whether it is excluded while green, plus the score bands and the close-for-business levels. How a score is computed is domain knowledge, explained in Agent E2's [performance-kpi-design.md](https://github.com/e1-rahabok/agent-e2/blob/main/ai-knowledge/sp5-framework/performance/performance-kpi-design.md) and implemented and tested in the adapter's [kpi_score.py](https://github.com/e1-rahabok/PCM-Adapter/blob/main/Management%20Pack/app/metrics/kpi_score.py); neither is specified here (DESIGN-4). Question IDs (Q-) point at the interview: [round 1](../author-input/interview-round-1.md), [round 2](../author-input/interview-round-2.md), [round 3](../author-input/interview-round-3.md). R-KPI-001 to R-KPI-006 belong to milestone M2. Other IDs are explained in the [glossary](../glossary.md).
+Contract [C1, KPI definitions](../glossary.md#c1): the KPI tables in the VCF vCommunity Adapter's code equal the rows of Agent E2's catalog, and a workspace check compares them. The catalog holds data: for each part of a KPI, its name, key, unit, interval, five limits and whether it is excluded while green, plus the score bands and the close-for-business levels. How a score is computed is domain knowledge, explained in Agent E2's [performance-kpi-design.md](https://github.com/e1-rahabok/agent-e2/blob/main/ai-knowledge/sp5-framework/performance/performance-kpi-design.md) and implemented and tested in the adapter's [kpi_score.py](https://github.com/e1-rahabok/PCM-Adapter/blob/main/Management%20Pack/app/metrics/kpi_score.py); neither is specified here (DESIGN-4). Question IDs (Q-) point at the interview: [round 1](../author-input/interview-round-1.md), [round 2](../author-input/interview-round-2.md), [round 3](../author-input/interview-round-3.md). R-KPI-001 to R-KPI-006 belong to milestone M2, and R-KPI-009 to M4.6. Other IDs are explained in the [glossary](../glossary.md).
 
 Files involved:
 
 - The master: [ai-knowledge/catalog/thresholds-performance.yaml](https://github.com/e1-rahabok/agent-e2/blob/main/ai-knowledge/catalog/thresholds-performance.yaml), [thresholds-risk.yaml](https://github.com/e1-rahabok/agent-e2/blob/main/ai-knowledge/catalog/thresholds-risk.yaml), [thresholds-capacity.yaml](https://github.com/e1-rahabok/agent-e2/blob/main/ai-knowledge/catalog/thresholds-capacity.yaml).
 - The implementation: [Management Pack/app/metrics](https://github.com/e1-rahabok/PCM-Adapter/tree/main/Management%20Pack/app/metrics) in PCM-Adapter.
-- The check: [contract-checks/kpi_definitions.py](../../contract-checks/kpi_definitions.py).
+- The checks: [contract-checks/kpi_definitions.py](../../contract-checks/kpi_definitions.py) for names and limits, [contract-checks/kpi_formulas.py](../../contract-checks/kpi_formulas.py) for worked cases of the formulas.
 
 ### R-KPI-001 Every part the adapter publishes has a catalog row with a key
 
@@ -102,6 +102,25 @@ Dropped by DESIGN-4. The formula is domain knowledge in Agent E2's [cluster-cons
 Source: DESIGN-4.
 
 Dropped by DESIGN-4: it describes how isvara.io is built, so it moved to [R-CONTENT-001](https://github.com/e1-rahabok/isvara/blob/main/requirements/content.md).
+
+### R-KPI-009 The adapter's formulas give the values that Agent E2's rules give
+
+Milestone: M4.6.
+
+Why: the check compared names and limits only. A thread recommended counting a monster VM against threads without reading the adapter's formula, and the change would have doubled the size at which a VM counts as a monster.
+
+Source: DESIGN-2; the author, 2026-12-23, recorded in [2026-12-23-agent-e2-is-the-source-of-truth.md](../author-input/2026-12-23-agent-e2-is-the-source-of-truth.md): "So the formula matters more." and "The source of truth is Agent E2 ai-knowledge."
+
+- Given a worked case that quotes the Agent E2 sentence of a rule and names the value the rule gives
+- When the check runs the adapter's own function on the inputs of the case
+- Then the function returns that value
+- And a quote that Agent E2 no longer holds fails, so a changed rule is read again before the case is changed
+- And the cases cover the CPU and memory size of a monster VM, ESXi CPU imbalance, cluster availability with one spare host, and the VM Guest OS KPI with and without VMware Tools
+- And a formula with no case is not covered by the check
+
+Test scenarios:
+- T-KPI-009a (anywhere, automated by contract-checks/kpi_formulas.py): every case agrees on the default branches of both repositories.
+- T-KPI-009b (anywhere, automated by contract-checks/test_kpi_formulas.py): threads in place of cores, another result, a missing value and a changed quote each fail.
 
 ## Questions for round two
 
