@@ -55,3 +55,22 @@ The VCF vCommunity Adapter already collects extra properties and metrics from vC
 - **Working assumption:** (a). The adapter is not touched.
 
 Answer:
+
+### Q-WS-154 Which of four differences between the VCF vCommunity Adapter and Agent E2 are intended?
+
+Agent E2 is the source of truth, and the adapter implements it (DESIGN-2; [record](spec/author-input/2026-12-23-agent-e2-is-the-source-of-truth.md)). A comparison of the code with Agent E2 on 2026-12-23 found four rules that differ. They concern the scores of business applications and the availability of hosts and clusters.
+
+| Rule | Agent E2 says | The adapter does |
+|---|---|---|
+| Business application score | [The worst tier](https://github.com/e1-rahabok/agent-e2/blob/main/ai-knowledge/sp5-framework/performance/business-application-kpi.md) | [The highest of the Kubernetes namespace scores and the worst tier](https://github.com/e1-rahabok/PCM-Adapter/blob/main/Management%20Pack/app/metrics/container/business_app_performance.py) |
+| Tier score | The average VM Performance of its VMs | The average of VM Performance and Guest OS Performance |
+| Host that is powered off | [0% available](https://github.com/e1-rahabok/agent-e2/blob/main/ai-knowledge/vsphere/object-types/cluster/metrics/availability.md) | [25 points for each other condition met, up to 75%](https://github.com/e1-rahabok/PCM-Adapter/blob/main/Management%20Pack/app/metrics/host/host_availability.py) |
+| Approved planned downtime | Left out of operational availability | Counted: a host in maintenance mode loses 25 points |
+
+- Business application: with the adapter's rule, a good namespace hides a slow tier.
+- Tier: Agent E2 has a [second file](https://github.com/e1-rahabok/agent-e2/blob/main/ai-knowledge/sp5-framework/performance/performance-kpi-design.md) that reports the average of the two scores to the application team, so its own files need one rule.
+- Planned downtime: Agent E2 asks for start and end times from a trusted source.
+- Input needed: which of the four does the author want as Agent E2 states them, and which should Agent E2 state differently?
+- **Working assumption:** the adapter changes to match Agent E2 on the first three. The fourth stays as it is and its documentation says so, because the adapter has no source for the approved times. No code changes before the answer.
+
+Answer:
