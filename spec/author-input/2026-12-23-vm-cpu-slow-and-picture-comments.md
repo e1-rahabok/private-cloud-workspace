@@ -133,3 +133,14 @@ E1, word for word:
 > Make sense?
 
 Effect: ESXi CPU slow, step 5 keeps the rule "ESXi CPU Usage (%) below ESXi CPU Core Utilization (%)" and says that ESXi requests the frequency and the processor's power controller sets it.
+
+## Answer on virtual and physical CPU terms (2026-12-23, 22:26 Singapore time)
+
+E1, word for word:
+
+> VM is virtual, hence no such thing as CPU Core or CPU Thread. These 2 belong to ESXi.
+> Agent E2 documents this separation clearly. Consumer vs Provider. Virtual vs Physical.
+>
+> Do you need Opus?
+
+Effect: in the flows, a VM has vCPUs. Cores and threads are named only for the ESXi host.
