@@ -23,3 +23,14 @@ The author, 2026-12-23, in the project thread, answering Claude's question wheth
 **Result:**
 - Agent E2's files take Value out of the grouping of health. Efficiency holds capacity. Value stays one of the five pillars of operations management.
 - The picture of the grouping is replaced from the author's updated Health.drawio when he attaches it.
+
+## The grouping of health, risk and efficiency is dropped
+
+The author, 2026-12-23, in the project thread, with a new Health.drawio and a picture of it, after Claude agreed that the drawing of health, risk and efficiency contradicted his ruling: "I agree with you. I'm dropping "Health, Risk, Efficiency" altogether. Use the attached instead."
+
+The drawing says: Present Health (Now): "Reality. Actual."; "1. Is is up? Availability Management. 2. Is it fast? Performance Management. 3. Is it safe? Security & Compliance Management". Future Health (Future): "Risk. Potential."; "Will it be enough? Capacity Management." An arrow runs from Now to Future. A note: "Risk is associated with the present despite being in the future as we want to be proactive. The acid test that operations management exist is you are able to anticipate and prevent. If you are just reactive, there is no management."
+
+**Result:**
+- Agent E2's files and the Level 0 page follow this drawing, copied as drawn. The typo "Is is up?" is written "Is it up?".
+- The grouping of health, risk and efficiency, and its picture, are removed.
+- Kept for the author to rule: the Efficiency section of the file on present and future health.
