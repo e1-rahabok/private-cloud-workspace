@@ -65,4 +65,4 @@ Agent E2 is the source of truth, and the VCF vCommunity Adapter implements it (D
 - Input needed: does a powered-off host count as 0% in the availability of its cluster?
 - **Working assumption:** yes. The adapter changes to match Agent E2 after the answer.
 
-Answer:
+Answer: The author, 2026-12-24, on "a host is powered off but still meets the other three. The adapter shows 75%": "that's a bug." Closed. A host that is not powered on is 0% available. The outcome is R-ADP-031 in the adapter's [requirements](https://github.com/e1-rahabok/PCM-Adapter/blob/main/spec/requirements/adapter.md), with the [record](spec/author-input/2026-12-23-agent-e2-is-the-source-of-truth.md).

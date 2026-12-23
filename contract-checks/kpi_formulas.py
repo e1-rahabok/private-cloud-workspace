@@ -26,6 +26,7 @@ from kpi_definitions import stub_sdk
 
 RISK = "metrics.cluster.cluster_risk_metrics"
 RISK_PAGE = "vsphere/object-types/cluster/models/cluster-risk.md"
+HOST_AVAILABILITY = "metrics.host.host_availability"
 AVAILABILITY_PAGE = "vsphere/object-types/cluster/metrics/availability.md"
 VM_PAGE = "vsphere/object-types/vm/vm-performance.md"
 
@@ -55,6 +56,12 @@ CASES = [
     Case("ESXi CPU imbalance: 50% of 128 threads, 80% of 64 cores", "vsphere/technology/cpu/metrics/host/imbalance.md",
          "ESXi CPU Imbalance = count of running threads / count of running cores", RISK,
          lambda m: m.cpu_imbalance({m.CPU_THREAD_UTIL: 50, m.CPU_CORE_UTIL: 80}, host(m, 64, 128)), 1.25),
+    Case("ESXi availability: powered off, the other three conditions met", AVAILABILITY_PAGE,
+         "0% when the host is not powered on.", HOST_AVAILABILITY,
+         lambda m: m.host_availability(0, m.HOST_CONDITIONS), 0.0),
+    Case("ESXi availability: powered on, in maintenance mode", AVAILABILITY_PAGE,
+         "Otherwise 25% × the number of conditions met, 1 to 4.", HOST_AVAILABILITY,
+         lambda m: m.host_availability(1, {**m.HOST_CONDITIONS, "runtime|maintenanceState": "inMaintenance"}), 75.0),
     Case("Cluster availability: 4 hosts, N+1, one host at 0%", AVAILABILITY_PAGE,
          "N+1 reports 100% with 1 host unavailable (ignore the worst host, average the rest)",
          "metrics.cluster.cluster_availability",

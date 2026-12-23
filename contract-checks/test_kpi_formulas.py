@@ -37,7 +37,7 @@ class PlantedBreaks(unittest.TestCase):
     def test_every_case_fails_on_another_result(self):
         for case in formulas.CASES:
             with self.subTest(case.rule):
-                broken = case._replace(value=lambda m, c=case: c.value(m) * 2)
+                broken = case._replace(value=lambda m, c=case: c.value(m) + 1)
                 self.assertEqual(len(formulas.compare([broken], self.knowledge)), 1)
 
     def test_a_missing_value_fails(self):
