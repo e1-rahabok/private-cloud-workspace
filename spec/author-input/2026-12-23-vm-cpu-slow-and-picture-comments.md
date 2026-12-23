@@ -109,3 +109,38 @@ E1, word for word, answering Claude's reading "Net Run read as Run":
 > Net Run and Run are fairly similar. vSphere uses Run, while VCF Operations uses Net Run.
 
 Effect: VM CPU slow step 1 may name the metric Run (vSphere) and Net Run (VCF Operations) as the same reading, compared with Usage. The adapter row is CPU Run (stat cpu|net_run).
+
+## Answer on the imbalance check of ESXi CPU slow (2026-12-23, 22:19 Singapore time)
+
+E1, word for word, quoting the old text of step 4:
+
+> Old: “If ESXi CPU Core Utilization is below two times ESXi CPU Thread Utilization, some cores run two threads while other cores are idle.”
+>
+> use this one. Why do you need to change?
+
+Effect: ESXi CPU slow, step 4 keeps the old rule on Core Utilization and Thread Utilization. The ruling "We do not need to use Core Util at all" applies to VM CPU slow.
+
+## Answer on the frequency check of ESXi CPU slow (2026-12-23, 22:24 Singapore time)
+
+E1, word for word:
+
+> Step 5, frequency (kernel lowered the clock)
+>
+> I think the kernel, being a software, cannot lower the clock. It can requests, but not set the frequency. The on-die hardware Power Management Controller (PMC) / System Management Unit (SMU) executes the actual voltage and frequency changes.
+>
+> Functionally, if the CPU Usage (%) is lower than CPU Core Util (%), that means the clock speed has dropped. That will impact throughput, so it's not good.
+>
+> Make sense?
+
+Effect: ESXi CPU slow, step 5 keeps the rule "ESXi CPU Usage (%) below ESXi CPU Core Utilization (%)" and says that ESXi requests the frequency and the processor's power controller sets it.
+
+## Answer on virtual and physical CPU terms (2026-12-23, 22:26 Singapore time)
+
+E1, word for word:
+
+> VM is virtual, hence no such thing as CPU Core or CPU Thread. These 2 belong to ESXi.
+> Agent E2 documents this separation clearly. Consumer vs Provider. Virtual vs Physical.
+>
+> Do you need Opus?
+
+Effect: in the flows, a VM has vCPUs. Cores and threads are named only for the ESXi host.
