@@ -30,7 +30,7 @@ Most bad drafts are too short, and the reader has to guess the rest. The writer 
 
 ## Bad patterns
 
-The bad lines come from one chapter about a slow car.
+Most of the bad lines come from one chapter about a slow car.
 
 - **An idea does the work of a person**
   - Bad: A measurement puts a number on the problem.
