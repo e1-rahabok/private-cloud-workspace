@@ -15,3 +15,11 @@ When I give you a diagram, that means it's functionally correct. Don't invent an
 - Written as a rule in [conversions.md](../../method/conversions.md): a drawing the author gives is copied as drawn. Two drawings are never merged into a third.
 - A check in isvara compares the boxes and arrows of the Level 0 page with a list taken from the author's drawing.
 - Open for the author: the file Agent E2 keeps on health, risk and efficiency still lists Value under efficiency, from the second drawing. The ruling says Value has nothing to do with health.
+
+## Value leaves the grouping of health
+
+The author, 2026-12-23, in the project thread, answering Claude's question whether Value stays under Efficiency in the Agent E2 file on health, risk and efficiency, since the drawing Health.drawio listed it there and the author had ruled that Value is not related to health: "Remove. I've updated my diagram."
+
+**Result:**
+- Agent E2's files take Value out of the grouping of health. Efficiency holds capacity. Value stays one of the five pillars of operations management.
+- The picture of the grouping is replaced from the author's updated Health.drawio when he attaches it.
