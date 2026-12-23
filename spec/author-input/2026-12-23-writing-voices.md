@@ -50,10 +50,32 @@ The author, 2026-12-23, one minute later in the same thread:
 
 > and go ahead merge it, as it's just writing style and not VMware domain knowledge.
 
+## Text for people and text for a model
+
+Claude had put agent-e2's root documents and its [`ai-knowledge/`](https://github.com/e1-rahabok/agent-e2/tree/main/ai-knowledge) files under one reference voice. The author, 2026-12-23, in the project chat:
+
+> Why do you think a documentation for human and for LLM should be written with the same English language style?
+
+Claude had then described the root documents as "plain explanatory prose", with procedures in strict Simplified Technical English. The author, 2026-12-23, one minute later:
+
+> Isn't this Voice B? If not, what's the difference?
+
+The author, 2026-12-23, two minutes later:
+
+> Voice A: Personal. E1's explaining to you.
+> Voice B: Technical. For Human.
+> Voice C: Technical. For LLM.
+>
+> BTW, above is also a good example of how E1 explains. I tend to organise information so they are grouped logically, yet the distinction between members are clear.
+
 **Result:**
-- The skill [technical-writing](../../.claude/skills/technical-writing/SKILL.md) holds the voices: the concept voice (Voice A), the flow voice (Voice B), and the reference voice, which points to the rules that exist (R-WS-050 in [workspace.md](../requirements/workspace.md)).
-- The Build Your AI chapters take the concept voice (R-CONTENT-033 in isvara's [content.md](https://github.com/e1-rahabok/isvara/blob/main/requirements/content.md)).
-- The performance troubleshooting flows of Agent E2 take the flow voice (R-E2-065 in agent-e2's [flow-structure.md](https://github.com/e1-rahabok/agent-e2/blob/main/project/requirements/flow-structure.md)).
+- The skill [technical-writing](../../.claude/skills/technical-writing/SKILL.md) holds three voices (R-WS-050 in [workspace.md](../requirements/workspace.md)). Voice A is for chapters that explain an idea. Voice B is for technical text that a person reads, and has the two kinds of text that Simplified Technical English has: procedure and description. Voice C is for knowledge that a model gets in pieces.
+- The skill has a section on groups and their members, with the author's message as its example. The section holds in all three voices.
+- Claude's reading for the flows: the author reviews them and the model follows them, so a flow takes Voice B, and each step also makes sense alone, as Voice C needs.
+- The first version of the skill had a reference voice for people and model together. It is gone.
+- No document of agent-e2 other than the flows is rewritten for this.
+- The Build Your AI chapters take Voice A (R-CONTENT-033 in isvara's [content.md](https://github.com/e1-rahabok/isvara/blob/main/requirements/content.md)).
+- The performance troubleshooting flows of Agent E2 take Voice B (R-E2-065 in agent-e2's [flow-structure.md](https://github.com/e1-rahabok/agent-e2/blob/main/project/requirements/flow-structure.md)).
 - Claude's reading of the merge order: it covers the skill, the chapters and the flows, and no review by the author stands before the merge. It covers wording only. A fact, a threshold or the order of a flow does not change under it.
 - Claude's design, for the author to correct: a chapter of Build Your AI has at most 250 words and sentences of at most 25 words. The earlier limits of 150 and 15 words were Claude's too, and they forced out the reasons and the examples. The author's wish for short sentences and pictures (2026-12-21) stands.
 - Not in force until the pull requests that hold it have merged.

@@ -4,7 +4,7 @@ The general writing rules of every repository of Private Cloud Manager, held onc
 
 ## Three voices
 
-The skill [technical-writing](../.claude/skills/technical-writing/SKILL.md) says how a text sounds, and it is read before any text is written or rewritten (R-WS-050 in [workspace.md](../spec/requirements/workspace.md)). It has a concept voice for chapters that explain, a flow voice for steps, and a reference voice, whose rules are on this page.
+The skill [technical-writing](../.claude/skills/technical-writing/SKILL.md) says how a text sounds, and it is read before any text is written or rewritten (R-WS-050 in [workspace.md](../spec/requirements/workspace.md)). Voice A is personal: the author explains an idea to you. Voice B is technical, for people. Voice C is technical, for a model.
 
 ## Two kinds of document
 
