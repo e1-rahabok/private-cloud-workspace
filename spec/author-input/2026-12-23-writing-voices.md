@@ -104,3 +104,13 @@ The author, 2026-12-23, in the project thread:
 - [writing/voices.md](../../writing/voices.md) holds Voice A and Voice B. Voice C is only in agent-e2's [writing.md](https://github.com/e1-rahabok/agent-e2/blob/main/project/knowledge-rules/writing.md). A rule for every text is in [writing/README.md](../../writing/README.md).
 - The skill folder is removed. It only pointed to the voices, and the task file [method/writing.md](../../method/writing.md) now does that. CLAUDE.md names the task file.
 - Claude's reading: CLAUDE.md, CLAUDE-PROJECT.md and the requirement files keep their form, one rule for each bullet. The author and Claude both read them whole, so they are no text for a model in pieces.
+
+## The cause of the duplicate
+
+The author, 2026-12-23, in the project thread, after Claude had confirmed the duplicate and the skill folder that was not needed:
+
+> you were on Opus High effort. Anything I could have done to avoid the mistake?
+
+**Result:**
+- The cause was Claude's: it wrote the rules for text for a model without removing the copy, and no check looked for a rule that stands twice.
+- [where-rules-live.md](../../method/where-rules-live.md) asks for a search before a rule is written, and [quality-assurance.md](../../method/quality-assurance.md) fails a rule that stands in two files.

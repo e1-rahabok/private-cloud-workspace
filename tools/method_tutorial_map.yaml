@@ -69,7 +69,7 @@ method:
     sha: 34aaed29e2ca
     skip: "how this project's chat session starts and reports its threads; the tutorial teaches the three roles, the hand-offs and the rulings record without the platform's names"
   quality-assurance.md:
-    sha: 0966d465296d
+    sha: 35ca8d0684dd
     taught:
       - [13-working-with-the-agent.md, "Run every test scenario of these requirements yourself"]
   replies-and-questions.md:
@@ -92,7 +92,7 @@ method:
     taught:
       - [13-working-with-the-agent.md, "A budget caps a step and approves none"]
   where-rules-live.md:
-    sha: b51854b8fe5e
+    sha: 7168a6094bab
     taught:
       - [13-working-with-the-agent.md, "Place of rules and facts"]
   writing.md:
