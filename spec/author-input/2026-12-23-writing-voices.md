@@ -1,0 +1,59 @@
+# The voices of technical writing
+
+The author's input from 2026-12-23, word for word, with what Claude made of it. IDs are explained in the [glossary](../glossary.md).
+
+## The complaint and the question
+
+The author, 2026-12-23, in the project chat:
+
+> # AI-Speak and LLM-lese:
+>
+> An example:
+>
+> A flow is the order of checks for one thing, such as a slow car. It has three parts.
+>
+> * Problem: read the measurements first. Use one step for each measurement. Read them in parallel.
+> * Cause: find what explains the numbers. Start with the warnings. Then check settings, then changes and logs of known effect.
+> * Closing: the same for every kind of thing. Search all other changes and logs, then known faults.
+>
+> A step can open the flow of one part. The slow car flow has a step called engine. It opens the engine flow.
+> A change never starts a flow. A measurement puts a number on the problem.
+>
+> # Analysis
+> Do you agree? If yes, how do you fix it since you've tried it multiple times already. Probably 10x in the last few months. Can you acquire a Technical Manual skills first before making yet another attempt? Do you need Opus or Fable? Do you need high effort?
+> Don't start first. Answer the question first.
+
+## The voice of the Book
+
+The author, 2026-12-23, answering Claude's request for paragraphs that the author considers good:
+
+> The examples are in my book itself.  I made it personal, as technical manual tends to be dry and boring.  I made it sound like E1 himself is explaining face to face.
+>
+> An example is "When you architect your private cloud, what goals do you have in mind? I don’t mean the design considerations, such as availability and performance best practices. I mean the business results that your architecture has to deliver, viewed from the people who paid for the system, and by the people who will pay for the service. Set aside your opinion on the goal, as you neither pay for it nor use it."
+
+The author then gave two more examples from the Book, "Cost and Price" and "SLA". They are the sections Cost versus Price and Service Level Agreement of [Part 1](https://github.com/e1-rahabok/isvara/blob/main/build/website/book/books/part-1.md).
+
+## The flow files are no conversation
+
+Claude had written that the author's personal voice fits the Book and does not fit the flow files. The author, 2026-12-23:
+
+> I agree. I only cited from Part 1 of the book, which cover concepts. The flow flies should not be a conversation. It's closer to a step by step technical guide. Thoughts?
+
+## The order to apply and to merge
+
+The author, 2026-12-23, in the project thread:
+
+> Go. Apply to the "Build Your AI" for Voice A and Performance troubleshooting flow for Voice B.
+> Start a thread with Opus High effort if you need too. I'm good with Sonnet or Opus.
+
+The author, 2026-12-23, one minute later in the same thread:
+
+> and go ahead merge it, as it's just writing style and not VMware domain knowledge.
+
+**Result:**
+- The skill [technical-writing](../../.claude/skills/technical-writing/SKILL.md) holds the voices: the concept voice (Voice A), the flow voice (Voice B), and the reference voice, which points to the rules that exist (R-WS-050 in [workspace.md](../requirements/workspace.md)).
+- The Build Your AI chapters take the concept voice (R-CONTENT-033 in isvara's [content.md](https://github.com/e1-rahabok/isvara/blob/main/requirements/content.md)).
+- The performance troubleshooting flows of Agent E2 take the flow voice (R-E2-065 in agent-e2's [flow-structure.md](https://github.com/e1-rahabok/agent-e2/blob/main/project/requirements/flow-structure.md)).
+- Claude's reading of the merge order: it covers the skill, the chapters and the flows, and no review by the author stands before the merge. It covers wording only. A fact, a threshold or the order of a flow does not change under it.
+- Claude's design, for the author to correct: a chapter of Build Your AI has at most 250 words and sentences of at most 25 words. The earlier limits of 150 and 15 words were Claude's too, and they forced out the reasons and the examples. The author's wish for short sentences and pictures (2026-12-21) stands.
+- Not in force until the pull requests that hold it have merged.
