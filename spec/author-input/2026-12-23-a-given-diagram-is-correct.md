@@ -46,3 +46,20 @@ When I give you a diagram, I only focus on the functional or meaning. I don't ma
 - The Level 0 page keeps the same words and one arrow from Now to Future, and gets a designed layout: two cards, a clear arrow, the steps as numbered rows, the note set apart.
 - Written in [conversions.md](../../method/conversions.md); the rule is in force once that pull request merges.
 - The isvara check keeps comparing words and arrows. It no longer compares positions.
+
+## The Efficiency section goes, then the whole file on health, risk and efficiency
+
+The author, 2026-12-23, in the project thread, answering the question whether the Efficiency steps in the VM, cluster and ESXi health checks and in the check template stay, since the drawing has no efficiency: "Agree." The question proposed to remove the Efficiency section and the efficiency steps and to keep the reading of waste inside capacity.
+
+The author, 2026-12-23, in the project thread, with a link to the file on health, risk and efficiency: "this file should be removed. We don't use H, R, E anymore.
+FYI the book no longer have it for a while already."
+
+The author, 2026-12-23, in the project thread, with a link to the VM health check file: "will become simpler as we can point the whole Performance to VM Performance file.
+
+For efficiency, we will point to VM Capacity file."
+
+**Result:**
+- Agent E2 deletes the file on health, risk and efficiency. Every link and mention that pointed to it points to the file that now holds the fact, or goes.
+- The Efficiency steps of the VM, cluster and ESXi checks and of the check template become reading of waste inside capacity.
+- The VM health check points its whole Performance part to the VM Performance file and its sizing part to a VM Capacity file. The cluster and ESXi checks are looked at for the same pattern.
+
