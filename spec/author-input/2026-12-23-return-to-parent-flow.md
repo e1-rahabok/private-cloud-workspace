@@ -25,4 +25,4 @@ The earlier suggestion was one plain line, "Return to the parent flow", that nam
 
 - Written in agent-e2's [flow-structure.md](https://github.com/e1-rahabok/agent-e2/blob/main/project/requirements/flow-structure.md) as R-E2-068, and in [flows.md](https://github.com/e1-rahabok/agent-e2/blob/main/project/knowledge-rules/flows.md), [flow-standard.md](https://github.com/e1-rahabok/agent-e2/blob/main/project/knowledge-rules/flow-standard.md) and the flow template.
 - Each of the 14 Level 3 flows ends with one line that links its Level 2 flow and names the step to continue with. No box, no Stop box, every arrow stays solid.
-- Not in force until the agent-e2 pull request that carries it merges.
+- In force: agent-e2 pull request 673 merged on 2026-12-23.
