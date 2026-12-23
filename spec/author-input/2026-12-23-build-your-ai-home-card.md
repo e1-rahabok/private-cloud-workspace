@@ -19,3 +19,11 @@ The author, 2026-12-23, in the project thread, with a screenshot of the first-vi
 **Result:**
 - Claude's reading: the box is not needed, because the hero and the Search and Ask boxes already say what the site is. It is removed from the home page (R-SITE-009 and requirements/pages/home.md in isvara). The Spec-driven Development box takes the full width of its row.
 - Not in force until built, checked by QA and merged.
+
+## The outlined box in the drawings
+
+The author, 2026-12-23, in the project thread, with a screenshot of both drawings: "Why are 2 boxes are highlighted but nothing special? Bug or missing feature?" Claude answered that the outline means nothing, and recommended removing it. The author answered: "remove"
+
+**Result:**
+- No box of either drawing has an outline of its own colour: "Build" in Spec-driven Development and "Knowledge for the model" in Build Your AI look like the others.
+- Not in force until built, checked by QA and merged.
