@@ -74,10 +74,25 @@ The author, 2026-12-23, in the project thread:
 
 > Where do you think you should document these voices? I think https://github.com/e1-rahabok/private-cloud-workspace/tree/main/writing makes sense
 
+## No duplicate, and no skill
+
+The author, 2026-12-23, in the project thread:
+
+> Review these 2:
+> https://github.com/e1-rahabok/private-cloud-workspace/blob/main/writing/voices.md
+> https://github.com/e1-rahabok/agent-e2/blob/main/project/knowledge-rules/writing.md
+>
+> Ensure they do not duplicate.
+> Agent E2 is the only repo with markdown files for LLM. All other repositories do not need as they only serve human readers.
+>
+> Why do we even need this https://github.com/e1-rahabok/private-cloud-workspace/tree/main/.claude/skills/technical-writing? Isn't https://github.com/e1-rahabok/private-cloud-workspace/tree/main/.claude enough and better?
+
 **Result:**
-- [writing/voices.md](../../writing/voices.md) holds the voices, and the skill [technical-writing](../../.claude/skills/technical-writing/SKILL.md) only points there.
+- [writing/voices.md](../../writing/voices.md) holds Voice A and Voice B. Voice C is only in agent-e2's [writing.md](https://github.com/e1-rahabok/agent-e2/blob/main/project/knowledge-rules/writing.md). A rule for every text is in [writing/README.md](../../writing/README.md).
+- The skill folder is removed. It only pointed to the voices, and the task file [method/writing.md](../../method/writing.md) now does that. CLAUDE.md names the task file.
+- Claude's reading: CLAUDE.md, CLAUDE-PROJECT.md and the requirement files keep their form, one rule for each bullet. The author and Claude both read them whole, so they are no text for a model in pieces.
 - The voices are three (R-WS-050 in [workspace.md](../requirements/workspace.md)). Voice A is for chapters that explain an idea. Voice B is for technical text that a person reads, and has the two kinds of text that Simplified Technical English has: procedure and description. Voice C is for knowledge that a model gets in pieces.
-- The file has a section on groups and their members, with the author's message as its example. The section holds in all three voices.
+- The file has a section on groups and their members, with the author's message as its example. 
 - Claude's reading for the flows: the author reviews them and the model follows them, so a flow takes Voice B, and each step also makes sense alone, as Voice C needs.
 - The first version had a reference voice for people and model together. It is gone.
 - No document of agent-e2 other than the flows is rewritten for this.

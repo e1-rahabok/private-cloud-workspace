@@ -2,9 +2,8 @@
 
 Core: [CLAUDE.md](../CLAUDE.md). Read before writing text.
 
-- Machine documents: CLAUDE.md, CLAUDE-PROJECT.md and the requirement files. One rule or fact per bullet, trigger before action, exact names, no history.
-- All other documents, commit messages and pull request text are for people. Follow the writing rules named in CLAUDE-PROJECT.md. Reread each changed line for slogans and "X, not Y".
-- Every file reference a link. Every ID with its meaning or a glossary link on first use. Each paragraph on one source line.
+- Rule files: CLAUDE.md, CLAUDE-PROJECT.md and the requirement files. One rule or fact per bullet, trigger before action, exact names, no history.
+- All other documents, commit messages and pull request text: follow the writing rules named in CLAUDE-PROJECT.md. Reread each changed line for slogans and "X, not Y".
 - Text a person reads (a page, a message, a report to the author) uses only words that reader was given.
 - It holds no ID, code name, milestone number or abbreviation that the reader was not given on the page.
 - It explains each term where it first appears.
@@ -14,5 +13,6 @@ Core: [CLAUDE.md](../CLAUDE.md). Read before writing text.
 
 ## In this project
 
-- Writing rules: [writing/README.md](../writing/README.md) and its list [writing/flagged-phrases.yaml](../writing/flagged-phrases.yaml), checked by [tools/style.py](../tools/style.py) (DESIGN-7, R-WS-006). Agent E2's knowledge files also follow agent-e2's [writing.md](https://github.com/e1-rahabok/agent-e2/blob/main/project/knowledge-rules/writing.md).
-- Machine documents also include the child repositories' CLAUDE.md files and [`tutorial/templates`](../tutorial/templates).
+- Before writing a chapter, a flow or a document: read [writing/voices.md](../writing/voices.md), choose the voice, and run its reader test before the merge (R-WS-050).
+- Writing rules: [writing/README.md](../writing/README.md) and its list [writing/flagged-phrases.yaml](../writing/flagged-phrases.yaml), checked by [tools/style.py](../tools/style.py) (DESIGN-7, R-WS-006). Text for a model, only in agent-e2: its [writing.md](https://github.com/e1-rahabok/agent-e2/blob/main/project/knowledge-rules/writing.md).
+- Rule files also include the child repositories' CLAUDE.md files and [`tutorial/templates`](../tutorial/templates).
