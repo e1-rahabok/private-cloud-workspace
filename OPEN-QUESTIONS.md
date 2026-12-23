@@ -55,3 +55,14 @@ The VCF vCommunity Adapter already collects extra properties and metrics from vC
 - **Working assumption:** (a). The adapter is not touched.
 
 Answer:
+
+### Q-WS-154 How available is an ESXi host that is powered off?
+
+Agent E2 is the source of truth, and the VCF vCommunity Adapter implements it (DESIGN-2; [record](spec/author-input/2026-12-23-agent-e2-is-the-source-of-truth.md)). A comparison of the code with Agent E2 found that the two score a powered-off host differently.
+
+- Agent E2: [powered off is 0%](https://github.com/e1-rahabok/agent-e2/blob/main/ai-knowledge/vsphere/object-types/cluster/metrics/availability.md); the other three conditions add 25% each to a host that is powered on.
+- The adapter: [25 points for each condition met](https://github.com/e1-rahabok/PCM-Adapter/blob/main/Management%20Pack/app/metrics/host/host_availability.py), each on its own, so a powered-off host can score up to 75%.
+- Input needed: does a powered-off host count as 0% in the availability of its cluster?
+- **Working assumption:** yes. The adapter changes to match Agent E2 after the answer.
+
+Answer:

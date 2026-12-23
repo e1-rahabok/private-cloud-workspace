@@ -31,6 +31,7 @@ TOOLS = HERE.parent / "tools"
 # not run otherwise: the workspace's CI does not check out isvara, and its own CI runs them (R-WS-002).
 CHECKS = [
     ("C1 KPI definitions", HERE / "kpi_definitions.py", ["agent-e2", "PCM-Adapter"]),
+    ("C1 KPI formulas", HERE / "kpi_formulas.py", ["agent-e2", "PCM-Adapter"]),
     ("C3 Agent E2 API", HERE / "agent_e2_api.py", ["agent-e2", "private-cloud-manager"]),
     ("C4 Knowledge export", HERE / "knowledge_export.py", ["agent-e2"]),
     ("C5 Model gateway", HERE / "model_gateway.py", ["agent-e2"]),
