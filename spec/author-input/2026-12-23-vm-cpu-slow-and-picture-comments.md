@@ -109,3 +109,13 @@ E1, word for word, answering Claude's reading "Net Run read as Run":
 > Net Run and Run are fairly similar. vSphere uses Run, while VCF Operations uses Net Run.
 
 Effect: VM CPU slow step 1 may name the metric Run (vSphere) and Net Run (VCF Operations) as the same reading, compared with Usage. The adapter row is CPU Run (stat cpu|net_run).
+
+## Answer on the imbalance check of ESXi CPU slow (2026-12-23, 22:19 Singapore time)
+
+E1, word for word, quoting the old text of step 4:
+
+> Old: “If ESXi CPU Core Utilization is below two times ESXi CPU Thread Utilization, some cores run two threads while other cores are idle.”
+>
+> use this one. Why do you need to change?
+
+Effect: ESXi CPU slow, step 4 keeps the old rule on Core Utilization and Thread Utilization. The ruling "We do not need to use Core Util at all" applies to VM CPU slow.
