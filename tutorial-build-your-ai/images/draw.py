@@ -105,7 +105,7 @@ def add(name, title, wide, narrow):
 
 # 01
 def w01(p):
-    xs, w = row(p, [('Your knowledge', 'green', 'files a model reads'), ('Agent code', 'blue', 'decides the order'), ('Small open model', 'orange', 'reads and writes'), ('Answer', 'grey', 'a file for each claim')], gap=46, arrows=False)
+    xs, w = row(p, [('Your knowledge', 'green', 'files a model reads'), ('Agent code', 'blue', 'decides the order'), ('Small open model', 'orange', 'reads and writes'), ('Answer', 'grey', 'names a file|for each claim')], gap=46, arrows=False)
     p.text(xs[0] + w + 23, 133, '+', 30, True)
     p.text(xs[1] + w + 23, 133, '+', 30, True)
     p.arrow([(xs[2] + w + 4, 125), (xs[3] - 4, 125)])
@@ -113,7 +113,7 @@ def w01(p):
 
 
 def n01(p):
-    ys, end = column(p, [('Your knowledge', 'green', 'files a model reads'), ('Agent code', 'blue', 'decides the order'), ('Small open model', 'orange', 'reads and writes'), ('Answer', 'grey', 'a file for each claim')], arrows=False)
+    ys, end = column(p, [('Your knowledge', 'green', 'files a model reads'), ('Agent code', 'blue', 'decides the order'), ('Small open model', 'orange', 'reads and writes'), ('Answer', 'grey', 'names a file for each claim')], arrows=False)
     for y in ys[:2]:
         p.text(NW // 2, y + 84 + 25, '+', 30, True)
     p.arrow([(NW // 2, ys[2] + 88), (NW // 2, ys[3] - 4)])
@@ -125,12 +125,12 @@ add('01-small-model', 'Your knowledge, agent code and a small open model togethe
 
 # 02
 def w02(p):
-    xs, w = row(p, [('Case', 'blue', 'question to facts'), ('Reading|plan', 'blue', 'which files'), ('Exact|tools', 'blue', 'numbers by code'), ('Model', 'orange', 'reads and writes'), ('Check', 'blue', 'answer vs files')], y=70, h=110, gap=34, left=24, right=24)
+    xs, w = row(p, [('Case', 'blue', 'question to facts'), ('Reading|plan', 'blue', 'which files'), ('Exact|tools', 'blue', 'numbers by code'), ('Model', 'orange', 'reads and writes'), ('Check', 'blue', 'compares answer|with your files')], y=70, h=110, gap=34, left=24, right=24)
     p.text(480, 235, 'Code runs the blue stages. The model reads and writes.', 17)
 
 
 def n02(p):
-    ys, end = column(p, [('1  Case', 'blue', 'question to facts'), ('2  Reading plan', 'blue', 'which files'), ('3  Exact tools', 'blue', 'numbers by code'), ('4  Model', 'orange', 'reads and writes'), ('5  Check', 'blue', 'answer vs files')], h=78, gap=30)
+    ys, end = column(p, [('1  Case', 'blue', 'question to facts'), ('2  Reading plan', 'blue', 'which files'), ('3  Exact tools', 'blue', 'numbers by code'), ('4  Model', 'orange', 'reads and writes'), ('5  Check', 'blue', 'compares the answer with your files')], h=78, gap=30)
     return caption(p, end + 34, ['Code runs the blue stages.', 'The model reads and writes.'])
 
 
@@ -240,19 +240,19 @@ add('07-tags-links', 'A knowledge file carries tags that filter search and links
 # 06, the order of checks in a flow
 def wflow(p):
     p.h = 290
-    xs, w = row(p, [('Problem', 'blue', 'one measurement a step,|read in parallel'), ('Cause', 'orange', 'warnings first, then|settings and changes'), ('Closing', 'grey', 'the same for|every kind of thing')], y=30, h=110, gap=70, left=60, right=60)
+    xs, w = row(p, [('Problem', 'blue', 'measure how slow|the car is'), ('Cause', 'orange', 'warning lights, settings,|recent repairs'), ('Closing', 'grey', 'all other repairs,|then known faults')], y=30, h=110, gap=70, left=60, right=60)
     bx, bw = xs[0] + w // 2 - 40, xs[1] + w // 2 + 40 - (xs[0] + w // 2 - 40)
-    p.box(bx, 195, bw, 62, 'Flow of one part', 'green', 'a step can open it', size=17, subsize=14)
+    p.box(bx, 195, bw, 62, 'Engine flow', 'green', 'opened by the step called Engine', size=17, subsize=14)
     p.arrow([(xs[0] + w // 2, 142), (xs[0] + w // 2, 193)], dashed=True)
     p.arrow([(xs[1] + w // 2, 142), (xs[1] + w // 2, 193)], dashed=True)
 
 
 def nflow(p):
-    ys, end = column(p, [('Problem', 'blue', 'one measurement a step, read in parallel'), ('Cause', 'orange', 'warnings first, then settings and changes'), ('Closing', 'grey', 'the same for every kind of thing')], h=78, gap=30)
-    return caption(p, end + 36, ['A step can open the flow', 'of one part.'])
+    ys, end = column(p, [('Problem', 'blue', 'measure how slow the car is'), ('Cause', 'orange', 'warning lights, settings, recent repairs'), ('Closing', 'grey', 'all other repairs, then known faults')], h=78, gap=30)
+    return caption(p, end + 36, ['The step called Engine', 'opens the engine flow.'])
 
 
-add('06-flow-order', 'A flow has three parts in order: problem, cause and closing. A step can open the flow of one part.', wflow, nflow)
+add('06-flow-order', 'The slow car flow in three parts, in order: problem, cause and closing. The step called Engine opens the engine flow.', wflow, nflow)
 
 
 # 08, checks
