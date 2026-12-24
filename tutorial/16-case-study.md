@@ -248,3 +248,4 @@ Four connected repositories make one product. A knowledge service answers like a
 | 7 | An arrow means the next step: two results that are read together need no arrow |
 | 3 | A security setting can be a performance cause: read it on both sides, Windows and vSphere |
 | 3 | Check another AI model's list claim by claim, and open every link |
+| 3 | The examples in a request can be incomplete: search for the missing ones |
