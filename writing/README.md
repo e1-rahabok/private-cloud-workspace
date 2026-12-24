@@ -44,4 +44,5 @@ The rules for titles, headings and tables hold for documents for people and for 
 
 - [tools/style.py](../tools/style.py) checks the flagged phrases in every document, and the headings and tables in documents for people. With `--repo` it checks a child repository's clone.
 - [isvara's check:page-taglines](https://github.com/e1-rahabok/isvara/blob/main/qa/check-page-taglines.mjs) reads the tagline rule and the phrase lists on every built page outside the Book's text, and fails the build with the page and the line.
+- agent-e2's [rules check](https://github.com/e1-rahabok/agent-e2/blob/main/project/tools/rules_check.py) reads the rule on who ruled it or when, in its rule files, templates, plan and knowledge files.
 - What no pattern finds, slogans, "X, not Y", hedging and praise, is left to review: read each changed line with the lines around it.
