@@ -26,6 +26,10 @@ The author, answering Claude's recommendation of dotted numbers with three parts
 
 > using dotted seems logical. Capping is not. Any issue with Agent 2 if it ends up long, for whatever reason? Obviously we should flag it and prevent it. I am asking as I want the method to be foolproof.
 
+The author, after Claude's answer on long numbers and the plan to show VM CPU slow first:
+
+> I'm good. Go fix all levels
+
 ## Claude's reading (not the author's words)
 
 - Written in agent-e2's [flow-structure.md](https://github.com/e1-rahabok/agent-e2/blob/main/project/requirements/flow-structure.md) as R-E2-081 to R-E2-085.
@@ -34,5 +38,5 @@ The author, answering Claude's recommendation of dotted numbers with three parts
 - The length of a number has no limit. The rules check flags a number of four or more parts and does not fail it, so that the writer looks again.
 - "Any issue with Agent 2 if it ends up long": two issues were found. The code read "step 2.4.1" as "step 2" and gave no error. The model lost track of follow-ups of follow-ups when the text gave only the number. In a test on Gemma 4 31B with made-up flows of seven levels, it named the right steps in 3 of 24 runs with the number only, in 14 with the condition written out, and in 19 when it also went step by step. The length alone did no harm: 80 of 80.
 - "I want the method to be foolproof" is read as: the code reads a number of any length, a follow-up without its written condition fails the rules check, and Agent E2 goes step by step before it answers.
-- VM CPU slow is the first flow in the new form. The other flows wait until the author has read it on GitHub.
+- "All levels" is read as every troubleshooting flow of Level 2 and Level 3, in batches with VM CPU slow first, and no wait for a review between them. The Level 0 and Level 1 charts show questions and relationships. They are read against the meaning of an arrow and get no step numbers.
 - isvara.io is not touched.
