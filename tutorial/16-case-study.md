@@ -185,9 +185,10 @@ Four connected repositories make one product. A knowledge service answers like a
 
 - **The question.** The author saw that an arrow in a flow reads as "it causes", while many arrows only gave an order. The author chose dotted numbers with no limit on their length, and asked for a method that is foolproof.
 - **What happened.** Steps that do not depend on each other now share one box. An arrow carries the result that leads somewhere. The 24 flows changed in four batches, and a separate QA thread compared each line of a batch with the old text.
-- **What QA found.** Each batch came back at least once. "Go to the next step" had become "is not the cause", which claims more than the reading shows. GitHub drew the boxes in another order than the local drawing did. Private Cloud Manager named 30 steps or flows that did not exist, most of them old before this work.
-- **The test of the model.** Agent E2 now writes its work on each step before the answer, and code removes it. On 240 made-up flows the right answers rose from 133 to 239. On the author's answer set the mean rose too, but only three of its 14 questions read a flow, and these three did not gain. So no gain is claimed there.
-- **Two faults in the test itself.** The ten new answers to a question reused the three old ones, and the first report counted them twice. The code that removed the work also cut a good answer to a user whose own log held the same tag.
+- **What QA found.** Each batch came back at least once. "Go to the next step" had become "is not the cause", which claims more than the reading shows. GitHub drew the boxes in another order than the local drawing did. 30 references in Private Cloud Manager named a flow or a step that no longer exists. 14 of them named flows that were gone before this work, and 16 cited steps of VM slow by their old numbers.
+- **The test of the model.** Agent E2 now writes its work on each step before the answer, and code removes it. On 240 made-up flows the right answers rose from 133 to 239. On Agent E2's answer set the mean rose too, but only three of its 14 questions read a flow, and these three did not gain. So no gain is claimed there.
+- **A fault in the count.** The ten answers to a question included the three from the first run, and the first report added those three again.
+- **A fault in Agent E2.** The code that removed the work also cut a good answer to a user whose own log held the same tag.
 - **Lesson.** Before you credit a change with a better score, count the questions that the change can reach. Test the removal of a text with a user who writes that same text.
 
 ## Lessons by chapter
