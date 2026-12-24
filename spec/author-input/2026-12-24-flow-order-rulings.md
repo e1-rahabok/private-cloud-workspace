@@ -14,6 +14,8 @@ The author, 2026-12-24, in the project thread, challenged Claude's reading of th
 
 > So Level 3 goes back up to Level 2 and check the logs, event, task? I agree.
 
+> Step 2 should be 2 parallel steps: Guest OS and VM.
+
 The earlier explanation, 2026-12-23, in [2026-12-23-vm-slow-step-order.md](2026-12-23-vm-slow-step-order.md): "It should be alert first. Easier to check for the past as alerts are event based and already analyzed."
 
 The author, 2026-12-24, on the repository's setup: "Why so many files. Shouldn't the template or approach be documented in just 1 place. After all it's a fairly simple thing."
@@ -24,4 +26,4 @@ The author, 2026-12-24, on the repository's setup: "Why so many files. Shouldn't
 - The four technology steps of VM slow all run, because the VM Performance (%) counters are for monitoring.
 - A Level 3 flow has no events, tasks, log or known-bug step. It returns to its Level 2 flow, which reads them once.
 - The step order has one owner, flow-standard.md. Other files link to it.
-- Open: the author's ruling of 2026-12-23 puts the Guest OS flows at step 2, before VM Performance (%) at step 3. The ruling of 2026-12-24 says the VMware admin checks the shared platform before pointing back to the application team. Claude reads these as pulling in opposite directions and has asked the author which holds.
+- Step 2 of VM slow is two parallel steps, the Guest OS flows and VM Performance (%). Step 1 stays the active alerts. Steps 4 to 9 do not renumber.
