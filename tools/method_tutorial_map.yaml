@@ -56,7 +56,7 @@ rules:
       - [13-working-with-the-agent.md, "Record each ruling in your words"]
 method:
   conversions.md:
-    sha: 6156f07b2eb5
+    sha: 533066263558
     skip: "this project's porting of drawings and pages to its website"
   git-and-merging.md:
     sha: 7be2a2cf5a3d
