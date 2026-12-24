@@ -181,6 +181,15 @@ Four connected repositories make one product. A knowledge service answers like a
 - **The retrieval check.** The flow grew from about 1,700 to about 2,800 tokens, and a longer file ranks lower. With the answer options, complete questions went from 251 to 252 of 291. With the question stem only, they went from 194 to 193: one question lost the flow file. Trimming the flow by a tenth did not bring it back.
 - **Lesson.** Split a step when it names two causes, and keep each new setting to one step with its source. Count the tokens a longer flow adds, and look at the single question that loses a file. Mark each fact that rests only on a search summary, with no page read.
 
+## Day twenty-two: arrows that mean a result
+
+- **The question.** The author saw that an arrow in a flow reads as "it causes", while many arrows only gave an order. The author chose dotted numbers with no limit on their length, and asked for a method that is foolproof.
+- **What happened.** Steps that do not depend on each other now share one box. An arrow carries the result that leads somewhere. The 24 flows changed in four batches, and a separate QA thread compared each line of a batch with the old text.
+- **What QA found.** Each batch came back at least once. "Go to the next step" had become "is not the cause", which claims more than the reading shows. GitHub drew the boxes in another order than the local drawing did. Private Cloud Manager named 30 steps or flows that did not exist, most of them old before this work.
+- **The test of the model.** Agent E2 now writes its work on each step before the answer, and code removes it. On 240 made-up flows the right answers rose from 133 to 239. On the author's answer set the mean rose too, but only three of its 14 questions read a flow, and these three did not gain. So no gain is claimed there.
+- **Two faults in the test itself.** The ten new answers to a question reused the three old ones, and the first report counted them twice. The code that removed the work also cut a good answer to a user whose own log held the same tag.
+- **Lesson.** Before you credit a change with a better score, count the questions that the change can reach. Test the removal of a text with a user who writes that same text.
+
 ## Lessons by chapter
 
 | Chapter | Lesson |
@@ -252,3 +261,8 @@ Four connected repositories make one product. A knowledge service answers like a
 | 3 | The examples in a request can be incomplete: search for the missing ones |
 | 3 | A metric left out of a score can still belong in the flow |
 | 3 | A counter that only adds up needs two readings: use the difference |
+| 3 | A reading that shows nothing is no proof: write "no sign of" |
+| 7 | Count the questions that a change can reach before you credit it with a better score |
+| 7 | A repeated run can reuse old answers: read how many are new |
+| 7 | Look at a drawing where the reader sees it: another tool version can differ |
+| 11 | When another repository names your steps, a check there finds an old name |
