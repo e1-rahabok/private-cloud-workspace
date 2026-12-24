@@ -15,8 +15,13 @@ The author, 2026-12-24, in the project thread:
 >
 > Mark or highlight that Health Check covers availability, performance, security, capacity and configuration.
 
+A later message of the author, 2026-12-24, with a picture of the Health slide (Present Health: Availability, Performance, Security Compliance; Future Health: Capacity, Configuration, Inventory; "The sequence of a Health Check"):
+
+> This diagram shows how Health (a definition or state) and Health Check (a process or action) in a single diagram. I added inventory as part of health check as it can give insight. Not something we can codify into AI yet, so need human context
+
 **Result:**
-- Agent E2 keeps the drawing as a Mermaid chart in `sp5-framework/concepts/overview`, with the five checks of a Health Check highlighted and a section that keeps the three concepts apart.
+- Agent E2 keeps the drawing as a Mermaid chart in `sp5-framework/concepts/overview`, with what a Health Check covers highlighted and a section that keeps the three concepts apart.
 - isvara.io gets the drawing as a `.drawio.svg` in the site's colours, so the author edits it in draw.io by drag and drop ([format record](2026-12-24-diagram-formats.md)).
+- Inventory is highlighted too: a Health Check covers six boxes. Inventory needs human context; the AI does not check it yet.
 - The boxes, words and arrows are those of the author's picture; only the highlight and its key are new.
 - Not in force until the pull requests that hold them have merged.
