@@ -251,4 +251,4 @@ Four connected repositories make one product. A knowledge service answers like a
 | 3 | Check another AI model's list claim by claim, and open every link |
 | 3 | The examples in a request can be incomplete: search for the missing ones |
 | 3 | A metric left out of a score can still belong in the flow |
-| 3 | A total since the start of a service needs two readings, and a counter named as a sign needs a source |
+| 3 | A counter that only adds up needs two readings: use the difference |
