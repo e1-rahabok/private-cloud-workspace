@@ -42,4 +42,9 @@ Many hits are not narration: a vendor document's revision date, a blog's author,
 
 - Why lines of requirements: the date and the name are removed from 14 in workspace.md; each keeps its reason.
 - The dated working notes of agent-e2's project folder (question audits, pairing plans): they are records of work, kept until a reader needs less.
-- Agent E2's knowledge files: one line in the cluster risk model names the author's decision. A change there runs the retrieval check first.
+- The review notes of Agent E2's knowledge files: an open question to the author keeps its date until it is answered, and then the note is deleted.
+
+## Check
+
+- agent-e2's rules check ([`rules_check.py`](https://github.com/e1-rahabok/agent-e2/blob/main/project/tools/rules_check.py), R-E2-061) fails a line that says who ruled something in its rule files, its templates, its plan and the body of its knowledge files, and a date in the rule files and the templates.
+- The other repositories have no such check: review finds the line there.
