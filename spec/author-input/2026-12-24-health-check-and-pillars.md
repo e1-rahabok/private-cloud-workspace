@@ -27,11 +27,13 @@ The author also shared three slides in order (the SP5 Framework, the Pillars of 
 
 Claude pointed out that the Health slide lists Configuration under Supporting Information, while Agent E2 counts Configuration as the fifth check. The author, 2026-12-24, in the project thread: "It is fine as a check is a process. It does not care whether a box is a supporting or not."
 
+After Claude counted the other uses of the old name, the author, 2026-12-24, in the project thread: "Security is only as the title of the pillar of operations. Everything else, since it's the next level of details, we can use Security and Compliance."
+
 **Result:**
 - Agent E2 keeps the drawing as a Mermaid chart in `sp5-framework/concepts/overview`, with what a Health Check covers highlighted and a section that keeps the three concepts apart.
 - isvara.io gets the drawing as a `.drawio.svg` in the site's colours, so the author edits it in draw.io by drag and drop ([format record](2026-12-24-diagram-formats.md)).
 - Inventory is highlighted too, as a human-context input shown in the drawing only. The five checks stay five; Inventory is not a sixth check.
-- The pillar is named Security, one word, in the pillars drawings and their text. Other files are counted for the author, not renamed.
+- Security is only the title of the pillar in the pillars drawings and their text. Everywhere else, the next level of detail, "Security and Compliance" stays. Nothing is renamed outside the pillar title.
 - The five checks stay five, with Configuration the fifth. Agent E2's Health Check files are not changed.
 - The Pillars drawing follows the author's second slide: Value (Cost | Price), Configuration pointing to Inventory and to Sustainability, and no other arrows. Only the highlight and its key are new.
 - Not in force until the pull requests that hold them have merged.
