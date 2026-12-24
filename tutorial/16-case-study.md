@@ -246,4 +246,4 @@ Four connected repositories make one product. A knowledge service answers like a
 | 7 | After renumbering, check each cited step's name as well as its number |
 | 7 | Check the result in the file the request names, too |
 | 7 | An arrow means the next step: two results that are read together need no arrow |
-| 3 | A list of examples is not the full list: search for the missing members before you build it |
+| 3 | The examples in a request can be incomplete: search for the missing ones |
