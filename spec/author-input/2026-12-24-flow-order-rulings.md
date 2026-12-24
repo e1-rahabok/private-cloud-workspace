@@ -26,6 +26,10 @@ On the chart of VM slow, with the Guest OS flows at step 2 and VM Performance (%
 
 > Step 2 should be 2 parallel steps: Guest OS and VM.
 
+Answering Claude's question on whether the Guest OS flows or the VM counters come first, and its reading of "Technically correct, politically incorrect":
+
+> As it's done by AI not human, the check can and should be done in parallel. Both results are needed.
+
 The earlier explanation, 2026-12-23, in [2026-12-23-vm-slow-step-order.md](2026-12-23-vm-slow-step-order.md): "It should be alert first. Easier to check for the past as alerts are event based and already analyzed."
 
 The author, 2026-12-24, on the repository's setup: "Why so many files? Shouldn't the template or approach be documented in just 1 place. After all it's a fairly simple thing."
@@ -36,5 +40,5 @@ The author, 2026-12-24, on the repository's setup: "Why so many files? Shouldn't
 - The four technology steps of VM slow all run, because the VM Performance (%) counters are for monitoring.
 - A Level 3 flow has no events, tasks, log or known-bug step. It returns to its Level 2 flow, which reads them once.
 - The step order has one owner, flow-standard.md. Other files link to it.
-- The reason for the parallel pair is Claude's design rationale. The ruling gives none: neither result needs the other, and both are read before the issue goes back to the application team.
+- The reason for the parallel pair is the author's: an AI runs the checks, so both can run at the same time, and both results are needed. The earlier reason in this thread (the VMware admin checks the shared platform first) was Claude's reading of "Technically correct, politically incorrect" and is not the rule.
 - Step 2 of VM slow is two parallel steps, the Guest OS flows and VM Performance (%). Step 1 stays the active alerts. Steps 4 to 9 do not renumber.
