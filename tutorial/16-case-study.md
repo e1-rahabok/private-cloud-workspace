@@ -245,3 +245,4 @@ Four connected repositories make one product. A knowledge service answers like a
 | 11 | When a reason holds for all siblings, change them all at once |
 | 7 | After renumbering, check each cited step's name as well as its number |
 | 7 | Check the result in the file the request names, too |
+| 7 | An arrow means the next step: two results that are read together need no arrow |
