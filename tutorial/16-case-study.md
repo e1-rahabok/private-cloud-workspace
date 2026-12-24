@@ -250,3 +250,4 @@ Four connected repositories make one product. A knowledge service answers like a
 | 3 | Know where a counter starts to measure: it cannot show a delay above that point |
 | 3 | Check another AI model's list claim by claim, and open every link |
 | 3 | The examples in a request can be incomplete: search for the missing ones |
+| 3 | A metric left out of a score can still belong in the flow |
