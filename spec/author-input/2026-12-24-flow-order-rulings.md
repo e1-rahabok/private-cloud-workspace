@@ -40,5 +40,5 @@ The author, 2026-12-24, on the repository's setup: "Why so many files? Shouldn't
 - The four technology steps of VM slow all run, because the VM Performance (%) counters are for monitoring.
 - A Level 3 flow has no events, tasks, log or known-bug step. It returns to its Level 2 flow, which reads them once.
 - The step order has one owner, flow-standard.md. Other files link to it.
-- The reason for the parallel pair is the author's: an AI runs the checks, so both can run at the same time, and both results are needed. The earlier reason in this thread (the VMware admin checks the shared platform first) was Claude's reading of "Technically correct, politically incorrect" and is not the rule.
+- The author's remark that the VMware admin checks the shared platform before pointing back to the application team is the author's. Claude read it as VM counters first. The later ruling settles the order: two parallel steps, because an AI runs the checks, so both can run at the same time, and both results are needed.
 - Step 2 of VM slow is two parallel steps, the Guest OS flows and VM Performance (%). Step 1 stays the active alerts. Steps 4 to 9 do not renumber.
