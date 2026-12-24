@@ -29,11 +29,14 @@ Claude pointed out that the Health slide lists Configuration under Supporting In
 
 After Claude counted the other uses of the old name, the author, 2026-12-24, in the project thread: "Security is only as the title of the pillar of operations. Everything else, since it's the next level of details, we can use Security and Compliance."
 
+The author, 2026-12-24, in the project thread, on the Mermaid render of the Pillars drawing: "This has been my main concern of Mermaid. It alters the meaning. It has 0 understanding of infographic. This is not acceptable. I don't mind color change, but those relative positioning & grouping have meaning."
+
 **Result:**
-- Agent E2 keeps the drawing as a Mermaid chart in `sp5-framework/concepts/overview`, with what a Health Check covers highlighted and a section that keeps the three concepts apart.
+- Agent E2 keeps the drawing's layout and arrows as text in `sp5-framework/concepts/overview`, with a link to the `.drawio.svg`, what a Health Check covers highlighted and a section that keeps the three concepts apart. No Mermaid chart is drawn for it.
 - isvara.io gets the drawing as a `.drawio.svg` in the site's colours, so the author edits it in draw.io by drag and drop ([format record](2026-12-24-diagram-formats.md)).
 - Inventory is highlighted too, as a human-context input shown in the drawing only. The five checks stay five; Inventory is not a sixth check.
 - Security is only the title of the pillar in the pillars drawings and their text. Everywhere else, the next level of detail, "Security and Compliance" stays. Nothing is renamed outside the pillar title.
 - The five checks stay five, with Configuration the fifth. Agent E2's Health Check files are not changed.
 - The Pillars drawing follows the author's second slide: Value (Cost | Price), Configuration pointing to Inventory and to Sustainability, and no other arrows. Only the highlight and its key are new.
+- Rule for infographics where position matters: the Agent E2 file carries the layout and the arrow table as text and links the `.drawio.svg`. Mermaid stays for flow charts, where order is the meaning. The author chose this on a decision card, 2026-12-24.
 - Not in force until the pull requests that hold them have merged.
