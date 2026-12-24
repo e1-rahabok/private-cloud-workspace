@@ -28,7 +28,7 @@ E1, 2026-12-23, in the project chat, on Claude's line "The formula is what matte
 
 - The 12 rows of Cluster Risk agree between Agent E2 and the adapter: formula, divisor and limits. The size of a monster VM is among them: more vCPUs than half the physical cores of the host.
 - Four other rules differ: the tier score, the business application score, a powered-off host, and planned downtime.
-- Three are answered below. The powered-off host waits for the author: Q-WS-154 in the [open questions](../../OPEN-QUESTIONS.md).
+- All four are answered below.
 
 ## Answer on the tier score of a business application
 
@@ -70,4 +70,14 @@ E1, 2026-12-23, in the project chat, on Claude's line "Powered-off host: the ada
 
 > ? Context? No idea. Ideally show me the URL
 
-The explanation and the links went to the project thread. No ruling yet.
+The explanation and the links went to the project thread.
+
+E1, 2026-12-24, in the project thread, on Claude's line "Example: a host is powered off but still meets the other three. The adapter shows 75%.":
+
+> that's a bug. Show me the code
+
+Claude's reading: a powered-off host is 0% available, as Agent E2 says. This answers Q-WS-154 in the [open questions](../../OPEN-QUESTIONS.md).
+
+- The adapter gives 0% to a host that is not powered on, and scores the other three conditions only on a powered-on host: R-ADP-031, in the adapter's [requirements](https://github.com/e1-rahabok/PCM-Adapter/blob/main/spec/requirements/adapter.md).
+- Agent E2 keeps its 0%. Its sentence on the calculation gave one point for each condition on its own, which led to the 75%, and is corrected.
+- Not in force until the two pull requests have merged, and on a customer's screen only after a new pack is installed.

@@ -115,7 +115,7 @@ Source: DESIGN-2; the author, 2026-12-23, recorded in [2026-12-23-agent-e2-is-th
 - When the check runs the adapter's own function on the inputs of the case
 - Then the function returns that value
 - And a quote that Agent E2 no longer holds fails, so a changed rule is read again before the case is changed
-- And the cases cover the CPU and memory size of a monster VM, ESXi CPU imbalance, cluster availability with one spare host, and the VM Guest OS KPI with and without VMware Tools
+- And the cases cover the CPU and memory size of a monster VM, ESXi CPU imbalance, the availability of a powered-off host and of a host in maintenance mode, cluster availability with one spare host, and the VM Guest OS KPI with and without VMware Tools
 - And a formula with no case is not covered by the check
 
 Test scenarios:
