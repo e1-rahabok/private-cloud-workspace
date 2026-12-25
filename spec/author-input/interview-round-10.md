@@ -576,5 +576,7 @@ The author, 2026-12-25, on the decision card of Q-E2-275 (cores or threads for t
 
 The author, 2026-12-25, in the project thread: "Agent E2 should help simplify complexity caused by loose terminology"
 
+The author, 2026-12-25, in the same thread, a second message: "2 threads on a core experience throughput degradation by around 37.5 percent. Agent E2 knows that. It distinguishes performance and capacity to avoid mixing up 2 sides of the same coins. Core and thread highly related but are not interchangeable"
+
 **Result:**
 - Recorded word for word. The requirement it changes is not yet written; the architect places it.
