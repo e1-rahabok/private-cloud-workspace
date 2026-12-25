@@ -23,6 +23,12 @@ The VM performance health check was merged, and the author was asked to read it.
 
 > What about event, logs, vCenter Tasks?
 
+Claude answered that the flow read events and tasks in one step, for changes only, and no logs, and that a new last phase would read each of them. The author, 2026-12-25, in two messages:
+
+> Agent e2 doesn't yet have specific details because I am yet to add it. However, going forward for completeness, we have to add vCenter tasks, vCenter events, and logs.
+
+> For all objects
+
 ## Claude's reading (not the author's words)
 
 - The answer accepts the proposal as written, with its order: the VM first, then the author's reading, then the other nine.
@@ -30,4 +36,5 @@ The VM performance health check was merged, and the author was asked to read it.
 - "Every objects" is read as the ten objects that have a slow flow: VM, ESXi host, cluster, resource pool, datastore, port group, distributed switch, VM folder, Windows and Linux. A technology such as CPU gets no health check of its own, because it is a part of its object.
 - The author's ruling of 2026-12-23 that a health check always has five checks ([record](2026-12-23-a-given-diagram-is-correct.md)) stays in force.
 - When a problem check is not green, the preventive checks still run. Their findings are reported after the problem.
-- The question about events, logs and tasks is read as a gap to close. The VM flow had one step for events and tasks, which looked only for changes, and no step for logs. The last phase of a performance health check now reads the tasks, the events, the logs and the known bugs, one step each (R-E2-086). The other nine objects follow the same rule.
+- The messages about events, logs and tasks are read as a gap to close, in the performance health check of all ten objects. The VM flow had one step for events and tasks, which looked only for changes, and no step for logs. The last phase of a performance health check now reads the tasks, the events, the logs and the known bugs, one step each (R-E2-086). The author will add the specific tasks, events and log lines later. Until then each step holds only what a file of Agent E2 supports, and says that the list is not complete.
+- The messages came as the answer to the request to read the VM flow, with no other correction. So the other nine are built next, with these steps.
