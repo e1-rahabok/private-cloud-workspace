@@ -562,3 +562,12 @@ The author, 2026-12-17, in the project thread: "At the most, the number of VMs p
 - The card is wider, the fonts of the name and the number stay the same size, and the picture is larger.
 - The share of the mix is dark and bold, in the page's own font.
 - Built in isvara pull request 299. Not in force until it merges and QA has checked the page.
+
+## Threads for the L3 domain and the NUMA node in the VM CPU checks
+
+The author, 2026-12-25, on the decision card of Q-E2-275 (cores or threads for the VM size check): "Threads everywhere".
+
+**Result:**
+- One unit, threads, for the L3 domain and the NUMA node in the VM size file, the NUMA file and step 2.3 of VM CPU slow in agent-e2. Each file names the unit and the reason.
+- Broadcom counts cores per node unless `numa.vcpu.preferHT` is set; the files say so.
+- Not in force until the agent-e2 pull request merges and QA has checked it.
