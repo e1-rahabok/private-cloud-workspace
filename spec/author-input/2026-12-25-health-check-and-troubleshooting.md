@@ -19,6 +19,10 @@ The author, 2026-12-25, in the project thread, answering that proposal:
 
 > Makes sense. Build and merge
 
+The VM performance health check was merged, and the author was asked to read it. The author, 2026-12-25, in the project thread:
+
+> What about event, logs, vCenter Tasks?
+
 ## Claude's reading (not the author's words)
 
 - The answer accepts the proposal as written, with its order: the VM first, then the author's reading, then the other nine.
@@ -26,3 +30,4 @@ The author, 2026-12-25, in the project thread, answering that proposal:
 - "Every objects" is read as the ten objects that have a slow flow: VM, ESXi host, cluster, resource pool, datastore, port group, distributed switch, VM folder, Windows and Linux. A technology such as CPU gets no health check of its own, because it is a part of its object.
 - The author's ruling of 2026-12-23 that a health check always has five checks ([record](2026-12-23-a-given-diagram-is-correct.md)) stays in force.
 - When a problem check is not green, the preventive checks still run. Their findings are reported after the problem.
+- The question about events, logs and tasks is read as a gap to close. The VM flow had one step for events and tasks, which looked only for changes, and no step for logs. The last phase of a performance health check now reads the tasks, the events, the logs and the known bugs, one step each (R-E2-086). The other nine objects follow the same rule.
