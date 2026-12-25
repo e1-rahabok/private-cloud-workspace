@@ -267,3 +267,5 @@ Four connected repositories make one product. A knowledge service answers like a
 | 7 | A repeated run can reuse old answers: read how many are new |
 | 7 | Look at a drawing where the reader sees it: another tool version can differ |
 | 11 | When another repository names your steps, a check there finds an old name |
+| 7 | When two causes look the same on one screen, the step must name the screen that tells them apart |
+| 7 | A short pause can be the whole complaint: ask how long the slowness lasts and compare it with the sample interval |
