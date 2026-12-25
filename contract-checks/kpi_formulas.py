@@ -48,7 +48,7 @@ def host(module, cores: int, threads: int, vcpus: int = 0, memory_gb: int = 0):
 
 CASES = [
     Case("Monster VM, CPU: 64 vCPUs on 64 cores with 128 threads", RISK_PAGE,
-         "50% of the host's physical cores. Cores, not threads.", RISK,
+         "50% of the host's threads divided by the threads per core (2 with Hyper-Threading).", RISK,
          lambda m: m.cpu_monster_ratio(host(m, 64, 128, vcpus=64)), 2.0),
     Case("Monster VM, memory: 512 GB on 768 GB of DRAM", RISK_PAGE,
          "40% of the host's DRAM, or 256 GB, whichever is smaller.", RISK,
