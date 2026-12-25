@@ -197,7 +197,10 @@ Four connected repositories make one product. A knowledge service answers like a
 - **What changed in the design.** The author's words had the health check start with the whole troubleshooting flow. The agent proposed to run only the checks that show a problem, because a healthy VM has no cause to find. The author agreed. The VM is built first, and the author reads it before the other nine objects follow.
 - **What QA found.** The words of a question choose the flow, and the first version read too few of them. "Users report the VM is lagging. Is the VM healthy?" got the health check. The fix then read too much: complaint words in the facts of long questions changed the flow of eleven benchmark questions. A comparison of every benchmark question before and after showed it.
 - **A check that passed for the wrong reason.** A table is measured at a named commit. A full copy of the repository can read that commit, so the check passed there. GitHub's copy holds only the newest commit, so the check measured the present files and failed.
-- **Lesson.** After a change to how words are read, compare the choice for every known question, old against new. Run a check in the same kind of copy that GitHub uses.
+- **Lesson from the first object.** After a change to how words are read, compare the choice for every known question, old against new. Run a check in the same kind of copy that GitHub uses.
+- **What the author saw on reading it.** The health check looked for changes, and it had no step for failed tasks or for logs. The author asked for vCenter tasks, vCenter events and logs on every object, and will add the specific ones later. An automatic check now asks for these steps in every performance health check.
+- **What the split showed in the other nine.** Some steps of the slow flows explained no slowness, such as unused port groups. They moved to the health check. QA found three more of them after the builder had looked.
+- **Lesson from the other nine.** Let the author read one finished example before the rest are built: the missing steps were added once, to the rule, and nine flows got them. For each step of a troubleshooting flow, ask which slowness it explains.
 
 ## Lessons by chapter
 
@@ -279,3 +282,4 @@ Four connected repositories make one product. A knowledge service answers like a
 | 7 | A short pause can be the whole complaint: compare it with the sample interval |
 | 11 | Run a check in the kind of copy that GitHub uses |
 | 7 | After a routing change, compare old and new on every known question |
+| 7 | Let the author read one finished example before you build the rest |
