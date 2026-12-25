@@ -31,4 +31,17 @@ The author, 2026-12-25, in the project thread, quoting Claude's findings on Wind
 - Windows slow has no VBS step. The VBS line of the Guest OS configuration review stays, because it lists a setting of Windows and is not a flow. Its link goes to VM slow.
 - Written in agent-e2's flow-structure.md as a change of R-E2-070.
 
-isvara.io is not touched by either change: it takes the changes of Agent E2 in one update ([record](2026-12-24-level-1-boxes-open-level-2.md)).
+## Slowness in short bursts
+
+The author, 2026-12-25, in the project thread, quoting Claude's sentence that a disk extension "explains a brief freeze and not a VM that is slow all day":
+
+> lasting all day continuously. It is normally microbursts and random, so it may be slow for just 5 seconds, and then it is normal for the next 55 seconds. So a 1 minute monitoring will miss that.
+>
+> check the internet on microburst. Is it a common issue? If yes how many seconds does it last? What is the impact? How to detect?
+
+**Claude's reading (not the author's words):**
+
+- A complaint that a VM is slow does not mean that it is slow without a pause. The disk extension step of VM slow loses its sentence about a VM that is slow all day.
+- The questions were answered in the thread. Agent E2 already reads the 20-second peak for this reason, and names the 2-second data for shorter bursts.
+
+isvara.io is not touched by any of these changes: it takes the changes of Agent E2 in one update ([record](2026-12-24-level-1-boxes-open-level-2.md)).
