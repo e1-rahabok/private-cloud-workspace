@@ -39,7 +39,7 @@ It does, because of how AI gets your text. For each question it usually receives
 
 AI can write the first draft from your lists. Page 8 is about checking that draft.
 
-> **A prompt for the draft:** Below are my claims, my wrong beliefs and my checks on [your topic]. Write one text file from them. Start with a title and a line "Also called". Then give what it is, how it works, the wrong beliefs, the checks with their results, and the status "draft". Write one fact on each line, with its reason, and end the line with what the fact rests on. Name the thing in every line. When a fact belongs to another topic, name that file. Keep every condition, such as "only" and "usually". Add nothing that is not in my lists.
+> **A prompt for the first version:** Here are my claims, my wrong beliefs and my checks on [your topic]. Write one text file from them. Start with a title and a line "Also called". Then give what it is, how it works, the wrong beliefs, the checks with their results, and the status "draft". Write one fact on each line, with its reason, and end the line with what the fact rests on. Name the thing in every line. When a fact belongs to another topic, name that file. Keep every condition, such as "only" and "usually". Add nothing that is not in my lists.
 
 ## The example
 

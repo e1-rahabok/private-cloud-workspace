@@ -54,7 +54,7 @@ A customer's car used far more fuel than the year before. The mechanic measured 
 
 ## A lesson from Agent E2
 
-Iwan had already written his book when he started on Agent E2. It still took [about 275 written questions](https://github.com/e1-rahabok/agent-e2/blob/main/project/author-questions-resolved.md) to get out what the book didn't say. Several of his answers name a condition. One of them reads: "a general guideline, not a rule you must strictly follow. It depends on the metric."
+Iwan had already written his book when he started on Agent E2. It still took [about 275 written questions](https://github.com/e1-rahabok/agent-e2/blob/main/project/author-questions-resolved.md) to get out what the book didn't say. Several of his answers name a condition. After giving a rule of thumb, he added: "It depends on the metric."
 
 ## Tips
 
