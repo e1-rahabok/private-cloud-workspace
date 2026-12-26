@@ -1,6 +1,6 @@
 # The wrong beliefs in your field
 
-![Wrong beliefs come from the wrong answers of AI on page 1, the claims you corrected or dropped on page 3, and what a beginner would do on page 4. You explain why each conclusion fails. Each belief gets one entry: the belief in quotation marks, what is true in it, why it fails, and what to look at instead.](images/05-steps.svg)
+![Wrong beliefs come from three places. They are the wrong answers of AI on page 1, the claims you corrected or dropped on page 3, and what a beginner would do on page 4. You explain why each conclusion fails. Each belief gets one entry: the belief in quotation marks, what is true in it, why it fails, and what to look at instead.](images/05-steps.svg)
 
 <details>
 <summary>Text of the diagram, for readers that cannot see it</summary>
