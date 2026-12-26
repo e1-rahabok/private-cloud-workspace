@@ -41,6 +41,8 @@ The rules for titles, headings and tables hold for documents for people and for 
 - A title or heading says something that matters to the reader. It holds no count of pages, parts, steps or stages ("The guide in nine pages").
 - A section that is part of another stands under it, one heading level lower. Two sections share a level only when neither belongs to the other.
 - At most 8 words in a title and 9 in a heading; words in parentheses do not count.
+- A colour in a drawing has one meaning, the same in every drawing of a set, and each drawing has a key that gives it. Two parts share a colour only when they share its meaning.
+- What a drawing can show stands in a drawing: an order, a loop, a choice, a before and after. The text beside it adds the reason and does not repeat it.
 - Tables have short cells, about 12 words and at most 16, and at most 4 columns when cells hold text; a table of numbers can have more. A row with a long explanation becomes one bullet block: a bold item, one sub-bullet per field.
 
 ## The check
