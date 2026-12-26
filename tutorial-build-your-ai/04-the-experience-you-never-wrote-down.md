@@ -35,7 +35,7 @@ Look at one of your own articles. It gives the conclusion. Does it say what you 
 5. When you hear yourself say "it depends", say what it depends on.
 6. Read the text the same day. Mark each reason, exception and warning sign, and add it to your list of claims, resting on that case. Keep instructions, such as "ask this first", apart for page 6.
 
-> **A prompt for step 2:** I am going to tell you about a real case from my work. Listen until I say "done". Then ask me one question at a time: what I noticed first, what I ruled out and how, what a beginner would have done, and when my rule fails. Never suggest an answer. When I say "it depends", ask me on what.
+> **A prompt for step 2:** I am going to tell you about a real case from my work. Listen until I say "done". Then ask me one question at a time. Ask what I noticed first, what I ruled out and how. Ask what a beginner would have done, and when my rule fails. Never suggest an answer. When I say "it depends", ask me on what.
 
 ## The example
 
@@ -49,7 +49,8 @@ A customer's car used far more fuel than the year before. The mechanic measured 
 >
 > On the season. In summer a short trip costs a little. In winter it costs a lot more.
 
-One claim goes into the list: "Short trips raise fuel use, and more so in winter, because a cold engine burns more fuel." One instruction waits for page 6: "Ask about the trips before you search the car."
+- One claim goes into the list: "Short trips raise fuel use, and more so in winter, because a cold engine burns more fuel."
+- One instruction waits for page 6: "Ask about the trips before you search the car."
 
 ## A lesson from Agent E2
 

@@ -9,7 +9,7 @@
 Boxes, nested as drawn:
 - **Read the file**: lost conditions: when, only, unless
 - **Ask again**: the questions from page 1
-- **Find the cause**: missing, wrong, not used or misread
+- **Find the cause**: missing, wrong, unused or misread
 - **Correct the file**
 
 Arrows (from, to, label):
@@ -35,7 +35,7 @@ Clean text looks correct, so it's easy to stop checking. But AI likes smooth sen
 2. Read the file again with all lines but one covered, because AI may get that line alone. Does it still make sense?
 3. Give the file and the files it names to an AI assistant. Tell it to answer only from them, and to quote the line it used.
 4. Ask it the questions from page 1 that belong to this topic. Mark each answer again: right, shallow or wrong.
-5. Find the cause of each shallow or wrong answer in the table below. Correct the file, then ask again.
+5. Find the cause of each shallow or wrong answer, with the help of the table. Correct the file, then ask again.
 6. Put your name, the date and the status "reviewed" on the file.
 
 | What you see | What to do |

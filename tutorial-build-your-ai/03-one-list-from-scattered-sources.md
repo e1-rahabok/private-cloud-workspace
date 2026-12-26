@@ -42,7 +42,7 @@ You wrote those things over many years, and some of them now disagree. AI can't 
 5. Decide on each claim: keep it, correct it or drop it. When two disagree, ask what changed between the two dates. Both may have been right in their time.
 6. Write down what each kept claim rests on: a manual, a measurement, a real case or your own judgment. All four are fine, as long as the reader can see which one it is.
 
-> **A prompt for step 2:** Read the text below. List every claim it makes about [your topic], one per line. Copy the exact sentence, and add the date of the text. Do not merge, correct or add anything.
+> **A prompt for step 2:** Here is one of my texts. List every claim it makes about [your topic], one per line. Copy the exact sentence, and add the date of the text. Do not merge, correct or add anything.
 
 ## The example
 

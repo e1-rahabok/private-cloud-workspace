@@ -258,13 +258,13 @@ add('07-form', 'Your claims, wrong beliefs and checks become small files, each w
 
 # 08, the review loop
 def w8r(p):
-    xs, w = row(p, [('Read the file', 'purple', 'lost conditions:|when, only, unless'), ('Ask again', 'orange', 'the questions|from page 1'), ('Find the cause', 'purple', 'missing, wrong,|not used or misread'), ('Correct|the file', 'green')], y=45, h=110, gap=44)
+    xs, w = row(p, [('Read the file', 'purple', 'lost conditions:|when, only, unless'), ('Ask again', 'orange', 'the questions|from page 1'), ('Find the cause', 'purple', 'missing, wrong,|unused or misread'), ('Correct|the file', 'green')], y=45, h=110, gap=44)
     p.arrow([(xs[3] + w // 2, 157), (xs[3] + w // 2, 205), (xs[1] + w // 2, 205), (xs[1] + w // 2, 159)], dashed=True)
     p.text(480, 245, 'Correct the file, then ask the questions again.', 17)
 
 
 def n8r(p):
-    ys, end = column(p, [('Read the file', 'purple', 'lost conditions: when, only, unless'), ('Ask again', 'orange', 'the questions from page 1'), ('Find the cause', 'purple', 'missing, wrong, not used or misread'), ('Correct the file', 'green')], h=78, gap=30)
+    ys, end = column(p, [('Read the file', 'purple', 'lost conditions: when, only, unless'), ('Ask again', 'orange', 'the questions from page 1'), ('Find the cause', 'purple', 'missing, wrong, unused or misread'), ('Correct the file', 'green')], h=78, gap=30)
     p.arrow([(BX + BW + 4, ys[3] + 39), (BX + BW + 22, ys[3] + 39), (BX + BW + 22, ys[1] + 39), (BX + BW + 4, ys[1] + 39)], dashed=True)
     return caption(p, end + 34, ['Correct the file, then ask', 'the questions again.'])
 

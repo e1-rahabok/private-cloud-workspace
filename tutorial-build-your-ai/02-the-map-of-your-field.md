@@ -44,13 +44,17 @@ A beginner can learn each subject on such a list from a book. The list doesn't s
 2. Draw an arrow from each thing to the things it affects. Write a verb on the arrow, such as "slows", "wears" or "hides".
 3. Circle the box where people notice a problem. Then mark the boxes where the cause usually sits.
 4. Find your first topic, or add a box for it. Mark every box with an arrow to it or from it. Those boxes are its neighbours, and your files must mention them.
-5. Next to your topic, write three questions that lead people to it: one from a person with a problem, one from a person planning work, and one from a person who pays for it.
+5. Next to your topic, write three questions that lead people to it. Take one from a person with a problem, one from a person who plans, and one from a person who pays.
 
 ## The example
 
 The mechanic's map is the picture above. The owner of the car notices one thing, the fuel bill, so fuel use gets the circle. The causes sit in the other boxes: soft tyres, brakes that drag, an engine that stays cold on short trips. The weather has no arrow to fuel use at all. It works through the engine and the tyres, so owners seldom think of it.
 
-Three questions lead people to fuel use: "Why is my fuel bill higher?", "How far can I drive on one tank?" and "What does this car cost me each month?"
+These questions lead people to fuel use:
+
+- Why is my fuel bill higher?
+- How far can I drive on one tank?
+- What does this car cost me each month?
 
 ## A lesson from Agent E2
 

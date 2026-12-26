@@ -49,7 +49,7 @@ Such a service offers large and small AI models, and a small one costs less. Try
 
 ## The example
 
-A visitor types: "My car drinks petrol since I moved house." The answer says to measure at the pump first, and then asks if the trips got shorter. It names the file Fuel use of a car. The visitor opens the file, and finds the reason, the mechanic's name and the date.
+A visitor types that the car drinks petrol since they moved house. The answer says to measure at the pump first, and then asks if the trips got shorter. It names the file Fuel use of a car. The visitor opens the file, and finds the reason, the mechanic's name and the date.
 
 ## A lesson from Agent E2
 
