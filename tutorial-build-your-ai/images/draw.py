@@ -202,16 +202,16 @@ add('04-interview', 'You tell a real case, an interviewer asks about it, and the
 
 # 05, a wrong belief
 def w5(p):
-    row(p, [('The belief', 'purple', '"The dashboard shows|my exact fuel use."'), ('Why it fails', 'orange', 'The car calculates it,|so it is an estimate.'), ('What to look at', 'green', 'Fill the tank twice.|Divide litres by distance.')], y=60, h=125, gap=60)
+    row(p, [('The belief', 'purple', '"The dashboard shows|my exact fuel use."'), ('What is true', 'blue', 'It shows a number.'), ('Why it fails', 'orange', 'The car calculates it,|so it is an estimate.'), ('Look instead', 'green', 'at the litres you|fill at the pump')], y=60, h=125, gap=44)
     p.text(480, 235, 'A belief without a reason beside it stays out.', 17)
 
 
 def n5(p):
-    ys, end = column(p, [('The belief', 'purple', '"The dashboard shows|my exact fuel use."'), ('Why it fails', 'orange', 'The car calculates it,|so it is an estimate.'), ('What to look at', 'green', 'Fill the tank twice.|Divide litres by distance.')], h=100, gap=30)
+    ys, end = column(p, [('The belief', 'purple', '"The dashboard shows|my exact fuel use."'), ('What is true', 'blue', 'It shows a number.'), ('Why it fails', 'orange', 'The car calculates it,|so it is an estimate.'), ('Look instead', 'green', 'at the litres you|fill at the pump')], h=94, gap=28)
     return caption(p, end + 34, ['A belief without a reason', 'beside it stays out.'])
 
 
-add('05-wrong-belief', 'A wrong belief in three parts: the belief in quotation marks, why it fails, and what to look at instead', w5, n5)
+add('05-wrong-belief', 'A wrong belief in four parts: the belief in quotation marks, what is true in it, why it fails, and what to look at instead', w5, n5)
 
 
 # 06, the order of the checks
@@ -233,7 +233,7 @@ add('06-order-of-checks', 'Four checks in order: measure the fuel use, ask about
 # 07, the form
 def w7(p):
     p.h = 290
-    p.box(30, 80, 210, 120, 'A long|document', 'grey', 'everything in one place')
+    p.box(30, 80, 210, 120, 'Your lists', 'grey', 'claims, wrong beliefs|and checks')
     p.arrow([(244, 140), (346, 140)])
     p.box(350, 75, 250, 130, 'Fuel use of a car', 'green', 'one topic, one fact on each line,|one word for each idea', size=18, subsize=14)
     p.box(690, 30, 240, 80, 'Short trips', 'green', 'its own file', size=18)
@@ -244,7 +244,7 @@ def w7(p):
 
 
 def n7(p):
-    ys, end = column(p, [('A long document', 'grey', 'everything in one place'), ('Fuel use of a car', 'green', 'one topic, one fact on each line,|one word for each idea')], h=96, gap=34)
+    ys, end = column(p, [('Your lists', 'grey', 'claims, wrong beliefs and checks'), ('Fuel use of a car', 'green', 'one topic, one fact on each line,|one word for each idea')], h=96, gap=34)
     p.box(20, end + 60, 205, 74, 'Short trips', 'green', 'its own file', size=20, subsize=16)
     p.box(255, end + 60, 205, 74, 'Tyre pressure', 'green', 'its own file', size=20, subsize=16)
     p.arrow([(190, end + 4), (125, end + 56)])
@@ -253,18 +253,18 @@ def n7(p):
     return end + 134
 
 
-add('07-form', 'A long document becomes small files, each with one topic and one fact on each line, joined by links', w7, n7)
+add('07-form', 'Your claims, wrong beliefs and checks become small files, each with one topic and one fact on each line, joined by links', w7, n7)
 
 
 # 08, the review loop
 def w8r(p):
-    xs, w = row(p, [('Read the file', 'purple', 'lost conditions:|when, only, unless'), ('Ask again', 'orange', 'the questions|from page 1'), ('Find the cause', 'purple', 'missing, not used|or misread'), ('Correct|the file', 'green')], y=45, h=110, gap=44)
+    xs, w = row(p, [('Read the file', 'purple', 'lost conditions:|when, only, unless'), ('Ask again', 'orange', 'the questions|from page 1'), ('Find the cause', 'purple', 'missing, wrong,|not used or misread'), ('Correct|the file', 'green')], y=45, h=110, gap=44)
     p.arrow([(xs[3] + w // 2, 157), (xs[3] + w // 2, 205), (xs[1] + w // 2, 205), (xs[1] + w // 2, 159)], dashed=True)
     p.text(480, 245, 'Correct the file, then ask the questions again.', 17)
 
 
 def n8r(p):
-    ys, end = column(p, [('Read the file', 'purple', 'lost conditions: when, only, unless'), ('Ask again', 'orange', 'the questions from page 1'), ('Find the cause', 'purple', 'missing, not used or misread'), ('Correct the file', 'green')], h=78, gap=30)
+    ys, end = column(p, [('Read the file', 'purple', 'lost conditions: when, only, unless'), ('Ask again', 'orange', 'the questions from page 1'), ('Find the cause', 'purple', 'missing, wrong, not used or misread'), ('Correct the file', 'green')], h=78, gap=30)
     p.arrow([(BX + BW + 4, ys[3] + 39), (BX + BW + 22, ys[3] + 39), (BX + BW + 22, ys[1] + 39), (BX + BW + 4, ys[1] + 39)], dashed=True)
     return caption(p, end + 34, ['Correct the file, then ask', 'the questions again.'])
 
@@ -291,7 +291,7 @@ add('09-in-public', 'A visitor asks on your website, the matching passages from 
 
 
 # the framework, for the page that opens the guide
-STAGES = [('Find', 'blue', '1  What AI does not know|2  The map of your field'), ('Recall', 'orange', '3  One list of claims|4  Unwritten experience'), ('Shape', 'purple', '5  The wrong beliefs|6  The order of checks|7  A form for AI'), ('Share', 'green', '8  Your review|9  Files and answers')]
+STAGES = [('Find', 'blue', '1  What AI does not have|2  The map of your field'), ('Recall', 'orange', '3  One list of claims|4  Unwritten experience'), ('Shape', 'purple', '5  The wrong beliefs|6  The order of checks|7  A form for AI'), ('Share', 'green', '8  Your review|9  Files and answers')]
 
 
 def w0(p):

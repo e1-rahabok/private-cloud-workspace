@@ -3,7 +3,7 @@
   <defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6b7785"/></marker></defs>
   <rect x="20" y="40" width="200" height="130" rx="12" fill="#dbe8fb" stroke="#3b7dd8" stroke-width="2.5"/>
   <text x="120" y="90.3" text-anchor="middle" font-size="19" font-weight="bold" fill="#1c2430"><tspan x="120" dy="0">Find</tspan></text>
-  <text x="120" y="112.05" text-anchor="middle" font-size="14.5" fill="#1c2430"><tspan x="120" dy="0">1  What AI does not know </tspan><tspan x="120" dy="17.4">2  The map of your field</tspan></text>
+  <text x="120" y="112.05" text-anchor="middle" font-size="14.5" fill="#1c2430"><tspan x="120" dy="0">1  What AI does not have </tspan><tspan x="120" dy="17.4">2  The map of your field</tspan></text>
   <rect x="260" y="40" width="200" height="130" rx="12" fill="#fde6cf" stroke="#d9822b" stroke-width="2.5"/>
   <text x="360" y="90.3" text-anchor="middle" font-size="19" font-weight="bold" fill="#1c2430"><tspan x="360" dy="0">Recall</tspan></text>
   <text x="360" y="112.05" text-anchor="middle" font-size="14.5" fill="#1c2430"><tspan x="360" dy="0">3  One list of claims </tspan><tspan x="360" dy="17.4">4  Unwritten experience</tspan></text>

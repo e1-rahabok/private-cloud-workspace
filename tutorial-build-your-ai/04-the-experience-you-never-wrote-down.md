@@ -22,26 +22,29 @@ Arrows: `-->` solid, `..>` dashed.
 
 </details>
 
-What do you know that you have never written anywhere?
+What do you know that you have never written anywhere? "Nothing", you may say, if you have published a lot.
 
-You may say "nothing", because you have published a lot. But a published text gives the conclusion. It seldom says what you noticed first, what you ruled out, or when your rule failed you. After decades, that part feels like common sense, so you don't think of writing it. You find it by talking about real cases.
+Look at one of your own articles. It gives the conclusion. Does it say what you noticed first, what you ruled out, and when your rule failed you? After decades, that part feels like common sense, so you don't think of writing it. Talking about real cases brings it back.
 
 ## The steps
 
-1. Choose three real cases on your topic: an ordinary one, one that surprised you, and one where you were wrong.
-2. Find an interviewer. A curious beginner is best. AI can do it too, with the prompt below.
-3. Tell each case aloud, from the first sign to the end, and record it.
-4. Let the interviewer ask the same questions about every case. What did you notice first? What did you rule out, and how? What would a beginner have done? When does your rule fail?
-5. When you hear yourself say "it depends", stop and say what it depends on. Those are the most useful sentences you'll record.
-6. Read the transcript the same day. Mark each reason, exception and warning sign, and add it to your list of claims.
+1. Choose three real cases on your topic: an ordinary one, one that surprised you, and one where you were wrong. Prefer cases that touch a claim you left open, or a neighbour on your map.
+2. Find an interviewer. A curious beginner is best. An AI assistant can do it too, by voice or in writing, with the prompt below.
+3. Tell the case from the first sign to the end, without names or private details. Keep a recording or the text of the conversation.
+4. Then let the interviewer ask. What did you notice first? What did you rule out, and how? What would a beginner have done? When does your rule fail?
+5. When you hear yourself say "it depends", say what it depends on.
+6. Read the text the same day. Mark each reason, exception and warning sign, and add it to your list of claims with "case" as its source. Settle the open claims that the case answers.
 
-> **A prompt for step 2:** Interview me about a real case from my work. Ask one question at a time. Ask what I noticed first, what I ruled out and how, what a beginner would have done, and when my rule fails. Never suggest an answer. When I say "it depends", ask me on what.
+> **A prompt for step 2:** I am going to tell you about a real case from my work. Listen until I say "done". Then ask me one question at a time: what I noticed first, what I ruled out and how, what a beginner would have done, and when my rule fails. Never suggest an answer. When I say "it depends", ask me on what.
 
 ## The example
 
-A customer's car used far more fuel than the year before. The mechanic checked the tyres, the brakes and the engine, and all were fine. Then the mechanic asked about the driving. The owner had changed jobs, and a 40-minute drive had become a 5-minute one. The engine never got warm.
+A customer's car used far more fuel than the year before. The mechanic measured it, and it was true. The tyres, the brakes and the engine were all fine. Then the mechanic asked about the driving. The owner had changed jobs, and a 40-minute drive had become a 5-minute one. The engine never got warm.
 
-One line goes into the list: "Before you touch the car, ask what changed in the driving."
+Two lines go into the list:
+
+- "Short trips raise fuel use, and more so in winter, because a cold engine burns more fuel."
+- "Ask what changed in the driving before you search the car."
 
 ## A lesson from Agent E2
 
@@ -49,8 +52,8 @@ Iwan had already written his book when he started on Agent E2. It still took [ab
 
 ## Tips
 
-- Do one case in one sitting. Tired experts give short answers.
-- Take out names and private details before you save the transcript.
+- Do one case in one sitting, and stop when your answers get short.
+- Tell the case where you were wrong first. It usually holds the exception.
 
 ## Your result
 

@@ -29,30 +29,30 @@ Arrows: `-->` solid, `..>` dashed.
 
 </details>
 
-Where is your knowledge now? For most experts it's in blog posts, videos, slides, emails and a few long documents.
+Your knowledge probably sits in blog posts, videos, slides, reports and emails. Why not give all of it to AI and ask for a summary?
 
-It's tempting to give all of it to AI and ask for a summary. But you wrote those things over many years, and some of them now disagree. AI can't tell which one you still believe. It picks one, or it blends them, and the summary hides that it did. So make a list first, and decide for yourself.
+You wrote those things over many years, and some of them now disagree. AI can't tell which one you still believe. It picks one or blends them, and the summary doesn't tell you that it did. So make a list first, and decide for yourself.
 
 ## The steps
 
-1. Gather everything you have on your first topic only. For a video or a talk, use the transcript.
+1. Gather everything you have on your first topic only. For a video or a talk, use the transcript. Take out names and private details before AI sees any of it.
 2. Pull out the claims. A claim is one statement that can be true or false. AI is good at this job, and there is a prompt below.
-3. Put every claim in one table, with its source and its date.
+3. Put every claim in one table, with its subject, its source and its date. Add your own lines from page 1.
 4. Sort the table by subject. Claims about the same thing now stand together, and you can see where they disagree.
 5. Decide on each claim: keep it, correct it or drop it. When two disagree, ask what changed between the two dates. Both may have been right in their time.
-6. Write down what each claim rests on: a manual, a measurement or your own judgment. All three are fine, as long as the reader knows which one it is.
+6. Write down what each kept claim rests on: a manual, a measurement or your own judgment. All three are fine, as long as the reader can see which one it is.
 
-> **A prompt for step 2:** Read the text below. List every claim it makes about [your topic], one per line. Copy the exact sentence and give its date. Do not merge, correct or add anything.
+> **A prompt for step 2:** Read the text below. List every claim it makes about [your topic], one per line. Copy the exact sentence, and add the date of the text. Do not merge, correct or add anything.
 
 ## The example
 
-| Claim | Source | Decision |
-|---|---|---|
-| A new air filter saves fuel | Blog post, 2009 | Correct it: true only for old cars with a carburettor |
-| Fill the tyre to the number on its side | Email, 2012 | Drop it: that number is the tyre's maximum |
-| Use the pressure on the label in the door frame | Video, 2021 | Keep it: the car maker sets it |
+| Subject | Claim | Source | Decision |
+|---|---|---|---|
+| Air filter | A new air filter saves fuel | Blog post, 2009 | Correct: only in old cars with a carburettor |
+| Tyres | Fill the tyre to the number on its side | Email, 2012 | Drop: that number is the tyre's maximum |
+| Tyres | Use the pressure on the label in the door frame | Video, 2021 | Keep: the car maker's label |
 
-The first claim was good advice once. Modern engines measure the air and adjust the fuel, so the advice went out of date.
+The air filter claim was good advice once. Modern engines measure the air and adjust the fuel, so the advice went out of date.
 
 ## A lesson from Agent E2
 
@@ -60,9 +60,10 @@ Agent E2 began with a well-structured book of about 1,000 pages. A later review 
 
 ## Tips
 
-- Keep the dropped claims in the list, each with its reason. Somebody will bring the old one back.
-- Leave a claim open when you can't decide. The next page helps.
+- Move the dropped claims to the end of the list, each with its reason. You need them on page 5.
+- Mark a claim "open" when you can't decide. Page 4 gives you a way to settle it.
+- If you have written very little, start with your lines from page 1 and go to page 4.
 
 ## Your result
 
-You have one list of claims that you still stand behind, each with its source and date.
+You have one list of claims. For each one you can see if you stand behind it, and what it rests on.
