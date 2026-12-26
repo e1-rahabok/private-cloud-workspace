@@ -35,8 +35,8 @@ Hiding the files feels safer, because someone could copy them. But then a visito
 
 1. Take out what isn't yours to publish: customers' names, your employer's private information and other people's text.
 2. Publish each reviewed file as a page on your own website, with your name, the date and the status. Say what a reader must leave to a professional.
-3. Tell the people who asked you the twenty questions. Your knowledge is public from this point, and everything below is an addition.
-4. Add a question box, if you build websites or know someone who does. The next section says how it works.
+3. Send the page to the people whose questions you collected on page 1. Your knowledge is public from this point, and the steps below are an addition.
+4. Add a question box, if you build websites or know someone who does. The next section gives the idea. Ask your own questions from page 1 first.
 5. Have each answer name the file it came from. When your files don't hold the answer, the page says so.
 6. Tell visitors that AI writes the answers, that you read the questions, and how to send you a correction.
 7. Read the questions every week. One that your files can't answer goes on your list from page 1.
@@ -45,7 +45,7 @@ Hiding the files feels safer, because someone could copy them. But then a visito
 
 A visitor types a question. Your website searches your files for the passages that match, and sends them with the question to an AI service on the internet. The service writes an answer from those passages. You pay a little for each question, so set a monthly limit.
 
-Such a service offers large and small AI models, and a small one costs less. Try a small one first, because your passages bring the knowledge. Your files stay yours, so you can change the service later.
+Such a service offers large and small AI models, and a small one costs less. Try a small one first, because your passages bring the knowledge. You can change the service later, because your files stay yours.
 
 ## The example
 
@@ -53,7 +53,7 @@ A visitor types: "My car drinks petrol since I moved house." The answer says to 
 
 ## A lesson from Agent E2
 
-[All the knowledge files](https://github.com/e1-rahabok/agent-e2/tree/main/ai-knowledge) of Agent E2 are public, and its rules ask for [a file behind each claim](https://github.com/e1-rahabok/agent-e2/blob/main/harness/AGENT.md). Iwan puts it this way: "How will people trust if they can't see how it's done?"
+[All the knowledge files](https://github.com/e1-rahabok/agent-e2/tree/main/ai-knowledge) of Agent E2 are public, each with its status, and its rules ask for [a file behind each claim](https://github.com/e1-rahabok/agent-e2/blob/main/harness/AGENT.md). Iwan puts it this way: "How will people trust if they can't see how it's done?"
 
 ## Tips
 
@@ -62,4 +62,4 @@ A visitor types: "My car drinks petrol since I moved house." The answer says to 
 
 ## Your result
 
-Your first topic is public, with your name on it. Take the next topic from your list, and start again at page 2.
+Your first topic is public, with your name on it. Take the next topic from your list, find it on your map, and start again at page 3.

@@ -1,6 +1,6 @@
 # The map of your field
 
-![The mechanic's map, with a verb on each arrow. The weather cools the engine and softens the tyres. Short trips keep the engine cold. A cold engine burns more, soft tyres roll harder, and brakes that drag hold the car back. All three raise fuel use.](images/02-map-of-the-field.svg)
+![The mechanic's map, with a verb on each arrow. The weather cools the engine and softens the tyres. Short trips keep the engine cold. A cold engine burns more, soft tyres are harder to roll, and brakes that drag hold the car back. All three raise fuel use.](images/02-map-of-the-field.svg)
 
 <details>
 <summary>Text of the diagram, for readers that cannot see it</summary>
@@ -27,7 +27,7 @@ Notes on the diagram:
 - burns more when cold
 - cools
 - softens
-- roll harder when soft
+- harder to roll when soft
 - hold the car back when they drag
 
 Arrows: `-->` solid, `..>` dashed.
@@ -43,12 +43,14 @@ A beginner can learn each subject on such a list from a book. The list doesn't s
 1. Take one large sheet of paper. Write down the ten or so things that your work is about, and put each in a box.
 2. Draw an arrow from each thing to the things it affects. Write a verb on the arrow, such as "slows", "wears" or "hides".
 3. Circle the box where people notice a problem. Then mark the boxes where the cause usually sits.
-4. Find your first topic, and mark every box with an arrow to it or from it. Those boxes are its neighbours, and your files must mention them.
+4. Find your first topic, or add a box for it. Mark every box with an arrow to it or from it. Those boxes are its neighbours, and your files must mention them.
 5. Next to your topic, write three questions that lead people to it: one from a person with a problem, one from a person planning work, and one from a person who pays for it.
 
 ## The example
 
-The mechanic's map is the picture above. The owner of the car notices one thing, the fuel bill, so fuel use gets the circle. The causes sit in the other boxes: tyres that roll harder when they're soft, brakes that drag, an engine that stays cold on short trips. The weather has no arrow to fuel use at all. It works through the engine and the tyres, so owners seldom think of it.
+The mechanic's map is the picture above. The owner of the car notices one thing, the fuel bill, so fuel use gets the circle. The causes sit in the other boxes: soft tyres, brakes that drag, an engine that stays cold on short trips. The weather has no arrow to fuel use at all. It works through the engine and the tyres, so owners seldom think of it.
+
+Three questions lead people to fuel use: "Why is my fuel bill higher?", "How far can I drive on one tank?" and "What does this car cost me each month?"
 
 ## A lesson from Agent E2
 

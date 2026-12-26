@@ -23,7 +23,7 @@
   <path d="M 522 152 L 738 192" fill="none" stroke="#6b7785" stroke-width="3" marker-end="url(#ah)"/>
   <text x="668" y="146" text-anchor="middle" font-size="15" fill="#7f8b99">burns more when cold</text>
   <path d="M 522 268 L 738 228" fill="none" stroke="#6b7785" stroke-width="3" marker-end="url(#ah)"/>
-  <text x="672" y="284" text-anchor="middle" font-size="15" fill="#7f8b99">roll harder when soft</text>
+  <text x="672" y="284" text-anchor="middle" font-size="15" fill="#7f8b99">harder to roll when soft</text>
   <path d="M 522 368 L 835 368 L 835 257" fill="none" stroke="#6b7785" stroke-width="3" marker-end="url(#ah)"/>
   <text x="670" y="356" text-anchor="middle" font-size="15" fill="#7f8b99">hold the car back when they drag</text>
 </svg>

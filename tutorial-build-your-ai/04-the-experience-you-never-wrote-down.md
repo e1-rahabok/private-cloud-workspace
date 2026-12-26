@@ -24,7 +24,7 @@ Arrows: `-->` solid, `..>` dashed.
 
 What do you know that you have never written anywhere? "Nothing", you may say, if you have published a lot.
 
-Look at one of your own articles. It gives the conclusion. Does it say what you noticed first, what you ruled out, and when your rule failed you? After decades, that part feels like common sense, so you don't think of writing it. Talking about real cases brings it back.
+Look at one of your own articles. It gives the conclusion. Does it say what you noticed first, what you ruled out, and when your rule failed you? After decades, that part feels like common sense, so you don't think of writing it. Tell a real case instead, because then you have to say what you did, and in what order.
 
 ## The steps
 
@@ -33,18 +33,23 @@ Look at one of your own articles. It gives the conclusion. Does it say what you 
 3. Tell the case from the first sign to the end, without names or private details. Keep a recording or the text of the conversation.
 4. Then let the interviewer ask. What did you notice first? What did you rule out, and how? What would a beginner have done? When does your rule fail?
 5. When you hear yourself say "it depends", say what it depends on.
-6. Read the text the same day. Mark each reason, exception and warning sign, and add it to your list of claims with "case" as its source. Settle the open claims that the case answers.
+6. Read the text the same day. Mark each reason, exception and warning sign, and add it to your list of claims, resting on that case. Keep instructions, such as "ask this first", apart for page 6.
 
 > **A prompt for step 2:** I am going to tell you about a real case from my work. Listen until I say "done". Then ask me one question at a time: what I noticed first, what I ruled out and how, what a beginner would have done, and when my rule fails. Never suggest an answer. When I say "it depends", ask me on what.
 
 ## The example
 
-A customer's car used far more fuel than the year before. The mechanic measured it, and it was true. The tyres, the brakes and the engine were all fine. Then the mechanic asked about the driving. The owner had changed jobs, and a 40-minute drive had become a 5-minute one. The engine never got warm.
+A customer's car used far more fuel than the year before. The mechanic measured it, and it was true. The tyres, the brakes and the engine were all fine. But the owner had changed jobs, and a 40-minute drive had become a 5-minute one. A cold engine burns more fuel, and this one never got warm. Then the interviewer asks:
 
-Two lines go into the list:
+> When does your rule about short trips fail?
+>
+> It depends.
+>
+> On what?
+>
+> On the season. In summer a short trip costs a little. In winter it costs a lot more.
 
-- "Short trips raise fuel use, and more so in winter, because a cold engine burns more fuel."
-- "Ask what changed in the driving before you search the car."
+One claim goes into the list: "Short trips raise fuel use, and more so in winter, because a cold engine burns more fuel." One instruction waits for page 6: "Ask about the trips before you search the car."
 
 ## A lesson from Agent E2
 
@@ -53,7 +58,7 @@ Iwan had already written his book when he started on Agent E2. It still took [ab
 ## Tips
 
 - Do one case in one sitting, and stop when your answers get short.
-- Tell the case where you were wrong first. It usually holds the exception.
+- Tell the case where you were wrong first. It often holds the exception.
 
 ## Your result
 

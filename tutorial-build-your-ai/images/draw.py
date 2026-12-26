@@ -136,7 +136,7 @@ def w2(p):
     p.arrow([(425, 86), (425, 118)])
     p.text(505, 108, 'keep it cold', 15)
     labelled(p, [(522, 152), (738, 192)], 668, 146, 'burns more when cold')
-    labelled(p, [(522, 268), (738, 228)], 672, 284, 'roll harder when soft')
+    labelled(p, [(522, 268), (738, 228)], 672, 284, 'harder to roll when soft')
     labelled(p, [(522, 368), (835, 368), (835, 257)], 670, 356, 'hold the car back when they drag')
 
 
@@ -154,7 +154,7 @@ def n2(p):
     p.arrow([(330, 88), (265, 173)])
     p.text(355, 135, 'keep it cold', 16)
     p.arrow([(85, 243), (165, 343)])
-    p.text(62, 300, 'roll harder', 16)
+    p.text(62, 300, 'harder to roll', 16)
     p.arrow([(240, 243), (240, 343)])
 
     p.text(296, 300, 'burns more', 16)
@@ -236,8 +236,8 @@ def w7(p):
     p.box(30, 80, 210, 120, 'Your lists', 'grey', 'claims, wrong beliefs|and checks')
     p.arrow([(244, 140), (346, 140)])
     p.box(350, 75, 250, 130, 'Fuel use of a car', 'green', 'one topic, one fact on each line,|one word for each idea', size=18, subsize=14)
-    p.box(690, 30, 240, 80, 'Short trips', 'green', 'its own file', size=18)
-    p.box(690, 170, 240, 80, 'Tyre pressure', 'green', 'its own file', size=18)
+    p.box(690, 30, 240, 80, 'Engine', 'green', 'its own file', size=18)
+    p.box(690, 170, 240, 80, 'Tyres', 'green', 'its own file', size=18)
     p.arrow([(602, 115), (688, 75)])
     p.arrow([(602, 165), (688, 205)])
     p.text(645, 145, 'links', 15)
@@ -245,8 +245,8 @@ def w7(p):
 
 def n7(p):
     ys, end = column(p, [('Your lists', 'grey', 'claims, wrong beliefs and checks'), ('Fuel use of a car', 'green', 'one topic, one fact on each line,|one word for each idea')], h=96, gap=34)
-    p.box(20, end + 60, 205, 74, 'Short trips', 'green', 'its own file', size=20, subsize=16)
-    p.box(255, end + 60, 205, 74, 'Tyre pressure', 'green', 'its own file', size=20, subsize=16)
+    p.box(20, end + 60, 205, 74, 'Engine', 'green', 'its own file', size=20, subsize=16)
+    p.box(255, end + 60, 205, 74, 'Tyres', 'green', 'its own file', size=20, subsize=16)
     p.arrow([(190, end + 4), (125, end + 56)])
     p.arrow([(290, end + 4), (355, end + 56)])
     p.text(240, end + 40, 'links', 16)

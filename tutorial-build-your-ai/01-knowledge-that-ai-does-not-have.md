@@ -35,7 +35,7 @@ These nine pages take you from there to a small set of files on one topic. AI ca
 ## The steps
 
 1. Collect twenty questions that people have really asked you. Look in your messages, your meetings and your talks. Keep their words, because the words show what confuses them.
-2. Ask a general AI assistant each question, and save the answers. Start a new conversation every time, so that one answer doesn't shape the next.
+2. Ask a general AI assistant each question, without names or private details, and save the answers. Start a new conversation every time, so that one answer doesn't shape the next.
 3. Mark each answer right, shallow or wrong. A shallow answer is correct, but a beginner still can't act on it.
 4. Next to each shallow or wrong answer, write in one line what you would have said.
 5. Group those lines by topic. The topic with the most lines comes first.
@@ -47,7 +47,7 @@ Take a car mechanic with decades of experience. We follow the same mechanic thro
 | Question | AI's answer | Mark | The mechanic's line |
 |---|---|---|---|
 | Where do I find the right tyre pressure? | On the label in the door frame | Right | |
-| Why does my car use more fuel than before? | A list of ten causes | Shallow | Measure first, then ask about the trips |
+| Why does my car use more fuel than before? | A list of ten causes | Shallow | Shorter trips are a common cause |
 | Does a new air filter save fuel? | Yes | Wrong | Not in a modern car |
 
 Both lines are about fuel use, so that is the first topic.
@@ -63,4 +63,4 @@ Iwan Rahabok has worked with private clouds, the data centres that companies run
 
 ## Your result
 
-You have a list of topics where your experience adds something. You also have your own line for each question that AI answered badly. Both go with you to the next pages.
+You have a list of topics where your experience adds something. You also have your own line for each question that AI answered badly. Those lines open your list on page 3.

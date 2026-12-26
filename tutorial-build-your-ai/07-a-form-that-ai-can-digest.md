@@ -7,15 +7,15 @@
 
 
 Boxes, nested as drawn:
-- **Short trips**: its own file
+- **Engine**: its own file
 - **Fuel use of a car**: one topic, one fact on each line, one word for each idea
 - **Your lists**: claims, wrong beliefs and checks
-- **Tyre pressure**: its own file
+- **Tyres**: its own file
 
 Arrows (from, to, label):
 - Your lists --> Fuel use of a car
-- Fuel use of a car --> Short trips
-- Fuel use of a car --> Tyre pressure
+- Fuel use of a car --> Engine
+- Fuel use of a car --> Tyres
 
 Notes on the diagram:
 - links
@@ -39,21 +39,21 @@ It does, because of how AI gets your text. For each question it usually receives
 
 AI can write the first draft from your lists. Page 8 is about checking that draft.
 
-> **A prompt for the draft:** Below are my claims, my wrong beliefs and my checks on [your topic]. Write one text file from them. Write one fact on each line, with its reason. Name the thing in every line. Keep every condition, such as "only", "usually" and "in winter". Add nothing that is not in my lists. End each line with its source.
+> **A prompt for the draft:** Below are my claims, my wrong beliefs and my checks on [your topic]. Write one text file from them. Start with a title and a line "Also called". Then give what it is, how it works, the wrong beliefs, the checks with their results, and the status "draft". Write one fact on each line, with its reason, and end the line with what the fact rests on. Name the thing in every line. When a fact belongs to another topic, name that file. Keep every condition, such as "only" and "usually". Add nothing that is not in my lists.
 
 ## The example
 
-This is a part of the draft that the mechanic got back:
+This is the draft that the mechanic got back, without checks 3 to 5:
 
 > **Fuel use of a car**
 >
-> - Also called: petrol consumption.
-> - Fuel use is the number of litres that a car burns over 100 kilometres. (manual)
-> - Short trips raise fuel use, because a cold engine burns more fuel. (case, 2024)
-> - Soft tyres raise fuel use, because soft tyres roll harder. The right pressure is in the file Tyre pressure. (measured, 2021)
-> - Wrong belief: "The dashboard shows my exact fuel use." The car calculates that number. Measure fuel use at the pump.
-> - Check 1: measure fuel use at the pump. If fuel use has not gone up, stop.
-> - Check 2: ask the owner if the trips got shorter or the weather got colder.
+> - Also called: petrol consumption, fuel bill.
+> - Fuel use is the number of litres that a car burns over 100 kilometres. (car maker's manual)
+> - Short trips raise fuel use, because a cold engine burns more fuel. The warm-up of an engine is in the file Engine. (case, 2024)
+> - Soft tyres raise fuel use, because soft tyres are harder to roll. The right pressure is in the file Tyres. (measurement, 2021)
+> - Wrong belief: "The dashboard shows my exact fuel use." The car calculates that number, so it is an estimate. Measure fuel use at the pump. (measurement, 2021)
+> - Check 1: measure fuel use at the pump. If fuel use has not gone up, stop. If fuel use has gone up, go to check 2. (judgment)
+> - Check 2: ask the owner if the trips got shorter or the weather got colder. If so, tell the owner the cause. If not, go to check 3. (case, 2024)
 > - Status: draft.
 
 One condition from page 4 is lost in this draft. Can you find it? The answer is on page 8.
@@ -64,7 +64,7 @@ Agent E2 holds more than 300 files, and [each fact has one home](https://github.
 
 ## Tips
 
-- Read one line aloud to a person who hasn't seen the rest. If they ask "what does?", name the thing.
+- Read one line aloud to a person who hasn't seen the rest. If they ask what you are talking about, name the thing.
 - Keep the reasons. A list of bare facts loses the part that only you could write.
 
 ## Your result

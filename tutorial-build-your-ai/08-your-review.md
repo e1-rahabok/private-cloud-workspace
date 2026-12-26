@@ -27,22 +27,22 @@ Arrows: `-->` solid, `..>` dashed.
 
 The draft from page 7 reads well. Are you done?
 
-Clean text looks correct, and that's the danger. AI likes smooth sentences, so it can drop a small word such as "usually", "unless" or "in winter". The sentence is still true most of the time. The word it dropped was the part that came from your experience.
+Clean text looks correct, so it's easy to stop checking. But AI likes smooth sentences, and it can drop a small word such as "usually", "unless" or "in winter". The sentence is still true most of the time. The word it dropped was the part that came from your experience.
 
 ## The steps
 
-1. Read each file next to your three lists: the claims, the wrong beliefs and the checks. Look for lost conditions first: when, only, except, unless.
-2. Read the file again with nothing else open, because AI gets it that way. Does every line stand alone?
+1. Read each file next to your three lists: the claims, the wrong beliefs and the checks. Look for lost conditions first, such as when, only, unless, usually and more so.
+2. Read the file again with all lines but one covered, because AI may get that line alone. Does it still make sense?
 3. Give the file and the files it names to an AI assistant. Tell it to answer only from them, and to quote the line it used.
-4. Ask it the questions from page 1 that belong to this topic. Judge each answer as you would judge a colleague's.
-5. Find the cause of each wrong answer in the table below. Correct the file, then ask again.
+4. Ask it the questions from page 1 that belong to this topic. Mark each answer again: right, shallow or wrong.
+5. Find the cause of each shallow or wrong answer in the table below. Correct the file, then ask again.
 6. Put your name, the date and the status "reviewed" on the file.
 
 | What you see | What to do |
 |---|---|
-| The file doesn't hold the fact | Write the fact |
+| The file doesn't hold the fact or the reason | Write it |
 | The fact in the file is wrong | Correct it in your list and in the file |
-| The fact is there, and AI didn't use it | Put the words of the question in the line or the title |
+| The fact is there, and AI didn't use it | Add the words of the question to the title or to "also called" |
 | AI used the line and misread it | Split the line, and name each thing in it |
 | AI answered from outside the file | Repeat the instruction, and ask again |
 
