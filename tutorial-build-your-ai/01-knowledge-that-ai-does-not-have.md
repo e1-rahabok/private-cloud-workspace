@@ -54,7 +54,7 @@ Both lines are about fuel use, so that is the first topic.
 
 ## A lesson from Agent E2
 
-Agent E2 is an AI assistant that answers questions about private clouds, the data centres that companies run for themselves. General AI could already define each measurement in that field. So the files of Agent E2 are written for [the cases where a correct number is read wrongly](https://github.com/e1-rahabok/agent-e2/blob/main/KNOWLEDGE-ENGINEERING.md#4-misconceptions-and-level-400).
+Agent E2 is an AI assistant for people who run private clouds, the data centres that companies run for themselves. An everyday AI assistant can already say what a measurement there means. It goes wrong one step later, when [a correct number leads to the wrong conclusion](https://github.com/e1-rahabok/agent-e2/blob/main/KNOWLEDGE-ENGINEERING.md#4-misconceptions-and-level-400). A thermometer can be right while the diagnosis is wrong. Look for such cases in your own field, because they're worth more than another definition.
 
 ## Tips
 
