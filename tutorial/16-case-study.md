@@ -212,6 +212,9 @@ Four connected repositories make one product. A knowledge service answers like a
 - **What QA found.** The example about cars mixed up the fuel a car burns in total and the fuel for each 100 kilometres. The number of questions the author had answered was wrong, because the agent had counted two files and linked one.
 - **A check that stopped early.** The check of page wording read only the first 400 pages. Two pages fewer let it reach a page it had never read, and there it found an old fault. It now reads every page.
 - **Lesson.** Write the goal in one paragraph and let the author correct it before you plan the pages. Read the document you sent as well as the chat. A check with a limit must fail when it reaches the limit.
+- **What the author saw on the live pages.** Two sentences told the visitor who wrote the guide and for how many years. The author asked for them to go: "Visitors only care about what's in it for them." A heading counted the pages, a picture repeated the cards under it, and the home page still showed the old three steps.
+- **What the lessons lost with the name.** Without the name, a fresh reader could not say what four of the lessons were for. The name had hidden that they told a history. Each one now ends with something the reader can use.
+- **Lesson from the review.** Read each sentence as the visitor and ask what they get from it. When a page changes, look for every other page that shows a summary of it.
 
 ## Lessons by chapter
 
@@ -298,3 +301,5 @@ Four connected repositories make one product. A knowledge service answers like a
 | 13 | The author may answer inside the document you sent: read it before you ask again |
 | 11 | A check with a limit must fail when it reaches the limit |
 | 7 | Let a fresh reader carry out the steps: wording checks miss gaps |
+| 13 | Read each sentence as the visitor, and ask what they get from it |
+| 9 | When a page changes, update every page that shows a summary of it |
