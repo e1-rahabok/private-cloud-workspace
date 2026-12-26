@@ -433,7 +433,7 @@ add('05-example', 'Two wrong beliefs about fuel use, each with what is true in i
 def s6(p):
     bs = flow(p, [Cell(YOU, 'You write your checks', 'in the order you really do them', 'person'),
                   Cell(WRITTEN, 'Your list of checks', ['Make it safe', 'Measure the problem', 'Cheap and common causes', 'The other causes', 'Nothing found'], 'list', frac=1.15),
-                  Cell(OTHER, 'A beginner follows it', "you watch and don't help", 'people'), Cell(YOU, 'You add what is missing', 'each question they ask is a line', 'person')])
+                  Cell(OTHER, 'A beginner follows it', "you watch and don't help", 'people'), Cell(YOU, 'You add what is missing', 'each question they ask shows a gap', 'person')])
     below(p, bs[3], bs[1], 'try the list again', 'Then the beginner tries the list again.')
 
 

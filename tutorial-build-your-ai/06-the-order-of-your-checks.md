@@ -11,7 +11,7 @@ Boxes, nested as drawn:
 - **You write your checks** (You): in the order you really do them
 - **Your list of checks** (What you write down): Make it safe Measure the problem Cheap and common causes The other causes Nothing found
 - **A beginner follows it**: you watch and don't help
-- **You add what is missing** (You): each question they ask is a line
+- **You add what is missing** (You): each question they ask shows a gap
 
 Arrows (from, to, label):
 - You write your checks --> Your list of checks
