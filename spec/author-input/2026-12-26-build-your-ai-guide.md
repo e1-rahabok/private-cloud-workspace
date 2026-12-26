@@ -94,5 +94,42 @@ Asked about old links to the chapters, the author, 2026-12-26, wrote: "What link
 **Result:**
 - The eleven chapters are removed. Their addresses lead nowhere, and every link inside the site points to a page that exists.
 - The nine pages go to isvara.io through the usual checks and QA. The step of a preview for the author's review, in the sections above, no longer applies to this guide.
-- The lesson on each page comes from the author's work on Agent E2, and names the author as the person who did it.
+- The lesson on each page comes from the author's work on Agent E2. The review in the next section settles how a page speaks of the author.
 - Written into R-CONTENT-034 in isvara's [content.md](https://github.com/e1-rahabok/isvara/blob/main/requirements/content.md) and the roadmap line of the guide.
+
+## The author's review of the live pages
+
+The author, 2026-12-26, wrote in the project chat, with three screenshots of the live pages (the top of the front page, the cards with the lists of needs and limits, and the home page's box):
+
+> See attached.
+>
+> "The lessons come from Iwan Rahabok, who wrote down his knowledge of private clouds and built Agent E2 from it."
+> "Iwan Rahabok has worked with private clouds, the data centres that companies run for themselves, for more than twenty years. "
+>
+> I feel both sentences come across as showing off. Plus it's not necessary. Visitors only care about what's in it for them. They don't care if has worked for twenty years or thirty years.
+>
+> "It takes you from what's in your head to files on your own website" does not sound right. It sounds like it's converting information from head to site. It's not about just any information, as frontier models today already know a lot.
+> Source can include your own blogs, vlogs, documents in your local drives. It does not always have to start from scratch.
+>
+> Remove "Building software with an agent? Read [Spec-driven Development](https://isvara.io/how-its-built)." as it's already covered on the home page itself.
+>
+> Visually, some paragraph wrap too early.
+>
+> Card 4 is the second screenshot caused misalignment. Shorten to "Your unique experience" or something like that so it fits into a single line.
+>
+> The home page shows 3 steps. You forgot to update it.
+>
+> The section "The guide in 9 pages" contains duplicate. Also, why must say "in 9 pages"? Who cares whether it's 8 page or 10 page? A title should only say something significant.
+>
+> The sections "what you need" and "limits" are just part of the "The Guide". They are not peers of the guide.
+
+**Result:**
+- No page of the guide names the author, a number of years or another credential. The lesson speaks of Agent E2 and what was learned from it.
+- The introduction says what the reader gets: the knowledge that AI does not have, written down, with their own blogs, videos and documents as the first sources.
+- The line to Spec-driven Development is gone from the page.
+- Text on the front page runs to the width of the content.
+- Page 4 is called "Your unique experience", each card title fits one line, and the cards of one row have one height.
+- The home page's box shows the four stages: Find, Recall, Shape, Share.
+- The picture of the stages repeated the cards under it, so it is removed and the cards stay. The section is headed "From your experience to shared knowledge".
+- "What you need" and "Limits" stand inside that section, one heading level lower.
+- Written into R-CONTENT-033 and R-CONTENT-034 in isvara's [content.md](https://github.com/e1-rahabok/isvara/blob/main/requirements/content.md), R-SITE-026 in its [site.md](https://github.com/e1-rahabok/isvara/blob/main/requirements/site.md), and, for every page, the [writing rules](../../writing/README.md).
