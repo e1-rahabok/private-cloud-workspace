@@ -200,7 +200,7 @@ Four connected repositories make one product. A knowledge service answers like a
 - **Lesson from the first object.** After a change to how words are read, compare the choice for every known question, old against new. Run a check in the same kind of copy that GitHub uses.
 - **What the author saw on reading it.** The health check looked for changes, and it had no step for failed tasks or for logs. The author asked for vCenter tasks, vCenter events and logs on every object, and will add the specific ones later. An automatic check now asks for these steps in every performance health check.
 - **What the split showed in the other nine.** Some steps of the slow flows explained no slowness, such as unused port groups. They moved to the health check. QA found three more of them after the builder had looked.
-- **Lesson from the other nine.** Let the author read one finished example before the rest are built: the missing steps were added once, to the rule, and nine flows got them. For each step of a troubleshooting flow, ask which slowness it explains.
+- **Lesson from the other nine.** Let the author read one finished example before the rest are built. The missing steps were then added once, to the rule, and nine flows got them. For each step of a troubleshooting flow, ask which slowness it explains.
 
 ## Lessons by chapter
 
