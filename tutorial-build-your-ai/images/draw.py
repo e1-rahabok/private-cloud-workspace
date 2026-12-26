@@ -15,7 +15,7 @@ from xml.sax.saxutils import escape
 INK, LINE, CAP = '#1c2430', '#6b7785', '#7f8b99'
 YOU, AI, WRITTEN, OTHER = 'you', 'ai', 'written', 'other'
 ROLE = {YOU: ('#dbe8fb', '#3b7dd8', 'You'), AI: ('#fde6cf', '#d9822b', 'AI'),
-        WRITTEN: ('#d8f0e0', '#2e9e5b', 'What you write down'), OTHER: ('#e8ecf1', '#8a97a6', 'Other people and things')}
+        WRITTEN: ('#d8f0e0', '#2e9e5b', 'What you write down'), OTHER: ('#ebedf0', '#8a97a6', 'Other people and things')}
 
 # Line drawings on a 24 x 24 grid.
 ICON = {
@@ -216,15 +216,19 @@ def e1(p):
             ('Does a new air filter save fuel?', 'Yes.', 'Wrong', 'Not in a modern car.')]
     y = 12
     for q, a, m, own in rows:
-        last = Cell(WRITTEN, own, frac=1.3, size=16) if own else Cell(OTHER, None, 'Nothing to add.', frac=1.3)
+        last = Cell(WRITTEN, own, frac=1.3, size=16) if own else None
         if p.wide:
-            b = p.row(y, [Cell(OTHER, q, frac=1.5, size=16), Cell(AI, None, a, frac=1.1), Cell(YOU, m, frac=0.6, size=16), last], gap=34)
+            cells = [Cell(OTHER, q, frac=1.5, size=16), Cell(AI, None, a, frac=1.1), Cell(YOU, m, frac=0.6, size=16)]
+            # A right answer needs no line, so its row ends at the mark; the shares keep the columns of the rows aligned.
+            room = p.x1 - p.x0 - 3 * 34
+            b = p.row(y, cells + [last], gap=34) if last else p.row(y, cells, gap=34, x1=p.x0 + 2 * 34 + room * 3.2 / 4.5)
             y = b[0][1] + b[0][3] + 14
         else:
             b = p.row(y, [Cell(OTHER, q, size=17)])
             y2 = b[0][1] + b[0][3] + 8
             b = p.row(y2, [Cell(AI, None, a, frac=1.7, subsize=16), Cell(YOU, m, size=17)])
-            b = p.row(b[0][1] + b[0][3] + 8, [Cell(last.role, last.title, last.sub, size=17, subsize=16)])
+            if last:
+                b = p.row(b[0][1] + b[0][3] + 8, [Cell(WRITTEN, own, size=17)])
             y = b[0][1] + b[0][3] + 28
 
 
@@ -488,27 +492,39 @@ def e7(p):
              ('Wrong belief: "A new air filter saves fuel." A new air filter saved fuel in old cars. A modern engine adjusts the fuel to the air. Look at the trips, the tyres and the brakes. (engine manuals)', 'a wrong belief, with its answer'),
              ('Check 1: measure fuel use at the pump. If fuel use has not gone up, stop. If fuel use has gone up, go to check 2. (judgment)', 'a check, with every result'),
              ('Status: draft.', 'nobody has reviewed it yet')]
-    size, x, w = (15.5, 20, 600) if p.wide else (16, 14, 452)
-    y, rows = 12 + 52, []
-    for text, note in lines:
-        ls = wrap(text, size, w - 44)
-        h = len(ls) * size * 1.3 + (0 if p.wide else 24)
-        rows.append((y, ls, note))
-        y += h + 14
     fill, stroke, _ = ROLE[AI]
     p.roles.add(AI)
-    p.parts.append(f'<rect x="{x}" y="12" width="{w}" height="{y - 12:g}" rx="12" fill="{fill}" stroke="{stroke}" stroke-width="2"/>')
-    p.icon('page', x + 18, 24, 26, stroke)
-    p._lines(x + 54, 44, ['Fuel use of a car'], 19, True, 'start')
-    for ry, ls, note in rows:
-        if p.wide:
+
+    def paper(x, y, w, h):
+        p.parts.append(f'<rect x="{x}" y="{y:g}" width="{w}" height="{h:g}" rx="12" fill="{fill}" stroke="{stroke}" stroke-width="2"/>')
+        p.end = max(p.end, y + h)
+
+    def name(x, y):
+        p.icon('page', x + 18, y + 12, 26, stroke)
+        p._lines(x + 54, y + 32, ['Fuel use of a car'], 19, True, 'start')
+    if p.wide:  # one sheet, with a note beside each line
+        size, x, w, y, rows = 15.5, 20, 600, 64, []
+        for text, note in lines:
+            ls = wrap(text, size, w - 44)
+            rows.append((y, ls, note))
+            y += len(ls) * size * 1.3 + 14
+        paper(x, 12, w, y - 12)
+        name(x, 12)
+        for ry, ls, note in rows:
             p._lines(x + 22, ry + size, ls, size, False, 'start')
             p.line(x + w + 6, ry + 11, x + w + 34, ry + 11, LINE, 1.6)
             p._lines(x + w + 42, ry + 16, wrap(note, 15, 270), 15, False, 'start', CAP)
-        else:
-            p._lines(x + 22, ry + 14, [note], 14.5, True, 'start', '#8a4b0c')
-            p._lines(x + 22, ry + 20 + size, ls, size, False, 'start')
-    p.end = max(p.end, y)
+    else:  # the sheet cut into its lines, with the note above each, outside the colour
+        size, x, w, y = 16, 14, 452, 66
+        paper(x, 12, w, 50)
+        name(x, 12)
+        for text, note in lines:
+            p._lines(x + 4, y + 18, [note], 14.5, False, 'start', CAP)
+            ls = wrap(text, size, w - 44)
+            h = len(ls) * size * 1.3 + 20
+            paper(x, y + 26, w, h)
+            p._lines(x + 22, y + 26 + 12 + size * 0.9, ls, size, False, 'start')
+            y += 26 + h + 6
 
 
 add('07-steps', 'AI turns your three lists into a draft. After your review it is one file for one topic, with one fact on each line and links to its neighbours', s7)
