@@ -36,7 +36,7 @@ Look at one of your own articles. Does it say what you noticed first, what you r
 2. **With AI: open the interview.** Give it the prompt below. A curious beginner is an even better interviewer.
 3. **You: tell one case.** Speak or write, from the first sign to the end, without names or private details. Keep the text.
 4. **You: answer with the condition.** When you hear yourself say "it depends", say what it depends on.
-5. **You: mark the text the same day.** Add each reason, exception and warning sign to your list of claims, with the case as its source. Keep instructions for page 6, and a beginner's mistakes for page 5.
+5. **You: mark the text the same day.** Add each reason, exception and warning sign to your list, with the case as its source. Keep instructions for page 6, a beginner's mistakes for page 5.
 
 > **A prompt for step 2:** I am going to tell you about a real case from my work. Listen until I say "done". Then ask me one question at a time. Ask what I noticed first, what I ruled out and how. Ask what a beginner would have done, and when my rule fails. Never suggest an answer. When I say "it depends", ask me on what.
 
