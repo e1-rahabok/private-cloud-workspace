@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="280" viewBox="0 0 960 280" role="img" aria-label="A wrong belief in three parts: the belief in quotation marks, why it fails, and what to look at instead" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif">
+  <title>A wrong belief in three parts: the belief in quotation marks, why it fails, and what to look at instead</title>
+  <defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6b7785"/></marker></defs>
+  <rect x="30" y="60" width="260" height="125" rx="12" fill="#e9defa" stroke="#8a5cc7" stroke-width="2.5"/>
+  <text x="160" y="107.8" text-anchor="middle" font-size="19" font-weight="bold" fill="#1c2430"><tspan x="160" dy="0">The belief</tspan></text>
+  <text x="160" y="129.55" text-anchor="middle" font-size="14.5" fill="#1c2430"><tspan x="160" dy="0">"The dashboard shows </tspan><tspan x="160" dy="17.4">my exact fuel use."</tspan></text>
+  <rect x="350" y="60" width="260" height="125" rx="12" fill="#fde6cf" stroke="#d9822b" stroke-width="2.5"/>
+  <text x="480" y="107.8" text-anchor="middle" font-size="19" font-weight="bold" fill="#1c2430"><tspan x="480" dy="0">Why it fails</tspan></text>
+  <text x="480" y="129.55" text-anchor="middle" font-size="14.5" fill="#1c2430"><tspan x="480" dy="0">The car calculates it, </tspan><tspan x="480" dy="17.4">so it is an estimate.</tspan></text>
+  <rect x="670" y="60" width="260" height="125" rx="12" fill="#d8f0e0" stroke="#2e9e5b" stroke-width="2.5"/>
+  <text x="800" y="107.8" text-anchor="middle" font-size="19" font-weight="bold" fill="#1c2430"><tspan x="800" dy="0">What to look at</tspan></text>
+  <text x="800" y="129.55" text-anchor="middle" font-size="14.5" fill="#1c2430"><tspan x="800" dy="0">Fill the tank twice. </tspan><tspan x="800" dy="17.4">Divide litres by distance.</tspan></text>
+  <path d="M 294 122 L 346 122" fill="none" stroke="#6b7785" stroke-width="3" marker-end="url(#ah)"/>
+  <path d="M 614 122 L 666 122" fill="none" stroke="#6b7785" stroke-width="3" marker-end="url(#ah)"/>
+  <text x="480" y="235" text-anchor="middle" font-size="17" fill="#7f8b99">A belief without a reason beside it stays out.</text>
+</svg>

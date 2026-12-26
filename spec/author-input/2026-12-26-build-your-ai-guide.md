@@ -82,3 +82,17 @@ The author's replies in the plan, 2026-12-26, each under the question it answers
 - The guide says that one topic takes a week of effort at the least.
 - Claude decided that the nine pages replace the eleven chapters, so the reader has one path. The eleven stay public until the author has reviewed the nine.
 - Written into R-CONTENT-034 in isvara's [content.md](https://github.com/e1-rahabok/isvara/blob/main/requirements/content.md).
+
+## The goal confirmed, and the guide goes live
+
+The author edited the goal paragraph in the plan, 2026-12-26. It now reads: "Build Your AI guides a human expert, in any field and with decades of experience, to write down what they know in a form that AI can digest, and to share it on their own website so that other people benefit. It gives a framework, practical steps, tips and lessons learned from E1 building Agent E2. The subject is knowledge, expertise and experience. It is guidance for a person who is ready to put in a week of effort at the least." The author's additions are "from E1 building" and ", expertise".
+
+The author, 2026-12-26, in the project chat, wrote: "updated. Go" and then "Go directly update the live site. Reason is the current one is not good".
+
+Asked about old links to the chapters, the author, 2026-12-26, wrote: "What links? Why? Backward compatibility not needed. No need to have multiple versions of links."
+
+**Result:**
+- The eleven chapters are removed. Their addresses lead nowhere, and every link inside the site points to a page that exists.
+- The nine pages go to isvara.io through the usual checks and QA. The step of a preview for the author's review, in the sections above, no longer applies to this guide.
+- The lesson on each page comes from the author's work on Agent E2, and names the author as the person who did it.
+- Written into R-CONTENT-034 in isvara's [content.md](https://github.com/e1-rahabok/isvara/blob/main/requirements/content.md) and the roadmap line of the guide.
