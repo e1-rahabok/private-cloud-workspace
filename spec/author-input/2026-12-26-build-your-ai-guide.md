@@ -16,7 +16,7 @@ The author, 2026-12-26, wrote: "The readers are infrastructure engineers, Micros
 
 They should make their knowledge available on their own website, using internet LLM. Can be their personal website or in their company intranet. The advantage of intranet is this knowledge can be integrated to their infrastructure. The disadvantage is intranet cannot use frontier models."
 
-**Result:** The last step has two routes, a website and an intranet, fed by the same files.
+**Result:** The last step publishes on the expert's own website. The intranet was dropped later the same day (section The goal restated).
 
 ## The starting point
 
@@ -36,7 +36,7 @@ The author, 2026-12-26, was asked if the section stays on isvara.io while the gu
 
 The author, 2026-12-26, wrote: "Also, the value add should be local or smaller LLM right? If it's frontier model, then it already has the knowledge."
 
-**Result:** The guide is written for a small open model. A frontier model is an option on the website route.
+**Result:** The guide is written with a small open model in mind.
 
 ## A method, with no test and no promise
 
@@ -62,3 +62,23 @@ Claude had planned to write one page and wait for the author's review of it. The
 **Result:**
 - The nine pages are planned as one chain, in which each page hands its result to the next, and all nine are written before the review.
 - The author reviews the guide once, on a preview address.
+
+## The goal restated: human knowledge, no system
+
+Claude had turned the plan toward software: a specification for a coding assistant, access for other AI assistants, and an intranet linked to live systems. The author, 2026-12-26, wrote in the project chat: "I replied already in the plan. You confuse the overall goal. Review all my earlier prompts. You went off track."
+
+The author's replies in the plan, 2026-12-26, each under the question it answers:
+
+- Where the guide ends for the reader: "I don't expect just 1 hour of work can result in something. This is not a cooking class. I expect a week of effort minimally."
+- A specification or a ready program for the question page: "“Build Your AI” is only providing guidance, framework, tips, lesson learned. It's not a tool. It's opening their mind using practical steps."
+- Whether other people's AI assistants can ask too: "I think you got it completely wrong here. There is nothing for AI assistant here. This is for human experts who wants to codify their knowledge so others can benefit from it."
+- Whether the expert publishes the files or only the answers: "both. How will people trust if they can't see how it's done?"
+- How far the intranet route goes into the infrastructure: "Easier for you to drop the entire intranet as you got triggered with system integration. It's about knowledge + experience, not automation + integration. Human, not system."
+- Whether the nine pages replace the eleven chapters: "you decide."
+
+**Result:**
+- The guide is guidance for a person: a framework, practical steps, tips and lessons learned. It holds no program and no specification for one.
+- The intranet route above is dropped. The guide has one place to publish, the expert's own website, with the files and the answers both public.
+- The guide says that one topic takes a week of effort at the least.
+- Claude decided that the nine pages replace the eleven chapters, so the reader has one path. The eleven stay public until the author has reviewed the nine.
+- Written into R-CONTENT-034 in isvara's [content.md](https://github.com/e1-rahabok/isvara/blob/main/requirements/content.md).
