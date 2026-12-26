@@ -6,4 +6,4 @@ The pages that guide a human expert, in any field, from what they know to files 
 - Example: one car mechanic and the fuel use of a car, on every page. The mechanic is invented. The facts about cars are from [fueleconomy.gov](https://www.fueleconomy.gov/feg/maintain.jsp), the site of the United States government on fuel use.
 - Voice: Voice A of [voices.md](../writing/voices.md), with the reader test before a merge.
 - Pictures: two for each page in [images/](images), `NN-steps` and `NN-example`, each with a narrow drawing for a phone. `images/draw.py` draws them: run `python3 draw.py` from that folder, and never edit an SVG by hand.
-- Colours: blue is what the reader does, orange is AI at work, green is what the reader writes down, and everything else is grey. A box in `draw.py` takes one of these roles, and the key under each picture comes from the roles it uses.
+- Colours: blue is what the reader does, orange is AI at work, green is what the reader writes down, and other people and things are grey. A box in `draw.py` takes one of these roles, and the key under each picture comes from the roles it uses.

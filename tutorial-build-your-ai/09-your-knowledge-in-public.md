@@ -5,14 +5,14 @@
 <details>
 <summary>Text of the diagram, for readers that cannot see it</summary>
 
-Colour key: blue = You; orange = AI; green = What you write down.
+Colour key: blue = You; orange = AI; green = What you write down; blue = Other people and things.
 
 Boxes, nested as drawn:
 - **You publish** (You): only what is yours, and reviewed
 - **Your files** (What you write down): with your name and the date
-- **People read them**: and send corrections
-- **A visitor asks**
-- **Your website**: finds the matching passages
+- **People read them** (Other people and things): and send corrections
+- **A visitor asks** (Other people and things)
+- **Your website** (Other people and things): finds the matching passages
 - **AI writes** (AI): from those passages
 - **The answer** (AI): names its file
 
@@ -33,14 +33,14 @@ Arrows: `-->` solid, `..>` dashed.
 
 Should people see your files, or only the answers that AI gives from them?
 
-Hiding the files feels safer. But then a visitor has to believe an answer without seeing where it comes from. Publish both.
+Hiding the files feels safer. But then a visitor can't see where an answer comes from. Publish both.
 
 ## The steps
 
 1. **You: take out what isn't yours.** Customers' names, your employer's private information, other people's text.
 2. **You: publish each reviewed file as a page.** Use your own website. Say what a reader must leave to a professional.
-3. **You: send the page to the people who asked.** Your knowledge is public from here. The next steps are an addition.
-4. **With AI: add a question box.** This needs someone who builds websites. When your files don't hold the answer, the box says so.
+3. **You: send the page to the people who asked.** Your knowledge is public from here. The next steps are optional.
+4. **You: add a question box, if you can.** AI answers from your files, and says when they don't hold the answer. This needs someone who builds websites.
 5. **You: tell visitors how it works.** AI writes the answers, you read the questions, and corrections are welcome.
 6. **You: read the questions every week.** One that your files can't answer goes on your list from page 1.
 
@@ -55,16 +55,16 @@ Your website sends the question and the matching passages to an AI service on th
 <details>
 <summary>Text of the diagram, for readers that cannot see it</summary>
 
-Colour key: orange = AI; green = What you write down.
+Colour key: orange = AI; green = What you write down; blue = Other people and things.
 
 Boxes, nested as drawn:
-- **A visitor asks**: "Our car drinks petrol since we moved house. Why?"
+- **A visitor asks** (Other people and things): "Our car drinks petrol since we moved house. Why?"
 - **The answer** (AI): Measure at the pump first. Did your trips get shorter? A cold engine burns more fuel, and more so in winter. From the file: Fuel use of a car
 - **Fuel use of a car** (What you write down): Short trips raise fuel use, and more so in winter, because a cold engine burns more fuel. The mechanic's name, the date, reviewed
 
 Arrows (from, to, label):
 - A visitor asks --> The answer
-- The answer --> Fuel use of a car
+- Fuel use of a car --> The answer
 
 Arrows: `-->` solid, `..>` dashed.
 
@@ -77,7 +77,7 @@ Anyone can open [the knowledge files of Agent E2](https://github.com/e1-rahabok/
 ## Tips
 
 - Publish one reviewed topic before you write the next.
-- When someone finds a mistake, thank them and correct the file, then the page.
+- When someone finds a mistake, correct the file, then the page.
 
 ## Your result
 

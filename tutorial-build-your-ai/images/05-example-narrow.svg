@@ -1,36 +1,30 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="480" height="800" viewBox="0 0 480 800" role="img" aria-label="Two wrong beliefs about fuel use, each with what is true in it, why it fails and what to look at instead" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="700" viewBox="0 0 480 700" role="img" aria-label="Two wrong beliefs about fuel use, each with what is true in it, why it fails and what to look at instead" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif">
   <title>Two wrong beliefs about fuel use, each with what is true in it, why it fails and what to look at instead</title>
   <defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6b7785"/></marker></defs>
-  <rect x="14" y="12" width="452" height="72" rx="12" fill="#e8ecf1" stroke="#8a97a6" stroke-width="2"/>
+  <rect x="14" y="12" width="452" height="72" rx="12" fill="#d8f0e0" stroke="#2e9e5b" stroke-width="2"/>
   <text x="240" y="40.72" text-anchor="middle" font-size="16" font-weight="bold" fill="#1c2430"><tspan x="240" dy="0">The belief</tspan></text>
   <text x="240" y="64.45" text-anchor="middle" font-size="15" fill="#1c2430"><tspan x="240" dy="0">"The dashboard shows my exact fuel use."</tspan></text>
-  <path d="M 240 88 L 240 102" fill="none" stroke="#6b7785" stroke-width="2.6" marker-end="url(#ah)"/>
-  <rect x="14" y="106" width="452" height="72" rx="12" fill="#d8f0e0" stroke="#2e9e5b" stroke-width="2"/>
-  <text x="240" y="134.72" text-anchor="middle" font-size="16" font-weight="bold" fill="#1c2430"><tspan x="240" dy="0">What is true</tspan></text>
-  <text x="240" y="158.45" text-anchor="middle" font-size="15" fill="#1c2430"><tspan x="240" dy="0">It shows a number.</tspan></text>
-  <path d="M 240 182 L 240 196" fill="none" stroke="#6b7785" stroke-width="2.6" marker-end="url(#ah)"/>
-  <rect x="14" y="200" width="452" height="72" rx="12" fill="#d8f0e0" stroke="#2e9e5b" stroke-width="2"/>
-  <text x="240" y="228.72" text-anchor="middle" font-size="16" font-weight="bold" fill="#1c2430"><tspan x="240" dy="0">Why it fails</tspan></text>
-  <text x="240" y="252.45" text-anchor="middle" font-size="15" fill="#1c2430"><tspan x="240" dy="0">The car calculates it, so it is an estimate.</tspan></text>
-  <path d="M 240 276 L 240 290" fill="none" stroke="#6b7785" stroke-width="2.6" marker-end="url(#ah)"/>
-  <rect x="14" y="294" width="452" height="72" rx="12" fill="#d8f0e0" stroke="#2e9e5b" stroke-width="2"/>
-  <text x="240" y="322.72" text-anchor="middle" font-size="16" font-weight="bold" fill="#1c2430"><tspan x="240" dy="0">Look instead</tspan></text>
-  <text x="240" y="346.45" text-anchor="middle" font-size="15" fill="#1c2430"><tspan x="240" dy="0">The litres you fill at the pump.</tspan></text>
-  <rect x="14" y="396" width="452" height="72" rx="12" fill="#e8ecf1" stroke="#8a97a6" stroke-width="2"/>
-  <text x="240" y="424.72" text-anchor="middle" font-size="16" font-weight="bold" fill="#1c2430"><tspan x="240" dy="0">The belief</tspan></text>
-  <text x="240" y="448.45" text-anchor="middle" font-size="15" fill="#1c2430"><tspan x="240" dy="0">"A new air filter saves fuel."</tspan></text>
-  <path d="M 240 472 L 240 486" fill="none" stroke="#6b7785" stroke-width="2.6" marker-end="url(#ah)"/>
-  <rect x="14" y="490" width="452" height="72" rx="12" fill="#d8f0e0" stroke="#2e9e5b" stroke-width="2"/>
-  <text x="240" y="518.72" text-anchor="middle" font-size="16" font-weight="bold" fill="#1c2430"><tspan x="240" dy="0">What is true</tspan></text>
-  <text x="240" y="542.45" text-anchor="middle" font-size="15" fill="#1c2430"><tspan x="240" dy="0">It did, in old cars.</tspan></text>
-  <path d="M 240 566 L 240 580" fill="none" stroke="#6b7785" stroke-width="2.6" marker-end="url(#ah)"/>
-  <rect x="14" y="584" width="452" height="72" rx="12" fill="#d8f0e0" stroke="#2e9e5b" stroke-width="2"/>
-  <text x="240" y="612.72" text-anchor="middle" font-size="16" font-weight="bold" fill="#1c2430"><tspan x="240" dy="0">Why it fails</tspan></text>
-  <text x="240" y="636.45" text-anchor="middle" font-size="15" fill="#1c2430"><tspan x="240" dy="0">A modern engine adjusts the fuel to the air.</tspan></text>
-  <path d="M 240 660 L 240 674" fill="none" stroke="#6b7785" stroke-width="2.6" marker-end="url(#ah)"/>
-  <rect x="14" y="678" width="452" height="72" rx="12" fill="#d8f0e0" stroke="#2e9e5b" stroke-width="2"/>
-  <text x="240" y="706.72" text-anchor="middle" font-size="16" font-weight="bold" fill="#1c2430"><tspan x="240" dy="0">Look instead</tspan></text>
-  <text x="240" y="730.45" text-anchor="middle" font-size="15" fill="#1c2430"><tspan x="240" dy="0">The trips, the tyres and the brakes.</tspan></text>
-  <rect x="14" y="776" width="16" height="16" rx="4" fill="#d8f0e0" stroke="#2e9e5b" stroke-width="2"/>
-  <text x="38" y="789" text-anchor="start" font-size="15" fill="#7f8b99">What you write down</text>
+  <rect x="14" y="90" width="452" height="72" rx="12" fill="#d8f0e0" stroke="#2e9e5b" stroke-width="2"/>
+  <text x="240" y="118.72" text-anchor="middle" font-size="16" font-weight="bold" fill="#1c2430"><tspan x="240" dy="0">What is true</tspan></text>
+  <text x="240" y="142.45" text-anchor="middle" font-size="15" fill="#1c2430"><tspan x="240" dy="0">It does show a number for fuel use.</tspan></text>
+  <rect x="14" y="168" width="452" height="72" rx="12" fill="#d8f0e0" stroke="#2e9e5b" stroke-width="2"/>
+  <text x="240" y="196.72" text-anchor="middle" font-size="16" font-weight="bold" fill="#1c2430"><tspan x="240" dy="0">Why it fails</tspan></text>
+  <text x="240" y="220.45" text-anchor="middle" font-size="15" fill="#1c2430"><tspan x="240" dy="0">The car calculates it, so it is an estimate.</tspan></text>
+  <rect x="14" y="246" width="452" height="72" rx="12" fill="#d8f0e0" stroke="#2e9e5b" stroke-width="2"/>
+  <text x="240" y="274.72" text-anchor="middle" font-size="16" font-weight="bold" fill="#1c2430"><tspan x="240" dy="0">Look instead</tspan></text>
+  <text x="240" y="298.45" text-anchor="middle" font-size="15" fill="#1c2430"><tspan x="240" dy="0">The litres you fill at the pump.</tspan></text>
+  <rect x="14" y="344" width="452" height="72" rx="12" fill="#d8f0e0" stroke="#2e9e5b" stroke-width="2"/>
+  <text x="240" y="372.72" text-anchor="middle" font-size="16" font-weight="bold" fill="#1c2430"><tspan x="240" dy="0">The belief</tspan></text>
+  <text x="240" y="396.45" text-anchor="middle" font-size="15" fill="#1c2430"><tspan x="240" dy="0">"A new air filter saves fuel."</tspan></text>
+  <rect x="14" y="422" width="452" height="72" rx="12" fill="#d8f0e0" stroke="#2e9e5b" stroke-width="2"/>
+  <text x="240" y="450.72" text-anchor="middle" font-size="16" font-weight="bold" fill="#1c2430"><tspan x="240" dy="0">What is true</tspan></text>
+  <text x="240" y="474.45" text-anchor="middle" font-size="15" fill="#1c2430"><tspan x="240" dy="0">It did, in old cars.</tspan></text>
+  <rect x="14" y="500" width="452" height="72" rx="12" fill="#d8f0e0" stroke="#2e9e5b" stroke-width="2"/>
+  <text x="240" y="528.72" text-anchor="middle" font-size="16" font-weight="bold" fill="#1c2430"><tspan x="240" dy="0">Why it fails</tspan></text>
+  <text x="240" y="552.45" text-anchor="middle" font-size="15" fill="#1c2430"><tspan x="240" dy="0">A modern engine adjusts the fuel to the air.</tspan></text>
+  <rect x="14" y="578" width="452" height="72" rx="12" fill="#d8f0e0" stroke="#2e9e5b" stroke-width="2"/>
+  <text x="240" y="606.72" text-anchor="middle" font-size="16" font-weight="bold" fill="#1c2430"><tspan x="240" dy="0">Look instead</tspan></text>
+  <text x="240" y="630.45" text-anchor="middle" font-size="15" fill="#1c2430"><tspan x="240" dy="0">The trips, the tyres and the brakes.</tspan></text>
+  <rect x="14" y="676" width="16" height="16" rx="4" fill="#d8f0e0" stroke="#2e9e5b" stroke-width="2"/>
+  <text x="38" y="689" text-anchor="start" font-size="15" fill="#7f8b99">What you write down</text>
 </svg>

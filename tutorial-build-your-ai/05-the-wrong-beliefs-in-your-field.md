@@ -5,14 +5,14 @@
 <details>
 <summary>Text of the diagram, for readers that cannot see it</summary>
 
-Colour key: blue = You; orange = AI; green = What you write down.
+Colour key: blue = You; orange = AI; green = What you write down; blue = Other people and things.
 
 Boxes, nested as drawn:
 - **AI's wrong answers** (AI): page 1
 - **One entry for each belief** (What you write down): 1. The belief, in quotation marks 2. What is true in it 3. Why it fails 4. What to look at instead
 - **You explain** (You): why the conclusion fails
 - **Claims you corrected or dropped** (What you write down): page 3
-- **What a beginner would do**: page 4
+- **What a beginner would do** (Other people and things): page 4
 
 Arrows (from, to, label):
 - AI's wrong answers --> You explain
@@ -38,7 +38,7 @@ It seems enough to write the correct fact. But a person who believes something w
 
 ## The example
 
-![Two wrong beliefs. "The dashboard shows my exact fuel use." It shows a number, but the car calculates it, so it is an estimate. Look at the litres you fill at the pump. "A new air filter saves fuel." It did in old cars, but a modern engine adjusts the fuel to the air. Look at the trips, the tyres and the brakes.](images/05-example.svg)
+![Two wrong beliefs. "The dashboard shows my exact fuel use." It does show a number for fuel use, but the car calculates it, so it is an estimate. Look at the litres you fill at the pump. "A new air filter saves fuel." It did in old cars, but a modern engine adjusts the fuel to the air. Look at the trips, the tyres and the brakes.](images/05-example.svg)
 
 <details>
 <summary>Text of the diagram, for readers that cannot see it</summary>
@@ -46,22 +46,14 @@ It seems enough to write the correct fact. But a person who believes something w
 Colour key: green = What you write down.
 
 Boxes, nested as drawn:
-- **The belief**: "The dashboard shows my exact fuel use."
-- **What is true** (What you write down): It shows a number.
+- **The belief** (What you write down): "The dashboard shows my exact fuel use."
+- **What is true** (What you write down): It does show a number for fuel use.
 - **Why it fails** (What you write down): The car calculates it, so it is an estimate.
 - **Look instead** (What you write down): The litres you fill at the pump.
-- **The belief**: "A new air filter saves fuel."
+- **The belief** (What you write down): "A new air filter saves fuel."
 - **What is true** (What you write down): It did, in old cars.
 - **Why it fails** (What you write down): A modern engine adjusts the fuel to the air.
 - **Look instead** (What you write down): The trips, the tyres and the brakes.
-
-Arrows (from, to, label):
-- The belief --> What is true
-- What is true --> Why it fails
-- Why it fails --> Look instead
-- The belief --> What is true
-- What is true --> Why it fails
-- Why it fails --> Look instead
 
 Arrows: `-->` solid, `..>` dashed.
 

@@ -3,7 +3,7 @@
 python3 draw.py (from this folder). `NN-steps` shows the steps of a page, `NN-example` shows the car mechanic's example.
 
 A colour has one meaning in every picture (R-CONTENT-034 in isvara's content.md), so a box takes a role and never a colour:
-YOU is what the reader does, AI is AI at work, WRITTEN is what the reader writes down, OTHER is everything else and grey.
+YOU is what the reader does, AI is AI at work, WRITTEN is what the reader writes down, OTHER is other people and things, in grey.
 The key under a picture is written from the roles that the picture uses.
 
 The files follow the conventions of agent-e2's diagram_text.py (width and height on the root, boxes as rects, arrows as
@@ -15,7 +15,7 @@ from xml.sax.saxutils import escape
 INK, LINE, CAP = '#1c2430', '#6b7785', '#7f8b99'
 YOU, AI, WRITTEN, OTHER = 'you', 'ai', 'written', 'other'
 ROLE = {YOU: ('#dbe8fb', '#3b7dd8', 'You'), AI: ('#fde6cf', '#d9822b', 'AI'),
-        WRITTEN: ('#d8f0e0', '#2e9e5b', 'What you write down'), OTHER: ('#e8ecf1', '#8a97a6', None)}
+        WRITTEN: ('#d8f0e0', '#2e9e5b', 'What you write down'), OTHER: ('#e8ecf1', '#8a97a6', 'Other people and things')}
 
 # Line drawings on a 24 x 24 grid.
 ICON = {
@@ -154,14 +154,17 @@ class Pic:
         return out
 
     def key(self):
-        used = [r for r in (YOU, AI, WRITTEN) if r in self.roles]
+        """The key under the picture: each role that the picture uses, on a second line when the first is full."""
         y, x = round(self.end + 26), self.x0
-        for r in used:
+        for r in [r for r in (YOU, AI, WRITTEN, OTHER) if r in self.roles]:
             fill, stroke, label = ROLE[r]
+            w = 24 + len(label) * 8
+            if x + w > self.x1:
+                x, y = self.x0, y + 26
             self.parts.append(f'<rect x="{x}" y="{y}" width="16" height="16" rx="4" fill="{fill}" stroke="{stroke}" stroke-width="2"/>')
             self.parts.append(f'<text x="{x + 24}" y="{y + 13}" text-anchor="start" font-size="15" fill="{CAP}">{label}</text>')
-            x += 24 + len(label) * 8 + 26
-        self.h = y + 16 + 8 if used else round(self.end + 12)
+            x += w + 26
+        self.h = y + 24
 
     def svg(self):
         body = '\n  '.join(self.parts)
@@ -412,17 +415,18 @@ def s5(p):
 
 
 def e5(p):
-    beliefs = [('"The dashboard shows my exact fuel use."', 'It shows a number.', 'The car calculates it, so it is an estimate.', 'The litres you fill at the pump.'),
+    beliefs = [('"The dashboard shows my exact fuel use."', 'It does show a number for fuel use.', 'The car calculates it, so it is an estimate.', 'The litres you fill at the pump.'),
                ('"A new air filter saves fuel."', 'It did, in old cars.', 'A modern engine adjusts the fuel to the air.', 'The trips, the tyres and the brakes.')]
     y = 12
     for b, true, why, instead in beliefs:
-        cells = [Cell(OTHER, 'The belief', b, size=16), Cell(WRITTEN, 'What is true', true, size=16), Cell(WRITTEN, 'Why it fails', why, size=16), Cell(WRITTEN, 'Look instead', instead, size=16)]
+        cells = [Cell(WRITTEN, 'The belief', b, size=16), Cell(WRITTEN, 'What is true', true, size=16), Cell(WRITTEN, 'Why it fails', why, size=16), Cell(WRITTEN, 'Look instead', instead, size=16)]
         if p.wide:
-            bs = p.row(y, cells, gap=34)
+            bs = p.row(y, cells, arrows=False)
             y = bs[0][1] + bs[0][3] + 16
         else:
-            p.column(y, cells, gap=22)
-            y = p.end + 30
+            for c in cells:
+                y += p.row(y, [c])[0][3] + 6
+            y += 20
 
 
 add('05-steps', "Wrong beliefs come from AI's answers, from the claims you corrected and from beginners. You explain why each one fails, and write an entry in four parts", s5)
@@ -514,7 +518,7 @@ add('07-example', "AI's draft of the car mechanic's file on fuel use, with a not
 # ---------- 08, your review ----------
 def s8(p):
     bs = flow(p, [Cell(YOU, 'You read', 'look for lost words: when, only, unless', 'person'), Cell(AI, 'AI answers', 'the questions from page 1, from your file only', 'spark'),
-                  Cell(YOU, 'You find the cause', 'of each shallow or wrong answer', 'person'), Cell(WRITTEN, 'The corrected file', 'with your name, the date and "reviewed"', 'page')])
+                  Cell(YOU, 'You find the cause', 'of each shallow or wrong answer', 'person'), Cell(WRITTEN, 'The corrected file', 'signed when every answer is right', 'page')])
     below(p, bs[3], bs[1], 'ask again after each correction', 'Ask again after each correction.')
 
 
@@ -556,9 +560,21 @@ def s9(p):
 
 
 def e9(p):
-    flow(p, [Cell(OTHER, 'A visitor asks', '"Our car drinks petrol since we moved house. Why?"', 'ask'),
+    cells = [Cell(OTHER, 'A visitor asks', '"Our car drinks petrol since we moved house. Why?"', 'ask'),
              Cell(AI, 'The answer', ['Measure at the pump first. Did your trips get shorter? A cold engine burns more fuel, and more so in winter.', 'From the file: Fuel use of a car'], 'spark', frac=1.4),
-             Cell(WRITTEN, 'Fuel use of a car', ['Short trips raise fuel use, and more so in winter, because a cold engine burns more fuel.', "The mechanic's name, the date, reviewed"], 'page', frac=1.3)])
+             Cell(WRITTEN, 'Fuel use of a car', ['Short trips raise fuel use, and more so in winter, because a cold engine burns more fuel.', "The mechanic's name, the date, reviewed"], 'page', frac=1.3)]
+    if p.wide:
+        a, b, c = p.row(12, cells[:3], gap=60, arrows=False)
+        y = a[1] + a[3] / 2
+        p.arrow([(a[0] + a[2] + 4, y), (b[0] - 4, y)])
+        p.arrow([(c[0] - 4, y), (b[0] + b[2] + 4, y)])
+    else:
+        y, bs = 12, []
+        for cell in cells:
+            bs += p.row(y, [cell])
+            y = bs[-1][1] + bs[-1][3] + 34
+        p.arrow([(240, bs[0][1] + bs[0][3] + 4), (240, bs[1][1] - 4)])
+        p.arrow([(240, bs[2][1] - 4), (240, bs[1][1] + bs[1][3] + 4)])
 
 
 add('09-steps', 'You publish your files, and people read them. A visitor can also ask: your website finds the passages, AI writes from them, and the answer names its file', s9)

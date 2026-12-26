@@ -19,7 +19,7 @@
   <rect x="14" y="432" width="452" height="110" rx="12" fill="#d8f0e0" stroke="#2e9e5b" stroke-width="2"/>
   <g transform="translate(225 446) scale(1.25)"><path d="M6 3h8l4 4v14H6z M14 3v4h4 M9 12h6 M9 16h6" fill="none" stroke="#2e9e5b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></g>
   <text x="240" y="498.56" text-anchor="middle" font-size="18" font-weight="bold" fill="#1c2430"><tspan x="240" dy="0">The corrected file</tspan></text>
-  <text x="240" y="522.85" text-anchor="middle" font-size="15" fill="#1c2430"><tspan x="240" dy="0">with your name, the date and "reviewed"</tspan></text>
+  <text x="240" y="522.85" text-anchor="middle" font-size="15" fill="#1c2430"><tspan x="240" dy="0">signed when every answer is right</tspan></text>
   <text x="240" y="566" text-anchor="middle" font-size="15" fill="#7f8b99"><tspan x="240" dy="0">Ask again after each correction.</tspan></text>
   <rect x="14" y="598" width="16" height="16" rx="4" fill="#dbe8fb" stroke="#3b7dd8" stroke-width="2"/>
   <text x="38" y="611" text-anchor="start" font-size="15" fill="#7f8b99">You</text>

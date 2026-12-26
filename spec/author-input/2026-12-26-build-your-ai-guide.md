@@ -143,7 +143,7 @@ The author, 2026-12-26, wrote in the thread of the guide, with three screenshots
 > The color seems to be random. Different steps use different colors. Each color seems to be meaningless as 2 unrelated boxes can have the same color.
 
 **Result:**
-- One colour has one meaning on every page and in every picture of the guide: blue is you, orange is AI, green is what you write down. A box with none of the three meanings is grey. Purple is gone.
+- One colour has one meaning on every page and in every picture of the guide: blue is you, orange is AI, green is what you write down. Other people and things are grey. Purple is gone.
 - Every picture that uses a colour has a key with the same words, and a check fails on a colour outside the key.
 - Each page has two pictures: one shows its steps, and one shows the car mechanic's example, which was text or a table before.
 - The steps stand in cards. Each card says if you do the step alone or with AI, in the same two colours.

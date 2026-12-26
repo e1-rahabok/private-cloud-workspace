@@ -5,7 +5,7 @@
 <details>
 <summary>Text of the diagram, for readers that cannot see it</summary>
 
-Colour key: blue = You; green = What you write down.
+Colour key: blue = You; green = What you write down; blue = Other people and things.
 
 Boxes, nested as drawn:
 - **1 Write the things** (You): about ten boxes
@@ -41,15 +41,15 @@ But a list doesn't say how the subjects affect each other. You know that from ex
 <details>
 <summary>Text of the diagram, for readers that cannot see it</summary>
 
-Colour key: green = What you write down.
+Colour key: green = What you write down; blue = Other people and things.
 
 Boxes, nested as drawn:
-- **Short trips**
-- **Engine**
+- **Short trips** (Other people and things)
+- **Engine** (Other people and things)
 - **Fuel use** (What you write down): the first topic to write about
-- **Weather**
-- **Tyres**
-- **Brakes**
+- **Weather** (Other people and things)
+- **Tyres** (Other people and things)
+- **Brakes** (Other people and things)
 
 Arrows (from, to, label):
 - Weather --> Engine

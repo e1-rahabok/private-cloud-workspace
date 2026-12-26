@@ -33,4 +33,6 @@
   <text x="118" y="247" text-anchor="start" font-size="15" fill="#7f8b99">AI</text>
   <rect x="160" y="234" width="16" height="16" rx="4" fill="#d8f0e0" stroke="#2e9e5b" stroke-width="2"/>
   <text x="184" y="247" text-anchor="start" font-size="15" fill="#7f8b99">What you write down</text>
+  <rect x="362" y="234" width="16" height="16" rx="4" fill="#e8ecf1" stroke="#8a97a6" stroke-width="2"/>
+  <text x="386" y="247" text-anchor="start" font-size="15" fill="#7f8b99">Other people and things</text>
 </svg>

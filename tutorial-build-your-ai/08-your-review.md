@@ -1,6 +1,6 @@
 # Your review
 
-![A loop. You read the file and look for lost words such as when, only and unless. AI answers the questions from page 1, from your file only. You find the cause of each shallow or wrong answer and correct the file. Then you ask again. The corrected file carries your name, the date and the status reviewed.](images/08-steps.svg)
+![A loop. You read the file and look for lost words such as when, only and unless. AI answers the questions from page 1, from your file only. You find the cause of each shallow or wrong answer and correct the file. Then you ask again. When every answer is right, you sign the file.](images/08-steps.svg)
 
 <details>
 <summary>Text of the diagram, for readers that cannot see it</summary>
@@ -11,7 +11,7 @@ Boxes, nested as drawn:
 - **You read** (You): look for lost words: when, only, unless
 - **AI answers** (AI): the questions from page 1, from your file only
 - **You find the cause** (You): of each shallow or wrong answer
-- **The corrected file** (What you write down): with your name, the date and "reviewed"
+- **The corrected file** (What you write down): signed when every answer is right
 
 Arrows (from, to, label):
 - You read --> AI answers
@@ -34,7 +34,7 @@ Clean text looks correct, so it's easy to stop checking. But AI can drop a small
 
 1. **You: read the file next to your three lists.** Look for lost conditions first: when, only, unless, usually, more so.
 2. **You: read each line alone.** Cover the others, because AI may get that line alone. Does it still make sense?
-3. **With AI: ask your questions from page 1.** Give it the file and the files it names. Tell it to answer only from them, and to quote the line it used.
+3. **With AI: ask your questions from page 1.** Attach the file, and the files it names, to a new conversation. Tell it to answer only from them, and to quote the line it used.
 4. **You: mark each answer again.** For each shallow or wrong one, find the cause in the table, correct the file and ask again.
 5. **You: sign the file.** Add your name, the date and the status "reviewed".
 

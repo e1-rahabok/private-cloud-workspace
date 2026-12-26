@@ -5,10 +5,10 @@
 <details>
 <summary>Text of the diagram, for readers that cannot see it</summary>
 
-Colour key: blue = You; orange = AI; green = What you write down.
+Colour key: blue = You; orange = AI; green = What you write down; blue = Other people and things.
 
 Boxes, nested as drawn:
-- **Twenty real questions**: in people's own words
+- **Twenty real questions** (Other people and things): in people's own words
 - **AI answers** (AI): each one in a new conversation
 - **You mark** (You): right, shallow or wrong
 - **Your own lines** (What you write down): what you would have said, grouped by topic
@@ -45,18 +45,18 @@ An experienced car mechanic goes through the whole guide with you. The person is
 <details>
 <summary>Text of the diagram, for readers that cannot see it</summary>
 
-Colour key: blue = You; orange = AI; green = What you write down.
+Colour key: blue = You; orange = AI; green = What you write down; blue = Other people and things.
 
 Boxes, nested as drawn:
-- **Where do I find the right tyre pressure?**
+- **Where do I find the right tyre pressure?** (Other people and things)
 - **On the label in the door frame.** (AI)
 - **Right** (You)
-- **Nothing to add.**
-- **Why does my car use more fuel than before?**
+- **Nothing to add.** (Other people and things)
+- **Why does my car use more fuel than before?** (Other people and things)
 - **A list of ten causes.** (AI)
 - **Shallow** (You)
 - **Shorter trips are a common cause.** (What you write down)
-- **Does a new air filter save fuel?**
+- **Does a new air filter save fuel?** (Other people and things)
 - **Yes.** (AI)
 - **Wrong** (You)
 - **Not in a modern car.** (What you write down)
@@ -84,7 +84,7 @@ Agent E2 is an AI assistant for people who run private clouds, the data centres 
 
 ## Tips
 
-- Ask a second AI assistant too. A question that both get wrong is a strong topic.
+- Ask a second AI assistant too. A question that both get wrong points to a strong topic.
 - A different phrasing is not a wrong answer.
 
 ## Your result

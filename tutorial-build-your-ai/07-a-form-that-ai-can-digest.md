@@ -28,7 +28,7 @@ It does, because AI usually receives only a few passages of your text for each q
 
 ## The steps
 
-1. **You: give each topic one file.** Plain text is enough. A neighbour on your map gets its own file when you have enough to say.
+1. **You: give each topic one file.** Save it as plain text. A neighbour on your map gets its own file when you have enough to say.
 2. **You: choose the words.** Put the words that people ask with in the title and in a line "also called". Everywhere else, use one word for each idea.
 3. **With AI: write the first draft.** Use the prompt below. It asks for one fact on each line, with its reason.
 4. **You: name the thing in every line.** Replace "it" and "this" with the name.
@@ -76,4 +76,4 @@ Agent E2 holds more than 300 files, and [each fact has one home](https://github.
 
 ## Your result
 
-A draft of one file, or a few, that a person and AI can both read.
+Your lists now stand in one file, or a few, that a person and AI can both read. Page 8 turns the draft into your file.

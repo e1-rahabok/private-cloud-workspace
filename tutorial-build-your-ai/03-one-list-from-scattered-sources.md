@@ -5,16 +5,16 @@
 <details>
 <summary>Text of the diagram, for readers that cannot see it</summary>
 
-Colour key: blue = You; orange = AI; green = What you write down.
+Colour key: blue = You; orange = AI; green = What you write down; blue = Other people and things.
 
 Boxes, nested as drawn:
-- **Blog posts**
+- **Blog posts** (Other people and things)
 - **AI lists the claims** (AI): one statement each, with its source and date
 - **You decide** (You): keep, correct or drop each claim
 - **Your list of claims** (What you write down): each with what it rests on
-- **Videos and talks**
-- **Documents**
-- **Emails**
+- **Videos and talks** (Other people and things)
+- **Documents** (Other people and things)
+- **Emails** (Other people and things)
 
 Arrows (from, to, label):
 - AI lists the claims --> You decide
@@ -40,7 +40,7 @@ You wrote those things over many years, and some of them now disagree. AI picks 
 4. **You: keep, correct or drop each claim.** When two disagree, ask what changed between the two dates. Both may have been right in their time.
 5. **You: write what each kept claim rests on.** A manual, a measurement, a real case or your own judgment. All four are fine, as long as the reader can see which.
 
-> **A prompt for step 2:** Here is one of my texts. List every claim it makes about [your topic], one per line. Copy the exact sentence, and add the date of the text. Do not merge, correct or add anything.
+> **A prompt for step 2:** Here is one of my texts. List every claim it makes about [your topic], one per line. Copy the exact sentence, and add the name and the date of the text. Do not merge, correct or add anything.
 
 ## The example
 
@@ -49,16 +49,16 @@ You wrote those things over many years, and some of them now disagree. AI picks 
 <details>
 <summary>Text of the diagram, for readers that cannot see it</summary>
 
-Colour key: blue = You; green = What you write down.
+Colour key: blue = You; green = What you write down; blue = Other people and things.
 
 Boxes, nested as drawn:
-- **Blog post, 2009**: A new air filter saves fuel.
+- **Blog post, 2009** (Other people and things): A new air filter saves fuel.
 - **Correct** (You): true only in old cars
 - **A new air filter saves fuel in old cars only. (engine manuals)** (What you write down)
-- **Email, 2012**: Fill the tyre to the number on its side.
+- **Email, 2012** (Other people and things): Fill the tyre to the number on its side.
 - **Drop** (You): that number is the maximum
 - **At the end of the list, with the reason. (tyre maker)** (What you write down)
-- **Video, 2021**: Use the pressure on the label in the door frame.
+- **Video, 2021** (Other people and things): Use the pressure on the label in the door frame.
 - **Keep** (You): still true
 - **Use the pressure on the label in the door frame. (car maker)** (What you write down)
 
