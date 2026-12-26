@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="260" viewBox="0 0 960 260" role="img" aria-label="Two wrong beliefs about fuel use, each with what is true in it, why it fails and what to look at instead" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif">
+  <title>Two wrong beliefs about fuel use, each with what is true in it, why it fails and what to look at instead</title>
+  <defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6b7785"/></marker></defs>
+  <rect x="20" y="12" width="204" height="91" rx="12" fill="#e8ecf1" stroke="#8a97a6" stroke-width="2"/>
+  <text x="122" y="40.72" text-anchor="middle" font-size="16" font-weight="bold" fill="#1c2430"><tspan x="122" dy="0">The belief</tspan></text>
+  <text x="122" y="64.45" text-anchor="middle" font-size="15" fill="#1c2430"><tspan x="122" dy="0">"The dashboard shows my </tspan><tspan x="122" dy="19.5">exact fuel use."</tspan></text>
+  <rect x="258" y="12" width="204" height="91" rx="12" fill="#d8f0e0" stroke="#2e9e5b" stroke-width="2"/>
+  <text x="360" y="50.22" text-anchor="middle" font-size="16" font-weight="bold" fill="#1c2430"><tspan x="360" dy="0">What is true</tspan></text>
+  <text x="360" y="73.95" text-anchor="middle" font-size="15" fill="#1c2430"><tspan x="360" dy="0">It shows a number.</tspan></text>
+  <rect x="497" y="12" width="204" height="91" rx="12" fill="#d8f0e0" stroke="#2e9e5b" stroke-width="2"/>
+  <text x="599" y="40.72" text-anchor="middle" font-size="16" font-weight="bold" fill="#1c2430"><tspan x="599" dy="0">Why it fails</tspan></text>
+  <text x="599" y="64.45" text-anchor="middle" font-size="15" fill="#1c2430"><tspan x="599" dy="0">The car calculates it, </tspan><tspan x="599" dy="19.5">so it is an estimate.</tspan></text>
+  <rect x="736" y="12" width="204" height="91" rx="12" fill="#d8f0e0" stroke="#2e9e5b" stroke-width="2"/>
+  <text x="838" y="40.72" text-anchor="middle" font-size="16" font-weight="bold" fill="#1c2430"><tspan x="838" dy="0">Look instead</tspan></text>
+  <text x="838" y="64.45" text-anchor="middle" font-size="15" fill="#1c2430"><tspan x="838" dy="0">The litres you fill at </tspan><tspan x="838" dy="19.5">the pump.</tspan></text>
+  <path d="M 228 57.5 L 254 57.5" fill="none" stroke="#6b7785" stroke-width="2.6" marker-end="url(#ah)"/>
+  <path d="M 466 57.5 L 493 57.5" fill="none" stroke="#6b7785" stroke-width="2.6" marker-end="url(#ah)"/>
+  <path d="M 705 57.5 L 732 57.5" fill="none" stroke="#6b7785" stroke-width="2.6" marker-end="url(#ah)"/>
+  <rect x="20" y="119" width="204" height="91" rx="12" fill="#e8ecf1" stroke="#8a97a6" stroke-width="2"/>
+  <text x="122" y="147.72" text-anchor="middle" font-size="16" font-weight="bold" fill="#1c2430"><tspan x="122" dy="0">The belief</tspan></text>
+  <text x="122" y="171.45" text-anchor="middle" font-size="15" fill="#1c2430"><tspan x="122" dy="0">"A new air filter saves </tspan><tspan x="122" dy="19.5">fuel."</tspan></text>
+  <rect x="258" y="119" width="204" height="91" rx="12" fill="#d8f0e0" stroke="#2e9e5b" stroke-width="2"/>
+  <text x="360" y="157.22" text-anchor="middle" font-size="16" font-weight="bold" fill="#1c2430"><tspan x="360" dy="0">What is true</tspan></text>
+  <text x="360" y="180.95" text-anchor="middle" font-size="15" fill="#1c2430"><tspan x="360" dy="0">It did, in old cars.</tspan></text>
+  <rect x="497" y="119" width="204" height="91" rx="12" fill="#d8f0e0" stroke="#2e9e5b" stroke-width="2"/>
+  <text x="599" y="147.72" text-anchor="middle" font-size="16" font-weight="bold" fill="#1c2430"><tspan x="599" dy="0">Why it fails</tspan></text>
+  <text x="599" y="171.45" text-anchor="middle" font-size="15" fill="#1c2430"><tspan x="599" dy="0">A modern engine adjusts </tspan><tspan x="599" dy="19.5">the fuel to the air.</tspan></text>
+  <rect x="736" y="119" width="204" height="91" rx="12" fill="#d8f0e0" stroke="#2e9e5b" stroke-width="2"/>
+  <text x="838" y="147.72" text-anchor="middle" font-size="16" font-weight="bold" fill="#1c2430"><tspan x="838" dy="0">Look instead</tspan></text>
+  <text x="838" y="171.45" text-anchor="middle" font-size="15" fill="#1c2430"><tspan x="838" dy="0">The trips, the tyres </tspan><tspan x="838" dy="19.5">and the brakes.</tspan></text>
+  <path d="M 228 164.5 L 254 164.5" fill="none" stroke="#6b7785" stroke-width="2.6" marker-end="url(#ah)"/>
+  <path d="M 466 164.5 L 493 164.5" fill="none" stroke="#6b7785" stroke-width="2.6" marker-end="url(#ah)"/>
+  <path d="M 705 164.5 L 732 164.5" fill="none" stroke="#6b7785" stroke-width="2.6" marker-end="url(#ah)"/>
+  <rect x="20" y="236" width="16" height="16" rx="4" fill="#d8f0e0" stroke="#2e9e5b" stroke-width="2"/>
+  <text x="44" y="249" text-anchor="start" font-size="15" fill="#7f8b99">What you write down</text>
+</svg>

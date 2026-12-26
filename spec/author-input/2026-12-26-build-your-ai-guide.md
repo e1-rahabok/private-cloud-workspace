@@ -133,3 +133,20 @@ The author, 2026-12-26, wrote in the project chat, with three screenshots of the
 - The picture of the stages repeated the cards under it, so it is removed and the cards stay. The section is headed "From your experience to shared knowledge".
 - "What you need" and "Limits" stand inside that section, one heading level lower.
 - Written into R-CONTENT-033 and R-CONTENT-034 in isvara's [content.md](https://github.com/e1-rahabok/isvara/blob/main/requirements/content.md), R-SITE-026 in its [site.md](https://github.com/e1-rahabok/isvara/blob/main/requirements/site.md), and, for every page, the [writing rules](../../writing/README.md).
+
+## The author's review of the text and the colours
+
+The author, 2026-12-26, wrote in the thread of the guide, with three screenshots of the live pages (the front page, "One list from scattered sources" and "The order of your checks"):
+
+> Do you think it makes sense to make it more visual? I think it's a lot of texts.
+>
+> The color seems to be random. Different steps use different colors. Each color seems to be meaningless as 2 unrelated boxes can have the same color.
+
+**Result:**
+- One colour has one meaning on every page and in every picture of the guide: blue is you, orange is AI, green is what you write down. A box with none of the three meanings is grey. Purple is gone.
+- Every picture that uses a colour has a key with the same words, and a check fails on a colour outside the key.
+- Each page has two pictures: one shows its steps, and one shows the car mechanic's example, which was text or a table before.
+- The steps stand in cards. Each card says if you do the step alone or with AI, in the same two colours.
+- The text a page may hold goes from 400 words to 280, and a step has at most 35 words.
+- On the front page, arrows join the four stages and each page has its own small picture.
+- Written into R-CONTENT-033 and R-CONTENT-034 in isvara's [content.md](https://github.com/e1-rahabok/isvara/blob/main/requirements/content.md) and, for every drawing, the [writing rules](../../writing/README.md).
