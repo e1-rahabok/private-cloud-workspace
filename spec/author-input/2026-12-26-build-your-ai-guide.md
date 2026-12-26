@@ -53,5 +53,12 @@ The author, 2026-12-26, wrote: "The documentation that you are building is gener
 **Result:**
 - The steps, prompts and templates name no product and no term of information technology.
 - The worked example is an everyday one. A second, short example from Agent E2 stands apart, under its own label.
-- The first page is the one on scattered sources. The author reviews it before the other eight are written.
 - Written into R-CONTENT-034 in isvara's [content.md](https://github.com/e1-rahabok/isvara/blob/main/requirements/content.md).
+
+## All nine pages in one go
+
+Claude had planned to write one page and wait for the author's review of it. The author, 2026-12-26, wrote: "The other 8 should not be waiting for my feedback. You should have the whole plan. Understand the entire steps and pages, and then start the first one. What do you need from me?"
+
+**Result:**
+- The nine pages are planned as one chain, in which each page hands its result to the next, and all nine are written before the review.
+- The author reviews the guide once, on a preview address.
