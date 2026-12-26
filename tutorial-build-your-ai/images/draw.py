@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Draws the eleven infographics of the Build Your AI chapters, each in a wide and a narrow (phone) layout:
+"""Draws the nine pictures of the Build Your AI guide, each in a wide and a narrow (phone) layout:
 python3 draw.py (from this folder). The files follow the conventions of agent-e2's diagram_text.py (width and height
 on the root, boxes as rects, arrows as paths with a marker, bold titles), so tools/docs.py writes each picture's text twin.
 Boxes are light with dark text and the lines are mid grey, so a picture reads on a light and on a dark page."""
@@ -103,216 +103,213 @@ def add(name, title, wide, narrow):
     pics[name + '-narrow'] = finish_narrow(title, narrow)
 
 
-# 01
-def w01(p):
-    xs, w = row(p, [('Your knowledge', 'green', 'files a model reads'), ('Agent code', 'blue', 'decides the order'), ('Small open model', 'orange', 'reads and writes'), ('Answer', 'grey', 'names a file|for each claim')], gap=46, arrows=False)
-    p.text(xs[0] + w + 23, 133, '+', 30, True)
-    p.text(xs[1] + w + 23, 133, '+', 30, True)
-    p.arrow([(xs[2] + w + 4, 125), (xs[3] - 4, 125)])
-    p.text(480, 235, 'Your code calls the model and decides the order.', 17)
+# 01, what AI misses
+def w1(p):
+    xs, w = row(p, [('Twenty real|questions', 'grey', 'from people who|asked you'), ('General AI', 'orange', 'answers each one'), ('Your mark', 'purple', 'right, shallow|or wrong'), ('Your topics', 'green', 'shallow and|wrong answers')], y=65, h=125, gap=46)
+    p.text(480, 240, 'Leave out what AI already answers well.', 17)
 
 
-def n01(p):
-    ys, end = column(p, [('Your knowledge', 'green', 'files a model reads'), ('Agent code', 'blue', 'decides the order'), ('Small open model', 'orange', 'reads and writes'), ('Answer', 'grey', 'names a file for each claim')], arrows=False)
-    for y in ys[:2]:
-        p.text(NW // 2, y + 84 + 25, '+', 30, True)
-    p.arrow([(NW // 2, ys[2] + 88), (NW // 2, ys[3] - 4)])
-    return caption(p, end + 36, ['Your code calls the model', 'and decides the order.'])
+def n1(p):
+    ys, end = column(p, [('Twenty real questions', 'grey', 'from people who asked you'), ('General AI', 'orange', 'answers each one'), ('Your mark', 'purple', 'right, shallow or wrong'), ('Your topics', 'green', 'shallow and wrong answers')], h=78, gap=30)
+    return caption(p, end + 34, ['Leave out what AI', 'already answers well.'])
 
 
-add('01-small-model', 'Your knowledge, agent code and a small open model together produce an answer with a file for each claim', w01, n01)
+add('01-what-ai-misses', 'Twenty real questions go to AI, each answer is marked right, shallow or wrong, and the shallow and wrong ones become your topics', w1, n1)
 
 
-# 02
-def w02(p):
-    xs, w = row(p, [('Case', 'blue', 'question to facts'), ('Reading|plan', 'blue', 'which files'), ('Exact|tools', 'blue', 'numbers by code'), ('Model', 'orange', 'reads and writes'), ('Check', 'blue', 'compares answer|with your files')], y=70, h=110, gap=34, left=24, right=24)
-    p.text(480, 235, 'Code runs the blue stages. The model reads and writes.', 17)
+# 02, the map of the field: a verb on each arrow
+def labelled(p, pts, x, y, t, size=15):
+    p.arrow(pts)
+    p.text(x, y, t, size)
 
 
-def n02(p):
-    ys, end = column(p, [('1  Case', 'blue', 'question to facts'), ('2  Reading plan', 'blue', 'which files'), ('3  Exact tools', 'blue', 'numbers by code'), ('4  Model', 'orange', 'reads and writes'), ('5  Check', 'blue', 'compares the answer with your files')], h=78, gap=30)
-    return caption(p, end + 34, ['Code runs the blue stages.', 'The model reads and writes.'])
+def w2(p):
+    p.h = 420
+    p.box(30, 175, 170, 70, 'Weather', 'blue')
+    p.box(330, 20, 190, 64, 'Trips and driver', 'grey')
+    p.box(330, 120, 190, 64, 'Engine', 'grey')
+    p.box(330, 236, 190, 64, 'Tyres', 'grey')
+    p.box(330, 336, 190, 64, 'Brakes', 'grey')
+    p.box(740, 165, 190, 90, 'Fuel use', 'orange', 'what the owner notices')
+    labelled(p, [(202, 195), (328, 156)], 255, 160, 'cools')
+    labelled(p, [(202, 225), (328, 264)], 250, 272, 'softens')
+    labelled(p, [(202, 210), (738, 210)], 612, 204, 'thickens the air')
+    p.arrow([(425, 86), (425, 118)])
+    p.text(505, 108, 'keep it cold', 15)
+    labelled(p, [(522, 152), (738, 192)], 668, 146, 'burns more when cold')
+    labelled(p, [(522, 268), (738, 228)], 672, 284, 'harder to roll when soft')
+    labelled(p, [(522, 368), (835, 368), (835, 257)], 670, 356, 'hold the car back when they drag')
 
 
-add('02-path-of-an-answer', 'Five stages in a fixed order: case, reading plan, exact tools, model, check. Code runs four of them.', w02, n02)
+def n2(p):
+    p.box(40, 20, 180, 66, 'Weather', 'blue', size=21)
+    p.box(260, 20, 180, 66, 'Trips, driver', 'grey', size=21)
+    p.box(8, 175, 130, 66, 'Tyres', 'grey', size=21)
+    p.box(192, 175, 130, 66, 'Engine', 'grey', size=21)
+    p.box(342, 175, 130, 66, 'Brakes', 'grey', size=21)
+    p.box(110, 345, 260, 84, 'Fuel use', 'orange', 'what the owner notices', size=22, subsize=17)
+    p.arrow([(95, 88), (85, 173)])
+    p.text(48, 135, 'softens', 16)
+    p.arrow([(195, 88), (232, 173)])
+    p.text(242, 128, 'cools', 16)
+    p.arrow([(165, 88), (165, 343)])
+    p.text(210, 285, 'thickens', 16)
+    p.text(210, 305, 'the air', 16)
+    p.arrow([(350, 88), (290, 173)])
+    p.text(385, 135, 'keep it cold', 16)
+    p.arrow([(75, 243), (130, 343)])
+    p.text(48, 305, 'hard to roll', 16)
+    p.arrow([(262, 243), (262, 343)])
+    p.text(314, 300, 'burns more', 16)
+    p.arrow([(410, 243), (340, 343)])
+    p.text(425, 300, 'drag', 16)
+    return 440
 
 
-# 03
-def w03(p):
-    p.w, p.h = W, 270
-    row_items = [('Messy files', 'grey', 'you clean them|into source notes'), ('Knowledge|for the model', 'green', 'read by|the model'), ('Review copy', 'purple', 'you review|this copy')]
-    n, gap, left = 3, 70, 60
-    w = round((W - 2 * left - gap * (n - 1)) / n)
-    xs = [round(left + i * (w + gap)) for i in range(n)]
-    for x, it in zip(xs, row_items):
-        p.box(x, 30, w, 130, it[0], it[1], it[2], size=19, subsize=15.5)
-    mid = 95
-    p.arrow([(xs[0] + w + 4, mid), (xs[1] - 4, mid)])
-    p.arrow([(xs[1] + w + 4, mid), (xs[2] - 4, mid)])
-    p.arrow([(xs[1] + w // 2, 162), (xs[1] + w // 2, 190), (xs[0] + w // 2, 190), (xs[0] + w // 2, 162)], dashed=True)
-    p.text(480, 225, 'A wrong answer is traced back to its source.', 17)
-    p.text(480, 252, 'Clean your files first. A model repeats their mistakes.', 15)
+add('02-map-of-the-field', 'The map of a car mechanic: weather, trips, engine, tyres and brakes lead to fuel use, with a verb on each arrow', w2, n2)
 
 
-def n03(p):
-    ys, end = column(p, [('Messy files', 'grey', 'you clean them into source notes'), ('Knowledge for the model', 'green', 'read by the model'), ('Review copy', 'purple', 'you review this copy')], h=78, gap=30)
-    p.arrow([(BX + BW + 4, ys[1] + 39), (BX + BW + 22, ys[1] + 39), (BX + BW + 22, ys[0] + 39), (BX + BW + 4, ys[0] + 39)], dashed=True)
-    return caption(p, end + 36, ['A wrong answer is traced', 'back to its source.'])
-
-
-add('03-three-places', 'Three places of knowledge, each with one reader: messy files, knowledge for the model, review copy. Messy files are cleaned into source notes and extracted into knowledge; you review the review copy.', w03, n03)
-
-
-# 04
-def w04(p):
-    row(p, [('Messy files', 'grey', 'notes, slides,|old reports'), ('Sort and cut', 'grey', 'keep what|you trust'), ('Source note', 'grey', 'claims tied|to evidence'), ('Knowledge|files', 'green', 'one fact each')], y=75, h=120, gap=46)
-    p.text(480, 245, 'The note stays in the sources folder. The model never reads it.', 17)
-
-
-def n04(p):
-    ys, end = column(p, [('Messy files', 'grey', 'notes, slides, old reports'), ('Sort and cut', 'grey', 'keep what you trust'), ('Source note', 'grey', 'claims tied to evidence'), ('Knowledge files', 'green', 'one fact each')], h=78, gap=30)
-    return caption(p, end + 34, ['The note stays in the sources folder.', 'The model never reads it.'])
-
-
-add('04-messy-files', 'From messy files to a clean source note with evidence, then to knowledge files', w04, n04)
-
-
-# 05
-def w05(p):
-    row(p, [('Prose', 'green', 'the reason'), ('Misconception|line', 'purple', 'a wrong reading|and its fix'), ('Catalog row', 'blue', 'an exact number'), ('Numbered|steps', 'orange', 'the order|of checks')], y=70, h=130, gap=34, arrows=False)
-    p.text(480, 245, 'One fact in each bullet or row', 17)
-
-
-def n05(p):
-    ys, end = column(p, [('Prose', 'green', 'the reason'), ('Misconception line', 'purple', 'a wrong reading and its fix'), ('Catalog row', 'blue', 'an exact number'), ('Numbered steps', 'orange', 'the order of checks')], h=78, gap=22, arrows=False)
-    return caption(p, end + 34, ['One fact in each bullet or row'])
-
-
-add('05-forms', 'Four forms of knowledge: prose, misconception line, catalog row, numbered steps', w05, n05)
-
-
-# 07, tags and links
-def w06(p):
-    p.box(360, 85, 240, 100, 'Knowledge file', 'green', 'one metric or topic')
-    p.box(30, 40, 250, 80, 'Tags', 'blue', 'filter search')
-    p.box(30, 150, 250, 80, 'Links', 'purple', 'read together')
-    p.box(680, 40, 250, 80, 'Tag examples', 'blue', 'technology, object, layer', size=16)
-    p.box(680, 150, 250, 80, 'Link kinds', 'purple', 'same name, same meaning,|derived from, related', size=16, subsize=14)
-    p.arrow([(282, 80), (358, 120)])
-    p.arrow([(282, 190), (358, 150)])
-    p.arrow([(602, 120), (678, 80)])
-    p.arrow([(602, 150), (678, 190)])
-
-
-def n06(p):
-    ys, end = column(p, [('Knowledge file', 'green', 'one metric or topic'), ('Tags', 'blue', 'filter search: technology, object, layer'), ('Links', 'purple', 'read together: same name, same meaning,|derived from, related')], h=78, gap=30, arrows=False)
-    p.arrow([(NW // 2, ys[0] + 82), (NW // 2, ys[1] - 4)])
-    p.arrow([(BX - 4, ys[0] + 39), (20, ys[0] + 39), (20, ys[2] + 39), (BX - 4, ys[2] + 39)])
-    return end
-
-
-add('07-tags-links', 'A knowledge file carries tags that filter search and links that name the files read together', w06, n06)
-
-
-# 07, tags and links
-def w06(p):
-    p.box(360, 85, 240, 100, 'Knowledge file', 'green', 'one metric or topic')
-    p.box(30, 40, 250, 80, 'Tags', 'blue', 'filter search')
-    p.box(30, 150, 250, 80, 'Links', 'purple', 'read together')
-    p.box(680, 40, 250, 80, 'Tag examples', 'blue', 'technology, object, layer', size=16)
-    p.box(680, 150, 250, 80, 'Link kinds', 'purple', 'same name, same meaning,|derived from, related', size=16, subsize=14)
-    p.arrow([(282, 80), (358, 120)])
-    p.arrow([(282, 190), (358, 150)])
-    p.arrow([(602, 120), (678, 80)])
-    p.arrow([(602, 150), (678, 190)])
-
-
-def n06(p):
-    ys, end = column(p, [('Knowledge file', 'green', 'one metric or topic'), ('Tags', 'blue', 'filter search: technology, object, layer'), ('Links', 'purple', 'read together: same name, same meaning,|derived from, related')], h=78, gap=30, arrows=False)
-    p.arrow([(NW // 2, ys[0] + 82), (NW // 2, ys[1] - 4)])
-    p.arrow([(BX - 4, ys[0] + 39), (20, ys[0] + 39), (20, ys[2] + 39), (BX - 4, ys[2] + 39)])
-    return end
-
-
-add('07-tags-links', 'A knowledge file carries tags that filter search and links that name the files read together', w06, n06)
-
-
-# 06, the order of checks in a flow
-def wflow(p):
+# 03, one list
+def w3(p):
     p.h = 290
-    xs, w = row(p, [('Problem', 'blue', 'measure how slow|the car is'), ('Cause', 'orange', 'warning lights, settings,|recent repairs'), ('Closing', 'grey', 'all other repairs,|then known faults')], y=30, h=110, gap=70, left=60, right=60)
-    bx, bw = xs[0] + w // 2 - 40, xs[1] + w // 2 + 40 - (xs[0] + w // 2 - 40)
-    p.box(bx, 195, bw, 62, 'Engine flow', 'green', 'opened by the step called Engine', size=17, subsize=14)
-    p.arrow([(xs[0] + w // 2, 142), (xs[0] + w // 2, 193)], dashed=True)
-    p.arrow([(xs[1] + w // 2, 142), (xs[1] + w // 2, 193)], dashed=True)
+    for i, t in enumerate(['Blog posts', 'Videos and talks', 'Documents', 'Emails']):
+        p.box(30, 20 + i * 62, 200, 50, t, 'grey', size=17)
+        p.arrow([(232, 45 + i * 62), (328, 118 + i * 16)])
+    p.box(332, 85, 240, 115, 'One list of claims', 'green', 'each with its source|and its date')
+    for i, (t, c, s) in enumerate([('Keep', 'green', 'you still stand behind it'), ('Correct', 'blue', 'true under a condition'), ('Drop', 'purple', 'with the reason')]):
+        p.box(690, 20 + i * 84, 240, 68, t, c, s, size=18)
+        p.arrow([(574, 125 + i * 18), (688, 54 + i * 84)])
 
 
-def nflow(p):
-    ys, end = column(p, [('Problem', 'blue', 'measure how slow the car is'), ('Cause', 'orange', 'warning lights, settings, recent repairs'), ('Closing', 'grey', 'all other repairs, then known faults')], h=78, gap=30)
-    return caption(p, end + 36, ['The step called Engine', 'opens the engine flow.'])
+def n3(p):
+    ys, end = column(p, [('Your scattered sources', 'grey', 'posts, videos, documents, emails'), ('One list of claims', 'green', 'each with its source and its date'), ('Your decision', 'purple', 'keep, correct or drop')], h=84, gap=32)
+    return caption(p, end + 34, ['AI collects the claims.', 'You decide on each one.'])
 
 
-add('06-flow-order', 'The slow car flow in three parts, in order: problem, cause and closing. The step called Engine opens the engine flow.', wflow, nflow)
+add('03-one-list', 'Posts, videos, documents and emails become one list of claims, and you decide to keep, correct or drop each one', w3, n3)
 
 
-# 08, checks
-def w07(p):
-    row(p, [('Lint', 'purple', 'every merge'), ('Retrieval check', 'purple', 'right files found?|no model needed'), ('Benchmark', 'purple', 'whole system|answers correctly?')], y=65, h=120, gap=60)
-    p.text(480, 240, 'Run the free checks first. Run the benchmark before a release.', 17)
+# 04, the interview
+def w4(p):
+    row(p, [('A real case', 'grey', 'told aloud,|start to end'), ('The interviewer', 'orange', 'what did you see first?|what did you rule out?|when does the rule fail?'), ('Your experience', 'green', 'reasons, exceptions,|warning signs')], y=60, h=130, gap=60)
+    p.text(480, 240, 'The interviewer can be a curious beginner, or AI.', 17)
 
 
-def n07(p):
-    ys, end = column(p, [('1  Lint', 'purple', 'every merge'), ('2  Retrieval check', 'purple', 'right files found? no model needed'), ('3  Benchmark', 'purple', 'whole system answers correctly?')], h=84, gap=30)
-    return caption(p, end + 34, ['Run the free checks first.', 'Run the benchmark before a release.'])
+def n4(p):
+    ys, end = column(p, [('A real case', 'grey', 'told aloud, start to end'), ('The interviewer', 'orange', 'what did you see first?|what did you rule out?|when does the rule fail?'), ('Your experience', 'green', 'reasons, exceptions, warning signs')], h=112, gap=30)
+    return caption(p, end + 34, ['The interviewer can be', 'a curious beginner, or AI.'])
 
 
-add('08-checks', 'Three checks in order: lint on every merge, retrieval check without a model, benchmark of the whole system', w07, n07)
+add('04-interview', 'You tell a real case, an interviewer asks about it, and the answers hold your reasons, exceptions and warning signs', w4, n4)
 
 
-# 09, review
-def w08(p):
-    xs, w = row(p, [('Knowledge|file', 'green', 'status draft'), ('Your|review', 'purple', 'read as the|model sees it'), ('Reviewed', 'green', 'status reviewed')], y=50, h=110, gap=70)
-    p.arrow([(xs[2] + w // 2, 162), (xs[2] + w // 2, 215), (xs[0] + w // 2, 215), (xs[0] + w // 2, 162)], dashed=True)
-    p.text(480, 250, 'Trace a wrong answer to a missing fact, a retrieval miss or a model error.', 16)
+# 05, a wrong belief
+def w5(p):
+    row(p, [('The belief', 'purple', '"The dashboard shows|my exact fuel use."'), ('What is true', 'blue', 'It shows a number.'), ('Why it fails', 'orange', 'The car calculates it,|so it is an estimate.'), ('Look instead', 'green', 'at the litres you|fill at the pump')], y=60, h=125, gap=44)
+    p.text(480, 235, 'A belief without a reason beside it stays out.', 17)
 
 
-def n08(p):
-    ys, end = column(p, [('Knowledge file', 'green', 'status draft'), ('Your review', 'purple', 'read as the model sees it'), ('Reviewed', 'green', 'status reviewed')], h=78, gap=30)
-    p.arrow([(BX + BW + 4, ys[2] + 39), (BX + BW + 22, ys[2] + 39), (BX + BW + 22, ys[0] + 39), (BX + BW + 4, ys[0] + 39)], dashed=True)
-    return caption(p, end + 34, ['Trace a wrong answer to a', 'missing fact, a retrieval miss', 'or a model error.'])
+def n5(p):
+    ys, end = column(p, [('The belief', 'purple', '"The dashboard shows|my exact fuel use."'), ('What is true', 'blue', 'It shows a number.'), ('Why it fails', 'orange', 'The car calculates it,|so it is an estimate.'), ('Look instead', 'green', 'at the litres you|fill at the pump')], h=94, gap=28)
+    return caption(p, end + 34, ['A belief without a reason', 'beside it stays out.'])
 
 
-add('09-review', 'Review loop: a knowledge file is read as the model sees it, reviewed, and you trace a wrong answer back to the source', w08, n08)
+add('05-wrong-belief', 'A wrong belief in four parts: the belief in quotation marks, what is true in it, why it fails, and what to look at instead', w5, n5)
 
 
-# 10, model
-def w09(p):
-    row(p, [('Knowledge', 'green', 'stays'), ('Agent code', 'blue', 'stays'), ('Open-weight|model', 'orange', 'not fine-tuned,|swap for a better one')], y=65, h=120, gap=60, arrows=False)
-    p.text(480, 240, 'Same files, same code, a different model', 17)
+# 06, the order of the checks
+def w6(p):
+    xs, w = row(p, [('1  Measure', 'blue', 'how much more fuel?'), ('2  Ask', 'orange', 'shorter trips?|colder weather?'), ('3  Look', 'orange', 'soft tyre?|a brake that drags?'), ('4  Read', 'orange', 'engine fault codes')], y=45, h=110, gap=44)
+    p.box(xs[0], 205, W - 60, 52, 'The search ends at the first check that explains the problem', 'green', size=17)
+    for x in xs:
+        p.arrow([(x + w // 2, 157), (x + w // 2, 203)], dashed=True)
 
 
-def n09(p):
-    ys, end = column(p, [('Knowledge', 'green', 'stays'), ('Agent code', 'blue', 'stays'), ('Open-weight model', 'orange', 'not fine-tuned, swap for a better one')], h=78, gap=22, arrows=False)
-    return caption(p, end + 34, ['Same files, same code,', 'a different model'])
+def n6(p):
+    ys, end = column(p, [('1  Measure', 'blue', 'how much more fuel?'), ('2  Ask', 'orange', 'shorter trips? colder weather?'), ('3  Look', 'orange', 'soft tyre? a brake that drags?'), ('4  Read', 'orange', 'engine fault codes')], h=78, gap=30)
+    return caption(p, end + 34, ['The search ends at the first check', 'that explains the problem.'])
 
 
-add('10-model', 'Three layers: knowledge and agent code stay, the open model can be swapped for a better one', w09, n09)
+add('06-order-of-checks', 'Four checks in order: measure the fuel use, ask about trips and weather, look at tyres and brakes, read the engine fault codes', w6, n6)
 
 
-# 11, first base
-def w10(p):
-    xs, w = row(p, [('Ten|questions', 'grey'), ('One source|note', 'grey'), ('Knowledge|files', 'green'), ('Lint', 'purple'), ('Ask the|ten', 'orange'), ('Fix at the|source', 'grey')], y=80, h=100, gap=22, left=20, right=20)
-    p.arrow([(xs[5] + w // 2, 182), (xs[5] + w // 2, 225), (xs[1] + w // 2, 225), (xs[1] + w // 2, 182)], dashed=True)
-    p.text(480, 262, 'Repeat until the ten answers hold', 16)
+# 07, the form
+def w7(p):
+    p.h = 290
+    p.box(30, 80, 210, 120, 'Your lists', 'grey', 'claims, wrong beliefs|and checks')
+    p.arrow([(244, 140), (346, 140)])
+    p.box(350, 75, 250, 130, 'Fuel use of a car', 'green', 'one topic, one fact on each line,|one word for each idea', size=18, subsize=14)
+    p.box(690, 30, 240, 80, 'Engine', 'green', 'its own file', size=18)
+    p.box(690, 170, 240, 80, 'Tyres', 'green', 'its own file', size=18)
+    p.arrow([(602, 115), (688, 75)])
+    p.arrow([(602, 165), (688, 205)])
+    p.text(645, 145, 'links', 15)
 
 
-def n10(p):
-    ys, end = column(p, [('1  Ten questions', 'grey'), ('2  One source note', 'grey'), ('3  Knowledge files', 'green'), ('4  Lint', 'purple'), ('5  Ask the ten', 'orange'), ('6  Fix at the source', 'grey')], h=56, gap=26)
-    p.arrow([(BX + BW + 4, ys[5] + 28), (BX + BW + 22, ys[5] + 28), (BX + BW + 22, ys[1] + 28), (BX + BW + 4, ys[1] + 28)], dashed=True)
-    return caption(p, end + 34, ['Repeat until the ten answers hold'])
+def n7(p):
+    ys, end = column(p, [('Your lists', 'grey', 'claims, wrong beliefs and checks'), ('Fuel use of a car', 'green', 'one topic, one fact on each line,|one word for each idea')], h=96, gap=34)
+    p.box(20, end + 60, 205, 74, 'Engine', 'green', 'its own file', size=20, subsize=16)
+    p.box(255, end + 60, 205, 74, 'Tyres', 'green', 'its own file', size=20, subsize=16)
+    p.arrow([(190, end + 4), (125, end + 56)])
+    p.arrow([(290, end + 4), (355, end + 56)])
+    p.text(240, end + 40, 'links', 16)
+    return end + 134
 
 
-add('11-first-base', 'Six steps of a first knowledge base: ten questions, one source note, knowledge files, lint, ask, fix at the source', w10, n10)
+add('07-form', 'Your claims, wrong beliefs and checks become small files, each with one topic and one fact on each line, joined by links', w7, n7)
+
+
+# 08, the review loop
+def w8r(p):
+    xs, w = row(p, [('Read the file', 'purple', 'lost conditions:|when, only, unless'), ('Ask again', 'orange', 'the questions|from page 1'), ('Find the cause', 'purple', 'missing, wrong,|unused or misread'), ('Correct|the file', 'green')], y=45, h=110, gap=44)
+    p.arrow([(xs[3] + w // 2, 157), (xs[3] + w // 2, 205), (xs[1] + w // 2, 205), (xs[1] + w // 2, 159)], dashed=True)
+    p.text(480, 245, 'Correct the file, then ask the questions again.', 17)
+
+
+def n8r(p):
+    ys, end = column(p, [('Read the file', 'purple', 'lost conditions: when, only, unless'), ('Ask again', 'orange', 'the questions from page 1'), ('Find the cause', 'purple', 'missing, wrong, unused or misread'), ('Correct the file', 'green')], h=78, gap=30)
+    p.arrow([(BX + BW + 4, ys[3] + 39), (BX + BW + 22, ys[3] + 39), (BX + BW + 22, ys[1] + 39), (BX + BW + 4, ys[1] + 39)], dashed=True)
+    return caption(p, end + 34, ['Correct the file, then ask', 'the questions again.'])
+
+
+add('08-review', 'A review loop: read the file, ask the questions again, find the cause of a wrong answer, correct the file, and ask again', w8r, n8r)
+
+
+# 09, in public
+def w9p(p):
+    p.h = 290
+    xs, w = row(p, [('A visitor', 'grey', 'asks a question'), ('Your website', 'blue', 'finds the matching|passages'), ('AI service', 'orange', 'writes from|the passages'), ('The answer', 'grey', 'names the file')], y=30, h=100, gap=50)
+    p.box(xs[1], 200, w, 66, 'Your files', 'green', 'public, with your name')
+    p.arrow([(xs[1] + w // 2, 198), (xs[1] + w // 2, 132)])
+    p.arrow([(xs[3] + w // 2, 132), (xs[3] + w // 2, 233), (xs[1] + w + 4, 233)], dashed=True)
+    p.text(690, 222, 'the visitor can open the file', 15)
+
+
+def n9p(p):
+    ys, end = column(p, [('A visitor', 'grey', 'asks a question'), ('Your website', 'blue', 'finds the matching passages'), ('AI service', 'orange', 'writes from the passages'), ('The answer', 'grey', 'names the file'), ('Your files', 'green', 'public, with your name')], h=74, gap=30)
+    return caption(p, end + 34, ['The visitor can open the file', 'behind the answer.'])
+
+
+add('09-in-public', 'A visitor asks on your website, the matching passages from your files go to an AI service, and the answer names its file', w9p, n9p)
+
+
+# the framework, for the page that opens the guide
+STAGES = [('Find', 'blue', '1  What AI does not have|2  The map of your field'), ('Recall', 'orange', '3  One list of claims|4  Unwritten experience'), ('Shape', 'purple', '5  The wrong beliefs|6  The order of checks|7  A form for AI'), ('Share', 'green', '8  Your review|9  Files and answers')]
+
+
+def w0(p):
+    xs, w = row(p, STAGES, y=40, h=130, gap=40, left=20, right=20)
+    p.arrow([(xs[3] + w // 2, 172), (xs[3] + w // 2, 220), (xs[0] + w // 2, 220), (xs[0] + w // 2, 174)], dashed=True)
+    p.text(480, 255, 'Then the next topic', 17)
+
+
+def n0(p):
+    ys, end = column(p, STAGES, h=108, gap=30)
+    p.arrow([(BX + BW + 4, ys[3] + 54), (BX + BW + 22, ys[3] + 54), (BX + BW + 22, ys[0] + 54), (BX + BW + 4, ys[0] + 54)], dashed=True)
+    return caption(p, end + 34, ['Then the next topic'])
+
+
+add('framework', 'Four stages, nine pages: find, recall, shape and share, and then the next topic', w0, n0)
 
 for name, pic in pics.items():
     open(f'{name}.svg', 'w').write(pic.svg())
