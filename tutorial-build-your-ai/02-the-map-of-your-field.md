@@ -60,7 +60,7 @@ These questions lead people to fuel use:
 
 ## A lesson from Agent E2
 
-Iwan's books look at the same measurement from three directions: the thing you measure, the technology inside it, and the job you're doing. A set of folders can follow only one of them. In Agent E2 each file stands in one place, and [links lead to it from the other directions](https://github.com/e1-rahabok/agent-e2/blob/main/project/knowledge-rules/placement.md#slices).
+In a private cloud, you can come to the same measurement from three directions: the thing you measure, the technology inside it, and the job you're doing. A set of folders can follow only one of them. In Agent E2 each file stands in one place, and [links lead to it from the other directions](https://github.com/e1-rahabok/agent-e2/blob/main/project/knowledge-rules/placement.md#slices).
 
 ## Tips
 

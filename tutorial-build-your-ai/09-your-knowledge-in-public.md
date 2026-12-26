@@ -53,7 +53,7 @@ A visitor types that the car drinks petrol since they moved house. The answer sa
 
 ## A lesson from Agent E2
 
-[All the knowledge files](https://github.com/e1-rahabok/agent-e2/tree/main/ai-knowledge) of Agent E2 are public, each with its status, and its rules ask for [a file behind each claim](https://github.com/e1-rahabok/agent-e2/blob/main/harness/AGENT.md). Iwan puts it this way: "How will people trust if they can't see how it's done?"
+[All the knowledge files](https://github.com/e1-rahabok/agent-e2/tree/main/ai-knowledge) of Agent E2 are public, each with its status, and its rules ask for [a file behind each claim](https://github.com/e1-rahabok/agent-e2/blob/main/harness/AGENT.md). People can't trust an answer when they can't see how it was made.
 
 ## Tips
 

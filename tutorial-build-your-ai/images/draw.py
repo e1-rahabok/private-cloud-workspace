@@ -293,24 +293,6 @@ def n9p(p):
 add('09-in-public', 'A visitor asks on your website, the matching passages from your files go to an AI service, and the answer names its file', w9p, n9p)
 
 
-# the framework, for the page that opens the guide
-STAGES = [('Find', 'blue', '1  What AI does not have|2  The map of your field'), ('Recall', 'orange', '3  One list of claims|4  Unwritten experience'), ('Shape', 'purple', '5  The wrong beliefs|6  The order of checks|7  A form for AI'), ('Share', 'green', '8  Your review|9  Files and answers')]
-
-
-def w0(p):
-    xs, w = row(p, STAGES, y=40, h=130, gap=40, left=20, right=20)
-    p.arrow([(xs[3] + w // 2, 172), (xs[3] + w // 2, 220), (xs[0] + w // 2, 220), (xs[0] + w // 2, 174)], dashed=True)
-    p.text(480, 255, 'Then the next topic', 17)
-
-
-def n0(p):
-    ys, end = column(p, STAGES, h=108, gap=30)
-    p.arrow([(BX + BW + 4, ys[3] + 54), (BX + BW + 22, ys[3] + 54), (BX + BW + 22, ys[0] + 54), (BX + BW + 4, ys[0] + 54)], dashed=True)
-    return caption(p, end + 34, ['Then the next topic'])
-
-
-add('framework', 'Four stages, nine pages: find, recall, shape and share, and then the next topic', w0, n0)
-
 for name, pic in pics.items():
     open(f'{name}.svg', 'w').write(pic.svg())
 print(len(pics), 'pictures')

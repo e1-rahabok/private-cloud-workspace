@@ -27,6 +27,7 @@ The general writing rules of every repository of Private Cloud Manager, held onc
 - Quotation marks only for verbatim text.
 - A document states the rule and does not say who ruled it or when. No "the author decided on <date>", "said", "ordered" or "approved on <date>", and no dated quote of a ruling, and no date used as a source label inside a sentence ("The author's drawing of 2026-12-23 sets two times." becomes "The drawing sets two times."). Neither the reader nor the model needs the date. The ruling, word for word with its date, lives in [spec/author-input/](../spec/author-input); a requirement names it by its ID in its Source line. Dated records keep their dates: author input, answered questions, a decision log, QA reports, and vendor document revisions.
 - No tagline: a short line that sets one counted group beside another, such as "Six parts, one body of knowledge", "Many questions, one answer" or "One book. Three paths.", and no two verbs joined by "&" or chained with arrows ("Measure & operate"), reads as a poster. Write the fact: what the thing is, what it holds or what the reader does with it.
+- A page for a visitor says what the visitor gets. It holds no credential of its author: no years of experience, no list of works, no praise of what the author built.
 - Every file reference is a link, and every ID is given its meaning or a glossary link on first use.
 - The flagged phrases of generated text, each with its plain replacement: [flagged-phrases.yaml](flagged-phrases.yaml).
 
@@ -37,6 +38,8 @@ The rules for titles, headings and tables hold for documents for people and for 
 - Titles and headings are noun phrases that name the topic, as in a reference book: "Sub-metric formulas" names a topic, where "How each sub-metric is calculated" asks a question.
 - No questions, no openers How, Why, What, When, Where, Which or Who, no commands and no claims in a heading. A claim is a fact: it goes in a bullet under the heading.
 - Agent E2 is named as the assistant that answers a visitor's question, and nowhere as the speaker of content. No heading, label or sentence says that Agent E2 says, thinks, knows, recommends or advises; a source is a link titled by the file (E1, 2026-12-03, R-CONTENT-027 in isvara). The phrases are the list `speaker_phrases` in [flagged-phrases.yaml](flagged-phrases.yaml), read by isvara's `check:agent-labels` in the page code and in the built pages.
+- A title or heading says something that matters to the reader. It holds no count of pages, parts, steps or stages ("The guide in nine pages").
+- A section that is part of another stands under it, one heading level lower. Two sections share a level only when neither belongs to the other.
 - At most 8 words in a title and 9 in a heading; words in parentheses do not count.
 - Tables have short cells, about 12 words and at most 16, and at most 4 columns when cells hold text; a table of numbers can have more. A row with a long explanation becomes one bullet block: a bold item, one sub-bullet per field.
 

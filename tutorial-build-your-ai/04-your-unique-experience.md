@@ -1,4 +1,4 @@
-# The experience you never wrote down
+# Your unique experience
 
 ![You tell a real case. An interviewer asks what you saw first, what you ruled out and when the rule fails. The answers become reasons, exceptions and warning signs.](images/04-interview.svg)
 
@@ -54,7 +54,7 @@ A customer's car used far more fuel for each 100 kilometres than the year before
 
 ## A lesson from Agent E2
 
-Iwan had already written his book when he started on Agent E2. It was not enough. [More than 240 written questions](https://github.com/e1-rahabok/agent-e2/blob/main/project/author-questions-resolved.md) followed, and most of them have his answer. Several answers name a condition. After giving a rule of thumb, he added: "It depends on the metric."
+Agent E2 began with a finished book, and the book was not enough. [More than 240 written questions](https://github.com/e1-rahabok/agent-e2/blob/main/project/author-questions-resolved.md) followed, and most of them now have an answer. Several answers name a condition. One gives a rule of thumb and then adds: "It depends on the metric."
 
 ## Tips
 
