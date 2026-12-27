@@ -13,7 +13,7 @@ Source: DESIGN-38; DESIGN-5 (every contract has a check); the author, 2026-12-19
 - Then the file parses to the four lists of R-E2-041: `answered_with_flow`, `answered_from_knowledge`, `thin` and `outside_scope`, with the fields that requirement names
 - And every flow file of agent-e2 has exactly one entry in `answered_with_flow`
 - And every entry names a flow that exists
-- And every flow id that PCM, isvara.io or the PCM-Adapter names in its code or specification is an entry of the file
+- And every flow id that PCM or the PCM-Adapter names in its code or specification is an entry of the newest file, and every flow id that isvara.io names is an entry of the file at the commit of isvara's export pin (R-E2-098)
 - And the check is run by [contract-checks/run_all.py](../../contract-checks/run_all.py) and prints the counts of entries and flows
 - And a change to the scope file follows "Changing a contract" in the [system design](../design/system.md#changing-a-contract): the owner adds the new shape, each consumer moves, then the old shape goes
 
@@ -54,6 +54,7 @@ Source: the author, 2026-12-24: "So we update isvara.io in a single shot" ([reco
 - And it compares the names in every other repository with the newest scope file, as before
 - And the check prints the pinned commit it used for isvara, and the number of flows isvara names that the newest scope file no longer lists, as information that the next pin update has to clear
 - And when the pin names a commit the clone does not hold, the check fails with that message, and never falls back to the newest scope file
+- And both ways of getting agent-e2 hold that commit: the workflow [cross-repo.yml](../../.github/workflows/cross-repo.yml) fetches it after the shallow checkout, and `run_all.py` fetches it when it clones; the workflow change merges in its own pull request before the check change, so the check never runs on a clone that lacks the commit
 - And after the one update, when the pin names the newest commit, the two comparisons are the same
 
 Milestone: M4.
@@ -62,3 +63,4 @@ Test scenarios:
 - T-E2-098a (anywhere, automated by `test_agent_e2_scope.py` in contract-checks, to write): a fixture isvara file names a flow that the pinned scope file lists and the newest one does not, and the check passes and prints the count. The test fails if the check fails it.
 - T-E2-098b (anywhere, the same test): a fixture isvara file names a flow that neither the pinned nor the newest scope file lists, and the check fails.
 - T-E2-098c (anywhere, the same test): a pin that names a commit the clone lacks fails the check, and a fixture file in private-cloud-manager that names a flow only the pinned file lists still fails.
+- T-E2-098d (anywhere, run on GitHub after the build merges): isvara's `cross-repo / checks` run on `main` is green with the pin unchanged, and the run's log shows the pinned commit and the count of names the next update has to clear. The scenario fails if the run is red or the log lacks either.
