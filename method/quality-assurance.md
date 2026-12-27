@@ -8,6 +8,7 @@ Core: [CLAUDE.md](../CLAUDE.md). Read before testing a build.
 - Open the result where its user will: a page in a real browser at its preview address, a document as the repository's website shows it, a public address with no sign-in.
 - For each requirement: read its `Why:` line, and fail the build when it passes its check without serving that reason.
 - For each domain fact the change states (a number, a threshold band, a term, a diagram label): find it in the Agent E2 knowledge file the hand-off names. Write one row per fact with the file, the section and the quoted line. A fact with no file behind it fails the build. When the file and the author's original disagree: stop and report the conflict to the architect ([replies-and-questions.md](replies-and-questions.md), section Stop and ask), and decide nothing.
+- For each diagram the change adds or edits: open it as rendered, at the size its reader sees, and write one row listing every box label as read. Fail the build when two boxes of one diagram carry the same label, or when a box that links to another flow looks like a step of this flow (it needs its own shape and no step number). A check of the source text alone is not this row.
 - Search every repository for the fact the change replaces, in any wording.
 - Search every repository for each new rule. Fail a second copy, except of CLAUDE.md.
 - Read the whole change. Fail it for work outside the hand-off, a weakened, skipped or deleted test, a credential or a private address.
