@@ -33,3 +33,12 @@ The author, 2026-12-27, in the project thread, after the executor build (agent-e
 - The M4 line of ROADMAP.md moves to the section After release 1.0 as an outstanding item, with the finding: the steps are right (208 of 208 with it, 206 of 208 without), the final answer loses detail (0.86 to 0.89 with it, 0.93 without, on 16 new QA questions), three wordings of the answer step were tried, and an untested idea is to write today's answer first and then check it against the decided steps (about US$5, a requirement change). Revisit if a smaller local model is chosen.
 - The question how often the Ask screen reads the job (every 10 seconds today) is moot while the executor is parked. It stays with the outstanding item and is not asked again until the executor returns.
 - Not in force until the pull requests merge.
+
+## Fourth input: the read interval, for when the executor returns
+
+The author, 2026-12-27, in the project thread, answering Claude's three options for how often the Ask screen reads the job (A: every 2 seconds and Agent E2 also lists the finished phases; B: every 2 seconds only; C: keep 10 seconds): "How about A but every 4 seconds?"
+
+**Result:**
+- When the executor returns, the Ask screen reads the job every 4 seconds while it runs (today R-ASK-002 says every 10 seconds, and it stays so while the executor is parked), and the job report also lists the phases already finished, so a skipped read still shows every phase.
+- It is recorded with the parked item in ROADMAP.md, in R-E2-096 and in R-ASK-014. R-ASK-002 and R-E2-007 do not change now.
+- Not in force until the pull requests merge.
