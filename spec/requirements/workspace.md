@@ -1048,7 +1048,7 @@ Milestone: M4.
 - And no sentence describes the page's own layout, the order of its parts or how to use it ("at the left", "below", "one page for each lesson", "in a teaching order")
 - And a sentence of the page's own text has at most 25 words, and 20 is the aim (Claude's design, in round 10); a longer one is split or cut
 - And the page holds no filler word of the list `page_phrases` in [flagged-phrases.yaml](../../writing/flagged-phrases.yaml), which gains these words in the last pull request of the page groups and not before, so that isvara's build passes while the pages are fixed (the words "simply", "easily" and "actually" and their kind)
-- And a sentence of eight words or more that stands on three pages or more is cut or kept on the page that needs it
+- And a sentence of eight words or more that stands on three pages or more is cut or kept on the page that needs it; the colour key in the text version of a picture is a label and may repeat, because every picture names its own colours (R-WS-052)
 - And the check `check:page-brevity` fails the build with the page, the line and the rule; a file of allowed exceptions names each existing page and its count, and each pull request that fixes a page lowers it, until it is empty
 - And a reader, not a pattern, judges what no pattern finds: QA reads each changed page as its reader and lists each line that adds nothing
 
