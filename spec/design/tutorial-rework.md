@@ -2,23 +2,25 @@
 
 The review of every chapter of the [tutorial](../../tutorial), the rules for the rewrite and the placement of the drawings. It serves [R-WS-042](../requirements/workspace.md). IDs are explained in the [glossary](../glossary.md).
 
+The chapters had numbers when this review was written. Since 2026-12-27 they have none, and six steps lead to them (R-WS-052). The numbers below stand for the chapters in this order: The limits of small chats (1), The method, The map, Goals and scope, The interview, Constraints, assumptions, risks and dependencies (6), Requirements and acceptance criteria, Design, Seams and owners, Test plan and traceability, Checks (11), Slices and sessions, Working with the agent, Names and vocabulary, Trust in AI-written content, Case study log (16), Your first project, Signs of failure, From three roles to many agents, Making it public (20).
+
 ## Reasons for the review
 
 The author found that the tutorial holds project history, repeats a list on its contents page, shows few drawings and still reads as generated text ([record](../author-input/interview-round-8.md), section The tutorial: pictures, no project history, plain language). A pass that fixes only the quoted lines leaves the pattern. This review reads all 20 chapters, the README and the teaching guide, and sets one rule for each fault.
 
 ## Rules for the rewrite
 
-- **One example.** Every chapter uses the invented inventory export of chapter 17: a script that writes a CSV of the virtual machines, and a dashboard that reads it. The reader sees one small system grow from map to released work.
+- **One example.** Every chapter uses the invented inventory export of the chapter Your first project: a script that writes a CSV of the virtual machines, and a dashboard that reads it. The reader sees one small system grow from map to released work.
 - **No history.** A chapter holds no date, no amount of money, no count from this project's work, no quotation from the author and no story of what this project did. Chapter 16 holds the history, says so in its first lines, and no step of the method needs it.
-- **Links to the real files stay.** A reader can still open this project's files as worked examples. They sit in one table in chapter 17 and in a line at the end of a chapter, and are no story.
+- **Links to the real files stay.** A reader can still open this project's files as worked examples. They sit in one table in that chapter and in a line at the end of a chapter, and are no story.
 - **Plain sentences.** The reader is a VMware administrator who is no developer. A sentence states a fact or gives an instruction, in the active voice, with the thing named before what it does. No sentence names a plan, a chapter or a section before saying what it holds.
 - **Short.** A sentence has at most 40 words and a chapter averages at most 22. A chapter is as long as its steps need: about 20,000 words in all, down from about 48,000.
 - **Pictures where they teach faster.** A drawing is drawn by [`tools/diagrams.py`](../../tools/diagrams.py), shows a mechanism, a choice or a sequence, and names nothing of this project.
 
 ## The contents page
 
-- The page `/how-its-built` on the parallel site shows the method as one infographic: the specification written once, then the loop run for each piece of work, with the person, the architect, the implementer and QA marked. Each step links to its chapter.
-- It holds no list of the chapters. The sidebar is the one list.
+- The page `/how-its-built` shows the six steps, each with a link to its page and to its chapters (R-WS-052).
+- The cards of the steps are the one list of chapters on this page, so it has no sidebar. On every other page the sidebar lists the six steps, with the chapters of the current step.
 - The page is a component of the site's code. It reads at 375 pixels as a column of steps with no sideways scroll.
 
 ## Findings and actions
@@ -52,7 +54,7 @@ The author found that the tutorial holds project history, repeats a list on its 
 
 | Chapter | Drawing | Shows |
 |---|---|---|
-| Start here | tutorial-steps | The method: specification once, then the loop |
+| Start here | tutorial-six-steps | The six steps (R-WS-052) |
 | 1 | tutorial-problems | Five problems and what fixes each |
 | 2 | tutorial-routing | Where each kind of statement goes |
 | 3 | tutorial-map | A sample map with today and planned apart |
@@ -73,7 +75,7 @@ Existing drawings stay where they are: the three sessions and approval and revie
 
 ## Checks
 
-- [`tools/tutorial_check.py`](../../tools/tutorial_check.py) fails project history outside chapter 16, sentences over the length limits, the patterns of `tutorial_phrases` in [flagged-phrases.yaml](../../writing/flagged-phrases.yaml), and a marked chapter without its drawing.
+- [`tools/tutorial_check.py`](../../tools/tutorial_check.py) fails project history outside the case log, sentences over the length limits, the patterns of `tutorial_phrases` in [flagged-phrases.yaml](../../writing/flagged-phrases.yaml), and a marked chapter without its drawing.
 - [`tools/style.py`](../../tools/style.py) and [`tools/docs.py`](../../tools/docs.py) keep checking the headings, the tables and the text under each drawing.
 - QA reads every chapter as its reader; no pattern finds a slogan.
 

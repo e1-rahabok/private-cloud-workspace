@@ -74,7 +74,7 @@ B1 to B5 run after each other. B2 and B3 may swap. B5 runs last, because it meas
   - Requirements: R-WS-031, R-WS-032.
   - Tests: the scenarios of each.
   - Needs the author: Nothing.
-- **W3** (private-cloud-workspace, after release 1.0): The tutorial: every rule in force, the rules template, chapter 17 that runs the whole loop with QA.
+- **W3** (private-cloud-workspace, after release 1.0): The tutorial: every rule in force, the rules template, the chapter Your first project that runs the whole loop with QA.
   - Requirements: R-WS-034, R-WS-035.
   - Tests: the scenarios of each.
   - Needs the author: The author's review of the tutorial stays open in M3.6.

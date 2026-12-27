@@ -22,7 +22,7 @@ REPOS = ["agent-e2", "PCM-Adapter", "private-cloud-manager", "isvara"]
 
 SECTION_REF = re.compile(r"(CLAUDE(?:-PROJECT)?\.md)(?:\]\((?!http)[^)]*\))?`?,? section ([A-Z][A-Za-z ]+?)(?=[ ,.;:)]| and |$)")
 SCANNED = ["method", "spec/requirements", "spec/design", "tutorial"]
-SKIPPED = {"rules-trim-proposal.md", "rules-trim-map.md", "16-case-study.md"}  # records of the trim itself
+SKIPPED = {"rules-trim-proposal.md", "rules-trim-map.md", "case-study.md"}  # records of the trim itself
 
 
 def stale_sections(root: Path = ROOT) -> list[str]:

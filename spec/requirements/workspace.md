@@ -302,7 +302,7 @@ Milestone: M3.6.
 - And each sign that the method is failing comes with the question the person asks the agent and the rule or check that prevents it
 - And a gap that this project's work shows in a step changes that step, in the same change that records the event in the case log
 - And the tutorial shows each step in this order: the person gives input or approves; the architect updates the specification and hands off; the implementer builds and asks for QA; QA tests the build against the requirements and the test plan, shows its proof, and sends it back when a test fails; the implementer merges; the architect marks the step done and reports what QA saw; the person may review it
-- And the tutorial names three roles, in order: architect, implementer and QA (quality assurance); chapters 2, 13 and 18 each say what QA is and does, and the setup gives QA's hand-off beside the implementer's: the requirement IDs, their test scenario IDs, the specification commit, the checks to pass, what the person will open, and how to report
+- And the tutorial names three roles, in order: architect, implementer and QA (quality assurance); the chapters The method, Working with the agent and Signs of failure each say what QA is and does, and the setup gives QA's hand-off beside the implementer's: the requirement IDs, their test scenario IDs, the specification commit, the checks to pass, what the person will open, and how to report
 - And wherever the tutorial says who acts with the person, it names the role: the person talks only to the architect, and the implementer and QA reach the person only through the architect's report
 - And a chapter shows how to grow from two sessions to many agents, each in one role: what the person keeps, the conditions that must hold before the person steps back, the order in which to add agents, and the signs that the person stepped back too early; a report of many agents is input to it, and the chapter states no number of agents as a goal
 - And four drawings show what text shows poorly: the steps in order, the three sessions joined by their hand-offs, approval and review around one step with QA between the build and the merge, and many agents around one specification; each is drawn by [`tools/diagrams.py`](../../tools/diagrams.py) with its text underneath (R-WS-004), and names nothing of this project; [R-WS-042](#r-ws-042-the-tutorial-teaches-the-method-in-plain-words-with-pictures-and-holds-no-project-history) adds the drawings of the other chapters
@@ -311,7 +311,7 @@ Test scenarios:
 - T-WS-017a (anywhere, a fresh reviewer in a new session given only the tutorial): sets up a new project from the README's steps and the setup section alone, and lists every step that needed this project's files; the list is empty.
 - T-WS-017b (anywhere, a fresh reviewer): every sign of failure names its question and a rule in [templates/CLAUDE.md](../../tutorial/templates/CLAUDE.md) or a check that a reader can copy.
 - T-WS-017c (anywhere, automated by [tools/docs.py](../../tools/docs.py) on every pull request, which reads each drawing as strict XML): the four drawings are well-formed, and the text under each equals the drawing.
-- T-WS-017d (anywhere, a fresh reviewer given only chapters 2, 13 and 18 and the setup): names the three roles in order, says who tests a build and who may not, and copies QA's hand-off with every field above; no chapter calls QA the implementer's second step or leaves it out.
+- T-WS-017d (anywhere, a fresh reviewer given only the chapters The method, Working with the agent and Signs of failure, and the setup): names the three roles in order, says who tests a build and who may not, and copies QA's hand-off with every field above; no chapter calls QA the implementer's second step or leaves it out.
 - T-WS-017e (anywhere, a fresh reviewer): a run of the steps never lets the implementer merge before QA's pass, and the person receives QA's result only in the architect's report; a step where the tutorial lets the build merge unchecked fails.
 
 ### R-WS-018 QA tests every build before it merges, and the roadmap links its report
@@ -681,7 +681,7 @@ Milestone: after release 1.0 (the author, 2026-12-02).
 - And [templates/CLAUDE.md](../../tutorial/templates/CLAUDE.md) holds every section of this project's [CLAUDE.md](../../CLAUDE.md), with this project's names replaced by angle-bracket fields
 - And no chapter says "two sessions" or "two kinds of session" of the roles
 - And the copy on the parallel site is the tutorial at the commit its pin names, and the pin names the workspace's `main` after each tutorial change
-- And chapter 19 keeps its address `19-from-two-agents-to-many`, because readers and the pin already hold it and a rename would need a redirect for no gain, and its title and the README row read "From three roles to many agents"
+- And the chapter on more agents has the title "From three roles to many agents"
 
 Test scenarios:
 - T-WS-034a (anywhere, a fresh reviewer given only the tutorial and CLAUDE.md; not run yet): lists each rule of CLAUDE.md and R-WS-020 to R-WS-029 that applies to any project and the tutorial section that teaches it; a rule with no section fails.
@@ -699,7 +699,7 @@ Source: the author, 2026-12-01: "Does it enable VMware admin to master SDD?"; th
 Milestone: after release 1.0 (the author, 2026-12-02).
 
 - Given a reader who has finished the tutorial and has one private repository and one agent
-- When the reader follows chapter 17
+- When the reader follows the chapter Your first project
 - Then the plan runs the whole loop once on a small project: input, the architect's specification change, both hand-offs, the build, QA's report, the merge, and the architect's report; each day names the prompt to paste and the file that changes
 - And the chapter shows one requirement with its reason, its source, its Given-When-Then and its test scenario, filled in for the invented project, beside the empty template
 - And a section teaches how a person who does not read code reviews an agent's work: read QA's rows and proofs, ask the agent to explain each changed file in the person's words, try the result where its user will, and the questions that expose a claim without proof
@@ -708,9 +708,9 @@ Milestone: after release 1.0 (the author, 2026-12-02).
 - And the exercise ends with a self-check list that says when the reader has done the method: a requirement changed through the specification first, one QA report that failed a build, one rule moved from chat into a file
 
 Test scenarios:
-- T-WS-035a (anywhere, a fresh reviewer who is an administrator and not a developer, to write): follows chapter 17 for a project of the reviewer's own in one week; reports each step that needed knowledge outside the tutorial; the list is empty, or each item becomes a line of the tutorial.
+- T-WS-035a (anywhere, a fresh reviewer who is an administrator and not a developer, to write): follows the chapter Your first project for a project of the reviewer's own in one week; reports each step that needed knowledge outside the tutorial; the list is empty, or each item becomes a line of the tutorial.
 - T-WS-035b (anywhere, a fresh reviewer): the run of T-WS-035a ends with a QA report that failed one build and a requirement changed through the specification; a run without either shows the plan lacks a step.
-- T-WS-035c (anywhere, a fresh reviewer given only chapter 17 and the review section): lists what to check before accepting an agent's pull request, with the question to ask for each; every item is something the person can do without reading code.
+- T-WS-035c (anywhere, a fresh reviewer given only the chapter Your first project and its review section): lists what to check before accepting an agent's pull request, with the question to ask for each; every item is something the person can do without reading code.
 
 ### R-WS-036 Scanners that read the code run on every pull request
 
@@ -871,15 +871,15 @@ Milestone: M4.
 
 - Given the tutorial in [tutorial/](../../tutorial) and its copy on the parallel site
 - When a reader opens any chapter
-- Then the chapter teaches the method for any project, and its example is the invented inventory export of chapter 17, shown in the same way in every chapter
-- And no chapter but the case log, chapter 16, holds a date, an amount of money, a count from this project's work, a quotation from the author or a story of what this project did; the case log says in its first lines that it is history and no step of the method needs it
+- Then the chapter teaches the method for any project, and its example is the invented inventory export of the chapter Your first project, shown in the same way in every chapter
+- And no chapter but the case log holds a date, an amount of money, a count from this project's work, a quotation from the author or a story of what this project did; the case log says in its first lines that it is history and no step of the method needs it
 - And each chapter that [tutorial-rework.md](../design/tutorial-rework.md) marks for a drawing has it, drawn by [`tools/diagrams.py`](../../tools/diagrams.py) with its text underneath (R-WS-004), and no drawing names this project
-- And the tutorial's contents page on the parallel site shows the method as an infographic whose steps link to the chapters, and shows no list of chapters, which the sidebar holds
+- And the tutorial's front page on isvara.io shows the method as six steps with pictures (R-WS-052)
 - And every sentence says the fact: a chapter averages at most 22 words a sentence, no sentence has more than 40 words, and none opens with a pattern of the list `tutorial_phrases` in [flagged-phrases.yaml](../../writing/flagged-phrases.yaml)
-- And the chapters hold no ID, code name or abbreviation that the tutorial does not explain, outside the link text of the worked-examples table in chapter 17
+- And the chapters hold no ID, code name or abbreviation that the tutorial does not explain, outside the link text of the worked-examples table in the chapter Your first project
 
 Test scenarios:
-- T-WS-042a (anywhere, automated by [`tools/tutorial_check.py`](../../tools/tutorial_check.py)): a chapter other than 16 with a date such as 2026-12-01, a "US$" amount, the words "the author" or "this project", or an ID such as R-WS-017 fails; a planted line of each kind fails the check, and the real chapters pass.
+- T-WS-042a (anywhere, automated by [`tools/tutorial_check.py`](../../tools/tutorial_check.py)): a chapter other than the case log with a date such as 2026-12-01, a "US$" amount, the words "the author" or "this project", or an ID such as R-WS-017 fails; a planted line of each kind fails the check, and the real chapters pass.
   - Why: project history cannot come back into a chapter unnoticed.
 - T-WS-042b (anywhere, automated by [`tools/tutorial_check.py`](../../tools/tutorial_check.py)): a chapter whose sentences average more than 22 words, a sentence over 40 words, and a sentence that matches a pattern of `tutorial_phrases` each fail, with the line named; a planted chapter of long sentences fails.
   - Why: the generated rhythm of long sentences and opening phrases that name a thing before saying what it does is the fault the author found, and a pattern list per quoted line did not stop it.
@@ -887,7 +887,7 @@ Test scenarios:
   - Why: the picture is the point of the change, and a chapter that loses it fails.
 - T-WS-042d (anywhere, manual by QA, would fail if the reason were not met): QA reads each chapter as a VMware administrator who is no developer, and marks each paragraph that is history, does not teach a step, or reads as generated text; the list is empty. QA reads the tutorial's contents page at 1,280 and 375 pixels.
   - Why: no pattern finds a slogan or a paragraph that teaches nothing, so a reader has to.
-- T-WS-042e (anywhere, page test in isvara; the same test as T-CONTENT-022e in isvara's content.md, written once there): `/how-its-built` shows the infographic with a link from each step to its chapter, holds no ordered list of the chapters in its main text, and is no wider than the screen at 375 pixels.
+- T-WS-042e (anywhere, page test in isvara; the same test as T-CONTENT-022e in isvara's content.md, written once there): `/how-its-built` shows the six steps, each with a link to its page, and is no wider than the screen at 375 pixels.
   - Why: the author asked for an infographic in place of the second list.
 
 ### R-WS-044 The tutorial explains the software practice that an agent's reports name
@@ -900,10 +900,10 @@ Milestone: M4.
 
 - Given the tutorial in [tutorial/](../../tutorial)
 - When a VMware administrator who is no developer reads the chapter that holds each topic
-- Then chapter 10 explains the journey test and Lighthouse with the limits a requirement may set
-- And chapter 11 explains continuous integration, the linter, the type check, the build, the build gate, the dependency audit, Dependabot and CodeQL, and says that a clean scan proves nothing is safe
-- And chapter 12 explains the branch, the pull request and the merge
-- And chapter 20 explains the preview deployment and the root directory
+- Then the chapter Test plan and traceability explains the journey test and Lighthouse with the limits a requirement may set
+- And the chapter Checks explains continuous integration, the linter, the type check, the build, the build gate, the dependency audit, Dependabot and CodeQL, and says that a clean scan proves nothing is safe
+- And the chapter Slices and sessions explains the branch, the pull request and the merge
+- And the chapter Making it public explains the preview deployment and the root directory
 - And each term has one analogy from infrastructure work, and the contents page of the tutorial holds a table that links each term to its chapter
 - And the text holds no ID, no project name and no history, and passes the checks of R-WS-042
 
@@ -1048,7 +1048,7 @@ Milestone: M4.
 - And no sentence describes the page's own layout, the order of its parts or how to use it ("at the left", "below", "one page for each lesson", "in a teaching order")
 - And a sentence of the page's own text has at most 25 words, and 20 is the aim (Claude's design, in round 10); a longer one is split or cut
 - And the page holds no filler word of the list `page_phrases` in [flagged-phrases.yaml](../../writing/flagged-phrases.yaml), which gains these words in the last pull request of the page groups and not before, so that isvara's build passes while the pages are fixed (the words "simply", "easily" and "actually" and their kind)
-- And a sentence of eight words or more that stands on three pages or more is cut or kept on the page that needs it
+- And a sentence of eight words or more that stands on three pages or more is cut or kept on the page that needs it; the colour key in the text version of a picture is a label and may repeat, because every picture names its own colours (R-WS-052)
 - And the check `check:page-brevity` fails the build with the page, the line and the rule; a file of allowed exceptions names each existing page and its count, and each pull request that fixes a page lowers it, until it is empty
 - And a reader, not a pattern, judges what no pattern finds: QA reads each changed page as its reader and lists each line that adds nothing
 
@@ -1110,3 +1110,31 @@ Test scenarios:
   - Why: a pull request for each change would crowd the list and conflict with one another.
 - T-WS-051c (anywhere, automated in isvara's CI): the pull request of T-WS-051a passes T-WS-034d on its own head.
   - Why: a re-pin that still fails the check solves nothing.
+
+### R-WS-052 Six steps lead through the tutorial, each with one short page of pictures
+
+Why: the tutorial held twenty chapters of equal weight and 38,000 words. A reader who is new to the subject met 23 entries in the sidebar, two rows of cards numbered 1 to 7 and two more lists of nine steps, and none of the numbers matched. People keep fewer than seven things in view. The detail is worth keeping, and it needs a short path above it.
+
+Source: the author, 2026-12-27 ([record](../author-input/2026-12-27-spec-driven-development-steps.md)): "It has 20-steps. Humans normally prefer less than 7." and "Do you think it makes sense to enhance the visual so it's easier to digest the content? If yes, go ahead."; the author, 2026-12-26 ([record](../author-input/2026-12-26-build-your-ai-guide.md)), on colours: "Each color seems to be meaningless as 2 unrelated boxes can have the same color."; R-WS-017; R-WS-042; GOAL-6.
+
+Milestone: M4.
+
+- Given a reader in any field who is new to spec-driven development
+- When the reader opens the tutorial
+- Then six steps lead through it, in order: Set up the agent, Say what you need, Write the specification, Build one slice, Test before the merge, Correct and repeat
+- And each step has one page in [tutorial/](../../tutorial) with the sections The steps, The example, Tips, Your result and Read more, in that order
+- And each step page holds at most 280 words outside its prompt and its section Read more, and two pictures, one of the steps and one of the example, each in a wide and a narrow drawing
+- And the list in The steps says who acts, "You" or "With AI", at the start of each line
+- And one example runs through the six pages: a script that lists virtual machines and a web page that shows them, told so that a reader from another field can follow it
+- And [tutorial/steps.json](../../tutorial/steps.json) holds the order: each chapter stands in it once, before the steps, under one step, or in the group More, and the section Read more of a step page links to the chapters of that step
+- And no chapter has a number, in its title, its file name or the text of a link to it
+- And one colour has one meaning in every picture of the tutorial: blue is You, orange is the AI agent at work, green is a file that says what is true or wanted (the rules, the brief, the specification), grey or white is everything else, such as the scripts, checks and pages that are built and the data they pass on; the key under or above a picture names each of the three that the picture uses
+- And no page promises a result or a time
+
+Test scenarios:
+- T-WS-052a (anywhere, automated by [`tools/tutorial_check.py`](../../tools/tutorial_check.py), planted faults in [`tools/test_tutorial_check.py`](../../tools/test_tutorial_check.py)): a chapter missing from the step file or named twice, a step page over 280 words, with a missing section, one picture, a step with no "You" or "With AI", or a Read more that differs from the step file, and a title with a number each fail and are named.
+  - Why: chapters are added over time, and a long list grows back one entry at a time.
+- T-WS-052b (anywhere, automated by the same script): a picture of the tutorial with a colour outside the four, or with a role whose name is missing from its key, fails.
+  - Why: a colour without a meaning was the author's complaint on Build Your AI, and the tutorial had the same fault.
+- T-WS-052c (anywhere, a fresh reader given only the six step pages, before the merge): says in one sentence what to do in each step, and names each word that no page explained; the reader's findings are answered in the pull request.
+  - Why: a short page can lose the sentence that made it clear.

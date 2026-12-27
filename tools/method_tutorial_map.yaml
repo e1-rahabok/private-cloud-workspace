@@ -5,55 +5,55 @@ rules:
   1:
     sha: 87c57c8c1063
     taught:
-      - [13-working-with-the-agent.md, "Reads the default branch before saying work is done"]
-      - [13-working-with-the-agent.md, "Correcting the agent"]
-      - [13-working-with-the-agent.md, "Until that pull request merges, the agent says the correction is not in force"]
+      - [working-with-the-agent.md, "Reads the default branch before saying work is done"]
+      - [working-with-the-agent.md, "Correcting the agent"]
+      - [working-with-the-agent.md, "Until that pull request merges, the agent says the correction is not in force"]
   2:
     sha: f56c62205612
     taught:
-      - [12-slices-and-sessions.md, "Reads the map, the contracts, the roadmap"]
+      - [slices-and-sessions.md, "Reads the map, the contracts, the roadmap"]
   3:
     sha: ca50909a0bee
     taught:
-      - [13-working-with-the-agent.md, "Facts of your field"]
+      - [working-with-the-agent.md, "Facts of your field"]
   4:
     sha: ed7a73713665
     taught:
-      - [13-working-with-the-agent.md, "Before the agent asks you to act, it tries"]
-      - [13-working-with-the-agent.md, "Ask for knowledge, and decide the rest"]
-      - [13-working-with-the-agent.md, "Before the first release, no questions about infrastructure"]
+      - [working-with-the-agent.md, "Before the agent asks you to act, it tries"]
+      - [working-with-the-agent.md, "Ask for knowledge, and decide the rest"]
+      - [working-with-the-agent.md, "Before the first release, no questions about infrastructure"]
   5:
     sha: 788d0b77d92f
     taught:
-      - [18-signs-of-failure.md, "A check loosened to let a change land"]
-      - [13-working-with-the-agent.md, "Specification first"]
+      - [signs-of-failure.md, "A check loosened to let a change land"]
+      - [working-with-the-agent.md, "Specification first"]
   6:
     sha: 94b139172cda
     taught:
-      - [13-working-with-the-agent.md, "Reasons for separate sessions"]
+      - [working-with-the-agent.md, "Reasons for separate sessions"]
   7:
     sha: f3cfd895fa5e
     taught:
-      - [12-slices-and-sessions.md, "Every branch ends with a pull request"]
-      - [12-slices-and-sessions.md, "Six rules keep it complete"]
-      - [12-slices-and-sessions.md, "A pull request starts with its attribution lines"]
+      - [slices-and-sessions.md, "Every branch ends with a pull request"]
+      - [slices-and-sessions.md, "Six rules keep it complete"]
+      - [slices-and-sessions.md, "A pull request starts with its attribution lines"]
   8:
     sha: 52437c428f50
     taught:
-      - [13-working-with-the-agent.md, "A budget caps a step and approves none"]
+      - [working-with-the-agent.md, "A budget caps a step and approves none"]
   9:
     sha: 74e71f1a43f3
     taught:
-      - [13-working-with-the-agent.md, "Short bullets"]
+      - [working-with-the-agent.md, "Short bullets"]
   10:
     sha: 8431cb6158d9
     taught:
-      - [13-working-with-the-agent.md, "Hand-offs and verdicts are not project files"]
-      - [13-working-with-the-agent.md, "Place of rules and facts"]
+      - [working-with-the-agent.md, "Hand-offs and verdicts are not project files"]
+      - [working-with-the-agent.md, "Place of rules and facts"]
   11:
     sha: 6f53d1e54ff6
     taught:
-      - [13-working-with-the-agent.md, "Record each ruling in your words"]
+      - [working-with-the-agent.md, "Record each ruling in your words"]
 method:
   conversions.md:
     sha: 6156f07b2eb5
@@ -61,41 +61,41 @@ method:
   git-and-merging.md:
     sha: 7be2a2cf5a3d
     taught:
-      - [12-slices-and-sessions.md, "Merge in order of ownership"]
+      - [slices-and-sessions.md, "Merge in order of ownership"]
   lab-vercel-domain.md:
     sha: 736c31e21847
-    skip: "this project's lab, hosting and VMware facts; the tutorial teaches the general rule in chapter 13, section Facts of your field"
+    skip: "this project's lab, hosting and VMware facts; the tutorial teaches the general rule in the chapter Working with the agent, section Facts of your field"
   project-chat-and-threads.md:
     sha: 34aaed29e2ca
     skip: "how this project's chat session starts and reports its threads; the tutorial teaches the three roles, the hand-offs and the rulings record without the platform's names"
   quality-assurance.md:
     sha: 60c7a1dfc963
     taught:
-      - [13-working-with-the-agent.md, "Run every test scenario of these requirements yourself"]
+      - [working-with-the-agent.md, "Run every test scenario of these requirements yourself"]
   replies-and-questions.md:
     sha: e748c0f5f39d
     taught:
-      - [13-working-with-the-agent.md, "Replies to the person"]
+      - [working-with-the-agent.md, "Replies to the person"]
   requirements-and-tests.md:
     sha: 9a9751719b54
     taught:
-      - [10-test-plan-and-traceability.md, "Traceability"]
+      - [test-plan-and-traceability.md, "Traceability"]
   roles-and-order-of-work.md:
     sha: 5248fdb289b2
     taught:
-      - [12-slices-and-sessions.md, "Every approved ask gets a milestone heading"]
-      - [12-slices-and-sessions.md, "A ruling that moves work edits the roadmap"]
-      - [12-slices-and-sessions.md, "Checks its own build before asking for quality assurance"]
-      - [12-slices-and-sessions.md, "Rulings on one page go in one pull request"]
+      - [slices-and-sessions.md, "Every approved ask gets a milestone heading"]
+      - [slices-and-sessions.md, "A ruling that moves work edits the roadmap"]
+      - [slices-and-sessions.md, "Checks its own build before asking for quality assurance"]
+      - [slices-and-sessions.md, "Rulings on one page go in one pull request"]
   spending.md:
     sha: a90a74773582
     taught:
-      - [13-working-with-the-agent.md, "A budget caps a step and approves none"]
+      - [working-with-the-agent.md, "A budget caps a step and approves none"]
   where-rules-live.md:
     sha: 7168a6094bab
     taught:
-      - [13-working-with-the-agent.md, "Place of rules and facts"]
+      - [working-with-the-agent.md, "Place of rules and facts"]
   writing.md:
     sha: d7dfc31a3235
     taught:
-      - [13-working-with-the-agent.md, "Documents for people and machines"]
+      - [working-with-the-agent.md, "Documents for people and machines"]

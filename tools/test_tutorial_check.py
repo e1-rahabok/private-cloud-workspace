@@ -46,44 +46,44 @@ class StaleTitles(unittest.TestCase):
         self.assertEqual(len(tc.title_problems("c.md", "# 19. From two agents to many\n\ntext\n")), 1)
 
     def test_a_readme_row_with_two_agents_fails_but_its_file_name_does_not(self):
-        row = "| [19. From two agents to many](19-from-two-agents-to-many.md) | x | 15 min |"
+        row = "| [19. From two agents to many](from-three-roles-to-many-agents.md) | x | 15 min |"
         self.assertEqual(len(tc.title_problems("README.md", row)), 1)
-        ok = "| [19. From three roles to many agents](19-from-two-agents-to-many.md) | x | 15 min |"
+        ok = "| [19. From three roles to many agents](from-three-roles-to-many-agents.md) | x | 15 min |"
         self.assertEqual(tc.title_problems("README.md", ok), [])
 
     def test_body_text_is_not_a_title(self):
         self.assertEqual(tc.title_problems("c.md", "# T\n\n- Two agents change the same file.\n"), [])
 
 class History(unittest.TestCase):
-    """T-WS-042a: planted project history outside chapter 16."""
+    """T-WS-042a: planted project history outside the case log."""
 
     def test_a_date_fails(self):
-        self.assertEqual(len(tc.history_problems("tutorial/03-map.md", "It broke on 2026-12-01.")), 1)
+        self.assertEqual(len(tc.history_problems("tutorial/map.md", "It broke on 2026-12-01.")), 1)
 
     def test_a_money_amount_fails(self):
-        self.assertEqual(len(tc.history_problems("tutorial/03-map.md", "It cost US$350.")), 1)
+        self.assertEqual(len(tc.history_problems("tutorial/map.md", "It cost US$350.")), 1)
 
     def test_the_author_and_this_project_fail(self):
-        self.assertEqual(len(tc.history_problems("tutorial/03-map.md", "The author said so.\nIn this project it broke.")), 2)
+        self.assertEqual(len(tc.history_problems("tutorial/map.md", "The author said so.\nIn this project it broke.")), 2)
 
     def test_a_project_noun_and_a_decision_id_fail(self):
-        self.assertEqual(len(tc.history_problems("tutorial/03-map.md", "Agent E2 holds it.\nSee D-133.")), 2)
+        self.assertEqual(len(tc.history_problems("tutorial/map.md", "Agent E2 holds it.\nSee D-133.")), 2)
 
     def test_a_table_row_may_name_a_repository(self):
         self.assertEqual(tc.history_problems("tutorial/17-x.md", "| A site | [x](y) | isvara |"), [])
 
     def test_a_project_id_fails(self):
-        self.assertEqual(len(tc.history_problems("tutorial/03-map.md", "See R-WS-042 and DESIGN-7.")), 1)
+        self.assertEqual(len(tc.history_problems("tutorial/map.md", "See R-WS-042 and DESIGN-7.")), 1)
 
     def test_the_form_of_an_id_passes(self):
-        self.assertEqual(tc.history_problems("tutorial/14-names-and-vocabulary.md", "IDs look like GOAL-n and Q-repository-n."), [])
+        self.assertEqual(tc.history_problems("tutorial/names-and-vocabulary.md", "IDs look like GOAL-n and Q-repository-n."), [])
 
     def test_a_link_target_and_a_code_fence_pass(self):
         text = "See [file](../spec/author-input/x.md).\n\n```\n2026-12-01\n```\n"
-        self.assertEqual(tc.history_problems("tutorial/03-map.md", text), [])
+        self.assertEqual(tc.history_problems("tutorial/map.md", text), [])
 
     def test_the_case_log_may_hold_history(self):
-        self.assertEqual(tc.history_problems("tutorial/16-case-study.md", "On 2026-12-01 it cost US$350."), [])
+        self.assertEqual(tc.history_problems("tutorial/case-study.md", "On 2026-12-01 it cost US$350."), [])
 
 
 class Sentences(unittest.TestCase):
@@ -116,7 +116,7 @@ class Drawings(unittest.TestCase):
         import tempfile, pathlib
         with tempfile.TemporaryDirectory() as d:
             (pathlib.Path(d) / "tutorial").mkdir()
-            (pathlib.Path(d) / "tutorial" / "03-map.md").write_text("# 3. Map\n\nText only.\n", encoding="utf-8")
+            (pathlib.Path(d) / "tutorial" / "map.md").write_text("# 3. Map\n\nText only.\n", encoding="utf-8")
             self.assertEqual(len(tc.drawing_problems(pathlib.Path(d))), 1)
 
 
@@ -143,6 +143,49 @@ class Abbreviations(unittest.TestCase):
 
     def test_a_code_fence_is_skipped(self):
         self.assertEqual(tc.abbreviation_problems("c.md", "```\nQA README\n```\n"), [])
+
+
+class Steps(unittest.TestCase):
+    """T-WS-052a and T-WS-052b: planted faults in the step file, a step page and a picture."""
+    STEPS = {"before": ["a"], "steps": [{"page": "s", "chapters": ["b"]}], "more": ["README"]}
+    GOOD = ("# Do one thing\n\n![p](../images/tutorial-s-steps.svg)\n\nText.\n\n## The steps\n\n1. **You: do it.** Now.\n\n> **A prompt:** Do it.\n\n"
+            "## The example\n\n![p](../images/tutorial-s-example.svg)\n\n## Tips\n\n- One.\n\n## Your result\n\nA thing.\n\n## Read more\n\n- [B](b.md): more.\n")
+
+    def page(self, text):
+        return tc.step_page_problems("s.md", text, "s", ["b"])
+
+    def test_a_good_set_passes(self):
+        self.assertEqual(tc.placement_problems(self.STEPS, {"a", "b", "s", "README"}), [])
+        self.assertEqual(self.page(self.GOOD), [])
+
+    def test_a_chapter_with_no_place_a_missing_one_and_a_double_fail(self):
+        self.assertIn("lacks c", tc.placement_problems(self.STEPS, {"a", "b", "c", "s", "README"})[0])
+        self.assertIn("names b, which", tc.placement_problems(self.STEPS, {"a", "s", "README"})[0])
+        self.assertIn("twice", tc.placement_problems({**self.STEPS, "more": ["README", "a"]}, {"a", "b", "s", "README"})[0])
+
+    def test_a_seventh_step_fails(self):
+        steps = [{"page": f"s{n}", "chapters": []} for n in range(7)]
+        got = tc.placement_problems({"before": [], "steps": steps, "more": []}, {f"s{n}" for n in range(7)})
+        self.assertEqual(len(got), 1)
+
+    def test_each_fault_of_a_page_fails(self):
+        for bad in (self.GOOD.replace("Text.", "word " * 281), self.GOOD.replace("## Tips\n", ""), self.GOOD.replace("![p](../images/tutorial-s-example.svg)", ""),
+                    self.GOOD.replace("**You: do it.**", "**Do it.**"), self.GOOD.replace("(b.md)", "(c.md)")):
+            self.assertEqual(len(self.page(bad)), 1, bad[:60])
+
+    def test_a_numbered_title_and_a_numbered_link_fail(self):
+        self.assertEqual(len(tc.number_problems("c.md", "# 3. The map\n\nSee [chapter 4](goals.md) and [5](x.md).\n")), 3)
+        self.assertEqual(tc.number_problems("c.md", "# The map\n\nSee [Goals](goals.md).\n"), [])
+
+    def test_a_colour_without_a_meaning_or_a_key_fails(self):
+        box = '<rect x="1" y="1" width="200" height="60" rx="6" fill="{0}" stroke="#000"/>'
+        key = '<rect x="1" y="1" width="16" height="16" rx="4" fill="{0}" stroke="#000"/>\n<text x="25" y="14">{1}</text>'
+        self.assertEqual(len(tc.colour_problems("p", box.format("#efe9f8"))), 1)
+        self.assertEqual(len(tc.colour_problems("p", box.format("#dbe8fb"))), 1)
+        self.assertEqual(len(tc.colour_problems("p", box.format("#dbe8fb") + key.format("#dbe8fb", "Person"))), 1)
+        self.assertEqual(tc.colour_problems("p", box.format("#dbe8fb") + key.format("#dbe8fb", "You") + box.format("#ebedf0")), [])
+
+
 
 if __name__ == "__main__":
     unittest.main()

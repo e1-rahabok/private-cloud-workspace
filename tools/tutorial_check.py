@@ -3,7 +3,7 @@
 - The section headings of tutorial/templates/CLAUDE.md equal those of CLAUDE.md, in the same order.
 - No tutorial chapter says "two sessions" or "two kinds of session", which the three roles replaced.
 - No chapter title and no chapter row of the README says "two agents" (T-WS-034e).
-- No chapter but the case log (16) holds a date, a money amount, "the author", "this project" or a project ID (T-WS-042a).
+- No chapter but the case log holds a date, a money amount, "the author", "this project" or a project ID (T-WS-042a).
 - Prose averages at most 22 words a sentence, no sentence runs past 40, and no sentence matches the tutorial_phrases
   list of writing/flagged-phrases.yaml (T-WS-042b).
 - The chapters that need a drawing hold one (T-WS-042c).
@@ -11,12 +11,15 @@
 - Each tutorial page, the README and the concept page define QA, CI and SDD at the first use, and none says a bare "README" (R-WS-039).
 - No heading, paragraph or list line of nine words or fewer sets one counted group beside another, joins two verbs with "&" or chains words with arrows; the site's page-tagline check reads the same lines (R-WS-048).
 - Each rule of CLAUDE.md and each file of method/ has an entry in tools/method_tutorial_map.yaml with the hash of its text and the chapter phrases that teach it; a changed text, a new rule or file, a missing phrase or a skip with no reason fails (R-WS-047).
+- tutorial/steps.json places every chapter once; each step page keeps its sections, its two pictures, its length and who acts in each
+  step; no title has a number; each colour of a picture is one of the four and is named in the key (R-WS-052).
 
     python tools/tutorial_check.py     # exit 1 on any problem; docs.py runs the same checks
 """
 from __future__ import annotations
 
 import hashlib
+import json
 import re
 import sys
 from pathlib import Path
@@ -62,7 +65,7 @@ def title_problems(name: str, text: str) -> list[str]:
     return out
 
 
-HISTORY_CHAPTER = "16-case-study.md"
+HISTORY_CHAPTER = "case-study.md"
 HISTORY = [
     (re.compile(r"\b20\d\d-\d\d-\d\d\b"), "a date"),
     (re.compile(r"US\$|\$\d"), "a money amount"),
@@ -74,7 +77,9 @@ HISTORY = [
 ]
 MAX_AVERAGE = 22
 MAX_SENTENCE = 40
-DRAWN = ["README", "01", "02", "03", "05", "06", "07", "09", "10", "11", "12", "13", "15", "17", "20"]
+DRAWN = ["README", "why-small-chats-fail", "the-method", "map", "the-interview", "constraints-assumptions-risks-dependencies",
+         "requirements-and-acceptance", "seams-and-owners", "test-plan-and-traceability", "checks", "slices-and-sessions",
+         "working-with-the-agent", "trust-in-ai-written-content", "your-first-project", "making-it-public"]
 DETAILS = re.compile(r"<details>.*?</details>", re.S)
 SENTENCE_END = re.compile(r"(?<=[.!?:])\s+(?=[A-Z\"(`\[])")
 
@@ -115,7 +120,7 @@ def history_problems(name: str, text: str) -> list[str]:
         line = re.sub(r"\]\([^)]*\)", "]", line)  # a link target is no text
         for pattern, what in HISTORY:
             if pattern.search(line):
-                out.append(f"{name}:{n}: holds {what}; project history belongs in chapter 16")
+                out.append(f"{name}:{n}: holds {what}; project history belongs in the case log")
     return out
 
 
@@ -137,10 +142,9 @@ def sentence_problems(name: str, text: str, phrases: list[re.Pattern]) -> list[s
 def drawing_problems(root: Path) -> list[str]:
     out = []
     for key in DRAWN:
-        files = sorted((root / "tutorial").glob("README.md" if key == "README" else f"{key}-*.md"))
-        for f in files:
-            if "](../images/" not in f.read_text(encoding="utf-8"):
-                out.append(f"tutorial/{f.name}: holds no drawing; R-WS-042 places one here")
+        chapter = root / "tutorial" / f"{key}.md"
+        if chapter.exists() and "](../images/" not in chapter.read_text(encoding="utf-8"):
+            out.append(f"tutorial/{key}.md: holds no drawing; R-WS-042 places one here")
     return out
 
 
@@ -172,10 +176,10 @@ def abbreviation_problems(name: str, text: str) -> list[str]:
 
 
 TAUGHT = {
-    "10-test-plan-and-traceability.md": ["journey test", "Lighthouse"],
-    "11-checks.md": ["Continuous integration", "linter", "type check", "build gate", "Dependabot", "CodeQL"],
-    "12-slices-and-sessions.md": ["branch", "pull request", "merge"],
-    "20-making-it-public.md": ["preview deployment", "root directory"],
+    "test-plan-and-traceability.md": ["journey test", "Lighthouse"],
+    "checks.md": ["Continuous integration", "linter", "type check", "build gate", "Dependabot", "CodeQL"],
+    "slices-and-sessions.md": ["branch", "pull request", "merge"],
+    "making-it-public.md": ["preview deployment", "root directory"],
 }
 
 
@@ -268,6 +272,80 @@ def sync_problems(sources: dict[str, str], mapping: dict, chapters: dict[str, st
     return out
 
 
+STEP_SECTIONS = ["The steps", "The example", "Tips", "Your result", "Read more"]
+STEP_WORDS = 280
+STEP_LEAD = re.compile(r"^\d+\. \*\*(You|With AI): [^*]+\*\*")
+WORD = re.compile(r"[A-Za-z0-9][A-Za-z0-9'’.-]*")
+
+
+def placement_problems(steps: dict, chapters: set[str]) -> list[str]:
+    """T-WS-052a: every chapter of tutorial/ stands in steps.json once, and steps.json names no other file."""
+    named = [*steps["before"], *steps["more"], *(c for s in steps["steps"] for c in [s["page"], *s["chapters"]])]
+    out = [f"tutorial/steps.json lacks {c}; place it before the steps, under one step, or in more" for c in sorted(chapters - set(named))]
+    out += [f"tutorial/steps.json names {c}, which tutorial/ lacks" for c in sorted(set(named) - chapters)]
+    out += [f"tutorial/steps.json names {c} twice" for c in sorted({c for c in named if named.count(c) > 1})]
+    if len(steps["steps"]) > 6:
+        out.append(f"tutorial/steps.json has {len(steps['steps'])} steps; at most 6")
+    return out
+
+
+def step_page_problems(name: str, text: str, page: str, chapters: list[str]) -> list[str]:
+    """T-WS-052a: the form of a step page."""
+    body = DETAILS.sub("", text)
+    out = []
+    if headings(body) != STEP_SECTIONS:
+        out.append(f"{name}: has the sections {headings(body)}, a step page has {STEP_SECTIONS}")
+    want = [f"../images/tutorial-{page}-steps.svg", f"../images/tutorial-{page}-example.svg"]
+    if re.findall(r"!\[[^\]]*\]\(([^)]*)\)", body) != want:
+        out.append(f"{name}: needs its two pictures, {want[0]} and {want[1]}, in that order")
+    prose, _, more = body.partition("## Read more")
+    prose = re.sub(r"!?\[([^\]]*)\]\([^)]*\)", lambda m: "" if m.group(0)[0] == "!" else m.group(1), prose)
+    words = len(WORD.findall("\n".join(line for line in prose.splitlines() if not line.startswith(">"))))
+    if words > STEP_WORDS:
+        out.append(f"{name}: has {words} words; at most {STEP_WORDS}")
+    steps = [line for line in body.splitlines() if re.match(r"\d+\. ", line)]
+    out += [f"{name}: a step does not open with 'You' or 'With AI': {line[:50]!r}" for line in steps if not STEP_LEAD.match(line)]
+    linked = re.findall(r"^- \[[^\]]*\]\(([a-z-]+)\.md\)", more, re.M)
+    if linked != chapters:
+        out.append(f"{name}: Read more links to {linked}, tutorial/steps.json has {chapters}")
+    return out
+
+
+def number_problems(name: str, text: str) -> list[str]:
+    """T-WS-052a: a chapter's title has no number, and no link text is a chapter number."""
+    out = [f"{name}: the title starts with a number"] if re.match(r"# \d+\.", text) else []
+    return out + [f"{name}: calls a chapter by a number: {m.group(0)}" for m in re.finditer(r"\[(?:[Cc]hapters? )?\d+\]\([^)]*\.md[^)]*\)", text)]
+
+
+PICTURE_ROLES = {"#dbe8fb": "You", "#fde6cf": "AI agent", "#d8f0e0": "Written files"}
+NEUTRAL = {"#ebedf0", "#ffffff", "#fafafa"}
+
+
+def colour_problems(name: str, svg: str) -> list[str]:
+    """T-WS-052b: a colour has one meaning in every picture of the tutorial, and the key names each one used."""
+    fills = set(re.findall(r'<rect [^>]*fill="(#[0-9a-fA-F]{6})"', svg))
+    out = [f"{name}: a box has the colour {c}, which has no meaning in the tutorial" for c in sorted(fills - set(PICTURE_ROLES) - NEUTRAL)]
+    for fill, label in PICTURE_ROLES.items():
+        if fill in fills and not re.search(rf'<rect [^>]*width="1[46]"[^>]*fill="{fill}"[^>]*/>\s*<text [^>]*>{label}</text>', svg):
+            out.append(f"{name}: uses the colour of '{label}', and its key does not name it")
+    return out
+
+
+def step_problems(root: Path) -> list[str]:
+    folder = root / "tutorial"
+    steps = json.loads((folder / "steps.json").read_text(encoding="utf-8"))
+    out = placement_problems(steps, {f.stem for f in folder.glob("*.md")})
+    for step in steps["steps"]:
+        page = folder / f"{step['page']}.md"
+        if page.exists():
+            out += step_page_problems(f"tutorial/{page.name}", page.read_text(encoding="utf-8"), step["page"], step["chapters"])
+    for f in [*sorted(folder.glob("*.md")), *sorted((folder / "templates").glob("*.md"))]:
+        out += number_problems(str(f.relative_to(root)), f.read_text(encoding="utf-8"))
+    for f in sorted((root / "images").glob("tutorial-*.svg")):
+        out += colour_problems(f"images/{f.name}", f.read_text(encoding="utf-8"))
+    return out
+
+
 def problems(root: Path = ROOT) -> list[str]:
     out = template_problems((root / "CLAUDE.md").read_text(encoding="utf-8"),
                             (root / "tutorial" / "templates" / "CLAUDE.md").read_text(encoding="utf-8"))
@@ -284,7 +362,7 @@ def problems(root: Path = ROOT) -> list[str]:
     mapping = yaml.safe_load((root / "tools" / "method_tutorial_map.yaml").read_text(encoding="utf-8")) or {}
     chapters = {c.name: c.read_text(encoding="utf-8") for c in (root / "tutorial").glob("*.md")}
     out += sync_problems(method_sources(root), mapping, chapters)
-    return out + drawing_problems(root)
+    return out + drawing_problems(root) + step_problems(root)
 
 
 def main() -> int:
