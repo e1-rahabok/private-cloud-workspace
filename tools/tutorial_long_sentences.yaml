@@ -1,0 +1,23 @@
+# Sentences over 25 words in each tutorial chapter, counted as isvara.io's page brevity check counts them (R-WS-042, R-WS-049).
+# The check there allows 25 words and keeps its own counts for each page. Here a count above the file fails; a count below it fails too,
+# so that the pull request that shortens a sentence lowers the file. The file ends empty.
+README.md: 1
+case-study.md: 12
+checks.md: 3
+constraints-assumptions-risks-dependencies.md: 3
+design.md: 2
+from-three-roles-to-many-agents.md: 3
+goals-and-scope.md: 5
+making-it-public.md: 5
+map.md: 1
+names-and-vocabulary.md: 3
+requirements-and-acceptance.md: 2
+seams-and-owners.md: 4
+slices-and-sessions.md: 13
+teaching-guide.md: 2
+test-plan-and-traceability.md: 8
+the-interview.md: 5
+the-method.md: 3
+trust-in-ai-written-content.md: 1
+working-with-the-agent.md: 27
+your-first-project.md: 12
