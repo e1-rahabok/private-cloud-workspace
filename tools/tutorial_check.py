@@ -140,12 +140,32 @@ def sentence_problems(name: str, text: str, phrases: list[re.Pattern]) -> list[s
     return out
 
 
+SITE_END = re.compile(r"(?<=[.!?])\s+(?=[A-Z\"(`\[])")
+
+
+def site_sentences(text: str) -> list[tuple[int, str]]:
+    """Sentences as isvara.io's page brevity check reads them (R-WS-049): table cells, the text under a drawing, quotes, list items and headings count; code does not."""
+    body = FENCE.sub(lambda m: "\n" * m.group(0).count("\n"), text)
+    out = []
+    for n, line in enumerate(body.splitlines(), 1):
+        t = re.sub(r"</?[a-z][^>]*>", " ", line).strip()
+        if not t or re.fullmatch(r"[|:\-\s]+", t) or t.startswith("!["):
+            continue
+        t = re.sub(r"^(>\s*)+", "", t)
+        t = re.sub(r"^(\s*([-*]|\d+\.)\s+)|^#+\s+", "", t)
+        t = re.sub(r"\[([^\]]*)\]\([^)]*\)", r"\1", t)
+        t = re.sub(r"[`*_]", "", t)
+        for cell in t.split("|"):
+            out += [(n, x.strip()) for x in SITE_END.split(cell) if x.strip()]
+    return out
+
+
 def long_sentence_problems(root: Path) -> list[str]:
     """Sentences over 25 words, counted for each chapter against tools/tutorial_long_sentences.yaml (R-WS-042)."""
     baseline = yaml.safe_load((root / "tools" / "tutorial_long_sentences.yaml").read_text(encoding="utf-8")) or {}
     out = []
     for chapter in sorted((root / "tutorial").glob("*.md")):
-        found = [(n, len(s.split())) for n, s in sentences(chapter.read_text(encoding="utf-8")) if len(s.split()) > SITE_SENTENCE]
+        found = [(n, len(s.split())) for n, s in site_sentences(chapter.read_text(encoding="utf-8")) if len(s.split()) > SITE_SENTENCE]
         allowed = baseline.get(chapter.name, 0)
         if len(found) > allowed:
             lines = ", ".join(f"line {n} ({w} words)" for n, w in found)

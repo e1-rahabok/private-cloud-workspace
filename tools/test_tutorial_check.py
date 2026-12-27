@@ -119,6 +119,11 @@ class Sentences(unittest.TestCase):
         text = "One " + "word " * 29 + "end.\n"
         self.assertEqual(tc.long_sentence_problems(self._root(text, 1)), [])
 
+    def test_a_long_table_cell_and_a_long_quote_count(self):
+        long = "One " + "word " * 29 + "end."
+        self.assertEqual(len(tc.long_sentence_problems(self._root(f"| a | {long} |\n|---|---|\n\n> {long}\n", 0))), 1)
+        self.assertEqual(tc.long_sentence_problems(self._root(f"| a | {long} |\n|---|---|\n\n> {long}\n", 2)), [])
+
     def test_a_count_below_the_file_fails(self):
         self.assertEqual(len(tc.long_sentence_problems(self._root("A short one.\n", 1))), 1)
 
