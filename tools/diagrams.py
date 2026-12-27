@@ -187,7 +187,8 @@ def spec_chain() -> None:
 
 
 # The pictures of the tutorial (R-WS-052): a colour has one meaning in all of them, the one of the step pictures in
-# tools/tutorial_step_pictures.py. A box is what you do, the AI agent at work, a written file, or neither (grey or white).
+# tools/tutorial_step_pictures.py. A box is what you do, the AI agent at work, a file
+# that says what is true or wanted (rules, brief, specification), or neither (grey or white): scripts, checks and pages that are built, and their data.
 TUTORIAL_KEY = [("You", "you", g.YOU), ("AI agent", "ai", g.AI), ("Written files", "file", g.WRITTEN)]
 for _, kind, role in TUTORIAL_KEY:
     k.C[kind] = (*g.ROLE[role][:2], g.INK)
@@ -219,7 +220,7 @@ def tutorial_sessions() -> None:
     k.box(320, 90, 240, "Architect session", ["The one the person talks to;", "writes the specification and", "hand-off; reviews each build"], "ai", h=80)
     k.box(720, 90, 240, "Implementer session", ["Starts from the hand-off;", "reads the specification;", "changes no specification file"], "ai", h=80)
     k.box(320, 260, 240, "Specification", ["Brief, requirements, design,", "test plan, roadmap;", "merged before the build"], "file", h=80)
-    k.box(720, 260, 240, "Code and tests", ["Built only from the", "merged specification"], "file", h=80)
+    k.box(720, 260, 240, "Code and tests", ["Built only from the", "merged specification"], "other", h=80)
     k.arrow([(200, 115), (320, 115)], "input", 260, 108)
     k.arrow([(320, 150), (200, 150)], "questions, results", 260, 168)
     k.arrow([(560, 115), (720, 115)], "hand-off", 640, 108)
@@ -291,7 +292,7 @@ def tutorial_chain() -> None:
     k.box(400, 100, w, "Requirements", ["Why, source, given,", "when, then;", "test scenarios"], "file", h=h)
     k.box(620, 60, w, "Design", ["How, and why: choices", "with rejected options;", "contracts between parts"], "file", h=h)
     k.box(620, 150, w, "Test plan", ["Levels, environments,", "data, pass rules,", "traceability"], "file", h=h)
-    k.box(830, 105, 150, "Tests and code", ["Generated from the", "specification"], "file", h=h)
+    k.box(830, 105, 150, "Tests and code", ["Generated from the", "specification"], "other", h=h)
     k.arrow([(180, 142), (210, 142)])
     k.arrow([(370, 142), (400, 142)])
     k.arrow([(560, 125), (590, 125), (590, 102), (620, 102)])
@@ -455,8 +456,8 @@ def tutorial_check() -> None:
     k.begin(960, 330)
     k.t(20, 26, "A check reads both sides of a seam", 16, "bold")
     key()
-    k.box(20, 80, 250, "Export script", ["Its column list"], "file", h=56)
-    k.box(20, 160, 250, "Dashboard", ["Its expected columns"], "file", h=56)
+    k.box(20, 80, 250, "Export script", ["Its column list"], "other", h=56)
+    k.box(20, 160, 250, "Dashboard", ["Its expected columns"], "other", h=56)
     k.box(360, 100, 200, "Check script", ["Reads both lists,", "compares them,", "runs on every change"], "other", h=88)
     k.box(660, 80, 280, "Pass", ["The lists are equal"], "white", h=56)
     k.box(660, 160, 280, "Fail", ["Names the column that differs"], "white", h=56)

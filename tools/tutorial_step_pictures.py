@@ -3,7 +3,8 @@
 
     python tools/tutorial_step_pictures.py     # then python tools/docs.py, which writes the text under each image
 
-Blue is you, orange is the AI agent, green is a written file, grey is everything else (tools/guide_pictures.py)."""
+Blue is you, orange is the AI agent at work, green is a file that says what is true or wanted (rules, brief, specification), grey is everything else:
+the scripts, checks and pages that are built, and the data they pass on (tools/guide_pictures.py)."""
 from pathlib import Path
 
 from guide_pictures import AI, CAP, LINE, OTHER, ROLE, WRITTEN, YOU, Cell, Set, below, flow, wrap
@@ -154,7 +155,7 @@ add("write-the-specification",
 # ---------- build one slice ----------
 def slice_steps(p):
     b = flow(p, [Cell(YOU, "You choose", "one narrow case", "person"), Cell(AI, "Architect", "writes the hand-off", "list"),
-                 Cell(AI, "Implementer", "builds on a branch", "spark"), Cell(WRITTEN, "One slice", "every part, one case", "pages")])
+                 Cell(AI, "Implementer", "builds on a branch", "spark"), Cell(OTHER, "One slice", "every part, one case", "pages")])
     below(p, b[2], b[1], "asks when the specification is silent", "The implementer asks the architect at a gap.")
 
 
@@ -187,7 +188,7 @@ add("build-one-slice",
 # ---------- test before the merge ----------
 def test_steps(p):
     b = flow(p, [Cell(AI, "Implementer", "builds or repairs", "spark"), Cell(OTHER, "Checks", "scripts, on every change", "list"), Cell(AI, "Tester", "runs each test, shows proof", "warn"),
-                 Cell(YOU, "You read", "the proof, and try one case", "person"), Cell(WRITTEN, "Merged", "the version people use", "pages")])
+                 Cell(OTHER, "Merged", "the version people use", "pages"), Cell(YOU, "You try it", "read the proof, try one case", "person")])
     below(p, b[2], b[0], "a failure goes back", "A failure goes back to the implementer.")
 
 
@@ -197,7 +198,7 @@ def test_example(p):
 
 
 add("test-before-the-merge",
-    "The build passes the checks and a tester who did not build it. A failure goes back. You read the proof, and then the build is merged", test_steps,
+    "The build passes the checks and a tester who did not build it. A failure goes back. When every test passes, the build is merged, and you try it", test_steps,
     "The implementer tested the easy case and said done. The tester tried a small machine, found a fault, and tested again after the repair", test_example)
 
 
@@ -210,7 +211,7 @@ def correct_steps(p):
 
 def correct_example(p):
     flow(p, [Cell(YOU, "You say", "The page shows old numbers, and nobody can tell.", "person"), Cell(WRITTEN, "The specification", "The page shows when the file was written, and warns after one day.", "pages", frac=1.15),
-             Cell(AI, "The check", "gives the page a file that is two days old", "list"), Cell(OTHER, "The page", "now shows a warning", "web")])
+             Cell(OTHER, "The check", "gives the page a file that is two days old", "list"), Cell(OTHER, "The page", "now shows a warning", "web")])
 
 
 add("correct-and-repeat",

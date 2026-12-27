@@ -1128,7 +1128,7 @@ Milestone: M4.
 - And one example runs through the six pages: a script that lists virtual machines and a web page that shows them, told so that a reader from another field can follow it
 - And [tutorial/steps.json](../../tutorial/steps.json) holds the order: each chapter stands in it once, before the steps, under one step, or in the group More, and the section Read more of a step page links to the chapters of that step
 - And no chapter has a number, in its title, its file name or the text of a link to it
-- And one colour has one meaning in every picture of the tutorial: blue is You, orange is the AI agent, green is a written file, grey or white is everything else; the key under or above a picture names each of the three that the picture uses
+- And one colour has one meaning in every picture of the tutorial: blue is You, orange is the AI agent at work, green is a file that says what is true or wanted (the rules, the brief, the specification), grey or white is everything else, such as the scripts, checks and pages that are built and the data they pass on; the key under or above a picture names each of the three that the picture uses
 - And no page promises a result or a time
 
 Test scenarios:

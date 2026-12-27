@@ -20,7 +20,7 @@ The author found that the tutorial holds project history, repeats a list on its 
 ## The contents page
 
 - The page `/how-its-built` shows the six steps, each with a link to its page and to its chapters (R-WS-052).
-- It holds no list of the chapters. The sidebar is the one list.
+- The cards of the steps are the one list of chapters on this page, so it has no sidebar. On every other page the sidebar lists the six steps, with the chapters of the current step.
 - The page is a component of the site's code. It reads at 375 pixels as a column of steps with no sideways scroll.
 
 ## Findings and actions
