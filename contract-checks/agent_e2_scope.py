@@ -11,7 +11,10 @@ It fails when:
     or an entry lacks a field R-E2-041 requires,
   - a flow file (retriever_guide health-check, troubleshooting or decision-tree) has no entry, or has more than one,
   - an entry names a flow, file or folder that does not exist,
-  - a caller names a flow id that is not an entry. A caller names a flow by its file id, in code or in a specification file,
+  - a caller names a flow id that is not an entry. A caller names a flow by its file id, in code or in a specification file.
+    isvara.io takes Agent E2 as a snapshot, so its names are compared with the scope file and the flow files at the commit of
+    isvara's export pin (R-E2-098); the other callers are compared with the newest file. A pin that names a commit the clone does
+    not hold fails, and never falls back to the newest file,
   - a caller's note on how it calls Agent E2 (R-E2-046) is missing, or lacks a link to agent-e2-api.md or to scope.yaml.
 Exit 0: the contract holds. Exit 1: a difference. Exit 2: a repository could not be read.
 It reads local clones and connects to nothing.
@@ -27,6 +30,7 @@ from pathlib import Path
 
 import yaml
 
+import export_pin
 from knowledge_folder import knowledge_folder
 
 HERE = Path(__file__).resolve().parent
@@ -135,11 +139,12 @@ def note_problems(repo: Path) -> list[str]:
     return [f"{repo.name}/{rel} has no link to {n}" for n in NOTE_LINKS if not re.search(r"\]\([^)\s]*" + re.escape(n) + r"[^)]*\)", text)]
 
 
-def caller_problems(repo: Path, flows: dict[str, str], entry_flows: set[str]) -> list[str]:
+def caller_names(repo: Path, flows: dict[str, str], entry_flows: set[str]):
+    """(file, flow ids it names) for each tracked text file of a caller, or None when its files cannot be listed."""
     tracked = subprocess.run(["git", "-C", str(repo), "ls-files"], capture_output=True, text=True)
     if tracked.returncode != 0:
-        return [f"{repo.name}: cannot list its files"]
-    out = []
+        return None
+    found = []
     for rel in tracked.stdout.splitlines():
         p = repo / rel
         if any(s in rel for s in SKIP_PARTS) or not p.is_file() or p.stat().st_size > MAX_BYTES:
@@ -148,15 +153,78 @@ def caller_problems(repo: Path, flows: dict[str, str], entry_flows: set[str]) ->
             text = p.read_text(encoding="utf-8")
         except (UnicodeDecodeError, OSError):
             continue
-        for name in sorted(named_flows(text, flows, entry_flows) - entry_flows):
-            out.append(f"{repo.name}/{rel} names flow {name}, which has no entry in scope.yaml")
-    return out
+        names = named_flows(text, flows, entry_flows)
+        if names:
+            found.append((rel, names))
+    return found
 
 
-def main() -> int:
+def caller_problems(repo: Path, flows: dict[str, str], entry_flows: set[str]) -> list[str]:
+    found = caller_names(repo, flows, entry_flows)
+    if found is None:
+        return [f"{repo.name}: cannot list its files"]
+    return [f"{repo.name}/{rel} names flow {name}, which has no entry in scope.yaml"
+            for rel, names in found for name in sorted(names - entry_flows)]
+
+
+def git_show(agent_e2: Path, commit: str, rel: str) -> str | None:
+    r = subprocess.run(["git", "-C", str(agent_e2), "show", f"{commit}:{rel}"], capture_output=True, text=True)
+    return r.stdout if r.returncode == 0 else None
+
+
+def scope_at(agent_e2: Path, commit: str) -> tuple[dict[str, str], set[str]] | None:
+    """({flow id: kind}, flow ids of the entries) of the knowledge folder at a commit; None when the scope file is not there."""
+    folder = knowledge_folder(agent_e2)
+    text = git_show(agent_e2, commit, f"{folder}/catalog/scope.yaml")
+    if text is None:
+        return None
+    scope = yaml.safe_load(text)
+    entry_flows = {e.get("flow") for e in (scope or {}).get("answered_with_flow") or [] if isinstance(e, dict)}
+    grep = subprocess.run(["git", "-C", str(agent_e2), "grep", "-l", "retriever_guide:", commit, "--", folder],
+                          capture_output=True, text=True)
+    flows = {}
+    for line in grep.stdout.splitlines():
+        rel = line.split(":", 1)[1]
+        if not rel.endswith(".md"):
+            continue
+        body = git_show(agent_e2, commit, rel) or ""
+        m = list(re.finditer(r"\n## Metadata[ \t]*\n\s*```yaml[ \t]*\n", body))
+        if not m or not body.rstrip().endswith("```"):
+            continue
+        kind = (yaml.safe_load(body[m[-1].end():].rstrip().removesuffix("```")) or {}).get("retriever_guide")
+        if kind in FLOW_KINDS:
+            flows[Path(rel).relative_to(folder).with_suffix("").as_posix()] = kind
+    return flows, entry_flows
+
+
+def isvara_problems(isvara: Path, agent_e2: Path, entry_flows: set[str]) -> tuple[list[str], str | None, set[str]]:
+    """(problems, the pinned commit, flows isvara names that the newest scope file no longer lists), R-E2-098.
+    isvara's names are compared with the scope file at the commit of its export pin. A pin that cannot be read, or a commit the
+    clone lacks, is a problem; the newest file is never the fallback."""
+    try:
+        commit = export_pin.read_pin(isvara)
+    except ValueError as e:
+        return [str(e)], None, set()
+    pinned = scope_at(agent_e2, commit) if export_pin.holds(agent_e2, commit) else None
+    if pinned is None:
+        return [f"isvara's export pin names agent-e2 commit {commit}, which the agent-e2 clone does not hold or which has no scope file; "
+                f"the check does not fall back to the newest scope file"], commit, set()
+    flows, pinned_entries = pinned
+    found = caller_names(isvara, flows, pinned_entries)
+    if found is None:
+        return [f"{isvara.name}: cannot list its files"], commit, set()
+    problems, behind = [], set()
+    for rel, names in found:
+        problems += [f"{isvara.name}/{rel} names flow {n}, which has no entry in scope.yaml at pinned commit {commit[:12]}"
+                     for n in sorted(names - pinned_entries)]
+        behind |= (names & pinned_entries) - entry_flows
+    return problems, commit, behind
+
+
+def main_with(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--repos", type=Path, default=HERE.parents[1], help="the folder that holds the clones")
-    args = ap.parse_args()
+    args = ap.parse_args(argv)
     agent_e2 = args.repos / "agent-e2"
     path = agent_e2 / knowledge_folder(agent_e2) / "catalog" / "scope.yaml"
     print("C6 scope file")
@@ -168,7 +236,13 @@ def main() -> int:
     problems = check_scope(scope, flows, ids, agent_e2 / knowledge_folder(agent_e2))
     entry_flows = {e.get("flow") for e in (scope or {}).get("answered_with_flow") or [] if isinstance(e, dict)}
     for caller in CALLERS:
-        if (args.repos / caller).is_dir():
+        if caller == "isvara" and (args.repos / caller).is_dir():
+            found, commit, behind = isvara_problems(args.repos / caller, agent_e2, entry_flows)
+            problems += found + note_problems(args.repos / caller)
+            if commit:
+                print(f"isvara is compared with agent-e2 commit {commit} (its export pin)")
+                print(f"{len(behind)} flow(s) isvara names that the newest scope file no longer lists; the next pin update has to clear them")
+        elif (args.repos / caller).is_dir():
             problems += caller_problems(args.repos / caller, flows, entry_flows) + note_problems(args.repos / caller)
         else:
             print(f"{caller} clone not found: its flow names are not checked (not run)")
@@ -178,6 +252,10 @@ def main() -> int:
         print("FAIL", p)
     print(f"Scope file: {len(problems)} problem(s)")
     return 1 if problems else 0
+
+
+def main() -> int:
+    return main_with()
 
 
 if __name__ == "__main__":

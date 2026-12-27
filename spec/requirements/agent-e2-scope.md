@@ -60,7 +60,7 @@ Source: the author, 2026-12-24: "So we update isvara.io in a single shot" ([reco
 Milestone: M4.
 
 Test scenarios:
-- T-E2-098a (anywhere, automated by `test_agent_e2_scope.py` in contract-checks, to write): a fixture isvara file names a flow that the pinned scope file lists and the newest one does not, and the check passes and prints the count. The test fails if the check fails it.
+- T-E2-098a (anywhere, automated by `test_agent_e2_scope.py` in contract-checks): a fixture isvara file names a flow that the pinned scope file lists and the newest one does not, and the check passes and prints the count. The test fails if the check fails it.
 - T-E2-098b (anywhere, the same test): a fixture isvara file names a flow that neither the pinned nor the newest scope file lists, and the check fails.
 - T-E2-098c (anywhere, the same test): a pin that names a commit the clone lacks fails the check, and a fixture file in private-cloud-manager that names a flow only the pinned file lists still fails.
 - T-E2-098d (anywhere, run on GitHub after the build merges): isvara's `cross-repo / checks` run on `main` is green with the pin unchanged, and the run's log shows the pinned commit and the count of names the next update has to clear. The scenario fails if the run is red or the log lacks either.
