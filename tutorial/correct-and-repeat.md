@@ -8,7 +8,7 @@
 Colour key: blue = You; orange = AI agent; green = Written files.
 
 Boxes, nested as drawn:
-- **You say** (You): what is wrong, and why
+- **You say** (You): what you saw and expected
 - **The specification** (Written files): is corrected first
 - **AI adds** (AI agent): a check that would have caught it
 - **AI repairs** (AI agent): the tester tests it
@@ -33,14 +33,14 @@ People will use the result, and you will see something wrong. If you correct it 
 1. **You: say what is wrong.** Tell the architect what you saw, what you expected, and why it matters. Leave the repair to the agent.
 2. **With AI: correct the specification first.** The architect finds the file that was wrong or silent, and changes it.
 3. **With AI: add a check.** Ask which script would have caught this, and have it written.
-4. **With AI: repair and test.** The implementer builds from the corrected file, and the tester tests it.
-5. **You: take the next slice.** Go back to [Write the specification](write-the-specification.md) with the next narrow case.
+4. **With AI: repair and test.** A new implementer builds from the corrected file, and a tester tests it.
+5. **You: take the next slice.** When the specification covers it, [build it](build-one-slice.md). When it does not, [specify it](write-the-specification.md) first.
 
-> **A prompt for step 1:** This is wrong: (what you saw). I expected: (what you wanted). Which file should have prevented it? Correct that file first. Then add a check that would have failed, and hand off the repair.
+> **A prompt for step 1:** This is wrong: (what you saw). I expected: (what you wanted). It matters because: (who is hurt, and how). Which file should have prevented it? Correct that file first. Then add a check that would have failed, and write the hand-off for the repair.
 
 ## The example
 
-![You notice that the page shows old numbers and nobody can tell. The specification gains a line: the page shows the time of the last export, and warns after one day. The check feeds the page a file two days old. The page now warns.](../images/tutorial-correct-and-repeat-example.svg)
+![You notice that the page shows old numbers and nobody can tell. The specification gains a line: the page shows when the file was written, and warns after one day. The check feeds the page a file two days old. The page now warns.](../images/tutorial-correct-and-repeat-example.svg)
 
 <details>
 <summary>Text of the diagram, for readers that cannot see it</summary>
@@ -49,7 +49,7 @@ Colour key: blue = You; orange = AI agent; green = Written files; grey = Everyth
 
 Boxes, nested as drawn:
 - **You say** (You): The page shows old numbers, and nobody can tell.
-- **The specification** (Written files): The page shows the time of the last export, and warns after one day.
+- **The specification** (Written files): The page shows when the file was written, and warns after one day.
 - **The check** (AI agent): gives the page a file that is two days old
 - **The page** (Everything else): now shows a warning
 

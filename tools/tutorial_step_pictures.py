@@ -54,8 +54,8 @@ pictures.add("tutorial-six-steps", "Six steps: set up the agent, say what you ne
 
 # ---------- set up the agent ----------
 def setup_steps(p):
-    you = Cell(YOU, "You", "talk to one session", "person")
-    team = [Cell(AI, "Architect", "writes the specification", "list"), Cell(AI, "Implementer", "builds", "spark"), Cell(AI, "Tester", "tries to make it fail", "warn")]
+    you = Cell(YOU, "You", "talk to the architect", "person")
+    team = [Cell(AI, "Architect", "writes the specification and the hand-offs", "list"), Cell(AI, "Implementer", "builds from a hand-off", "spark"), Cell(AI, "Tester", "tries to make the build fail", "warn")]
     rules = Cell(WRITTEN, "The rules file", "each session reads it first", "page")
     if p.wide:
         b = p.row(12, [you] + team)
@@ -72,13 +72,13 @@ def setup_steps(p):
 
 
 def setup_example(p):
-    rows(p, [("Without a rules file", [Cell(YOU, "Monday: you say", '"Show memory in GB."'), Cell(AI, "Tuesday: a new chat", "shows memory in MB"), Cell(YOU, "You say it again", "and again next week")]),
-             ("With a rules file", [Cell(WRITTEN, "The rules file", "Memory is shown in GB."), Cell(AI, "Tuesday: a new chat", "reads the file, shows GB"), Cell(AI, "Next week: a new chat", "reads the file, shows GB")])])
+    rows(p, [("Without a rules file", [Cell(YOU, "Monday: you say", '"Use the test system only."'), Cell(AI, "Tuesday: a new session", "connects to the live system"), Cell(YOU, "You say it again", "and again next week")]),
+             ("With a rules file", [Cell(WRITTEN, "The rules file", "Use the test system only."), Cell(AI, "Tuesday: a new session", "reads the file, uses the test system"), Cell(AI, "Next week: a new session", "reads the file, uses the test system")])])
 
 
 add("set-up-the-agent",
-    "You talk to the architect, the architect hands work to the implementer, and the tester checks the build. All three read the rules file first", setup_steps,
-    "Without a rules file you repeat yourself in every chat. With one, every new session starts from your rule", setup_example)
+    "You talk to the architect. It writes a hand-off for the implementer and one for the tester. All three read the rules file first", setup_steps,
+    "Without a rules file you repeat yourself in every session. With one, every new session starts from your rule", setup_example)
 
 
 # ---------- say what you need ----------
@@ -107,9 +107,9 @@ def spec_steps(p):
 
 
 def spec_example(p):
-    lines = [("Memory is shown in GB.", "one behaviour"),
+    lines = [("Memory is shown in GB, rounded to one decimal.", "one behaviour"),
              ("Why: a number in MB is easily read as GB, and is then 1,024 times too large.", "the reason, which you can judge"),
-             ("Source: your answer to question 2.", "nobody invented it"),
+             ("Source: your goal in the brief.", "nobody invented it"),
              ("Test: given a virtual machine with 8,192 MB, when the script runs, then the file says 8.", "real numbers"),
              ("Test: given a virtual machine whose memory is missing, when the script runs, then the file says unknown.", "bad input")]
     fill, stroke, _ = ROLE[WRITTEN]
@@ -203,13 +203,13 @@ add("test-before-the-merge",
 
 # ---------- correct and repeat ----------
 def correct_steps(p):
-    b = flow(p, [Cell(YOU, "You say", "what is wrong, and why", "person"), Cell(WRITTEN, "The specification", "is corrected first", "pages"), Cell(AI, "AI adds", "a check that would have caught it", "list"),
+    b = flow(p, [Cell(YOU, "You say", "what you saw and expected", "person"), Cell(WRITTEN, "The specification", "is corrected first", "pages"), Cell(AI, "AI adds", "a check that would have caught it", "list"),
                  Cell(AI, "AI repairs", "the tester tests it", "spark")])
     below(p, b[3], b[0], "the next correction, or the next slice", "Then comes the next correction, or the next slice.")
 
 
 def correct_example(p):
-    flow(p, [Cell(YOU, "You say", "The page shows old numbers, and nobody can tell.", "person"), Cell(WRITTEN, "The specification", "The page shows the time of the last export, and warns after one day.", "pages", frac=1.15),
+    flow(p, [Cell(YOU, "You say", "The page shows old numbers, and nobody can tell.", "person"), Cell(WRITTEN, "The specification", "The page shows when the file was written, and warns after one day.", "pages", frac=1.15),
              Cell(AI, "The check", "gives the page a file that is two days old", "list"), Cell(OTHER, "The page", "now shows a warning", "web")])
 
 

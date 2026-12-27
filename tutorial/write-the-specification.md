@@ -26,15 +26,15 @@ Arrows: `-->` solid, `..>` dashed.
 
 </details>
 
-The specification says what each part must do and how you will know that it does. The agent writes it from your brief, and you read it before anything is built. At this point a mistake costs you one sentence.
+The specification says what each part must do and how you will know that it does. Write it for the next piece of work only, such as the first version of the page. A mistake that you find now is one sentence to change.
 
 ## The steps
 
-1. **With AI: write the requirements.** Each one names one behaviour, the reason for it, and a test.
-2. **You: read each reason.** Ask who would miss this requirement. If nobody would, strike it out.
-3. **With AI: write the design.** The agent decides how to build it. It writes down which options it rejected, and why.
-4. **With AI: give each shared fact one owner.** Where two parts meet, one part sets the format and the other follows it.
-5. **With AI: write the test plan.** Each requirement gets a test with real numbers, and one with bad input.
+1. **With AI: write the requirements.** Each one names one behaviour, the reason for it, and a test ([template](templates/REQUIREMENTS.md)).
+2. **With AI: write the design.** The agent decides how to build it. It writes down which options it rejected, and why ([template](templates/DESIGN.md)).
+3. **With AI: give each shared fact one owner.** Where two parts meet, one part sets the format and the other follows it.
+4. **With AI: write the test plan.** Each requirement gets a test with real numbers, and one with bad input ([template](templates/TEST-PLAN.md)).
+5. **You: read each reason.** Ask who would miss this requirement. If nobody would, strike it out.
 
 > **A prompt for step 1:** Write the requirements from the brief. For each one give the reason, the answer of mine that it comes from, and a test with real numbers. Mark every requirement that I never asked for.
 
@@ -48,7 +48,7 @@ The specification says what each part must do and how you will know that it does
 Colour key: green = Written files.
 
 Boxes, nested as drawn:
-- **Requirement 1** (Written files): Memory is shown in GB. Why: a number in MB is easily read as GB, and is then 1,024 times too large. Source: your answer to question 2. Test: given a virtual machine with 8,192 MB, when the script runs, then the file says 8. Test: given a virtual machine whose memory is missing, when the script runs, then the file says unknown.
+- **Requirement 1** (Written files): Memory is shown in GB, rounded to one decimal. Why: a number in MB is easily read as GB, and is then 1,024 times too large. Source: your goal in the brief. Test: given a virtual machine with 8,192 MB, when the script runs, then the file says 8. Test: given a virtual machine whose memory is missing, when the script runs, then the file says unknown.
 
 Notes on the diagram:
 - one behaviour
@@ -66,7 +66,8 @@ You need no programming to judge this page. Is the reason true, and is the numbe
 ## Tips
 
 - If you cannot think of a test, you have a wish. Ask what you would see when it comes true.
-- Look for what is missing. The agent rarely asks what happens when the file is empty or late.
+- Ask what happens when the file is empty or late. The agent rarely thinks of it.
+- For a small script, one page with a few requirements is enough.
 
 ## Your result
 

@@ -32,13 +32,13 @@ To merge means that the branch becomes the version people use. Before that, some
 
 ## The steps
 
-1. **With AI: run the checks.** A check is a script. It runs on every change and stops the change when a test fails or two parts disagree.
-2. **With AI: test in a fresh session.** The tester did not build it. It runs each test itself and shows what it saw.
+1. **With AI: run the checks.** A check is a script that the agent writes. A service such as GitHub runs it on every change. It stops the change when a test fails or two parts disagree.
+2. **With AI: test in a new session.** The architect's second hand-off starts the tester. It runs each test itself, adds cases of its own, and shows what it saw.
 3. **With AI: send failures back.** The implementer repairs, and the tester tests again. The tester changes nothing.
 4. **You: read the proof.** Then open the result and try one case of your own.
-5. **With AI: merge.** Only when the checks and the tester have passed it.
+5. **With AI: merge.** The implementer does it, once the checks and the tester have passed the build.
 
-> **A prompt for step 2:** You did not build this. Test every requirement of the hand-off. For each one show what you ran, what you expected and what you saw. Change no file.
+> **Lines for the hand-off:** You are the tester. You did not build this. Test every requirement below, and try values that no test names. For each one show what you ran, what you expected and what you saw. Change no file.
 
 ## The example
 
@@ -69,7 +69,7 @@ The implementer's test was right, and it was the easy case. A small machine show
 ## Tips
 
 - Break something on purpose, and see if the check stops it. Until then you do not know that it works.
-- "All tests pass" is a claim. Ask for the output.
+- When you read "all tests pass", ask for the output.
 
 ## Your result
 

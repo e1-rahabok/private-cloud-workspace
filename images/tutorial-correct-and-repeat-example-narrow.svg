@@ -9,7 +9,7 @@
   <rect x="14" y="152" width="452" height="130" rx="12" fill="#d8f0e0" stroke="#2e9e5b" stroke-width="2"/>
   <g transform="translate(225 166) scale(1.25)"><path d="M9 3h7l4 4v10H9z M16 3v4h4 M5 7v14h11" fill="none" stroke="#2e9e5b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></g>
   <text x="240" y="218.56" text-anchor="middle" font-size="18" font-weight="bold" fill="#1c2430"><tspan x="240" dy="0">The specification</tspan></text>
-  <text x="240" y="242.85" text-anchor="middle" font-size="15" fill="#1c2430"><tspan x="240" dy="0">The page shows the time of the last export, and warns </tspan><tspan x="240" dy="19.5">after one day.</tspan></text>
+  <text x="240" y="242.85" text-anchor="middle" font-size="15" fill="#1c2430"><tspan x="240" dy="0">The page shows when the file was written, and warns </tspan><tspan x="240" dy="19.5">after one day.</tspan></text>
   <path d="M 240 286 L 240 308" fill="none" stroke="#6b7785" stroke-width="2.6" marker-end="url(#ah)"/>
   <rect x="14" y="312" width="452" height="110" rx="12" fill="#fde6cf" stroke="#d9822b" stroke-width="2"/>
   <g transform="translate(225 326) scale(1.25)"><path d="M9 6h11 M9 12h11 M9 18h11 M4 6h1 M4 12h1 M4 18h1" fill="none" stroke="#d9822b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></g>

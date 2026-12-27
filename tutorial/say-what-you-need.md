@@ -28,8 +28,8 @@ The agent knows how to write software. It does not know your users, your company
 
 ## The steps
 
-1. **With AI: list what exists today.** The agent reads your files and names each part, and what one part hands to the next. You correct the list.
-2. **You: write the goals.** Say who will use the result and what gets better for them. Give each goal a number that you can check later.
+1. **With AI: list what exists today.** The agent names each part you have, and what one part hands to the next. You correct the list. A new project skips this.
+2. **You: write the goals.** Put them in a short file, [the brief](templates/BRIEF.md). Say who will use the result and what gets better for them. Give each goal a number that you can check later.
 3. **You: write what you will not build.** Add the reason. Otherwise the agent may build it because it seems useful.
 4. **With AI: let it interview you.** It asks only what it cannot find in the files, and says what it will assume until you answer.
 5. **You: name the limits and the risks.** A budget, a company rule, or something you believe but have not checked.
@@ -73,7 +73,7 @@ A template is a master copy from which new virtual machines are made. Only one o
 
 ## Your result
 
-The brief: a short file with the goals, what is out, the limits, the risks and your answers.
+A brief with the goals, what is out, the limits, the risks and your answers.
 
 ## Read more
 

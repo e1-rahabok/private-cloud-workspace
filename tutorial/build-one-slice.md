@@ -30,12 +30,12 @@ A slice is one narrow case that runs through every part, from the first input to
 
 ## The steps
 
-1. **You: choose the case.** Take a small one that touches every part, and include what you are least sure about.
+1. **You: choose the case.** Take a small one from the specification that touches every part, and include what you are least sure about.
 2. **With AI: write the hand-off.** The architect names the requirements to build, their tests, and what waits for a later slice.
-3. **With AI: build in a new session.** The implementer reads the hand-off and the specification. It works on a branch, a copy of the files, so the version in use stays untouched.
+3. **You: start the implementer.** Open a new session and paste the hand-off. Some tools let the architect do this. It works on a branch, a copy of the files, so the version in use stays untouched.
 4. **With AI: stop at a gap.** When the specification does not say what to do, the implementer asks the architect, and the architect asks you if needed.
 
-> **A prompt for step 3:** Build the requirements of this hand-off and nothing else. When the specification is silent or wrong, stop and tell the architect. Do not change the specification.
+> **Lines for the hand-off:** You are the implementer. Build the requirements of this hand-off and nothing else. When the specification is silent or wrong, stop and tell the architect. Do not change the specification.
 
 ## The example
 
@@ -73,12 +73,12 @@ Arrows: `-->` solid, `..>` dashed.
 
 </details>
 
-The first slice shows only memory. Suppose the web page cannot read the file. You learn it with one column built, and the other two are still a line in the plan.
+The first slice shows only memory. Suppose the web page cannot read the file. You learn it with one column built, before any work on the other two.
 
 ## Tips
 
 - It is tempting to finish the script first, because it is easy. Then you learn last whether the web page can use it.
-- Start each slice in a new session. A long chat still holds ideas that you have since dropped.
+- Give each slice a new implementer. A long chat still holds ideas that you have since dropped.
 
 ## Your result
 
