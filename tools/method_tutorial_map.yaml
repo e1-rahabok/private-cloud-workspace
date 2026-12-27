@@ -81,7 +81,7 @@ method:
     taught:
       - [test-plan-and-traceability.md, "Traceability"]
   roles-and-order-of-work.md:
-    sha: 5248fdb289b2
+    sha: 3ad5e507d108
     taught:
       - [slices-and-sessions.md, "Every approved ask gets a milestone heading"]
       - [slices-and-sessions.md, "A ruling that moves work edits the roadmap"]
