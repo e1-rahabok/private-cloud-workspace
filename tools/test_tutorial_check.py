@@ -101,6 +101,27 @@ class Sentences(unittest.TestCase):
     def test_a_phrase_fails(self):
         self.assertEqual(len(tc.sentence_problems("c.md", "It runs from end to end.", self.phrases)), 1)
 
+    def _root(self, text, allowed):
+        import tempfile
+        from pathlib import Path
+        root = Path(tempfile.mkdtemp())
+        (root / "tutorial").mkdir()
+        (root / "tools").mkdir()
+        (root / "tutorial" / "c.md").write_text(text, encoding="utf-8")
+        (root / "tools" / "tutorial_long_sentences.yaml").write_text(f"c.md: {allowed}\n" if allowed else "{}\n", encoding="utf-8")
+        return root
+
+    def test_a_sentence_over_25_words_above_the_file_fails(self):
+        text = "One " + "word " * 29 + "end.\n"
+        self.assertEqual(len(tc.long_sentence_problems(self._root(text, 0))), 1)
+
+    def test_a_sentence_over_25_words_in_the_file_passes(self):
+        text = "One " + "word " * 29 + "end.\n"
+        self.assertEqual(tc.long_sentence_problems(self._root(text, 1)), [])
+
+    def test_a_count_below_the_file_fails(self):
+        self.assertEqual(len(tc.long_sentence_problems(self._root("A short one.\n", 1))), 1)
+
     def test_tables_code_and_details_are_not_prose(self):
         text = "| " + "word " * 60 + "|\n\n```\n" + "word " * 60 + "\n```\n\n<details>\n" + "word " * 60 + "\n</details>\n"
         self.assertEqual(tc.sentence_problems("c.md", text, []), [])
