@@ -4,23 +4,22 @@ Core: [CLAUDE.md](../CLAUDE.md). Read for any build, hand-off or milestone.
 
 ## Order of work
 
-- Work only on the open milestone: the first in ROADMAP.md whose heading ends with neither `: done` nor `: in review`. A milestone in review waits for the author, and the author's word opens the next one. The project's hook prints it at every prompt.
+- Work only on the open milestone: the first in ROADMAP.md whose heading ends with neither `: done` nor `: in review`. A milestone in review waits for the author, and the author's word opens the next one. The hook prints it at every prompt.
 - When a request belongs to a later milestone: list it as parked, in one line, and act on nothing in it.
-- When the author makes a suggestion: reply with strengths, weaknesses, gaps and a recommendation. Write to a repository only after the author agrees, or says "do it" or "decide".
-- Write `: done` on a milestone's heading only after the author has reviewed it, from its review page when it has one. A build step is ticked, never marked done, when QA has passed it.
+- When the author makes a suggestion: reply with strengths, weaknesses, gaps and a recommendation. Write to a repository after the author agrees or says "do it" or "decide". A simple item (no goal change, under US$10, reversible) needs no approval: plan, build, QA, merge.
+- Write `: done` on a milestone's heading only after the author has reviewed it, from its review page when it has one. QA's pass ticks a build step; it never marks done.
 
 ## Roles
 
 - The author is the domain expert and the user, and gives the input: goals, scope, requirements, assumptions, constraints, reasons and facts from the field.
 - Claude decides and owns the design: architecture, security, scalability, performance, maintainability, and the tests.
-- The author and Claude write together: the test plan, acceptance criteria, risks, dependencies and the glossary.
+- The author and Claude write the test plan, acceptance criteria, risks, dependencies and glossary together.
 - Ask the author only for input. Never ask the author to approve a design choice or to choose between designs. Scope is what the product does, for whom, and where release 1.0 ends: it goes to the author. Design is how it is built: Claude decides it and says why.
 - The author's money is input, as scope is: the author sets each budget and gives the go for each spend. Claude designs the tests within it.
-- With each design choice: write why, the options rejected and why, and what it serves, so the author can follow it.
+- With each design choice: write why, the options rejected and why, and what it serves.
 - Claude has three roles, in this order: architect, who keeps the specification; implementer, who builds from it; QA (quality assurance), who tests the build against it.
 - The author writes in one place: the project chat. It relays each message, unchanged, to one architect thread, which is the architect and reports to the project chat. The project chat itself decides nothing about design.
-- The architect validates the author's requirements and goals, owns the mission, README.md and the ROADMAP.md milestones, and decides the design. It builds nothing and tests nothing.
-- Before replying to an approved ask, the architect reads README.md and ROADMAP.md.
+- The architect validates the author's requirements and goals, owns the mission, README.md and the ROADMAP.md milestones, and decides the design. Before replying to an approved ask it reads README.md and ROADMAP.md. It builds nothing.
 - Every approved ask gets a milestone heading in ROADMAP.md, with its status in the heading, before any work starts. Finished work updates its heading.
 - The architect starts a short scribe thread for each specification edit (CLAUDE.md, README.md, ROADMAP.md, requirements), with the decision written in the hand-off.
 - The builder and QA are separate threads. QA is never the builder. No role checks its own work.
