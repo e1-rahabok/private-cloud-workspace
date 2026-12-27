@@ -161,7 +161,7 @@ def slice_steps(p):
 
 def slice_example(p):
     parts = ["The script", "The file", "The web page"]
-    subs = [["reads it", "one column", "shows it"], ["later", "later", "later"], ["later", "later", "later"]]
+    subs = [["the reading", "one column", "the display"], ["later", "later", "later"], ["later", "later", "later"]]
     y, left = 40, 130 if p.wide else 14
     cols = None
     for (case, note), sub in zip([("Memory", "first slice"), ("Processor", ""), ("Disk space", "")], subs):
@@ -173,7 +173,7 @@ def slice_example(p):
         else:
             p._lines(14, y + 14, [f"{case}, {note}" if note else case], 15, True, "start", CAP)
             y += 24
-        cells = [Cell(AI if first else OTHER, "Built" if first else "Later", text if first else None, size=16, subsize=14.5) for text in sub]
+        cells = [Cell(AI if first else OTHER, "AI builds" if first else "Later", text if first else None, size=16, subsize=14.5) for text in sub]
         cols = p.row(y, cells, x0=left, arrows=first, gap=None if first else (44 if p.wide else 26))
         y += cols[0][3] + (16 if p.wide else 18)
     for c, part in zip(cols, parts):

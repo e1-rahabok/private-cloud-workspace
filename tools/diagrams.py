@@ -481,8 +481,8 @@ def tutorial_slices() -> None:
         for r, case in enumerate(["memory", "cpu", "datastore"]):
             for c in range(3):
                 on = (c == 0) if built == "col" else (r == 0)
-                k.box(x0 + c * 150, 120 + r * 50, 140, case, [], "ai" if on else "white", h=40)
-    k.t(20, 286, "Coloured boxes are built, white boxes are not.", 11.5, "normal", "#555")
+                k.box(x0 + c * 150, 120 + r * 50, 140, f"{case}: built" if on else case, [], "other" if on else "white", h=40)
+    k.t(20, 286, "Grey boxes are built, white boxes are not.", 11.5, "normal", "#555")
     k.t(20, 304, "A slice goes end to end across every part but covers one narrow case. After each slice the whole system works and every check passes.", 11.5, "normal", "#555")
     tutorial_finish("slices")
 
