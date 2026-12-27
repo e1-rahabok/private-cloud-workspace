@@ -11,7 +11,8 @@ The clones sit next to this repository by default:
     <folder>/PCM-Adapter
     <folder>/private-cloud-manager
 
-A missing clone is cloned from GitHub (depth 1), unless --no-clone. --pull updates the existing
+A missing clone is cloned from GitHub (depth 1), unless --no-clone. When an isvara clone is there, the agent-e2 clone is
+topped up with the commit of isvara's export pin (R-E2-098), unless --no-clone. --pull updates the existing
 clones to their default branch first; without it the checks run on what the clones hold, which is
 how you test a branch of a child repository before you merge it.
 
@@ -23,6 +24,8 @@ import argparse
 import subprocess
 import sys
 from pathlib import Path
+
+import export_pin
 
 OWNER = "e1-rahabok"
 HERE = Path(__file__).resolve().parent
@@ -69,6 +72,12 @@ def main() -> int:
     args = parser.parse_args()
     if not prepare(args.repos, {r for _, _, rs in CHECKS for r in rs}, not args.no_clone, args.pull):
         return 2
+    # R-E2-098: the scope check reads isvara's flow names at the commit of isvara's export pin, so the agent-e2 clone holds it.
+    # Without --no-clone the shallow clone is topped up here; the workflow does the same in its own step.
+    if not args.no_clone:
+        pin = export_pin.ensure(args.repos)
+        if pin:
+            return 2 if pin == 2 else 1
     worst = 0
     for title, script, _ in CHECKS:
         print(f"\n== {title}", flush=True)
