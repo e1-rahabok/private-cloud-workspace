@@ -1,7 +1,11 @@
-"""Planted breaks for check C6 (contract-checks/agent_e2_scope.py, R-E2-044, R-E2-046, T-E2-044a, T-E2-044b, T-E2-046a): each break fails and names
+"""Planted breaks for check C6 (contract-checks/agent_e2_scope.py, R-E2-044, R-E2-046, R-E2-098, T-E2-044a, T-E2-044b, T-E2-046a, T-E2-098a to T-E2-098c): each break fails and names
 what is wrong, and the shipped scope file passes against agent-e2's own flow files. Run: python -m unittest discover -s contract-checks -p "test_*.py".
 """
+import contextlib
 import copy
+import io
+import json
+import subprocess
 import tempfile
 import unittest
 from pathlib import Path
@@ -139,6 +143,114 @@ class CallerNotes(unittest.TestCase):
             if not (base / name / c6.CALLER_NOTES[name]).is_file():
                 self.skipTest(f"{name} clone has no note yet")
             self.assertEqual(c6.note_problems(base / name), [])
+
+
+FLOW_ONE = "vsphere/technology/cpu/troubleshooting/stays"
+FLOW_TWO = "vsphere/technology/cpu/troubleshooting/goes"
+
+
+def git(path, *args):
+    return subprocess.run(["git", "-C", str(path), *args], capture_output=True, text=True, check=True).stdout.strip()
+
+
+def scope_text(*flows):
+    entries = [{"id": f.rsplit("/", 1)[1], "question": "q", "object": "VirtualMachine", "kind": "troubleshooting", "flow": f,
+                "entered_from": [], "hands_off_to": [], "examples": ["w"]} for f in flows]
+    return yaml.safe_dump({**GOOD, "answered_with_flow": entries, "answered_from_knowledge": [{"id": "k", "question": "q", "files": ["file-x"], "examples": ["w"]}]})
+
+
+def flow_file(root, flow):
+    path = root / "ai-knowledge" / (flow + ".md")
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text("# t\n\n## Metadata\n\n```yaml\nretriever_guide: troubleshooting\n```", encoding="utf-8")
+
+
+def repo(path):
+    path.mkdir(parents=True)
+    git(path, "init", "-q", "-b", "main")
+    git(path, "config", "user.email", "t@example.com")
+    git(path, "config", "user.name", "t")
+
+
+def commit_all(path, message):
+    git(path, "add", "-A")
+    git(path, "commit", "-qm", message)
+    return git(path, "rev-parse", "HEAD")
+
+
+class AtThePin(unittest.TestCase):
+    """R-E2-098, T-E2-098a to T-E2-098c: isvara's flow names are compared with the scope file at the commit of its export pin."""
+
+    def setUp(self):
+        self.root = Path(tempfile.mkdtemp())
+        e2 = self.root / "agent-e2"
+        repo(e2)
+        for f in (FLOW_ONE, FLOW_TWO):
+            flow_file(e2, f)
+        (e2 / "ai-knowledge" / "file-x.md").write_text("# x", encoding="utf-8")
+        (e2 / "ai-knowledge" / "catalog").mkdir()
+        (e2 / "ai-knowledge" / "catalog" / "scope.yaml").write_text(scope_text(FLOW_ONE, FLOW_TWO), encoding="utf-8")
+        self.pinned = commit_all(e2, "pinned")
+        (e2 / "ai-knowledge" / "catalog" / "scope.yaml").write_text(scope_text(FLOW_ONE), encoding="utf-8")
+        (e2 / "ai-knowledge" / (FLOW_TWO + ".md")).unlink()
+        self.newest = commit_all(e2, "newest")
+        for name in ("isvara", "private-cloud-manager", "PCM-Adapter"):
+            repo(self.root / name)
+        for name, rel in c6.CALLER_NOTES.items():
+            note = self.root / name / rel
+            note.parent.mkdir(parents=True, exist_ok=True)
+            note.write_text("[a](x/agent-e2-api.md) [b](y/scope.yaml)", encoding="utf-8")
+        self.pin(self.pinned)
+
+    def pin(self, commit):
+        path = self.root / "isvara" / "build" / "website" / "book" / "export-pin.json"
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(json.dumps({"agent_e2_commit": commit}), encoding="utf-8")
+        commit_all(self.root / "isvara", "pin")
+
+    def name_in(self, repo_name, flow):
+        (self.root / repo_name / "names.txt").write_text(f"uses {flow}\n", encoding="utf-8")
+        commit_all(self.root / repo_name, "names")
+
+    def run_check(self):
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            code = c6.main_with(["--repos", str(self.root)])
+        return code, out.getvalue()
+
+    def test_a_name_only_the_pinned_file_lists_passes_and_the_count_is_printed(self):
+        self.name_in("isvara", FLOW_TWO)
+        code, out = self.run_check()
+        self.assertEqual(code, 0, out)
+        self.assertIn(self.pinned, out)
+        self.assertIn("1 flow(s) isvara names that the newest scope file no longer lists", out)
+
+    def test_a_name_neither_file_lists_fails(self):
+        self.name_in("isvara", "vsphere/technology/cpu/troubleshooting/never-was")
+        code, out = self.run_check()
+        self.assertEqual(code, 1, out)
+        self.assertIn("never-was", out)
+
+    def test_a_pin_the_clone_lacks_fails_and_does_not_fall_back(self):
+        self.name_in("isvara", FLOW_ONE)
+        self.pin("0" * 40)
+        code, out = self.run_check()
+        self.assertEqual(code, 1, out)
+        self.assertIn("does not hold", out)
+        self.assertIn("does not fall back", out)
+
+    def test_a_name_only_the_pinned_file_lists_still_fails_in_private_cloud_manager(self):
+        self.name_in("private-cloud-manager", FLOW_TWO)
+        code, out = self.run_check()
+        self.assertEqual(code, 1, out)
+        self.assertIn(f"private-cloud-manager/names.txt names flow {FLOW_TWO}", out)
+
+    def test_when_the_pin_is_the_newest_commit_both_comparisons_agree(self):
+        self.pin(self.newest)
+        self.name_in("isvara", FLOW_TWO)
+        code, out = self.run_check()
+        self.assertEqual(code, 1, out)
+        self.assertIn("0 flow(s)", out)
 
 
 class ShippedFile(unittest.TestCase):
