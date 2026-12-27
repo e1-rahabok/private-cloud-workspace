@@ -23,3 +23,22 @@ The author, 2026-12-27, in the project thread, after Claude said that the execut
 - The caller asks for the executor with `"flow_executor": true`. The Ask screen of isvara.io asks for it in M4. The MCP tool `ask_isvara` gives up at 280 seconds today, and PCM asks in one request that gives up at 180 seconds, so neither asks until its job and progress path is built: `get_answer` in M7 (isvara's R-MCP-007) and the jobs of R-E2-020 in M8.
 - Changes: agent-e2's flow-structure.md, answer-service.md and plan.md; isvara's requirements/ask.md (a new R-ASK-014, and T-MCP-007i in mcp.md); the M4 line of ROADMAP.md. Pull requests: [agent-e2](https://github.com/e1-rahabok/agent-e2/pulls?q=head%3Aclaude%2Fflow-executor-progress) and [isvara](https://github.com/e1-rahabok/isvara/pulls?q=head%3Aclaude%2Fflow-executor-progress), on the same branch name.
 - Not in force until the pull requests merge.
+
+## Third input: park it
+
+The author, 2026-12-27, in the project thread, after the executor build (agent-e2 #744) and its QA finding that the steps were right but the final answer lost detail, asked how to go on and chose to park it: "park. Remind me as outstanding item"
+
+**Result:**
+- The executor is parked. R-E2-096 and R-ASK-014 carry the Milestone line "after release 1.0", and the `phase` field of R-E2-007 is marked "parked with R-E2-096, not built", so nothing says the executor is coming.
+- The M4 line of ROADMAP.md moves to the section After release 1.0 as an outstanding item, with the finding: the steps are right (208 of 208 with it, 206 of 208 without), the final answer loses detail (0.86 to 0.89 with it, 0.93 without, on 16 new QA questions), three wordings of the answer step were tried, and an untested idea is to write today's answer first and then check it against the decided steps (about US$5, a requirement change). Revisit if a smaller local model is chosen.
+- The question how often the Ask screen reads the job (every 10 seconds today) is moot while the executor is parked. It stays with the outstanding item and is not asked again until the executor returns.
+- Not in force until the pull requests merge.
+
+## Fourth input: the read interval, for when the executor returns
+
+The author, 2026-12-27, in the project thread, answering Claude's three options for how often the Ask screen reads the job (A: every 2 seconds and Agent E2 also lists the finished phases; B: every 2 seconds only; C: keep 10 seconds): "How about A but every 4 seconds?"
+
+**Result:**
+- When the executor returns, the Ask screen reads the job every 4 seconds while it runs (today R-ASK-002 says every 10 seconds, and it stays so while the executor is parked), and the job report also lists the phases already finished, so a skipped read still shows every phase.
+- It is recorded with the parked item in ROADMAP.md, in R-E2-096 and in R-ASK-014. R-ASK-002 and R-E2-007 do not change now.
+- Not in force until the pull requests merge.
