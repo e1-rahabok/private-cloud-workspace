@@ -140,7 +140,7 @@ def sentence_problems(name: str, text: str, phrases: list[re.Pattern]) -> list[s
     return out
 
 
-SITE_END = re.compile(r"(?<=[.!?])\s+(?=[A-Z\"(`\[])")
+SITE_END = re.compile(r"(?<=[.!?])\s+")
 
 
 def site_sentences(text: str) -> list[tuple[int, str]]:
@@ -153,7 +153,7 @@ def site_sentences(text: str) -> list[tuple[int, str]]:
             continue
         t = re.sub(r"^(>\s*)+", "", t)
         t = re.sub(r"^(\s*([-*]|\d+\.)\s+)|^#+\s+", "", t)
-        t = re.sub(r"\[([^\]]*)\]\([^)]*\)", r"\1", t)
+        t = re.sub(r"\[([^\]]*)\]\([^)]*\)", r"|\1|", t)  # isvara.io ends a line at each link
         t = re.sub(r"[`*_]", "", t)
         for cell in t.split("|"):
             out += [(n, x.strip()) for x in SITE_END.split(cell) if x.strip()]

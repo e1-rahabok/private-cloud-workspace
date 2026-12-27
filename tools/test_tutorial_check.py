@@ -124,6 +124,10 @@ class Sentences(unittest.TestCase):
         self.assertEqual(len(tc.long_sentence_problems(self._root(f"| a | {long} |\n|---|---|\n\n> {long}\n", 0))), 1)
         self.assertEqual(tc.long_sentence_problems(self._root(f"| a | {long} |\n|---|---|\n\n> {long}\n", 2)), [])
 
+    def test_a_link_ends_a_piece_so_a_long_sentence_broken_by_a_link_does_not_count(self):
+        text = "One " + "word " * 14 + "[a link](x.md) " + "word " * 14 + "end.\n"
+        self.assertEqual(tc.long_sentence_problems(self._root(text, 0)), [])
+
     def test_a_count_below_the_file_fails(self):
         self.assertEqual(len(tc.long_sentence_problems(self._root("A short one.\n", 1))), 1)
 
