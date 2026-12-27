@@ -228,6 +228,17 @@ Four connected repositories make one product. A knowledge service answers like a
 - **The colours again.** The lesson of the day before had been applied to one guide only. The pictures of this tutorial still changed the meaning of a colour from one to the next. Both guides now draw from the same four meanings.
 - **Lesson.** Count the entries that a new reader sees before you add one. When a lesson comes from one guide, look at the others the same day.
 
+## Day twenty-six: a build that was set aside
+
+- **The question.** The author asked why the agent reads a troubleshooting flow whole instead of going through its steps in code, and then said to build the step-by-step runner.
+- **What the agent did first.** It specified the runner, with a time limit the author set: five minutes for a right answer is better than one minute for a wrong one. QA found four gaps in that text: the median is not a total, the number of phases is unknown while the first one runs, the example was not a real flow, and one caller gives up after 280 seconds. Each was fixed before the build.
+- **What the build showed.** The steps came out right, 208 of 208 against 206 of 208 without the runner. The final answer lost detail: 0.86 to 0.89 with it, 0.93 without. Three wordings of the answer step did not close the gap.
+- **The author's call.** Park it, and keep it as an outstanding item. The reading interval the author chose for the day it returns is written with it.
+- **What the parking cost.** Eleven pages in four repositories still said the runner was coming, and QA found them in three rounds. A search of every repository for the words that name the runner, run before the first push, would have found them in one.
+- **A merged check that was red for another reason.** Two repositories named a flow that had since become a phase of another flow. The check failed on main and on every pull request. The fix was the new name, in its own small pull request.
+- **A section that reads a requirement as a milestone.** A requirement that names a milestone ties the roadmap line to it. When the line moves, the requirement needs its own milestone line, and the moved line goes in the section where the check looks for it.
+- **Lesson.** When you set a build aside, search every repository for the words that said it was coming before you open the pull request. Write the finding, the idea left untested and the condition for reviewing it in the place the author reads open items.
+
 ## Lessons by chapter
 
 | Chapter | Lesson |
@@ -321,3 +332,5 @@ Four connected repositories make one product. A knowledge service answers like a
 | Checks | After a move, rerun the retrieval check: a new file can push an old one out |
 | Requirements | A figure says if it is a peak or an average, and over what time |
 | Checks | Update a table and the commit it names in one change |
+| Requirements | After setting a build aside, search every repository for "coming" wording |
+| Checks | A renamed flow turns another repository's check red: fix the name apart |
