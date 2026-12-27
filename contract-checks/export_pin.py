@@ -8,7 +8,7 @@ The scope check compares isvara's flow names with the scope file at that commit,
 
   python contract-checks/export_pin.py --repos <folder> [--fetch]
 
-Prints the pinned commit. With --fetch, fetches it into <folder>/agent-e2 (depth 1) when the clone lacks it.
+Prints the pinned commit. With --fetch, fetches it into <folder>/agent-e2 (depth 1 only in a shallow clone) when the clone lacks it.
 Exit 0: the commit is held. Exit 1: it is not held, or the fetch failed. Exit 2: the pin cannot be read.
 It prints nothing and fetches nothing when the folder has no isvara clone: only isvara's own run holds one.
 """
@@ -43,10 +43,13 @@ def holds(agent_e2: Path, commit: str) -> bool:
 
 
 def fetch(agent_e2: Path, commit: str) -> bool:
-    """Fetch the commit into the clone (depth 1), unless it holds it. True when the clone holds it afterwards."""
+    """Fetch the commit into the clone, unless it holds it. True when the clone holds it afterwards.
+    A shallow clone gets the one commit (depth 1); a full clone stays full, so a later pull still works."""
     if holds(agent_e2, commit):
         return True
-    subprocess.run(["git", "-C", str(agent_e2), "fetch", "-q", "--depth", "1", "origin", commit])
+    shallow = subprocess.run(["git", "-C", str(agent_e2), "rev-parse", "--is-shallow-repository"],
+                             capture_output=True, text=True).stdout.strip() == "true"
+    subprocess.run(["git", "-C", str(agent_e2), "fetch", "-q", *(["--depth", "1"] if shallow else []), "origin", commit])
     return holds(agent_e2, commit)
 
 

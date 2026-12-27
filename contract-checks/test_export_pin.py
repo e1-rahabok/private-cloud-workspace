@@ -2,6 +2,7 @@
 python -m unittest discover -s contract-checks -p "test_*.py".
 """
 import json
+import shutil
 import subprocess
 import tempfile
 import unittest
@@ -46,6 +47,22 @@ class PinFetch(unittest.TestCase):
         self.assertEqual(ep.ensure(f.root), 0)
         self.assertTrue(ep.holds(f.root / "agent-e2", f.first))
 
+    def test_a_full_clone_older_than_the_pin_stays_full_and_still_pulls(self):
+        f = Fixture()
+        remote, full = f.root / "remote", f.root / "full"
+        subprocess.run(["git", "clone", "-q", f"file://{remote}", str(full)], check=True)
+        git(full, "reset", "-q", "--hard", f.first)
+        (remote / "a").write_text("3")
+        git(remote, "commit", "-qam", "three")
+        newer = git(remote, "rev-parse", "HEAD")
+        shutil.rmtree(f.root / "agent-e2")
+        full.rename(f.root / "agent-e2")
+        f.pin(newer)
+        self.assertEqual(ep.ensure(f.root), 0)
+        self.assertEqual(git(f.root / "agent-e2", "rev-parse", "--is-shallow-repository"), "false")
+        git(f.root / "agent-e2", "pull", "-q", "--ff-only")
+        self.assertEqual(git(f.root / "agent-e2", "rev-parse", "HEAD"), newer)
+
     def test_a_pin_that_names_a_commit_the_remote_lacks_fails(self):
         f = Fixture()
         f.pin("0" * 40)
@@ -64,7 +81,6 @@ class PinFetch(unittest.TestCase):
     def test_no_isvara_clone_means_nothing_to_fetch(self):
         f = Fixture()
         (f.root / "isvara" / ep.PIN_FILE).unlink(missing_ok=True)
-        import shutil
         shutil.rmtree(f.root / "isvara")
         self.assertEqual(ep.ensure(f.root), 0)
 
