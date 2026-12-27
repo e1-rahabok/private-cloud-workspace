@@ -14,3 +14,4 @@ E1, 2026-12-27, then: "fix it. Also review all other object types"
 - Every arrow stays solid ([2026-12-23-solid-lines-in-flows.md](2026-12-23-solid-lines-in-flows.md)): the difference is in the box.
 - The arrow from the cluster's DRS box back to step 3 is removed: a detail box leads nowhere, the text says "→ step 3".
 - Written in agent-e2's [flow-structure.md](https://github.com/e1-rahabok/agent-e2/blob/main/project/requirements/flow-structure.md) as R-E2-100. The other seven objects have only a performance health check, whose arrows carry the condition and not the name of the box; they stay.
+- Extended the same day to the chart of every performance flow, after QA found the same pattern in VM CPU slow: R-E2-100 now covers all of them, with a check and batches.
