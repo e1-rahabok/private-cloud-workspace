@@ -13,3 +13,4 @@ The author, 2026-12-27, in the project thread, after Claude brought the finding 
 - The 8 questions are not reworded again.
 - Changes: ROADMAP.md, a line in M4; agent-e2's answer-service.md and plan.md.
 - Not in force until the pull requests merge.
+- Replaced the same day by [2026-12-27-ask-mode-switch.md](2026-12-27-ask-mode-switch.md): the author chose a switch in PCM's panel, and R-E2-099 is not built.
