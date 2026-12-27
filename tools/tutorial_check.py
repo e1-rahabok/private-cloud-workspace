@@ -77,6 +77,7 @@ HISTORY = [
 ]
 MAX_AVERAGE = 22
 MAX_SENTENCE = 40
+SITE_SENTENCE = 25  # isvara.io's page brevity check (R-WS-049) allows 25 words; the chapters are copied there
 DRAWN = ["README", "why-small-chats-fail", "the-method", "map", "the-interview", "constraints-assumptions-risks-dependencies",
          "requirements-and-acceptance", "seams-and-owners", "test-plan-and-traceability", "checks", "slices-and-sessions",
          "working-with-the-agent", "trust-in-ai-written-content", "your-first-project", "making-it-public"]
@@ -136,6 +137,41 @@ def sentence_problems(name: str, text: str, phrases: list[re.Pattern]) -> list[s
         average = sum(len(s.split()) for _, s in found) / len(found)
         if average > MAX_AVERAGE:
             out.append(f"{name}: sentences average {average:.1f} words; at most {MAX_AVERAGE}")
+    return out
+
+
+SITE_END = re.compile(r"(?<=[.!?])\s+")
+
+
+def site_sentences(text: str) -> list[tuple[int, str]]:
+    """Sentences as isvara.io's page brevity check reads them (R-WS-049): table cells, the text under a drawing, quotes, list items and headings count; code does not."""
+    body = FENCE.sub(lambda m: "\n" * m.group(0).count("\n"), text)
+    out = []
+    for n, line in enumerate(body.splitlines(), 1):
+        t = re.sub(r"</?[a-z][^>]*>", " ", line).strip()
+        if not t or re.fullmatch(r"[|:\-\s]+", t) or t.startswith("!["):
+            continue
+        t = re.sub(r"^(>\s*)+", "", t)
+        t = re.sub(r"^(\s*([-*]|\d+\.)\s+)|^#+\s+", "", t)
+        t = re.sub(r"\[([^\]]*)\]\([^)]*\)", r"|\1|", t)  # isvara.io ends a line at each link
+        t = re.sub(r"[`*_]", "", t)
+        for cell in t.split("|"):
+            out += [(n, x.strip()) for x in SITE_END.split(cell) if x.strip()]
+    return out
+
+
+def long_sentence_problems(root: Path) -> list[str]:
+    """Sentences over 25 words, counted for each chapter against tools/tutorial_long_sentences.yaml (R-WS-042)."""
+    baseline = yaml.safe_load((root / "tools" / "tutorial_long_sentences.yaml").read_text(encoding="utf-8")) or {}
+    out = []
+    for chapter in sorted((root / "tutorial").glob("*.md")):
+        found = [(n, len(s.split())) for n, s in site_sentences(chapter.read_text(encoding="utf-8")) if len(s.split()) > SITE_SENTENCE]
+        allowed = baseline.get(chapter.name, 0)
+        if len(found) > allowed:
+            lines = ", ".join(f"line {n} ({w} words)" for n, w in found)
+            out.append(f"tutorial/{chapter.name}: {len(found)} sentences over {SITE_SENTENCE} words, {allowed} allowed ({lines}); isvara.io's brevity check fails on them")
+        elif len(found) < allowed:
+            out.append(f"tutorial/{chapter.name}: {len(found)} sentences over {SITE_SENTENCE} words, {allowed} in tools/tutorial_long_sentences.yaml; lower the file")
     return out
 
 
@@ -362,7 +398,7 @@ def problems(root: Path = ROOT) -> list[str]:
     mapping = yaml.safe_load((root / "tools" / "method_tutorial_map.yaml").read_text(encoding="utf-8")) or {}
     chapters = {c.name: c.read_text(encoding="utf-8") for c in (root / "tutorial").glob("*.md")}
     out += sync_problems(method_sources(root), mapping, chapters)
-    return out + drawing_problems(root) + step_problems(root)
+    return out + long_sentence_problems(root) + drawing_problems(root) + step_problems(root)
 
 
 def main() -> int:
