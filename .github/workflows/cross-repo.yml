@@ -70,6 +70,11 @@ jobs:
         if: github.repository == 'e1-rahabok/isvara'
         with:
           path: isvara
+      # R-E2-098: the scope check reads isvara's flow names at the commit of isvara's export pin. The checkout above is shallow,
+      # so the pinned commit is fetched here. A pin that cannot be fetched fails the run; it is never read as the newest commit.
+      - name: Fetch the agent-e2 commit that isvara's export pin names (R-E2-098)
+        if: github.repository == 'e1-rahabok/isvara'
+        run: python private-cloud-workspace/contract-checks/export_pin.py --repos . --fetch
       - run: pip install pyyaml==6.0.2 requests==2.32.3 pip-audit bandit
       - name: Production dependencies have no high or critical advisory (R-WS-012)
         working-directory: ${{ github.event.repository.name }}
