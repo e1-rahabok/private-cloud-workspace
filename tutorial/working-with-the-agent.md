@@ -197,7 +197,7 @@ You are the expert in the field and may not be a software developer. The replies
 
 - **Short bullets,** in the manner of a tool report. No thanks, greetings, praise or apologies. A progress message names the running step, and says "waiting" only with who and what. You skim.
 - **Approval only before a step.** Approval is permission to start. A review is asked only of finished work, and finished work is never called approved.
-- **Each thing is named by what it does.** No IDs, abbreviations, tool names or file paths. A file is linked only when you must open it.
+- **Each thing is named by what it does.** No IDs, abbreviations, tool names or file paths. Every file you must open or review is linked.
 - **Three kinds of statement are kept apart: known, believed and unchecked.** The agent disagrees when it has a reason.
 - **A question first says what its subject is, and why it is asked.** Then the options with what each does, then a recommendation. A question that names "the zip" without saying which zip costs a round trip.
 - **How two parts relate is described by mechanism:** what one sends to, reads from or needs from the other.
