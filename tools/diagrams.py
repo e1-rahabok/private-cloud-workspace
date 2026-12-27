@@ -16,6 +16,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT.parent / "agent-e2" / "project" / "tools"))
 sys.path.insert(0, str(ROOT / "tools"))
 import diagram_kit as k  # noqa: E402
+import guide_pictures as g  # noqa: E402
 
 
 def system() -> None:
@@ -185,80 +186,66 @@ def spec_chain() -> None:
     k.finish(str(ROOT / "images" / "spec-chain.svg"))
 
 
-def tutorial_steps() -> None:
-    """tutorial/README.md: the method on one page: the specification written once, then the loop of each piece of work."""
-    k.begin(1000, 400)
-    k.t(20, 26, "The method: write the specification once, then repeat the loop", 16, "bold")
-    k.legend(20, 40, [("The person", "prod"), ("Architect", "method"), ("Implementer", "data"), ("QA (quality assurance)", "guest"),
-                      ("Person and architect together", "shared")])
-    k.t(20, 84, "Write the specification, and keep it true", 13, "bold", "#333")
-    w, h = 128, 84
-    xs = [20 + n * 140 for n in range(7)]
-    row1 = [("1 Map", ["What exists today;", "architect drafts,", "you correct"], "method"),
-            ("2 Goals, scope", ["Outcomes, users,", "what is out"], "prod"),
-            ("3 Interview", ["The architect asks;", "you answer"], "shared"),
-            ("4 Conditions", ["Constraints,", "assumptions, risks,", "dependencies"], "shared"),
-            ("5 Requirements", ["What each part", "must do, and how", "it is accepted"], "shared"),
-            ("6 Design", ["How the parts do it,", "and why this way"], "method"),
-            ("7 Test plan", ["How each is proven,", "and where"], "shared")]
-    for x, (title, lines, kind) in zip(xs, row1):
-        k.box(x, 94, w, title, lines, kind, h=h)
-    for a in xs[:6]:
-        k.arrow([(a + w, 136), (a + w + 12, 136)])
-    k.t(20, 224, "Repeat for each piece of work", 13, "bold", "#333")
-    row2 = [("Your input", ["A goal, an answer,", "a correction"], "prod"),
-            ("Architect", ["Changes the", "specification first"], "method"),
-            ("Hand-offs", ["The implementer and", "QA each get a", "written hand-off"], "method"),
-            ("Build", ["The implementer", "builds on a branch"], "data"),
-            ("QA", ["Runs every test;", "proof in each row"], "guest"),
-            ("Merge", ["After QA passes,", "when checks pass"], "data"),
-            ("Report", ["The architect says", "what QA saw"], "method")]
-    for x, (title, lines, kind) in zip(xs, row2):
-        k.box(x, 234, w, title, lines, kind, h=h)
-    for a in xs[:6]:
-        k.arrow([(a + w, 276), (a + w + 12, 276)])
-    k.arrow([(xs[4] + 64, 318), (xs[4] + 64, 342), (xs[3] + 64, 342), (xs[3] + 64, 318)], "a failed test goes back", xs[3] + 64 + 60, 357)
-    k.arrow([(xs[6] + 64, 318), (xs[6] + 64, 372), (xs[0] + 64, 372), (xs[0] + 64, 318)], "a correction or an answer starts the next loop", 500, 388)
-    k.finish(str(ROOT / "images" / "tutorial-steps.svg"))
+# The pictures of the tutorial (R-WS-052): a colour has one meaning in all of them, the one of the step pictures in
+# tools/tutorial_step_pictures.py. A box is what you do, the AI agent at work, a written file, or neither (grey or white).
+TUTORIAL_KEY = [("You", "you", g.YOU), ("AI agent", "ai", g.AI), ("Written files", "file", g.WRITTEN)]
+for _, kind, role in TUTORIAL_KEY:
+    k.C[kind] = (*g.ROLE[role][:2], g.INK)
+k.C["other"] = (*g.ROLE[g.OTHER][:2], g.INK)
+KEY_PLACE = "<!-- key -->"
+
+
+def key() -> None:
+    """Holds the place of the colour key, which tutorial_finish writes from the colours that the picture uses."""
+    k.out.append(KEY_PLACE)
+
+
+def tutorial_finish(name: str) -> None:
+    at = k.out.index(KEY_PLACE)
+    drawn, rest = k.out[:at], k.out[at + 1:]
+    used = [(label, kind) for label, kind, _ in TUTORIAL_KEY if any(f'fill="{k.C[kind][0]}"' in part for part in rest)]
+    k.out[:] = drawn
+    k.legend(20, 40, used)
+    k.out.extend(rest)
+    k.finish(str(ROOT / "images" / f"tutorial-{name}.svg"))
 
 
 def tutorial_sessions() -> None:
-    """tutorial/13: the architect, the implementer and QA as three sessions, joined by the hand-off."""
+    """the architect, the implementer and QA as three sessions, joined by the hand-off."""
     k.begin(1300, 380)
     k.t(20, 26, "Three sessions: the architect, the implementer and QA", 16, "bold")
-    k.legend(20, 40, [("The person", "prod"), ("Architect session", "method"), ("Implementer session", "data"),
-                      ("QA session", "guest"), ("Specification", "guest"), ("Code and tests", "white")])
-    k.box(20, 90, 180, "The person", ["Domain expert and user;", "gives input, reviews"], "prod", h=80)
-    k.box(320, 90, 240, "Architect session", ["The one the person talks to;", "writes the specification and", "hand-off; reviews each build"], "method", h=80)
-    k.box(720, 90, 240, "Implementer session", ["Starts from the hand-off;", "reads the specification;", "changes no specification file"], "data", h=80)
-    k.box(320, 260, 240, "Specification", ["Brief, requirements, design,", "test plan, roadmap;", "merged before the build"], "guest", h=80)
-    k.box(720, 260, 240, "Code and tests", ["Built only from the", "merged specification"], "white", h=80)
+    key()
+    k.box(20, 90, 180, "The person", ["Domain expert and user;", "gives input, reviews"], "you", h=80)
+    k.box(320, 90, 240, "Architect session", ["The one the person talks to;", "writes the specification and", "hand-off; reviews each build"], "ai", h=80)
+    k.box(720, 90, 240, "Implementer session", ["Starts from the hand-off;", "reads the specification;", "changes no specification file"], "ai", h=80)
+    k.box(320, 260, 240, "Specification", ["Brief, requirements, design,", "test plan, roadmap;", "merged before the build"], "file", h=80)
+    k.box(720, 260, 240, "Code and tests", ["Built only from the", "merged specification"], "file", h=80)
     k.arrow([(200, 115), (320, 115)], "input", 260, 108)
     k.arrow([(320, 150), (200, 150)], "questions, results", 260, 168)
     k.arrow([(560, 115), (720, 115)], "hand-off", 640, 108)
     k.arrow([(720, 150), (560, 150)], "report, for review", 640, 168)
     k.arrow([(440, 170), (440, 260)], "writes, merges", 440, 218)
     k.arrow([(840, 170), (840, 260)], "builds", 840, 218)
-    k.box(1040, 90, 240, "QA session", ["Tests the build from the", "hand-off; changes no file;", "never the one who built it"], "guest", h=80)
+    k.box(1040, 90, 240, "QA session", ["Tests the build from the", "hand-off; changes no file;", "never the one who built it"], "ai", h=80)
     k.arrow([(960, 115), (1040, 115)], "asks for QA", 1000, 108)
     k.arrow([(1040, 150), (960, 150)], "pass or back", 1000, 168)
     k.arrow([(1160, 90), (1160, 72), (440, 72), (440, 90)], "verdict", 800, 66)
     k.t(20, 365, "The person never talks to the implementer or to QA. When the specification is wrong or silent, the implementer or QA stops and reports to the architect.", 11.5, "normal", "#555")
-    k.finish(str(ROOT / "images" / "tutorial-sessions.svg"))
+    tutorial_finish("sessions")
 
 
 def tutorial_approval() -> None:
-    """tutorial/13: one step, from the person's approval to the architect's review and the optional review by the person."""
+    """one step, from the person's approval to the architect's review and the optional review by the person."""
     k.begin(1060, 260)
     k.t(20, 26, "One step, from approval to done", 16, "bold")
-    k.legend(20, 40, [("The person", "prod"), ("Architect session", "method"), ("Implementer session", "data"), ("QA session", "guest")])
+    key()
     w, h = 155, 100
-    steps = [("1 Approve", ["The person gives the", "architect input or", "permission to start"], "prod", False),
-             ("2 Plan, hand off", ["The architect updates", "the specification and", "hands off the build"], "method", False),
-             ("3 Build", ["The implementer builds", "and reports to the", "architect"], "data", False),
-             ("4 QA tests", ["QA runs every test", "of the hand-off and", "shows its proof"], "guest", False),
-             ("5 Merge, report", ["The implementer merges;", "the architect marks it", "done and reports"], "method", False),
-             ("6 Person's review", ["Optional: the person", "reads the finished", "work"], "prod", True)]
+    steps = [("1 Approve", ["The person gives the", "architect input or", "permission to start"], "you", False),
+             ("2 Plan, hand off", ["The architect updates", "the specification and", "hands off the build"], "ai", False),
+             ("3 Build", ["The implementer builds", "and reports to the", "architect"], "ai", False),
+             ("4 QA tests", ["QA runs every test", "of the hand-off and", "shows its proof"], "ai", False),
+             ("5 Merge, report", ["The implementer merges;", "the architect marks it", "done and reports"], "ai", False),
+             ("6 Person's review", ["Optional: the person", "reads the finished", "work"], "you", True)]
     for n, (title, lines, kind, dash) in enumerate(steps):
         x = 20 + n * (w + 20)
         k.box(x, 80, w, title, lines, kind, h=h, dash=dash)
@@ -266,22 +253,22 @@ def tutorial_approval() -> None:
             k.arrow([(x - 20, 130), (x, 130)])
     k.arrow([(622, 180), (622, 210), (447, 210), (447, 180)], "back to the implementer", 535, 225)
     k.t(20, 250, "The person talks only to the architect. Dashed: optional.", 11.5, "normal", "#555")
-    k.finish(str(ROOT / "images" / "tutorial-approval.svg"))
+    tutorial_finish("approval")
 
 
 def tutorial_agents() -> None:
-    """tutorial/19: many agents around one specification; the person talks only to the architect."""
+    """many agents around one specification; the person talks only to the architect."""
     k.begin(1060, 400)
     k.t(20, 26, "Many agents around one specification", 16, "bold")
-    k.legend(20, 40, [("The person", "prod"), ("Architect", "method"), ("Builders", "data"), ("Checkers", "guest")])
+    key()
     w, h = 170, 90
-    k.box(20, 160, w, "The person", ["Goals, scope, money,", "facts from the field,", "milestone review"], "prod", h=h)
-    k.box(240, 160, w, "Architect", ["Keeps the specification,", "hands off slices,", "reviews and reports"], "method", h=h)
-    k.box(460, 70, w, "Specification reviewer", ["Reads every change", "to the specification", "before a build"], "guest", h=h)
-    k.box(460, 250, w, "Implementers", ["One per slice or", "repository, each on", "its own branch"], "data", h=h)
-    k.box(680, 190, w, "QA", ["Tests every build", "from the hand-off,", "never from the code"], "guest", h=h)
-    k.box(680, 300, w, "Security reviewer", ["Secrets, rights,", "dependencies, what", "a visitor can reach"], "guest", h=h)
-    k.box(880, 250, 160, "Release", ["Merges only when", "every check and", "review has passed"], "data", h=h)
+    k.box(20, 160, w, "The person", ["Goals, scope, money,", "facts from the field,", "milestone review"], "you", h=h)
+    k.box(240, 160, w, "Architect", ["Keeps the specification,", "hands off slices,", "reviews and reports"], "ai", h=h)
+    k.box(460, 70, w, "Specification reviewer", ["Reads every change", "to the specification", "before a build"], "ai", h=h)
+    k.box(460, 250, w, "Implementers", ["One per slice or", "repository, each on", "its own branch"], "ai", h=h)
+    k.box(680, 190, w, "QA", ["Tests every build", "from the hand-off,", "never from the code"], "ai", h=h)
+    k.box(680, 300, w, "Security reviewer", ["Secrets, rights,", "dependencies, what", "a visitor can reach"], "ai", h=h)
+    k.box(880, 250, 160, "Release", ["Merges only when", "every check and", "review has passed"], "ai", h=h)
     k.arrow([(190, 205), (240, 205)], "input", 215, 195)
     k.arrow([(410, 185), (435, 185), (435, 115), (460, 115)], "change", 410, 140)
     k.arrow([(410, 225), (435, 225), (435, 295), (460, 295)], "hand-off", 400, 280)
@@ -290,35 +277,37 @@ def tutorial_agents() -> None:
     k.arrow([(850, 235), (865, 235), (865, 280), (880, 280)])
     k.arrow([(850, 345), (865, 345), (865, 310), (880, 310)])
     k.t(20, 385, "Every result reports back to the architect. Only the architect talks to the person.", 11.5, "normal", "#555")
-    k.finish(str(ROOT / "images" / "tutorial-agents.svg"))
+    tutorial_finish("agents")
 
 
 def tutorial_chain() -> None:
-    """tutorial/10: the chain from the person's input to the code, and who writes each link."""
+    """the chain from the person's input to the code, and who writes each link."""
     k.begin(1000, 250)
     k.t(20, 26, "The chain from your input to the code", 16, "bold")
-    k.legend(20, 40, [("Your input", "prod"), ("Written together", "shared"), ("The architect decides", "method"), ("Code", "white")])
+    key()
     w, h = 160, 84
-    k.box(20, 100, w, "Your input", ["Answers to questions,", "recorded as given"], "prod", h=h)
-    k.box(210, 100, w, "Brief", ["Goals, scope, principles,", "constraints, assumptions,", "risks, dependencies"], "prod", h=h)
-    k.box(400, 100, w, "Requirements", ["Why, source, given,", "when, then;", "test scenarios"], "shared", h=h)
-    k.box(620, 60, w, "Design", ["How, and why: choices", "with rejected options;", "contracts between parts"], "method", h=h)
-    k.box(620, 150, w, "Test plan", ["Levels, environments,", "data, pass rules,", "traceability"], "shared", h=h)
-    k.box(830, 105, 150, "Tests and code", ["Generated from the", "specification"], "white", h=h)
+    k.box(20, 100, w, "Your input", ["Answers to questions,", "recorded as given"], "you", h=h)
+    k.box(210, 100, w, "Brief", ["Goals, scope, principles,", "constraints, assumptions,", "risks, dependencies"], "file", h=h)
+    k.box(400, 100, w, "Requirements", ["Why, source, given,", "when, then;", "test scenarios"], "file", h=h)
+    k.box(620, 60, w, "Design", ["How, and why: choices", "with rejected options;", "contracts between parts"], "file", h=h)
+    k.box(620, 150, w, "Test plan", ["Levels, environments,", "data, pass rules,", "traceability"], "file", h=h)
+    k.box(830, 105, 150, "Tests and code", ["Generated from the", "specification"], "file", h=h)
     k.arrow([(180, 142), (210, 142)])
     k.arrow([(370, 142), (400, 142)])
     k.arrow([(560, 125), (590, 125), (590, 102), (620, 102)])
     k.arrow([(560, 160), (590, 160), (590, 192), (620, 192)])
     k.arrow([(780, 102), (805, 102), (805, 130), (830, 130)])
     k.arrow([(780, 192), (805, 192), (805, 165), (830, 165)])
-    k.finish(str(ROOT / "images" / "tutorial-chain.svg"))
+    tutorial_finish("chain")
 
 
 def tutorial_problems() -> None:
-    """tutorial/01: five problems of work done in small chats, and what fixes each."""
+    """five problems of work done in small chats, and what fixes each."""
     k.begin(940, 360)
     k.t(20, 26, "Five problems of small chats, and what fixes each", 16, "bold")
-    k.legend(20, 40, [("Problem", "guest"), ("What fixes it", "prod")])
+    k.t(20, 62, "Problem", 13, "bold", "#333")
+    k.t(520, 62, "What fixes it", 13, "bold", "#333")
+    key()
     rows = [("Each chat starts empty", ["The agent forgets yesterday"], "Rules and facts in files", ["the agent reads first"]),
             ("Gaps are filled silently", ["Guesses get built upon"], "An interview first", ["Questions before the build"]),
             ("The agent judges its own work", ["\"Done\" is its opinion"], "A separate QA (quality assurance) session", ["Runs every test, shows proof"]),
@@ -326,162 +315,164 @@ def tutorial_problems() -> None:
             ("Nobody tests where parts meet", ["Each side passes alone"], "A check on every seam", ["It fails when the sides differ"])]
     for n, (p, pl, f, fl) in enumerate(rows):
         y = 74 + n * 56
-        k.box(20, y, 400, p, pl, "guest", h=46)
-        k.box(520, y, 400, f, fl, "prod", h=46)
+        k.box(20, y, 400, p, pl, "other", h=46)
+        k.box(520, y, 400, f, fl, "white", h=46)
         k.arrow([(420, y + 23), (520, y + 23)])
-    k.finish(str(ROOT / "images" / "tutorial-problems.svg"))
+    tutorial_finish("problems")
 
 
 def tutorial_routing() -> None:
-    """tutorial/02: where each kind of statement goes in the specification."""
+    """where each kind of statement goes in the specification."""
     k.begin(1000, 330)
     k.t(20, 26, "Where each kind of statement goes", 16, "bold")
-    k.legend(20, 40, [("Given by the person", "prod"), ("Decided by the architect", "method"), ("Person and architect together", "shared"), ("The file it goes in", "white")])
-    top = [("An outcome", ["the product must", "bring about"], "prod", "Brief"),
-           ("A limit from outside", ["budget, platform,", "policy, law"], "prod", "Brief"),
-           ("A behaviour", ["a user can see", "and check"], "shared", "Requirements"),
-           ("How the parts do it", ["and why this way,", "against the other options"], "method", "Design"),
-           ("How it is proven", ["levels, data,", "where it runs"], "shared", "Test plan")]
+    key()
+    top = [("An outcome", ["the product must", "bring about"], "you", "Brief"),
+           ("A limit from outside", ["budget, platform,", "policy, law"], "you", "Brief"),
+           ("A behaviour", ["a user can see", "and check"], "you", "Requirements"),
+           ("How the parts do it", ["and why this way,", "against the other options"], "ai", "Design"),
+           ("How it is proven", ["levels, data,", "where it runs"], "you", "Test plan")]
     for n, (t, ls, kind, _) in enumerate(top):
         k.box(20 + n * 192, 80, 176, t, ls, kind, h=70)
     dest = {"Brief": (20, 330), "Requirements": (404, 176), "Design": (596, 176), "Test plan": (788, 176)}
-    k.box(20, 230, 350, "Brief", ["Goals and scope, principles,", "constraints, assumptions,", "risks, dependencies"], "white", h=80)
-    k.box(404, 230, 176, "Requirements", ["Why, source, given,", "when, then, tests"], "white", h=80)
-    k.box(596, 230, 176, "Design", ["Structure, contracts,", "choices and reasons"], "white", h=80)
-    k.box(788, 230, 176, "Test plan", ["Levels, environments,", "data, traceability"], "white", h=80)
+    k.box(20, 230, 350, "Brief", ["Goals and scope, principles,", "constraints, assumptions,", "risks, dependencies"], "file", h=80)
+    k.box(404, 230, 176, "Requirements", ["Why, source, given,", "when, then, tests"], "file", h=80)
+    k.box(596, 230, 176, "Design", ["Structure, contracts,", "choices and reasons"], "file", h=80)
+    k.box(788, 230, 176, "Test plan", ["Levels, environments,", "data, traceability"], "file", h=80)
     k.arrow([(108, 150), (108, 230)])
     k.arrow([(300, 150), (300, 230)])
     k.arrow([(492, 150), (492, 230)])
     k.arrow([(684, 150), (684, 230)])
     k.arrow([(876, 150), (876, 230)])
-    k.finish(str(ROOT / "images" / "tutorial-routing.svg"))
+    tutorial_finish("routing")
 
 
 def tutorial_map() -> None:
-    """tutorial/03: a sample map: what exists today apart from what is planned, and where each part is tested."""
+    """a sample map: what exists today apart from what is planned, and where each part is tested."""
     k.begin(960, 330)
     k.t(20, 26, "A sample map: the inventory export", 16, "bold")
-    k.legend(20, 40, [("Exists today", "prod"), ("Planned, dashed", "white"), ("Tested only in the lab", "guest")])
-    k.box(20, 90, 190, "vCenter", ["The lab's, read-only", "account"], "guest", h=70)
-    k.box(270, 90, 190, "Export script", ["Writes the inventory", "Test: a fake vCenter"], "prod", h=70)
-    k.box(520, 90, 190, "inventory.csv", ["The file the two", "parts share"], "prod", h=70)
-    k.box(770, 90, 170, "Dashboard", ["Reads the file;", "test: a page test"], "prod", h=70)
+    key()
+    k.box(20, 90, 190, "vCenter", ["The lab's, read-only", "account"], "other", h=70)
+    k.box(270, 90, 190, "Export script", ["Writes the inventory", "Test: a fake vCenter"], "other", h=70)
+    k.box(520, 90, 190, "inventory.csv", ["The file the two", "parts share"], "other", h=70)
+    k.box(770, 90, 170, "Dashboard", ["Reads the file;", "test: a page test"], "other", h=70)
     k.box(770, 220, 170, "Alert mail", ["Mails when memory", "is nearly full"], "white", h=70, dash=True)
     k.arrow([(210, 125), (270, 125)], "reads", 240, 118)
     k.arrow([(460, 125), (520, 125)], "writes", 490, 118)
     k.arrow([(710, 125), (770, 125)], "reads", 740, 118)
     k.arrow([(855, 160), (855, 220)], "planned", 855, 195, dash=True)
-    k.box(20, 220, 690, "Written beside the map", ["Where each part runs and how it is built and tested, each marked anywhere or needs the lab.", "The scope says the alert mail is out of the first release."], "data", h=70)
-    k.finish(str(ROOT / "images" / "tutorial-map.svg"))
+    k.box(20, 220, 690, "Written beside the map", ["Where each part runs and how it is built and tested, each marked anywhere or needs the lab.", "The scope says the alert mail is out of the first release."], "file", h=70)
+    tutorial_finish("map")
 
 
 def tutorial_piles() -> None:
-    """tutorial/05: the agent sorts its questions into three piles; only one reaches the person."""
+    """the agent sorts its questions into three piles; only one reaches the person."""
     k.begin(940, 330)
     k.t(20, 26, "Three piles of questions", 16, "bold")
-    k.legend(20, 40, [("Reaches the person", "prod"), ("The architect decides", "method"), ("Looked up", "data")])
-    k.box(340, 70, 260, "Everything the agent found", ["Conflicts, undecided items,", "unstated assumptions,", "missing requirements"], "white", h=82)
-    k.box(20, 190, 280, "Input only you can give", ["Does a template count as a VM?", "Who reads the dashboard?"], "prod", h=76)
-    k.box(330, 190, 280, "Design the architect decides", ["CSV or JSON for the export?", "Written with options and reasons"], "method", h=76)
-    k.box(640, 190, 280, "Facts to look up", ["Which file lists the columns?", "Look the answer up in the files"], "data", h=76)
+    key()
+    k.box(340, 70, 260, "Everything the agent found", ["Conflicts, undecided items,", "unstated assumptions,", "missing requirements"], "ai", h=82)
+    k.box(20, 190, 280, "Input only you can give", ["Does a template count as a VM?", "Who reads the dashboard?"], "you", h=76)
+    k.box(330, 190, 280, "Design the architect decides", ["CSV or JSON for the export?", "Written with options and reasons"], "ai", h=76)
+    k.box(640, 190, 280, "Facts to look up", ["Which file lists the columns?", "Look the answer up in the files"], "ai", h=76)
     k.arrow([(400, 152), (400, 170), (160, 170), (160, 190)])
     k.arrow([(470, 152), (470, 190)])
     k.arrow([(540, 152), (540, 170), (780, 170), (780, 190)])
     k.t(20, 300, "Only the first pile reaches you, each question with the assumption the agent works on until you answer.", 11.5, "normal", "#555")
-    k.finish(str(ROOT / "images" / "tutorial-piles.svg"))
+    tutorial_finish("piles")
 
 
 def tutorial_conditions() -> None:
-    """tutorial/06: the question that sorts a statement into constraint, assumption, risk or dependency."""
+    """the question that sorts a statement into constraint, assumption, risk or dependency."""
     k.begin(1000, 300)
     k.t(20, 26, "Sorting a statement about the work", 16, "bold")
+    key()
     qs = [("Set from outside the design?", ["A limit the design", "must accept"], "Constraint", ["Design around it;", "write its reason"]),
           ("Believed but unchecked?", ["Someone assumes it", "is true"], "Assumption", ["Check it, and limit", "the damage if false"]),
           ("Uncertain and harmful?", ["An event that could hit", "a goal"], "Risk", ["A response and an", "owner"]),
           ("Needed from someone else?", ["Something to wait for"], "Dependency", ["A date or a trigger,", "and work meanwhile"])]
     for n, (q, ql, r, rl) in enumerate(qs):
         x = 20 + n * 250
-        k.box(x, 70, 195, q, ql, "method", h=84)
-        k.box(x, 200, 195, r, rl, "white", h=70)
+        k.box(x, 70, 195, q, ql, "other", h=84)
+        k.box(x, 200, 195, r, rl, "file", h=70)
         k.arrow([(x + 97, 154), (x + 97, 200)], "if so", x + 97, 183)
         if n < 3:
             k.arrow([(x + 195, 112), (x + 250, 112)], "if not", x + 222, 100)
-    k.finish(str(ROOT / "images" / "tutorial-conditions.svg"))
+    tutorial_finish("conditions")
 
 
 def tutorial_requirement() -> None:
-    """tutorial/07: the parts of a requirement and what each is for."""
-    k.begin(960, 400)
+    """the parts of a requirement and what each is for."""
+    k.begin(960, 412)
     k.t(20, 26, "The parts of a requirement", 16, "bold")
+    key()
     parts = [("Memory is exported in GB", ["The title names a behaviour"], "One behaviour, named by what a user sees"),
              ("Why", ["A total in MB would read", "1,024 times too large"], "What goes wrong for a user without it"),
              ("Source", ["The person's answer to question 2"], "The input it rests on; none means invented"),
              ("Given, When, Then", ["A VM of 8,192 MB gives memory_gb 8"], "Observable, with a number where one exists"),
              ("Test scenarios", ["Where it runs, the data, the result"], "At least one fails if the Why is unmet")]
     for n, (t, ls, note) in enumerate(parts):
-        y = 60 + n * 68
-        k.box(20, y, 400, t, ls, "method" if n == 0 else "white", h=60)
-        k.box(520, y, 420, note, [], "guest", h=60)
+        y = 70 + n * 68
+        k.box(20, y, 400, t, ls, "file" if n == 0 else "file", h=60)
+        k.box(520, y, 420, note, [], "other", h=60)
         k.arrow([(520, y + 30), (420, y + 30)])
-    k.finish(str(ROOT / "images" / "tutorial-requirement.svg"))
+    tutorial_finish("requirement")
 
 
 def tutorial_seams() -> None:
-    """tutorial/09: three parts, two seams, and the contract written for each seam."""
+    """three parts, two seams, and the contract written for each seam."""
     k.begin(960, 400)
     k.t(20, 26, "Parts, seams and owners", 16, "bold")
-    k.legend(20, 40, [("A part", "method"), ("A contract at a seam", "guest")])
-    k.box(20, 80, 200, "Export script", ["Owns the column list"], "method", h=60)
-    k.box(380, 80, 200, "Dashboard", ["Reads the columns,", "applies the limits"], "method", h=60)
-    k.box(740, 80, 200, "Limits sheet", ["Owns each limit's", "name and value"], "method", h=60)
+    key()
+    k.box(20, 80, 200, "Export script", ["Owns the column list"], "other", h=60)
+    k.box(380, 80, 200, "Dashboard", ["Reads the columns,", "applies the limits"], "other", h=60)
+    k.box(740, 80, 200, "Limits sheet", ["Owns each limit's", "name and value"], "other", h=60)
     k.arrow([(220, 110), (380, 110)], "seam 1: the CSV", 300, 103)
     k.arrow([(740, 110), (580, 110)], "seam 2: the limits", 660, 103)
-    k.box(20, 200, 430, "Contract of seam 1", ["Owner: the export script", "Consumer: the dashboard", "Shape: the column list in the design", "Check: the two column lists are equal", "Status: running"], "guest", h=128)
-    k.box(500, 200, 440, "Contract of seam 2", ["Owner: the limits sheet", "Consumers: the dashboard, later the alert mail", "Shape: names and values in the sheet", "Check: each copy equals the sheet", "Status: planned for the next slice"], "guest", h=128)
+    k.box(20, 200, 430, "Contract of seam 1", ["Owner: the export script", "Consumer: the dashboard", "Shape: the column list in the design", "Check: the two column lists are equal", "Status: running"], "file", h=128)
+    k.box(500, 200, 440, "Contract of seam 2", ["Owner: the limits sheet", "Consumers: the dashboard, later the alert mail", "Shape: names and values in the sheet", "Check: each copy equals the sheet", "Status: planned for the next slice"], "file", h=128)
     k.t(20, 360, "A line between two parts with no owner is a decision not yet made. A listed field that no consumer fills is a promise nobody tests.", 11.5, "normal", "#555")
-    k.finish(str(ROOT / "images" / "tutorial-seams.svg"))
+    tutorial_finish("seams")
 
 
 def tutorial_levels() -> None:
-    """tutorial/10: the levels of testing by cost, and what each catches."""
+    """the levels of testing by cost, and what each catches."""
     k.begin(960, 470)
     k.t(20, 26, "Levels of testing", 16, "bold")
-    k.legend(20, 40, [("Seconds, anywhere", "prod"), ("Minutes, anywhere", "method"), ("Needs the lab or a person", "guest")])
-    rows = [("Unit", "One function does its job; the script's tests with a fake vCenter", "prod"),
-            ("Contract", "Both sides of a seam agree; the column-list check", "prod"),
-            ("Specification", "The documents are complete and linked; every requirement has a test", "prod"),
-            ("Page", "What a user sees works; the dashboard in a headless browser", "method"),
-            ("Journey", "A path across several pages leads where it should", "method"),
-            ("Lab", "The product works on the real system; read-only validation", "guest"),
-            ("Acceptance", "A milestone's outcome holds, including what no script can judge", "guest")]
+    key()
+    rows = [("Unit", "One function does its job; the script's tests with a fake vCenter. Seconds, anywhere.", "other"),
+            ("Contract", "Both sides of a seam agree; the column-list check. Seconds, anywhere.", "other"),
+            ("Specification", "The documents are complete and linked; every requirement has a test. Seconds, anywhere.", "other"),
+            ("Page", "What a user sees works; the dashboard in a headless browser. Minutes, anywhere.", "other"),
+            ("Journey", "A path across several pages leads where it should. Minutes, anywhere.", "other"),
+            ("Lab", "The product works on the real system; read-only validation. Needs the lab.", "other"),
+            ("Acceptance", "A milestone's outcome holds, including what no script can judge. Needs a person.", "other")]
     for n, (t, d, kind) in enumerate(rows):
         k.box(20 + n * 10, 70 + n * 55, 920 - n * 20, t, [d], kind, h=46)
-    k.finish(str(ROOT / "images" / "tutorial-levels.svg"))
+    tutorial_finish("levels")
 
 
 def tutorial_check() -> None:
-    """tutorial/11: a check reads both sides of a seam and fails when they differ; a planted break proves it can."""
+    """a check reads both sides of a seam and fails when they differ; a planted break proves it can."""
     k.begin(960, 330)
     k.t(20, 26, "A check reads both sides of a seam", 16, "bold")
-    k.legend(20, 40, [("A side of the seam", "method"), ("The check", "guest"), ("Result", "prod")])
-    k.box(20, 80, 250, "Export script", ["Its column list"], "method", h=56)
-    k.box(20, 160, 250, "Dashboard", ["Its expected columns"], "method", h=56)
-    k.box(360, 100, 200, "Check script", ["Reads both lists,", "compares them,", "runs on every change"], "guest", h=88)
-    k.box(660, 80, 280, "Pass", ["The lists are equal"], "prod", h=56)
+    key()
+    k.box(20, 80, 250, "Export script", ["Its column list"], "file", h=56)
+    k.box(20, 160, 250, "Dashboard", ["Its expected columns"], "file", h=56)
+    k.box(360, 100, 200, "Check script", ["Reads both lists,", "compares them,", "runs on every change"], "other", h=88)
+    k.box(660, 80, 280, "Pass", ["The lists are equal"], "white", h=56)
     k.box(660, 160, 280, "Fail", ["Names the column that differs"], "white", h=56)
     k.arrow([(270, 108), (330, 108), (330, 130), (360, 130)])
     k.arrow([(270, 188), (330, 188), (330, 160), (360, 160)])
     k.arrow([(560, 125), (610, 125), (610, 108), (660, 108)])
     k.arrow([(560, 165), (610, 165), (610, 188), (660, 188)])
-    k.box(20, 250, 920, "Prove it can fail", ["Rename one column on a copy of the script, run the check, expect Fail, restore the copy."], "data", h=56)
-    k.finish(str(ROOT / "images" / "tutorial-check.svg"))
+    k.box(20, 250, 920, "Prove it can fail", ["Rename one column on a copy of the script, run the check, expect Fail, restore the copy."], "white", h=56)
+    tutorial_finish("check")
 
 
 def tutorial_slices() -> None:
-    """tutorial/12: a thin slice through every part against building one part at a time."""
+    """a thin slice through every part against building one part at a time."""
     k.begin(960, 330)
     k.t(20, 26, "A thin slice against one part at a time", 16, "bold")
-    k.legend(20, 40, [("Built", "prod"), ("Not built yet", "white")])
+    key()
     for g, (x0, title, built) in enumerate([(20, "One part at a time", "col"), (500, "A thin slice", "row")]):
         k.t(x0, 84, title, 13, "bold", "#333")
         for c, part in enumerate(["Script", "CSV", "Dashboard"]):
@@ -489,89 +480,90 @@ def tutorial_slices() -> None:
         for r, case in enumerate(["memory", "cpu", "datastore"]):
             for c in range(3):
                 on = (c == 0) if built == "col" else (r == 0)
-                k.box(x0 + c * 150, 120 + r * 50, 140, case, [], "prod" if on else "white", h=40)
-    k.t(20, 300, "A slice goes end to end across every part but covers one narrow case. After each slice the whole system works and every check passes.", 11.5, "normal", "#555")
-    k.finish(str(ROOT / "images" / "tutorial-slices.svg"))
+                k.box(x0 + c * 150, 120 + r * 50, 140, case, [], "ai" if on else "white", h=40)
+    k.t(20, 286, "Coloured boxes are built, white boxes are not.", 11.5, "normal", "#555")
+    k.t(20, 304, "A slice goes end to end across every part but covers one narrow case. After each slice the whole system works and every check passes.", 11.5, "normal", "#555")
+    tutorial_finish("slices")
 
 
 def tutorial_states() -> None:
-    """tutorial/12: the four states of a milestone."""
+    """the four states of a milestone."""
     k.begin(1000, 220)
     k.t(20, 26, "The four states of a milestone", 16, "bold")
-    k.legend(20, 40, [("Not started", "white"), ("In progress", "guest"), ("In review", "method"), ("Done", "prod")])
+    key()
     st = [("Not started", ["Nothing built;", "work waits its turn"], "white"),
-          ("In progress", ["The open one: the", "first that is neither", "in review nor done"], "guest"),
-          ("In review", ["Finished; waits for", "the person. The next", "one may open"], "method"),
-          ("Done", ["The person reviewed", "it; the heading says so"], "prod")]
+          ("In progress", ["The open one: the", "first that is neither", "in review nor done"], "other"),
+          ("In review", ["Finished; waits for", "the person. The next", "one may open"], "other"),
+          ("Done", ["The person reviewed", "it; the heading says so"], "other")]
     for n, (t, ls, kind) in enumerate(st):
         k.box(20 + n * 260, 80, 180, t, ls, kind, h=84)
     k.arrow([(200, 122), (280, 122)], "starts", 240, 110)
     k.arrow([(460, 122), (540, 122)], "finishes", 500, 110)
     k.arrow([(720, 122), (800, 122)], "reviewed", 760, 110)
-    k.finish(str(ROOT / "images" / "tutorial-states.svg"))
+    tutorial_finish("states")
 
 
 def tutorial_rules_home() -> None:
-    """tutorial/13: the rules live in repository files; memory and project instructions hold pointers."""
+    """the rules live in repository files; memory and project instructions hold pointers."""
     k.begin(960, 330)
     k.t(20, 26, "Where the rules live", 16, "bold")
-    k.legend(20, 40, [("Holds every rule", "method"), ("Holds pointers only", "data"), ("A new session", "white")])
-    k.box(20, 90, 420, "Repository files", ["The rules file and the project rules file", "The specification: brief, requirements, design", "Reviewed, versioned, checked by scripts"], "method", h=96)
-    k.box(520, 90, 420, "Platform memory and project instructions", ["Where the rules are", "The person's standing permissions, in their words", "Where things are stored in the platform"], "data", h=96)
+    key()
+    k.box(20, 90, 420, "Repository files", ["The rules file and the project rules file", "The specification: brief, requirements, design", "Reviewed, versioned, checked by scripts"], "file", h=96)
+    k.box(520, 90, 420, "Platform memory and project instructions", ["Where the rules are", "The person's standing permissions, in their words", "Where things are stored in the platform"], "other", h=96)
     k.arrow([(520, 138), (440, 138)], "points to", 480, 131)
-    k.box(20, 230, 420, "A new session", ["Reads the rules file first,", "then the specification"], "white", h=64)
+    k.box(20, 230, 420, "A new session", ["Reads the rules file first,", "then the specification"], "ai", h=64)
     k.arrow([(230, 186), (230, 230)], "read first", 230, 213)
     k.t(520, 250, "If memory and a file differ, the file wins. A rule the platform offers to", 11.5, "normal", "#555")
     k.t(520, 266, "remember goes into the file, and memory keeps a pointer.", 11.5, "normal", "#555")
-    k.finish(str(ROOT / "images" / "tutorial-rules-home.svg"))
+    tutorial_finish("rules-home")
 
 
 def tutorial_risks() -> None:
-    """tutorial/15: the two risks of published AI-written content and the measure for each."""
+    """the two risks of published AI-written content and the measure for each."""
     k.begin(960, 300)
     k.t(20, 26, "Two risks of AI-written content", 16, "bold")
-    k.legend(20, 40, [("Risk", "guest"), ("Measure", "prod")])
-    k.box(20, 80, 430, "The source is wrong", ["A fact in your notes is false"], "guest", h=56)
-    k.box(510, 80, 430, "The derivation is wrong", ["A correct fact is changed on its way into a page or a summary"], "guest", h=56)
-    k.box(20, 170, 430, "Measures", ["Expert review of the exposed pages", "Citations to vendor documents", "Reader reports, with evidence"], "prod", h=100)
-    k.box(510, 170, 430, "Measures", ["Test each rewrite against its source file", "Numbers in one list, checked by script", "Examples every build must reproduce"], "prod", h=100)
+    key()
+    k.box(20, 80, 430, "The source is wrong", ["A fact in your notes is false"], "other", h=56)
+    k.box(510, 80, 430, "The derivation is wrong", ["A correct fact is changed on its way into a page or a summary"], "other", h=56)
+    k.box(20, 170, 430, "Measures", ["Expert review of the exposed pages", "Citations to vendor documents", "Reader reports, with evidence"], "white", h=100)
+    k.box(510, 170, 430, "Measures", ["Test each rewrite against its source file", "Numbers in one list, checked by script", "Examples every build must reproduce"], "white", h=100)
     k.arrow([(235, 136), (235, 170)])
     k.arrow([(725, 136), (725, 170)])
-    k.finish(str(ROOT / "images" / "tutorial-risks.svg"))
+    tutorial_finish("risks")
 
 
 def tutorial_week() -> None:
-    """tutorial/17: the seven days of the first project."""
+    """the seven days of the first project."""
     k.begin(1000, 330)
     k.t(20, 26, "The first project in seven days", 16, "bold")
-    k.legend(20, 40, [("You lead", "prod"), ("Architect leads", "method"), ("Together", "shared"), ("Implementer and QA (quality assurance)", "data")])
-    days = [("Day 1", ["Set up the agent", "Map and brief"], "prod"),
-            ("Day 2", ["Interview", "Conditions"], "shared"),
-            ("Day 3", ["Three requirements,", "one worked in full"], "method"),
-            ("Day 4", ["Design, test plan,", "first check"], "method"),
-            ("Day 5", ["Roadmap, merge,", "hand-offs"], "method"),
-            ("Day 6", ["Build, QA, merge,", "the report"], "data"),
-            ("Day 7", ["One correction", "through the spec"], "prod")]
+    key()
+    days = [("Day 1", ["Set up the agent", "Map and brief"], "you"),
+            ("Day 2", ["Interview", "Conditions"], "you"),
+            ("Day 3", ["Three requirements,", "one worked in full"], "ai"),
+            ("Day 4", ["Design, test plan,", "first check"], "ai"),
+            ("Day 5", ["Roadmap, merge,", "hand-offs"], "ai"),
+            ("Day 6", ["Build, QA (quality", "assurance), merge"], "ai"),
+            ("Day 7", ["One correction", "through the spec"], "you")]
     for n, (t, ls, kind) in enumerate(days):
         k.box(20 + n * 140, 80, 128, t, ls, kind, h=70)
     for n in range(6):
         k.arrow([(148 + n * 140, 115), (160 + n * 140, 115)])
     k.box(20, 200, 920, "The loop of day 6 and day 7", ["Your input or a correction, the specification changes first, the hand-offs go out, the build, QA's report,", "a failed test goes back to the implementer, the merge after QA passes, and the architect's report to you."], "white", h=70)
-    k.finish(str(ROOT / "images" / "tutorial-week.svg"))
+    tutorial_finish("week")
 
 
 def tutorial_public() -> None:
-    """tutorial/20: the audit rows that gate making a repository public."""
+    """the audit rows that gate making a repository public."""
     k.begin(960, 300)
     k.t(20, 26, "Before a repository goes public", 16, "bold")
-    k.legend(20, 40, [("Audit", "guest"), ("Gate", "method"), ("The person's go", "prod")])
-    k.box(20, 80, 330, "Audit, on the full history", ["Secrets · personal data", "Third-party material · licence", "Security policy · branch protection", "Scanning · workflows", "Documentation · code quality"], "guest", h=116)
-    k.box(400, 80, 260, "Gate", ["Every row passes, or the", "person waived it with a", "date and a reason"], "method", h=116)
-    k.box(710, 80, 230, "The person's go", ["Given after the audit,", "never before"], "prod", h=116)
+    key()
+    k.box(20, 80, 330, "Audit, on the full history", ["Secrets · personal data", "Third-party material · licence", "Security policy · branch protection", "Scanning · workflows", "Documentation · code quality"], "ai", h=116)
+    k.box(400, 80, 260, "Gate", ["Every row passes, or the", "person waived it with a", "date and a reason"], "other", h=116)
+    k.box(710, 80, 230, "The person's go", ["Given after the audit,", "never before"], "you", h=116)
     k.arrow([(350, 138), (400, 138)])
     k.arrow([(660, 138), (710, 138)])
     k.t(20, 240, "A public repository cannot be made private again with its copies, forks and caches. A secret stays readable in its history.", 11.5, "normal", "#555")
-    k.finish(str(ROOT / "images" / "tutorial-public.svg"))
+    tutorial_finish("public")
 
 
 def write_roadmap_alt() -> None:
@@ -590,7 +582,6 @@ if __name__ == "__main__":
     write_roadmap_alt()
     parts()
     spec_chain()
-    tutorial_steps()
     tutorial_sessions()
     tutorial_approval()
     tutorial_agents()

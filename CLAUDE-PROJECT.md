@@ -18,4 +18,4 @@ Rules and paths of this project: Private Cloud Manager and its repositories, coo
 
 ## Session end
 
-- Add the session's lessons to [tutorial/16-case-study.md](tutorial/16-case-study.md) before reporting it finished.
+- Add the session's lessons to [tutorial/case-study.md](tutorial/case-study.md) before reporting it finished.
