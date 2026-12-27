@@ -29,7 +29,7 @@ The author, 2026-12-27, in the project thread, after Claude said that the execut
 The author, 2026-12-27, in the project thread, after the executor build (agent-e2 #744) and its QA finding that the steps were right but the final answer lost detail, asked how to go on and chose to park it: "park. Remind me as outstanding item"
 
 **Result:**
-- The executor is parked. R-E2-096, the `phase` field of R-E2-007 and R-ASK-014 carry the Milestone line "after release 1.0", so nothing says the executor is coming.
+- The executor is parked. R-E2-096 and R-ASK-014 carry the Milestone line "after release 1.0", and the `phase` field of R-E2-007 is marked "parked with R-E2-096, not built", so nothing says the executor is coming.
 - The M4 line of ROADMAP.md moves to the section After release 1.0 as an outstanding item, with the finding: the steps are right (208 of 208 with it, 206 of 208 without), the final answer loses detail (0.86 to 0.89 with it, 0.93 without, on 16 new QA questions), three wordings of the answer step were tried, and an untested idea is to write today's answer first and then check it against the decided steps (about US$5, a requirement change). Revisit if a smaller local model is chosen.
 - The question how often the Ask screen reads the job (every 10 seconds today) is moot while the executor is parked. It stays with the outstanding item and is not asked again until the executor returns.
 - Not in force until the pull requests merge.
