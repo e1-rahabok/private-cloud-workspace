@@ -63,6 +63,17 @@ class PinFetch(unittest.TestCase):
         git(f.root / "agent-e2", "pull", "-q", "--ff-only")
         self.assertEqual(git(f.root / "agent-e2", "rev-parse", "HEAD"), newer)
 
+    def test_a_shallow_clone_older_than_the_pin_still_pulls(self):
+        f = Fixture()
+        remote = f.root / "remote"
+        (remote / "a").write_text("3")
+        git(remote, "commit", "-qam", "three")
+        newer = git(remote, "rev-parse", "HEAD")
+        f.pin(newer)
+        self.assertEqual(ep.ensure(f.root), 0)
+        git(f.root / "agent-e2", "pull", "-q", "--ff-only")
+        self.assertEqual(git(f.root / "agent-e2", "rev-parse", "HEAD"), newer)
+
     def test_a_pin_that_names_a_commit_the_remote_lacks_fails(self):
         f = Fixture()
         f.pin("0" * 40)
