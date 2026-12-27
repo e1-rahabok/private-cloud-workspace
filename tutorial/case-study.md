@@ -240,12 +240,12 @@ Four connected repositories make one product. A knowledge service answers like a
 
 ## Day twenty-seven: the flows say what to do
 
-- **The question.** The author wanted each troubleshooting flow short: the steps, and no theory between them. There were 48 flows, so the agent changed them in batches, one pull request each.
+- **The question.** The author wanted each troubleshooting flow short: the steps, and no theory between them. The agent changed them in batches, one pull request each.
 - **How each batch was measured.** The agent wrote questions about the lines it was going to remove. A real model answered them before and after the change. A search check counted whether the files each question needs were still found.
-- **What the measuring found.** Some answers got worse when a reason was removed. The model had used the reason to decide. The repair was to write the reason as an action. "Paging makes a disk queue" became "If you found paging, solve the memory first."
-- **What the agent got wrong.** A new rule was merged while one batch was in work. The agent opened its pull request without reading the main branch again, and QA sent it back. In the same batch, a script wrote the branch's count over the count of the main branch. The first report compared the branch with itself.
-- **A check that passed only on the agent's machine.** The full copy there held an old commit, and the check measured that commit. The copy on GitHub does not hold it, so the check measured the new files and failed.
-- **Lesson.** Before you open a pull request, read the rules that were merged since you started. Keep the result of the main branch in a file that no script writes to again.
+- **What the measuring found.** Some answers got worse when a reason was removed. The model had used the reason to decide. The repair was to write the reason as an action. One step now says what to do when paging was found: "Solve the memory first."
+- **What the agent got wrong.** A new rule was merged while one batch was in work. The agent opened its pull request without reading the main branch again, and [QA sent it back](https://github.com/e1-rahabok/agent-e2/pull/767#issuecomment-8123207840).
+- **A check that failed only on GitHub.** The last batch added a file. A check compares a table of counts with the files, and [it failed on GitHub](https://github.com/e1-rahabok/agent-e2/actions/runs/52131106115/job/161197942945) after it had passed on the agent's machine. The full copy there still held the older commit that the table named. [The fix](https://github.com/e1-rahabok/agent-e2/commit/94f07ae) measured the table again.
+- **Lesson.** Before you open a pull request, read the rules that were merged since you started. Run each check in the kind of copy that GitHub uses.
 
 ## Lessons by chapter
 
@@ -346,4 +346,3 @@ Four connected repositories make one product. A knowledge service answers like a
 | Requirements | When a removed reason makes an answer worse, write it back as an action |
 | Checks | Write questions about the lines you will remove, and ask them before and after |
 | Slices and sessions | Read the rules merged since you started before you open the pull request |
-| Checks | Keep the "before" result in a file that no later run writes to |
