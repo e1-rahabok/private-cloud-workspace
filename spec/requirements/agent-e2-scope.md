@@ -1,6 +1,6 @@
 # Requirements: the Agent E2 scope
 
-Contract [C6, the Agent E2 scope](../glossary.md#c6): the table of what Agent E2 answers, which PCM, isvara.io and a larger program read. Agent E2 owns the file, [`ai-knowledge/catalog/scope.yaml`](https://github.com/e1-rahabok/agent-e2/blob/main/ai-knowledge/catalog/scope.yaml); the workspace keeps the requirement on the contract and its check, `agent_e2_scope.py` in contract-checks (DESIGN-4). What the file holds, and its lint, are in agent-e2's [embedding.md](https://github.com/e1-rahabok/agent-e2/blob/main/project/requirements/embedding.md) (R-E2-041). The design choice is DESIGN-38. The author's input is. These requirements belong to milestone M4 in [ROADMAP.md](../../ROADMAP.md).
+Contract [C6, the Agent E2 scope](../glossary.md#c6): the table of what Agent E2 answers, which PCM, isvara.io and a larger program read. Agent E2 owns the file, [`ai-knowledge/catalog/scope.yaml`](https://github.com/e1-rahabok/agent-e2/blob/main/ai-knowledge/catalog/scope.yaml); the workspace keeps the requirement on the contract and its check, `agent_e2_scope.py` in contract-checks (DESIGN-4). What the file holds, and its lint, are in agent-e2's [embedding.md](https://github.com/e1-rahabok/agent-e2/blob/main/project/requirements/embedding.md) (R-E2-041). The design choice is DESIGN-38. These requirements belong to milestone M4 in [ROADMAP.md](../../ROADMAP.md).
 
 ### R-E2-044 The scope file is a contract, and a check keeps both sides in step
 

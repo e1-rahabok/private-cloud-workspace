@@ -67,4 +67,4 @@ Test scenarios:
 
 ## Questions for round two
 
-The questions on this file, with their decisions, are: Q-WS-119 to Q-WS-122. None is open.
+The questions on this file are answered: Q-WS-119 to Q-WS-122. None is open.

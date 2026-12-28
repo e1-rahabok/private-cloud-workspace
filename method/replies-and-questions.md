@@ -18,7 +18,7 @@ Core: [CLAUDE.md](../CLAUDE.md). Read before a reply to the author or a question
 
 ## Before asking the author to act
 
-- An action is a setting, a click or a command (author's record:: connectors such as Vercel and GitHub, `gh` and API calls, the linked device.
+- An action is a setting, a click or a command (connectors such as Vercel and GitHub, `gh` and API calls, the linked device.
 - A tool that cannot read a value back may still write it. Try the write before deciding it cannot be done.
 - The author is often on a phone: a blocking ask costs hours.
 

@@ -1,11 +1,11 @@
 # Settled answers of the author
 
-Every answer the author gave on 2026-11-28 to 2026-12-01, and the file that holds its outcome. A session reads this file and the files it names before it asks the author anything. The author's own words are.
+Every answer the author gave on 2026-11-28 to 2026-12-01, and the file that holds its outcome. A session reads this file and the files it names before it asks the author anything.
 
 ## Rule of asking
 
 - A session asks the author only for input that no file below, no requirement and no question with an answer already holds.
-- Before it asks, the session searches the brief, the requirements, the glossary, this file and the interview rounds, and quotes what they say.
+- Before it asks, the session searches the brief, the requirements, the glossary, this file and OPEN-QUESTIONS.md, and quotes what they say.
 - When a file answers it: the session acts on it and does not ask again.
 - A step that the runbook of the book store marks "session" is done by the session, with no request to the author.
 - A question to the author names what the thing is, why it is asked and which file was searched (the author, 2026-12-01: "In future, you simply get it from the spec.").
@@ -131,4 +131,4 @@ Where the author grants the permission, once (written 2026-12-01 at the author's
 
 ## The two packet counters in the lab policy (Q-WS-85)
 
-- Decided by Claude at the author's request, 2026-11-26: the adapter first reports state 3, not collected; Claude turns the two counters on in the lab policy only after the author approves, because it changes the lab. The question and its status are.
+- Decided by Claude at the author's request, 2026-11-26: the adapter first reports state 3, not collected; Claude turns the two counters on in the lab policy only after the author approves, because it changes the lab.
