@@ -340,6 +340,7 @@ Four connected repositories make one product. A knowledge service answers like a
 | Checks | After a move, rerun the retrieval check: a new file can push an old one out |
 | Requirements | A figure says if it is a peak or an average, and over what time |
 | Checks | Update a table and the commit it names in one change |
+| Checks | A test reads a value from the file that states it: its own copy goes stale, and a one-commit checkout in CI can hide that |
 | Requirements | After setting a build aside, search every repository for "coming" wording |
 | Checks | A renamed flow turns another repository's check red: fix the name in its own pull request |
 | Requirements | Let the person state intent with a switch; a rule on the wording only guesses it |
