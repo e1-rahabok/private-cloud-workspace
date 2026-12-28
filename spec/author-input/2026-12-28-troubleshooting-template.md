@@ -20,3 +20,12 @@ Then, on the title line `# <Summary>` that the edit had put in place of the temp
 **Result:**
 - The template keeps its title line, `# <Symptom: what is down or slow, on which object>`.
 - The author's two types stand in the template as a note to writers, in a comment, so no flow carries the paragraph.
+
+## Rule 3 of CLAUDE.md
+
+The author, 2026-12-28, after Claude wrote that rule 3 of CLAUDE.md says every VMware fact comes from an Agent E2 file: "No. It can come from Internet. Remove this."
+
+**Result:**
+- Rule 3 ("Take every VMware fact from an Agent E2 file, and decide domain questions from them yourself") is removed from CLAUDE.md in the workspace and in the five repositories that carry a copy. The rules after it move up by one, to ten.
+- The tutorial section that taught the rule, Facts of your field, is removed with its entry in the method map.
+- Method files keep what they say about adding a missing domain fact to an Agent E2 file: that is where Agent E2 holds knowledge, and it is not a limit on where a fact may come from.

@@ -13,45 +13,41 @@ rules:
     taught:
       - [slices-and-sessions.md, "Reads the map, the contracts, the roadmap"]
   3:
-    sha: ca50909a0bee
-    taught:
-      - [working-with-the-agent.md, "Facts of your field"]
-  4:
-    sha: ed7a73713665
+    sha: 550ef4af1a98
     taught:
       - [working-with-the-agent.md, "Before the agent asks you to act, it tries"]
       - [working-with-the-agent.md, "Ask for knowledge, and decide the rest"]
       - [working-with-the-agent.md, "Before the first release, no questions about infrastructure"]
-  5:
-    sha: 788d0b77d92f
+  4:
+    sha: 4a1480d256d8
     taught:
       - [signs-of-failure.md, "A check loosened to let a change land"]
       - [working-with-the-agent.md, "Specification first"]
-  6:
-    sha: 94b139172cda
+  5:
+    sha: 8b90ed5bbd43
     taught:
       - [working-with-the-agent.md, "Reasons for separate sessions"]
-  7:
-    sha: f3cfd895fa5e
+  6:
+    sha: 11fe1b7a4474
     taught:
       - [slices-and-sessions.md, "Every branch ends with a pull request"]
       - [slices-and-sessions.md, "Six rules keep it complete"]
       - [slices-and-sessions.md, "A pull request starts with its attribution lines"]
-  8:
-    sha: 52437c428f50
+  7:
+    sha: 150ddecd6df9
     taught:
       - [working-with-the-agent.md, "A budget caps a step and approves none"]
-  9:
-    sha: 74e71f1a43f3
+  8:
+    sha: 73cf4e4fdb6f
     taught:
       - [working-with-the-agent.md, "Short bullets"]
-  10:
-    sha: 8431cb6158d9
+  9:
+    sha: ff564812444a
     taught:
       - [working-with-the-agent.md, "Hand-offs and verdicts are not project files"]
       - [working-with-the-agent.md, "Place of rules and facts"]
-  11:
-    sha: 6f53d1e54ff6
+  10:
+    sha: de5fc4cba74f
     taught:
       - [working-with-the-agent.md, "Record each ruling in your words"]
 method:
