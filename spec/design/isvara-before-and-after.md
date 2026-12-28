@@ -1,13 +1,13 @@
 # isvara.io before and after
 
-The change to isvara.io in release 1.0, feature by feature: what the site does today, what it will do, and who decided it. The author asked for this document to review before anything is built (answer to Q-WS-41, [interview round 1](../author-input/interview-round-1.md)). The requirements of milestones M4 to M7 in [ROADMAP.md](../../ROADMAP.md) are written from it, and M4 starts only after the author's review. The plan it details is [isvara-plan.md](isvara-plan.md); IDs are explained in the [glossary](../glossary.md).
+The change to isvara.io in release 1.0, feature by feature: what the site does today, what it will do, and who decided it. The author asked for this document to review before anything is built (answer to Q-WS-41). The requirements of milestones M4 to M7 in [ROADMAP.md](../../ROADMAP.md) are written from it, and M4 starts only after the author's review. The plan it details is [isvara-plan.md](isvara-plan.md); IDs are explained in the [glossary](../glossary.md).
 
 ## Basis of each decision
 
 Each item names its basis:
 
 - **Author:** the author's own answer or decision, with its ID.
-- **Round 2:** decided by Claude at the author's request on 2026-11-26 ([interview round 2](../author-input/interview-round-2.md)), with its ID.
+- **Round 2:** decided by Claude at the author's request on 2026-11-26, with its ID.
 - **Claude's call:** decided in this document, with its reason, under the author's delegation of the plan's details ([isvara-plan.md](isvara-plan.md)). These are the items to review first.
 
 To review: write "Reviewed" under the heading Review at the end, or name a feature and the change.
@@ -87,14 +87,14 @@ The author called this the hard part: the book as HTML pages wastes the web, and
   - Day 0 and Day 1 questions answered with a pointer to Broadcom's documentation (Author, SCOPE-2);
   - thumbs up and down kept, stored with the question, the answer and Agent E2's trace ID (Round 2, Q-WS-61).
 - **Kept from AskIO:** select-to-ask on a page of the Book, the Ask button and ⌘I, the shared thread across pages, the names of an RVTools report swapped for stand-ins before they leave the browser.
-- **The injection guard** stays in isvara.io, before Agent E2 is called (Author, Q-WS-47, SCOPE-8): the pre-scan and the fenced user turn. Rule 4 of AskIO's prompt, the layer that stops an attack today, loses its place when Agent E2 writes the prompt. In its place, one small model call reads the fenced turn before Agent E2 and flags an instruction aimed at the assistant; a flagged question gets a fixed reply. The two eval batteries are rewritten for Agent E2, and a page for people explains the guard and the batteries (Author, Q-WS-136, DESIGN-10; the question's text in [round 6](../author-input/interview-round-6.md)).
+- **The injection guard** stays in isvara.io, before Agent E2 is called (Author, Q-WS-47, SCOPE-8): the pre-scan and the fenced user turn. Rule 4 of AskIO's prompt, the layer that stops an attack today, loses its place when Agent E2 writes the prompt. In its place, one small model call reads the fenced turn before Agent E2 and flags an instruction aimed at the assistant; a flagged question gets a fixed reply. The two eval batteries are rewritten for Agent E2, and a page for people explains the guard and the batteries (Author, Q-WS-136, DESIGN-10; the question's text).
 - **Where Agent E2 runs:** measured in M5 on a Vercel Python function and a small container host; a container host is preferred, since answer jobs live in memory (Author, Q-WS-4; Round 2, Q-WS-94). It answers only calls carrying isvara.io's secret (Round 2, Q-WS-98).
 - **Sample questions:** four, answered by Agent E2 ahead of time and served from a cache, as today. Claude's call: a first visitor sees an answer at once, at no model cost.
 
 ### Messages from readers
 
 - **Before:** none.
-- **After:** email and LinkedIn messages only (Author, 2026-11-29; DESIGN-11): "Write to us" on `/team` with the six kinds and their subject lines; a correction goes through "Write to us" in the footer (the author, 2026-12-07, [round 10](../author-input/interview-round-10.md), took "Report a mistake" off the page of the Book). No form, queue, upload or admin page.
+- **After:** email and LinkedIn messages only (Author, 2026-11-29; DESIGN-11): "Write to us" on `/team` with the six kinds and their subject lines; a correction goes through "Write to us" in the footer (the author, 2026-12-07, took "Report a mistake" off the page of the Book). No form, queue, upload or admin page.
 - **Spam:** an address for isvara.io alone, never in a page's HTML, built by the browser on a click, filtered by the mail provider, replaced by one setting (Claude's call).
 - **Credit:** a name linked to a profile on request, on the page and in What's New (Author, DESIGN-11).
 - **Kept:** nothing on the site.

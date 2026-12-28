@@ -6,7 +6,7 @@ Core: [CLAUDE.md](../CLAUDE.md). Read before touching the lab, Vercel or domain 
 
 - Release 1.0 only (SCOPE-1): a lab demo on a cloud model. Build nothing toward the on-premises deployment on a local model; keep its text.
 - Change domain knowledge (a KPI, threshold, formula, scoring model or explanation) in agent-e2 first (DESIGN-2). Before a requirement, build or QA row that states a domain fact, also read the Agent E2 knowledge file that explains it: the [glossary](https://github.com/e1-rahabok/agent-e2/blob/main/ai-knowledge/glossary.md) and the files of [`ai-knowledge/`](https://github.com/e1-rahabok/agent-e2/tree/main/ai-knowledge) named in the hand-off. Read the author's Word books only for the chapter that matters, when a file is silent.
-- A domain fact that a diagram, flow or specification needs and no Agent E2 file states: add it to the right file in the same piece of work, with its source ([record](../spec/author-input/2026-12-21-add-missing-knowledge.md)).
+- A domain fact that a diagram, flow or specification needs and no Agent E2 file states: add it to the right file in the same piece of work, with its source.
 - Before a question to the author about a drawing, a term, a metric, a number or two sources that differ (R-WS-040): decide it first as a VCDX-level specialist in vSphere and VCF operations, performance and capacity management would, from the Agent E2 files, and write the decision with its reason and the file and section behind it. This comes before Stop and ask in [replies-and-questions.md](replies-and-questions.md) and [settled-answers.md](../spec/design/settled-answers.md).
 - Reason in this order:
   - Name the layer of each source: a higher-level view and a detailed view of one model do not conflict; the detailed view adds boxes under the top level.
@@ -20,7 +20,7 @@ Core: [CLAUDE.md](../CLAUDE.md). Read before touching the lab, Vercel or domain 
 
 ## The lab
 
-- Work on GitHub through clones. Use the author's laptop for Windows tools, the lab (VPN) and settings work: PCM-Adapter's build, install and validation tools, live VCF Operations, and repository and Vercel settings, which a cloud session's proxy refuses (author's record: [round 8](../spec/author-input/interview-round-8.md), section Quotes moved out of the rule files).
+- Work on GitHub through clones. Use the author's laptop for Windows tools, the lab (VPN) and settings work: PCM-Adapter's build, install and validation tools, live VCF Operations, and repository and Vercel settings, which a cloud session's proxy refuses.
 - Wait for the author before changing the lab. Stay read-only against VCF Operations and vCenter unless the milestone says otherwise.
 - Credentials: on the laptop, `Import-Clixml` from DPAPI files in `$HOME\.secrets\`; on the PCM lab VM, `/etc/pcm/pcm.env`.
 

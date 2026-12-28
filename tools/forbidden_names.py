@@ -36,7 +36,7 @@ from pathlib import Path
 REPOS = ["private-cloud-workspace", "agent-e2", "PCM-Adapter", "private-cloud-manager", "isvara"]
 # Each rule: its requirement, its pattern, and the path prefixes outside its search per repository ("*": every one).
 RECORDS = {
-    "private-cloud-workspace": ["DECISIONS.md", "spec/author-input/", "tutorial/", "tools/forbidden_names.py",
+    "private-cloud-workspace": ["DECISIONS.md", "tutorial/", "tools/forbidden_names.py",
                                 "tools/test_forbidden_names.py", "tools/test_file_names.py"],
     "isvara": ["content/tutorial/", "build/website/book/tutorial/"],
     "agent-e2": ["project/author-questions-resolved.md"],

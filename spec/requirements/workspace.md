@@ -1,6 +1,6 @@
 # Requirements: the workspace
 
-What keeps the repositories one integrated set: the contract checks, the specification's own checks, and the documentation rules. All belong to milestone M2, except R-WS-008 (the gateway check), in M3. Question IDs (Q-) point at the author's answers in the [interview, round 1](../author-input/interview-round-1.md); other IDs are explained in the [glossary](../glossary.md).
+What keeps the repositories one integrated set: the contract checks, the specification's own checks, and the documentation rules. All belong to milestone M2, except R-WS-008 (the gateway check), in M3. Question IDs (Q-) point at the author's answers; other IDs are explained in the [glossary](../glossary.md).
 
 ### R-WS-001 Every contract has an automated check
 
@@ -132,7 +132,7 @@ Test scenarios:
 
 Why: four of the five repositories are public, and the lab's addresses and its VM's host name were written in the system design, the glossary, PCM's lab tools and the adapter's tools. A rule in the adapter's contribution guide forbade it for code only, and no check enforced it.
 
-Source: the author, 2026-11-28 ([round 6](../author-input/interview-round-6.md#lab-addresses-in-github)); DESIGN-9.
+Source: the author, 2026-11-28; DESIGN-9.
 
 - Given the tracked text files of the five repositories, outside the author's books as isvara.io serves them
 - When they are searched
@@ -196,7 +196,7 @@ Test scenarios:
 
 Why: a cloud session cannot delete a branch (CONSTRAINT-9), and the author reads only `main` and has no time to review a list of leftover branches (CONSTRAINT-8).
 
-Source: DESIGN-28; the author's corrections of 2026-11-28 ([round 6](../author-input/interview-round-6.md), section Branches); changed by R-WS-043.
+Source: DESIGN-28; the author's corrections of 2026-11-28; changed by R-WS-043.
 
 - Given a branch other than `main` in any of the five repositories
 - When the branch cleanup runs, every day, on every push to `main` and on demand
@@ -216,7 +216,7 @@ Test scenarios:
 
 Why: the READMEs and the project rules files were written before the specification and were never read against it, so a fact in them can contradict it, or state what the specification never decided, and a reader or a session acts on it. isvara's README said the books come from Box; the books come from the author's laptop (DEPENDENCY-10).
 
-Source: the author, 2026-11-28 ([round 6](../author-input/interview-round-6.md), "Corrections"); DESIGN-8.
+Source: the author, 2026-11-28; DESIGN-8.
 
 - Given the README.md and CLAUDE-PROJECT.md of each of the five repositories
 - When a reviewer reads each statement of fact about the product: where data comes from, who provides it, what runs where, and what a part does
@@ -245,7 +245,7 @@ Test scenarios:
 
 Why: the author reviews each milestone from its page and could not review the first one: each requirement was one short line with its ID and a count of its tests, with no context, written for the agent. The author is the expert in private cloud operations and is not a software developer (the brief, section Users), and testing is the agent's work.
 
-Source: DEPENDENCY-1; DESIGN-30; the author, 2026-11-28 ([round 6](../author-input/interview-round-6.md), section The milestone review page).
+Source: DEPENDENCY-1; DESIGN-30; the author, 2026-11-28.
 
 - Given a milestone that has requirements
 - When its review page is written
@@ -318,7 +318,7 @@ Test scenarios:
 
 Why: nothing between the implementer and the author tested a build, so the author did: of about 110 messages the author wrote in 48 hours, about 4 in 10 caught a defect, a wrong claim or a half-finished fix. A roadmap line was ticked while its own pull request listed a test as not run.
 
-Source: the author, 2026-11-30 ([round 6](../author-input/interview-round-6.md#the-author-as-the-tester-and-rules-kept-in-memory)): "I've been playing the QA person as I notice the work of The Implementer is not thorough."; DESIGN-36; DESIGN-34; CONSTRAINT-8.
+Source: the author, 2026-11-30: "I've been playing the QA person as I notice the work of The Implementer is not thorough."; DESIGN-36; DESIGN-34; CONSTRAINT-8.
 
 Milestone: M3.5.
 
@@ -341,7 +341,7 @@ Test scenarios:
 
 Why: the project's memory held 21 files beside the project instructions: a second copy of the rules that the author's team cannot read and no check reads, with lines gone stale. Two copies of a fact drift apart (PRINCIPLE-5). An offer to cut the memory back was made in the chat, written nowhere, and never carried out.
 
-Source: the author, 2026-11-30 ([round 6](../author-input/interview-round-6.md#the-author-as-the-tester-and-rules-kept-in-memory)): "I notice you kept on adding 21 files in Memory. You also still keep the instruction. You told me you did not need them and would change them to point to Github. Why didn't you do it?"; DESIGN-22; PRINCIPLE-5.
+Source: the author, 2026-11-30: "I notice you kept on adding 21 files in Memory. You also still keep the instruction. You told me you did not need them and would change them to point to Github. Why didn't you do it?"; DESIGN-22; PRINCIPLE-5.
 
 Milestone: M3.5.
 
@@ -752,7 +752,7 @@ Test scenarios:
 
 Why: pages for people written by AI still held generated wording, although the writing rules already forbade it. The word list reads only Markdown documents and finds only listed words, so the live pages passed every check while they showed internal milestone, question and contract IDs, a "Does, Sends, Reads" template, a sentence that talks about itself ("in plain words") and the slogan "Until you've defined good, every complaint is a crisis".
 
-Source: [round 8](../author-input/interview-round-8.md), section The page-writing check: rebuild pull request 36 on main; the author's answer to Q-WS-45 ("Tell him the source is not designed for human, but for LLM"); CONSTRAINT-11; the author, 2026-12-02: "Why didn't you remove AI-Speak, LLM-ese from AI-written page? Isn't the instruction already in your instruction? What does it take so you write for Human when a page is for human?"; R-WS-006; DESIGN-7; for the quote clause, CONSTRAINT-11 (the Book holds only the author's text), the author's 2026-11-29 ruling on the 2am incident text (leave it as it is) and the architect's ruling of 2026-12-02 that the author's quotes stay verbatim. No message of the author about quotes in general is recorded in [spec/author-input/](../author-input), so this clause is a design call by the architect and is listed for the author's review.
+Source: rebuild pull request 36 on main; the author's answer to Q-WS-45 ("Tell him the source is not designed for human, but for LLM"); CONSTRAINT-11; the author, 2026-12-02: "Why didn't you remove AI-Speak, LLM-ese from AI-written page? Isn't the instruction already in your instruction? What does it take so you write for Human when a page is for human?"; R-WS-006; DESIGN-7; for the quote clause, CONSTRAINT-11 (the Book holds only the author's text), the author's 2026-11-29 ruling on the 2am incident text (leave it as it is) and the architect's ruling of 2026-12-02 that the author's quotes stay verbatim. No message of the author about quotes in general is recorded, so this clause is a design call by the architect and is listed for the author's review.
 
 On 2026-12-03 the author found the same fault again on the home page ("The Book, one guide, three ways in", "Six parts, one body of knowledge"), after the 2026-12-02 fix. Cause: the fix removed the strings found, which are listed by their text, and no rule named their type, a short line that counts two groups of things; the page check below was still to write, so no code read the built pages; the lines came from the wireframes of the design document, which the builder copied; and the QA reports of the pages' pull requests tested layout, links and scroll and held no row of lines read as the reader (T-WS-039c).
 
@@ -771,9 +771,8 @@ Milestone: M4.
 - And the `line` of each correction on `/leaders`, in [`build/website/book/leaders.json`](https://github.com/e1-rahabok/isvara/blob/main/build/website/book/leaders.json), is the author's own text and out of scope like the 2am incident text. The code that renders them marks each with `data-source="author"`; the check skips an element with that mark only when its text equals a `line` of that file, and a marked element with any other text fails. This is a design call of the architect, listed for the author's review. The struck lines of that file are Claude's drafts, not the author's words: the check reads them like any page text
 - And the text of a knowledge file that `/knowledge/<id>` shows is the author's text written for an AI model (CONSTRAINT-11, R-CONTENT-024), so it is out of scope. The code that renders it wraps it in an element with `data-source="knowledge"`, set by the rendering code, for whole files and for excerpts alike, and never by the author of a text; the check skips an element with that mark only when its text equals the text of that file in the pinned export, and a marked element with any other text fails. The frame and the note that the file is written for an AI model are checked
 - And an excerpt of a knowledge file that another page shows unchanged, such as a tool page showing lines of Agent E2's dashboard files, is out of scope the same way: the mark `data-source="knowledge"` is also honoured when the element's text equals one line or one table cell of a knowledge file in the pinned export. The rendering code sets the mark on each excerpt, as it does for whole files, and the author never does; the page's own sentences never carry it. The check compares the text with the file and never asks who wrote it; a marked element that matches no line and no cell fails, and so does a builder sentence that carries the mark; the reason is that the excerpts are Agent E2's words shown unchanged, and dropping them would remove the tool's evidence
-- And the author's quotes stay verbatim: a quote a page shows is out of scope for the abbreviation rule, like Book text. The rendering code marks the quote block with `data-source="quote"`, and the check honours the mark only when the element's text equals a whole quoted passage, word for word, of a file of [spec/author-input/](../author-input): the text after "> " of a blockquote line, or the text inside quote marks, without the prefix of the line that names the author and the date. The mark has the same integrity as the knowledge and Book marks: set by rendering code only, never by the author of the page text. A marked element whose text equals no such passage fails. isvara reads a pinned copy of [`spec/author-input/`](../author-input), taken by a script like the Book export and never edited by hand; its pin names the workspace commit and the hash of each file, and a check fails when a hash differs from the file at the pinned commit or when the pinned commit is not the newest that changed the folder. The pinned copy is a new contract between the workspace and isvara
 - And it holds no node tag, the forms n1 to n6 written as the label of a part of a drawing, anywhere in the visible text; the pattern is in `page_id_patterns`
-- And it holds no private level label, the forms "Level 0" to "Level 4", in a title, heading, text or the text of a drawing; the author's levels are his labels for talking to Claude and mean nothing to a reader (the author, 2026-12-22: "Remove the word \"Level 0\", \"Level 1\", etc as this is just for me to tell you. These levels are irrelevant to readers.", in [the record](../author-input/2026-12-22-page-wording-review.md)); the pattern is in `page_id_patterns`, and the Book's text and the technical notes, which use "Level 1" to "Level 3" for support staff, are out of scope like any Book text
+- And it holds no private level label, the forms "Level 0" to "Level 4", in a title, heading, text or the text of a drawing; the author's levels are his labels for talking to Claude and mean nothing to a reader (the author, 2026-12-22: "Remove the word \"Level 0\", \"Level 1\", etc as this is just for me to tell you. These levels are irrelevant to readers."); the pattern is in `page_id_patterns`, and the Book's text and the technical notes, which use "Level 1" to "Level 3" for support staff, are out of scope like any Book text
 - And every abbreviation it uses is defined on that page at its first use, except two classes. Class one, daily-use terms: the list `allowed_abbreviations` in the same file holds the terms the audience, VMware administrators and IT professionals, uses daily: VM, HA, CPU, DRS, vCenter, ESXi, vSphere, VCF, RAM, SLA, KPI, AI, API, OS, ID, IT, US, PDF, CSV, URL, HTML, JSON, SVG, HTTP, IP, DNS, VPN, GB, MB, KB, SQL, GPU, UI, NUMA, DRAM, SSD, NOC, CIO and MCP. MCP is listed because the header label leads to a page that defines it. A builder adds a term to that list only with its reason in the pull request. Class two, Book figures: the text of a drawing taken from the Book, such as HBA, SSD, GAVG, KAVG and VMFS in `io-path.svg`, is the author's own words and out of scope like the Book (CONSTRAINT-11); the list `book_figures` in the same file names each such file, with the reason, and the check skips the text of a listed file only. A name with a digit, such as Agent E2, is not an abbreviation. A token that ends in a file extension, such as README.md, is a file name and is not an abbreviation; a bare README is. For this rule the mark `data-source="book"` also covers lists whose text comes from the Book, such as the chapter titles in /learn and /guide ("SDDC vs IaaS", "MS Windows"): the check skips the abbreviations of a marked element only when its text equals the text of the Book's export, with the same integrity as the knowledge mark (set by the rendering code only, never by the author of a text); a marked element whose text differs from the Book's export fails, and so does a builder sentence that carries the mark. A standalone drawing relies on the text of its page for the first use. The header buttons are written "Search" and "Menu" in title case. The terms of the project itself, such as PCM, CI, ACME, README and QA, are defined on each page that uses them and are listed nowhere; a reader page that needs QA only for a project process says it in plain words. The Book's terms that the audience does not use daily are in `page_abbreviations`, each with the wording of its first use and its short form for later uses. For "SP5" the first use reads "the SP5 Framework, the IT business strategy supported by five components: Policy, Pillars, Process, People, Platform" (after the Book's words, part 1), and a later use says "SP5 Framework"; SP5 is not in the allowed list. A listed term with no first use before it on the page fails, and so does an abbreviation that is in no list and has no definition on the page
 - And a file ID is recognised by matching the IDs and the paths of the knowledge files in the pinned export; such an ID, for example `sp5-framework` or a path of `ai-knowledge`, is never link text or visible text outside an element marked `data-source="knowledge"`. A link to a knowledge file is named by the file's title. An ID inside a kept excerpt stays as Agent E2 wrote it, and the rule of equality of an excerpt with the file does not loosen. A page picks excerpt lines that hold no file ID, and where a file has no such line the page drops the excerpt and links the file by its title. The check matches only the IDs and paths that the build reads from the pinned export, never a word: a bare word such as "glossary" is not a file ID
 - And a line that a requirement makes mandatory, such as the line that a score is no official assessment, is worded so that it passes; the check holds no list of allowed lines or pages
@@ -795,8 +794,6 @@ Test scenarios:
 - T-WS-039j (anywhere, automated by the same test): a planted page that uses "SP5" with no definition fails; a page whose first use reads "the SP5 Framework, the IT business strategy supported by five components: Policy, Pillars, Process, People, Platform" and whose later uses read "SP5 Framework" passes; a page that uses the short form before that first use fails; a planted abbreviation that is in no list and is defined nowhere on its page fails; "VM" and "vCenter" with no definition pass, and the same page with "SP5" undefined fails.
 - T-WS-039m (anywhere, automated by the same test): a planted page that uses "API" and "MCP" with no definition passes (daily-use terms); a planted page that uses "ACME" with no definition fails (an unlisted term with no name on the page); a drawing file listed in `book_figures` whose text holds "HBA", "GAVG" and "VMFS" passes, and the same text in a drawing not on the list fails; a page that uses "Agent E2" passes.
 - T-WS-039n (anywhere, automated by the same test): a planted page that uses "README.md" passes and a bare "README" fails; a list of chapter titles marked `data-source="book"` whose text equals the Book's export ("SDDC vs IaaS", "MS Windows") passes with those abbreviations undefined; the same list with one word changed fails; a builder sentence with the mark and an undefined abbreviation fails.
-- T-WS-039o (anywhere, automated by the same test, to write): a quote equal to a whole quoted passage of a file of [`spec/author-input/`](../author-input) (the text after "> ", or the text inside quote marks), marked `data-source="quote"`, passes with its abbreviations as written; the same quote with one word changed and the mark fails; the quote with the prefix that names the author and the date fails; an undefined abbreviation in a builder sentence outside a marked quote fails as before.
-- T-WS-039r (anywhere, automated in isvara's CI, to write): every file hash in the pin of isvara's copy of [`spec/author-input/`](../author-input) equals the hash of that file at the pinned commit of the workspace, and the pinned commit is the newest that changed the folder; a copy behind `main`, or a hand-edited file, fails.
 - T-WS-039p (anywhere, automated by the same test): a planted page that shows a real knowledge-file path of the pinned export outside an element marked `data-source="knowledge"` fails with the rule "file ID".
 - T-WS-039q (anywhere, automated by the same test): a planted page that uses the word "glossary" in a sentence, with no file ID of the export, passes.
 - T-WS-039k (anywhere, automated by the same test): a planted link whose text is a bare file ID such as `sp5-framework` fails with the rule "file ID"; the same link with the file's title as text passes; the same ID inside an element marked `data-source="knowledge"` whose text equals a line of the file in the pinned export passes; a marked element whose line differs by one word fails as before.
@@ -841,7 +838,7 @@ Milestone: M4.6.
 - And a thread reports only what is done and merged, and a correction by the author reaches a pull request that writes the rule or the check in the same turn
 - And the flagged phrases fail a promise of a change, such as "from now on" or "in future" followed by "I", "we" or a role, and "I will make sure", in committed text
 - And CLAUDE.md is loaded once at the start of a thread and the hook does not print it again at each prompt, which cost about 700 tokens a prompt for text already in context (a design choice of 2026-12-09, to cut token use)
-- And every ruling of the author is written into the requirement or roadmap line it changes, in the same session and before any thread acts on it, with no copy of the author's words and no dated history of rulings; the files of [spec/author-input](../author-input) written before this date stay until the author says to delete them, and no new one is written
+- And every ruling of the author is written into the requirement or roadmap line it changes, in the same session and before any thread acts on it, with no copy of the author's words and no dated history of rulings; no record of the author's words is kept
 - And before each build hand-off the architect re-reads the requirements and the settled answers for rulings on the build's subject, and QA checks that the hand-off's requirements match them
 - And a thread that is told a ruling checks the specification first, and when the ruling is missing sends it to the architect to write into its line and waits
 - And a thread asks the author to act (a setting, a click, a command) only after it tried the action with every tool it has, and the ask names each tool tried and its error; a tool that cannot read a value back may still write it (the author, 2026-12-05, section Try every tool before asking in interview round 8), in rule 4 of the core, which absorbed it with no new rule
@@ -865,7 +862,7 @@ Test scenarios:
 
 Why: the author read the tutorial on the parallel site and found three faults. It is mostly text where a drawing teaches faster. Its contents page repeats the list the sidebar already shows. Many paragraphs tell this project's history, with dates, counts and amounts of money, and are no tutorial. The wording still reads as generated text, in sentences that name a plan or a chapter before saying what it does. An earlier pass fixed only the lines the author had quoted, and the pattern stayed. So the whole tutorial is reviewed chapter by chapter ([tutorial-rework.md](../design/tutorial-rework.md)), rewritten, and checked by a script that reads every chapter, so a quoted line is no longer the only fix.
 
-Source: the author, 2026-12-04 ([round 8](../author-input/interview-round-8.md), section The tutorial: pictures, no project history, plain language): "The Spec-Driven Development tutorial lacks infographic."; "The list of 20 steps are duplicated on the home page. I think the home page should be infographic, instead of yet another list."; "Many texts are not even tutorial. It contains irrelevant information."; "The AI-Speak and LLM-lese is still very strong."; "If you agree, review them all, and improve. You're in SDD mode."; R-WS-017; R-WS-039; GOAL-6; DESIGN-7.
+Source: the author, 2026-12-04: "The Spec-Driven Development tutorial lacks infographic."; "The list of 20 steps are duplicated on the home page. I think the home page should be infographic, instead of yet another list."; "Many texts are not even tutorial. It contains irrelevant information."; "The AI-Speak and LLM-lese is still very strong."; "If you agree, review them all, and improve. You're in SDD mode."; R-WS-017; R-WS-039; GOAL-6; DESIGN-7.
 
 Milestone: M4.
 
@@ -894,7 +891,7 @@ Test scenarios:
 
 Why: the agent's reports and pull requests use words of application teams: journeys, Lighthouse, continuous integration, linters, scanners, previews. A VMware administrator is no application developer and cannot judge a report in words never explained. The tutorial teaches the method but explained none of these words, and the words "branch" and "pull request" had no explanation either.
 
-Source: the author, 2026-12-05 ([round 8](../author-input/interview-round-8.md), section Software practice in the tutorial): "Add knowledge like this to the SDD software development tutorial. VMware admin unlikely to know as they are not application developers."; R-WS-017; R-WS-035; R-WS-042; DESIGN-7.
+Source: the author, 2026-12-05: "Add knowledge like this to the SDD software development tutorial. VMware admin unlikely to know as they are not application developers."; R-WS-017; R-WS-035; R-WS-042; DESIGN-7.
 
 Milestone: M4.
 
@@ -917,7 +914,7 @@ Test scenarios:
 
 Why: the author edits the site's wording by hand in the GitHub web editor, and a wording change is no milestone work. The ledger asks every pull request for a `Roadmap:` line, so a one-word fix would fail until someone writes a reason. The style check treats a folder it does not list as no text for people, so the wording files would go unread by it.
 
-Source: the author, 2026-12-05 and 2026-12-06 ([round 8](../author-input/interview-round-8.md), section Wording kept apart from code): "My changes are limited to text (wording)."; R-WS-006; R-WS-023; DESIGN-4.
+Source: the author, 2026-12-05 and 2026-12-06: "My changes are limited to text (wording)."; R-WS-006; R-WS-023; DESIGN-4.
 
 Milestone: M4.
 
@@ -939,9 +936,9 @@ Test scenarios:
 
 ### R-WS-043 A branch ends with its pull request
 
-Why: the branch cleanup deleted only branches that `main` holds, so a branch whose pull request was closed unmerged, and a test branch that never had one, stayed for ever, and a thread asked the author which to delete. Branches are Claude's own work (the author, [round 8](../author-input/interview-round-8.md), section Branches are Claude's responsibility).
+Why: the branch cleanup deleted only branches that `main` holds, so a branch whose pull request was closed unmerged, and a test branch that never had one, stayed for ever, and a thread asked the author which to delete. Branches are Claude's own work.
 
-Source: DESIGN-28; the author, 2026-12-04 ([round 8](../author-input/interview-round-8.md), section Branches left behind by closed pull requests and test branches): "How to prevent you from creating branches you don't clean up?" and "You're The Architect. Do what you think makes sense". It changes the author's earlier line of 2026-11-28, "Normally we delete only if they are not ahead.", for the branch whose commits a closed pull request holds.
+Source: DESIGN-28; the author, 2026-12-04: "How to prevent you from creating branches you don't clean up?" and "You're The Architect. Do what you think makes sense". It changes the author's earlier line of 2026-11-28, "Normally we delete only if they are not ahead.", for the branch whose commits a closed pull request holds.
 
 Milestone: M4.6.
 
@@ -973,7 +970,7 @@ Test scenarios:
 
 Why: twelve requirements said "after release 1.0" in their Milestone line and ROADMAP.md did not name them, so the plan on one page hid work that waits. A ruling that moves or defers work changed the requirement and left the roadmap behind.
 
-Source: the audit of the roadmap, 2026-12-06; the author, 2026-12-06 ([round 9](../author-input/interview-round-9.md), section A ruling that moves work updates the roadmap): "Why do you need my approval for this? We're in the SDD mode right? You come to me for requirements, scope, money, etc. This seems to be a design decision?" Scope for each of the twelve comes from SCOPE-17 and SCOPE-18 and the Milestone lines of the requirements, and no new scope is added.
+Source: the audit of the roadmap, 2026-12-06; the author, 2026-12-06: "Why do you need my approval for this? We're in the SDD mode right? You come to me for requirements, scope, money, etc. This seems to be a design decision?" Scope for each of the twelve comes from SCOPE-17 and SCOPE-18 and the Milestone lines of the requirements, and no new scope is added.
 
 Milestone: M4.6.
 
@@ -998,7 +995,7 @@ Test scenarios:
 
 Why: the tutorial teaches the method, and the method changes every few days. Nothing tied the two together: the rules template compared only section headings, so the core could drop from 22 rules to 12 and the tutorial still said 22. Rules added since the tutorial's last full pass were missing from it: the roadmap edit that a ruling causes, the pull request that every branch ends with, the attempt before an ask, the record of each ruling, the facts of the field and the cap on the core. A promise to update the tutorial has no trigger, so a check carries it.
 
-Source: the author, 2026-12-06 ([round 9](../author-input/interview-round-9.md), section The tutorial follows each change of the method): "Every time you improve, do you also add to the SDD Tutorial? Does the tutorial also cover the actual rules set in claude.md?"; R-WS-017; R-WS-034; DESIGN-22
+Source: the author, 2026-12-06: "Every time you improve, do you also add to the SDD Tutorial? Does the tutorial also cover the actual rules set in claude.md?"; R-WS-017; R-WS-034; DESIGN-22
 
 Milestone: M4.6.
 
@@ -1037,7 +1034,7 @@ Test scenarios:
 
 Why: the pages still read as generated text after the rule against slogans and taglines (R-WS-039). They explain their own layout ("To branch, pick a topic of another path at the left"), give a title a kind and a count ("Performance: a course in five lessons"), and label single items ("A point of the grid"). The word list finds only the strings it lists, so a new line of the same kind passed.
 
-Source: the author, 2026-12-07 ([round 10](../author-input/interview-round-10.md), section Plain text on every page): "AI-speak, LLM-lese. I notice Claude is verbose. It adds unnecessary texts and longer sentence."; the three examples in that section; R-WS-039; DESIGN-7.
+Source: the author, 2026-12-07: "AI-speak, LLM-lese. I notice Claude is verbose. It adds unnecessary texts and longer sentence."; the three examples in that section; R-WS-039; DESIGN-7.
 
 Milestone: M4.
 
@@ -1062,7 +1059,7 @@ Test scenarios:
 
 Why: the author marked the same fault about ten times in a few months. Each fix removed the lines the author quoted, or added a word to a list, and the next text had the same fault. The cause is a draft cut to a word limit: the subject, the reason and the example go first, every sentence that stays is correct, and the reader cannot say what the paragraph tells them to do. No pattern finds that. A reader does.
 
-Source: the author, 2026-12-23 ([record](../author-input/2026-12-23-writing-voices.md)): "Can you acquire a Technical Manual skills first before making yet another attempt?", "I made it sound like E1 himself is explaining face to face." and "The flow flies should not be a conversation. It's closer to a step by step technical guide."; "Why do you think a documentation for human and for LLM should be written with the same English language style?"; "Ensure they do not duplicate."; "Agent E2 is the only repo with markdown files for LLM. All other repositories do not need as they only serve human readers."; R-WS-006; R-WS-039; R-WS-049; DESIGN-7.
+Source: the author, 2026-12-23: "Can you acquire a Technical Manual skills first before making yet another attempt?", "I made it sound like E1 himself is explaining face to face." and "The flow flies should not be a conversation. It's closer to a step by step technical guide."; "Why do you think a documentation for human and for LLM should be written with the same English language style?"; "Ensure they do not duplicate."; "Agent E2 is the only repo with markdown files for LLM. All other repositories do not need as they only serve human readers."; R-WS-006; R-WS-039; R-WS-049; DESIGN-7.
 
 Milestone: M4.
 
@@ -1115,7 +1112,7 @@ Test scenarios:
 
 Why: the tutorial held twenty chapters of equal weight and 38,000 words. A reader who is new to the subject met 23 entries in the sidebar, two rows of cards numbered 1 to 7 and two more lists of nine steps, and none of the numbers matched. People keep fewer than seven things in view. The detail is worth keeping, and it needs a short path above it.
 
-Source: the author, 2026-12-27 ([record](../author-input/2026-12-27-spec-driven-development-steps.md)): "It has 20-steps. Humans normally prefer less than 7." and "Do you think it makes sense to enhance the visual so it's easier to digest the content? If yes, go ahead."; the author, 2026-12-26 ([record](../author-input/2026-12-26-build-your-ai-guide.md)), on colours: "Each color seems to be meaningless as 2 unrelated boxes can have the same color."; R-WS-017; R-WS-042; GOAL-6.
+Source: the author, 2026-12-27: "It has 20-steps. Humans normally prefer less than 7." and "Do you think it makes sense to enhance the visual so it's easier to digest the content? If yes, go ahead."; the author, 2026-12-26, on colours: "Each color seems to be meaningless as 2 unrelated boxes can have the same color."; R-WS-017; R-WS-042; GOAL-6.
 
 Milestone: M4.
 

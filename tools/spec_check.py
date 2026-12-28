@@ -6,8 +6,8 @@ child repository's folder named in tools/requirement_files.py, from clones next 
 Rules (spec/README.md, spec/requirements/README.md, R-WS-003, DESIGN-8):
 - A requirement is a heading "### R-AREA-nnn Title". Its ID is unique across all files.
 - It has a "Why:" line with its reason, unless it is dropped.
-- It has a "Source:" line naming at least one existing ID: a question (Q-WS-) in spec/author-input/ or
-  OPEN-QUESTIONS.md, a brief item (GOAL-, SCOPE-, PRINCIPLE-, CONSTRAINT-, ASSUMPTION-, RISK-, DEPENDENCY-)
+- It has a "Source:" line naming at least one existing ID: a question (Q-WS-) in OPEN-QUESTIONS.md or an
+  answered one (listed in ANSWERED_NUMBERS; git history keeps the answer), a brief item (GOAL-, SCOPE-, PRINCIPLE-, CONSTRAINT-, ASSUMPTION-, RISK-, DEPENDENCY-)
   in spec/brief.md, a design choice (DESIGN-) in spec/design/system.md, or a PCM decision (D-) in the
   private-cloud-manager clone. A WD- ID, from the retired decision log, fails.
 - It has at least one test scenario: a line "- T-AREA-nnnx (anywhere|lab, ...)" whose number is
@@ -65,13 +65,25 @@ def items(path: Path) -> dict[str, str]:
 
 def known_ids() -> set[str]:
     ids: set[str] = set()
-    for f in list((ROOT / "spec" / "author-input").glob("*.md")) + [ROOT / "OPEN-QUESTIONS.md"]:
-        if f.exists():
-            ids |= set(re.findall(r"^#{2,4} (Q-WS-I?\d+)\b", f.read_text(encoding="utf-8"), re.M))
+    oq = ROOT / "OPEN-QUESTIONS.md"
+    if oq.exists():
+        ids |= set(re.findall(r"^#{2,4} (Q-WS-I?\d+)\b", oq.read_text(encoding="utf-8"), re.M))
     ids |= {k for k in items(BRIEF) | items(DESIGN) if "#" not in k}
     if PCM_DECISIONS.exists():
         ids |= set(re.findall(r"^## (D-\d{3}) ", PCM_DECISIONS.read_text(encoding="utf-8"), re.M))  # one block per decision (D-134)
+    ids |= answered_questions(ids)
     return ids
+
+
+# Questions answered in the records that were deleted from spec/author-input/ (git history keeps them): the numbers of
+# Q-WS-n and of the intent questions Q-WS-In. A Source may still name them; no file is read.
+ANSWERED_NUMBERS = (1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 130, 131, 132, 133, 134, 135, 136, 137, 138, 139, 141, 142)
+ANSWERED_INTENT = (1, 2, 3, 4, 5)
+
+
+def answered_questions(ids: set[str]) -> set[str]:
+    """Q-WS- IDs of the questions answered in the deleted records."""
+    return {f"Q-WS-{n}" for n in ANSWERED_NUMBERS} | {f"Q-WS-I{n}" for n in ANSWERED_INTENT}
 
 
 # The lines each kind of item must have; every other kind needs a Why.

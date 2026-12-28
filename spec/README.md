@@ -36,7 +36,6 @@ Arrows: `-->` solid, `..>` dashed.
 
 | File | Holds | Written by |
 |---|---|---|
-| [author-input/](author-input) | Earlier records of the author's answers; no new record is written | The author |
 | [brief.md](brief.md) | Goals, users, scope, principles, constraints, assumptions, risks, dependencies | The author's input; risks and dependencies together |
 | [requirements/](requirements) | What each part must do, with Why, Source, acceptance criteria and test scenarios | Together |
 | [design/system.md](design/system.md) | Parts, data flow, contracts C1 to C5, quality attributes, design choices | Claude |
@@ -53,7 +52,7 @@ Arrows: `-->` solid, `..>` dashed.
 ## From an answer to the code
 
 1. Claude asks the author only for input: a goal, a scope, a requirement, an assumption, a constraint, a reason, or a fact from the field. A design question is Claude's to decide.
-2. The outcome goes into the requirement or roadmap line it changes; no record of the author's words is kept (earlier ones stay in [author-input/](author-input)).
+2. The outcome goes into the requirement or roadmap line it changes; no record of the author's words is kept.
 3. Its outcome goes once into the place it changes: a brief item or a requirement, with its reason on the same line. A design choice that follows goes into the [system design](design/system.md), with the options rejected.
 4. Each requirement gets acceptance criteria (Given, When, Then) and at least one test scenario.
 5. The tests and the code follow, in the repository that implements the requirement.
@@ -63,7 +62,7 @@ Arrows: `-->` solid, `..>` dashed.
 
 | Prefix | Item | Kept in |
 |---|---|---|
-| Q-WS- | A question to the author, with the answer | [author-input/](author-input), [OPEN-QUESTIONS.md](../OPEN-QUESTIONS.md) |
+| Q-WS- | A question to the author, with the answer | [OPEN-QUESTIONS.md](../OPEN-QUESTIONS.md); answered ones are in git history |
 | GOAL-, SCOPE-, PRINCIPLE- | A goal, a scope item, a principle | [brief.md](brief.md) |
 | CONSTRAINT-, ASSUMPTION- | A constraint, an assumption with its status | [brief.md](brief.md) |
 | RISK-, DEPENDENCY- | A risk, a dependency | [brief.md](brief.md) |

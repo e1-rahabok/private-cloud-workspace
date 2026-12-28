@@ -6,7 +6,7 @@ The chapters had numbers when this review was written. Since 2026-12-27 they hav
 
 ## Reasons for the review
 
-The author found that the tutorial holds project history, repeats a list on its contents page, shows few drawings and still reads as generated text ([record](../author-input/interview-round-8.md), section The tutorial: pictures, no project history, plain language). A pass that fixes only the quoted lines leaves the pattern. This review reads all 20 chapters, the README and the teaching guide, and sets one rule for each fault.
+The author found that the tutorial holds project history, repeats a list on its contents page, shows few drawings and still reads as generated text. A pass that fixes only the quoted lines leaves the pattern. This review reads all 20 chapters, the README and the teaching guide, and sets one rule for each fault.
 
 ## Rules for the rewrite
 

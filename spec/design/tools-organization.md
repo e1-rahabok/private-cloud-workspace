@@ -1,6 +1,6 @@
 # Tools organization
 
-How the tools page of isvara.io groups and tags its tools, and how third-party tools are listed. This is a design; no requirement or build follows from it until a requirement file names it. The author's answers are in [interview-round-9.md](../author-input/interview-round-9.md). IDs are explained in the [glossary](../glossary.md).
+How the tools page of isvara.io groups and tags its tools, and how third-party tools are listed. This is a design; no requirement or build follows from it until a requirement file names it. IDs are explained in the [glossary](../glossary.md).
 
 ## Summary
 

@@ -1,6 +1,6 @@
 # Proposal to trim the project rules
 
-For the author's review. Nothing in this proposal is in force, and no rule is deleted until the author answers. It answers the author's message of 2026-12-03 about repeated promises of change ([record](../author-input/interview-round-8.md), section Repeated promises of change). Terms: [glossary](../glossary.md).
+For the author's review. Nothing in this proposal is in force, and no rule is deleted until the author answers. It answers the author's message of 2026-12-03 about repeated promises of change. Terms: [glossary](../glossary.md).
 
 ## Finding
 
@@ -70,7 +70,7 @@ The first three contradict. The rest are tensions that a thread can read either 
 
 ## Dated quotes inside rules
 
-About ten rule lines carry the author's quoted words and a date. The quote is a record, so it belongs in the interview rounds. The rule keeps one line and a link.
+About ten rule lines carry the author's quoted words and a date. The rule keeps one line and no quote.
 
 - Search "always give context when you are asking" in [CLAUDE.md](../../CLAUDE.md).
 - Search "AI-written pages for people still held" in [CLAUDE.md](../../CLAUDE.md).
@@ -149,7 +149,7 @@ These are estimates from the draft. They are not measured.
 ## Addition of 2026-12-03
 
 - QA suggested that the architect re-read the author's input before each hand-off; it is part of rule 22.
-- The author's rulings kept in chat and lost to the specification are rule 22 of the core, and the core now has 22 rules. The record is in [interview round 8](../author-input/interview-round-8.md), section Rulings kept in chat and lost to the specification.
+- The author's rulings kept in chat and lost to the specification are rule 22 of the core, and the core now has 22 rules.
 
 ## Next steps after the author's answer
 

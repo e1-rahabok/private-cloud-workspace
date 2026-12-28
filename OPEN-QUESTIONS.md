@@ -1,6 +1,6 @@
 # Open questions
 
-Input still needed from the author: a goal, a scope, a requirement, an assumption, a constraint, a reason, or a fact from the field. Design questions are Claude's to decide and never appear here. Each question names the input it needs, and the working assumption Claude follows until the answer comes; the answer is kept word for word in [spec/author-input/](spec/author-input), and its outcome goes into the [brief](spec/brief.md), a requirement or the [system design](spec/design/system.md). IDs are explained in the [glossary](spec/glossary.md).
+Input still needed from the author: a goal, a scope, a requirement, an assumption, a constraint, a reason, or a fact from the field. Design questions are Claude's to decide and never appear here. Each question names the input it needs, and the working assumption Claude follows until the answer comes; its outcome goes into the [brief](spec/brief.md), a requirement or the [system design](spec/design/system.md). IDs are explained in the [glossary](spec/glossary.md).
 
 ### Q-WS-140 The per-host columns of the network dashboard and report
 
@@ -31,7 +31,7 @@ Answer: The author, 2026-12-01: "No need login to PCM as it's just a demo." Leve
 
 ### Q-WS-151 How does Your own vCenter sign in to a live vCenter?
 
-Your own vCenter, run on premises, will read a live vCenter in M10 ([round 9](spec/author-input/interview-round-9.md)). The application must hold a vCenter login to do it. This decides where the secret lives and who can see it.
+Your own vCenter, run on premises, will read a live vCenter in M10. The application must hold a vCenter login to do it. This decides where the secret lives and who can see it.
 
 - Options: (a) the administrator types a read-only account's user and password into the page for each session, and the page keeps it in memory only; (b) the account is set once in the connector's configuration on the server, so no browser holds it; (c) single sign-on through the vCenter's own identity source, with no password in the application.
 - **Working assumption:** (b), a read-only account in the connector's configuration on the customer's server, never in the browser, a log or the repository. No requirement beyond R-VCENTER-016 depends on it.
@@ -58,11 +58,11 @@ Answer:
 
 ### Q-WS-154 How available is an ESXi host that is powered off?
 
-Agent E2 is the source of truth, and the VCF vCommunity Adapter implements it (DESIGN-2; [record](spec/author-input/2026-12-23-agent-e2-is-the-source-of-truth.md)). A comparison of the code with Agent E2 found that the two score a powered-off host differently.
+Agent E2 is the source of truth, and the VCF vCommunity Adapter implements it (DESIGN-2). A comparison of the code with Agent E2 found that the two score a powered-off host differently.
 
 - Agent E2: [powered off is 0%](https://github.com/e1-rahabok/agent-e2/blob/main/ai-knowledge/vsphere/object-types/cluster/metrics/availability.md); the other three conditions add 25% each to a host that is powered on.
 - The adapter: [25 points for each condition met](https://github.com/e1-rahabok/PCM-Adapter/blob/main/Management%20Pack/app/metrics/host/host_availability.py), each on its own, so a powered-off host can score up to 75%.
 - Input needed: does a powered-off host count as 0% in the availability of its cluster?
 - **Working assumption:** yes. The adapter changes to match Agent E2 after the answer.
 
-Answer: The author, 2026-12-24, on "a host is powered off but still meets the other three. The adapter shows 75%": "that's a bug. Show me the code". Closed. A host that is not powered on is 0% available. The outcome is R-ADP-031 in the adapter's [requirements](https://github.com/e1-rahabok/PCM-Adapter/blob/main/spec/requirements/adapter.md), with the [record](spec/author-input/2026-12-23-agent-e2-is-the-source-of-truth.md).
+Answer: The author, 2026-12-24, on "a host is powered off but still meets the other three. The adapter shows 75%": "that's a bug. Show me the code". Closed. A host that is not powered on is 0% available. The outcome is R-ADP-031 in the adapter's [requirements](https://github.com/e1-rahabok/PCM-Adapter/blob/main/spec/requirements/adapter.md).

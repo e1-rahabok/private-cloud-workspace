@@ -58,7 +58,6 @@ Arrows: `-->` solid, `..>` dashed.
 | [spec/requirements/](spec/requirements) | Requirements on the contracts; each repository keeps its own |
 | [spec/design/system.md](spec/design/system.md) | Parts, the contracts between repositories, quality attributes, design choices |
 | [spec/test-plan.md](spec/test-plan.md) | Test levels, environments, data, criteria, traceability |
-| [spec/author-input/](spec/author-input) | Earlier records of the author's answers; no new record is written |
 | [`contract-checks/`](contract-checks) | The contract checks, and `run_all.py`, which runs every cross-repo check |
 | [`tools/`](tools) | Checks of the specification, documents and file names; the diagram and review tools |
 | [`writing/`](writing) | The writing rules every repository follows, and their flagged phrases |
