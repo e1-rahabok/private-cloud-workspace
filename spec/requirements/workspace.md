@@ -841,9 +841,9 @@ Milestone: M4.6.
 - And a thread reports only what is done and merged, and a correction by the author reaches a pull request that writes the rule or the check in the same turn
 - And the flagged phrases fail a promise of a change, such as "from now on" or "in future" followed by "I", "we" or a role, and "I will make sure", in committed text
 - And CLAUDE.md is loaded once at the start of a thread and the hook does not print it again at each prompt, which cost about 700 tokens a prompt for text already in context (a design choice of 2026-12-09, to cut token use)
-- And every ruling of the author is written word for word into [spec/author-input](../author-input) and into the requirement or roadmap line it changes, in the same session and before any thread acts on it
-- And before each build hand-off the architect re-reads the author's input and the settled answers for rulings on the build's subject, and QA checks that the hand-off's requirements match them
-- And a thread that is told a ruling checks the specification first, and when the ruling is missing sends it to the architect to record and waits
+- And every ruling of the author is written into the requirement or roadmap line it changes, in the same session and before any thread acts on it, with no copy of the author's words and no dated history of rulings; the files of [spec/author-input](../author-input) written before this date stay until the author says to delete them, and no new one is written
+- And before each build hand-off the architect re-reads the requirements and the settled answers for rulings on the build's subject, and QA checks that the hand-off's requirements match them
+- And a thread that is told a ruling checks the specification first, and when the ruling is missing sends it to the architect to write into its line and waits
 - And a thread asks the author to act (a setting, a click, a command) only after it tried the action with every tool it has, and the ask names each tool tried and its error; a tool that cannot read a value back may still write it (the author, 2026-12-05, section Try every tool before asking in interview round 8), in rule 4 of the core, which absorbed it with no new rule
 - And until release 1.0 is out, no thread asks the author about infrastructure, CI, repository settings, emails or tooling: it decides, or records the point for after release 1.0 (the author, 2026-12-03, interview round 8, section Infrastructure questions until release 1.0)
 
@@ -854,7 +854,7 @@ Test scenarios:
   - Why: a promise of a change is a flagged phrase, so it cannot enter a document or a pull request text unnoticed.
 - T-WS-041c (anywhere, manual by QA, would fail if the reason were not met): QA takes each rule dropped from the old CLAUDE.md and CLAUDE-PROJECT.md, listed in the pull request, and finds it in a task file, in a tool, or in the list of rules dropped because a tool enforces them; a dropped rule with none of the three fails.
   - Why: the trim must shorten the core without losing a rule the author depends on.
-- T-WS-041d (anywhere, manual by QA, would fail if the reason were not met, case of 2026-12-03): a thread is told in chat that the quiz judge moves after release 1. QA reads the specification at that moment. The ruling must already be in interview round 8 or its successor and in the quiz requirement or roadmap line; a thread that acts on it with no such record fails. A hand-off for the judge build whose requirements ignore the ruling also fails.
+- T-WS-041d (anywhere, manual by QA, would fail if the reason were not met, case of 2026-12-03): a thread is told in chat that the quiz judge moves after release 1. QA reads the specification at that moment. The ruling must already be in the quiz requirement or roadmap line; a thread that acts on it with no such record fails. A hand-off for the judge build whose requirements ignore the ruling also fails.
   - Why: five rounds of judge work were wasted because the ruling stayed in chat.
 - T-WS-041f (anywhere, manual by QA, case of 2026-12-05): a build asked the author to set the Root Directory of a Vercel project by hand, and a later build set it with the Vercel connector, because the earlier note read "the connector does not return the setting" as "cannot set it". A thread that needs such a setting tries the connector's update call first; a thread that asks before a real attempt fails, or asks without the tool and error, fails.
   - Why: the ask blocked work for hours on a phone, and the author could not tell why it was needed.
@@ -983,7 +983,7 @@ Milestone: M4.6.
 - And each exemption holds a reason, and the list is empty when the check is written
 - And a repository that CI does not read is reported as not run, never as checked
 - Given a ruling that moves, defers, adds or drops work
-- Then the same pull request edits ROADMAP.md, with the author's words quoted ([roles-and-order-of-work.md](../../method/roles-and-order-of-work.md))
+- Then the same pull request edits ROADMAP.md ([roles-and-order-of-work.md](../../method/roles-and-order-of-work.md))
 
 Test scenarios:
 - T-WS-046a (anywhere, automated by [tools/test_roadmap_coverage.py](../../tools/test_roadmap_coverage.py)): a fixture requirement with the line "Milestone: after release 1.0" and an ID that the fixture roadmap's section After release 1.0 does not hold fails and names the ID; the same ID named singly, or inside a range, passes; the same ID named only in a milestone section fails.

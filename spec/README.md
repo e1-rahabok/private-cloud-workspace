@@ -11,7 +11,7 @@ Colour key: green = The author's input; orange = Written together; blue = The ar
 
 Boxes, nested as drawn:
 - **System design** (The architect decides): How, and why: design choices with rejected options; the contracts between parts
-- **Author input** (The author's input): Answers to questions, word for word author-input/
+- **Author input** (The author's input): Answers to questions in the requirements
 - **Brief** (The author's input): Goals, scope, principles, constraints, assumptions, risks, dependencies
 - **Requirements** (Written together): What each part must do: Why, Source, Given, When, Then; scenarios
 - **Tests and code** (Code): In each repository, generated from the specification
@@ -36,7 +36,7 @@ Arrows: `-->` solid, `..>` dashed.
 
 | File | Holds | Written by |
 |---|---|---|
-| [author-input/](author-input) | The author's answers to questions, word for word | The author |
+| [author-input/](author-input) | Earlier records of the author's answers; no new record is written | The author |
 | [brief.md](brief.md) | Goals, users, scope, principles, constraints, assumptions, risks, dependencies | The author's input; risks and dependencies together |
 | [requirements/](requirements) | What each part must do, with Why, Source, acceptance criteria and test scenarios | Together |
 | [design/system.md](design/system.md) | Parts, data flow, contracts C1 to C5, quality attributes, design choices | Claude |
@@ -53,7 +53,7 @@ Arrows: `-->` solid, `..>` dashed.
 ## From an answer to the code
 
 1. Claude asks the author only for input: a goal, a scope, a requirement, an assumption, a constraint, a reason, or a fact from the field. A design question is Claude's to decide.
-2. The answer is kept word for word in [author-input/](author-input).
+2. The outcome goes into the requirement or roadmap line it changes; no record of the author's words is kept (earlier ones stay in [author-input/](author-input)).
 3. Its outcome goes once into the place it changes: a brief item or a requirement, with its reason on the same line. A design choice that follows goes into the [system design](design/system.md), with the options rejected.
 4. Each requirement gets acceptance criteria (Given, When, Then) and at least one test scenario.
 5. The tests and the code follow, in the repository that implements the requirement.

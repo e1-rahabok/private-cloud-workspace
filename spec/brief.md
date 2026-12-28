@@ -2,7 +2,7 @@
 
 What the product is for and what bounds it: goals, users, success, scope, principles, constraints, assumptions, risks and dependencies. The author gives this input as the domain expert and the user; Claude writes it down here and keeps it true. Risks and dependencies are written by both. Every design choice that follows from it is Claude's, in the [system design](design/system.md). The [requirements](requirements) cite the IDs on this page. IDs are explained in the [glossary](glossary.md).
 
-Each item is one bullet: its ID, the outcome, its reason after "Why:", and its source. A source is a question the author answered in the [author input](author-input) records, such as Q-WS-27, or the author's words with their date when no question was asked. A changed answer changes the item in place; git keeps the history.
+Each item is one bullet: its ID, the outcome, its reason after "Why:", and its source. A source is a question the author answered, such as Q-WS-27 in the earlier [author input](author-input) records, or the name of the item or file that holds the rule. No new record of the author's words is written. A changed answer changes the item in place; git keeps the history.
 
 ## Origin
 
