@@ -170,7 +170,7 @@ def spec_chain() -> None:
     k.legend(20, 40, [("The author's input", "prod"), ("Written together", "guest"),
                       ("The architect decides", "method"), ("Code", "white")])
     w, h = 160, 84
-    k.box(20, 100, w, "Author input", ["Answers to questions,", "word for word", "author-input/"], "prod", h=h)
+    k.box(20, 100, w, "Author input", ["Answers to questions", "in the requirements"], "prod", h=h)
     k.box(210, 100, w, "Brief", ["Goals, scope, principles,", "constraints, assumptions,", "risks, dependencies"], "prod", h=h)
     k.box(400, 100, w, "Requirements", ["What each part must do:", "Why, Source, Given,", "When, Then; scenarios"], "guest", h=h)
     k.box(620, 60, w, "System design", ["How, and why: design choices", "with rejected options;", "the contracts between parts"], "method", h=h)
@@ -287,7 +287,7 @@ def tutorial_chain() -> None:
     k.t(20, 26, "The chain from your input to the code", 16, "bold")
     key()
     w, h = 160, 84
-    k.box(20, 100, w, "Your input", ["Answers to questions,", "recorded as given"], "you", h=h)
+    k.box(20, 100, w, "Your input", ["Answers to questions,", "written into the spec"], "you", h=h)
     k.box(210, 100, w, "Brief", ["Goals, scope, principles,", "constraints, assumptions,", "risks, dependencies"], "file", h=h)
     k.box(400, 100, w, "Requirements", ["Why, source, given,", "when, then;", "test scenarios"], "file", h=h)
     k.box(620, 60, w, "Design", ["How, and why: choices", "with rejected options;", "contracts between parts"], "file", h=h)

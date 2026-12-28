@@ -11,7 +11,7 @@ Colour key: green = The author's input; orange = Written together; blue = The ar
 
 Boxes, nested as drawn:
 - **System design** (The architect decides): How, and why: design choices with rejected options; the contracts between parts
-- **Author input** (The author's input): Answers to questions, word for word author-input/
+- **Author input** (The author's input): Answers to questions in the requirements
 - **Brief** (The author's input): Goals, scope, principles, constraints, assumptions, risks, dependencies
 - **Requirements** (Written together): What each part must do: Why, Source, Given, When, Then; scenarios
 - **Tests and code** (Code): In each repository, generated from the specification

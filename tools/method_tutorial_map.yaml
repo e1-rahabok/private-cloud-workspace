@@ -47,9 +47,9 @@ rules:
       - [working-with-the-agent.md, "Hand-offs and verdicts are not project files"]
       - [working-with-the-agent.md, "Place of rules and facts"]
   10:
-    sha: de5fc4cba74f
+    sha: bffba86548b1
     taught:
-      - [working-with-the-agent.md, "Record each ruling in your words"]
+      - [working-with-the-agent.md, "Write each ruling into the specification"]
 method:
   conversions.md:
     sha: 6156f07b2eb5
@@ -62,8 +62,8 @@ method:
     sha: 736c31e21847
     skip: "this project's lab, hosting and VMware facts; the tutorial teaches the general rule in the chapter Working with the agent, section Facts of your field"
   project-chat-and-threads.md:
-    sha: 34aaed29e2ca
-    skip: "how this project's chat session starts and reports its threads; the tutorial teaches the three roles, the hand-offs and the rulings record without the platform's names"
+    sha: e0280fb49a87
+    skip: "how this project's chat session starts and reports its threads; the tutorial teaches the three roles, the hand-offs and the rulings without the platform's names"
   quality-assurance.md:
     sha: 7b926c75e75b
     taught:
