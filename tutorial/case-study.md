@@ -352,3 +352,4 @@ Four connected repositories make one product. A knowledge service answers like a
 | Checks | A move of text can shift a retrieval number: run the check before and after |
 | Checks | Before deleting a record, list each check that reads it |
 | Working with the agent | A check written for one counter: ask if it holds for every counter and object |
+| Checks | Keep one list of what is allowed; with two lists, the checker flags allowed lines |
