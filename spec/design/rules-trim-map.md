@@ -7,7 +7,7 @@ Where each rule of the old CLAUDE.md and the old CLAUDE-PROJECT.md of this works
 - The old two files held 204 rule lines.
 - 195 stand in the new files with the same opening words: they moved to a task file or stayed in CLAUDE-PROJECT.md.
 - 9 changed or left. Each is listed below with its reason.
-- The author's quoted words that stood inside rule lines are in [interview round 8](../author-input/interview-round-8.md), section Quotes moved out of the rule files.
+- The author's quoted words that stood inside rule lines are, section Quotes moved out of the rule files.
 
 ## New place of each section
 

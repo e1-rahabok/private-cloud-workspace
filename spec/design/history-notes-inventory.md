@@ -1,6 +1,6 @@
 # Inventory of history notes
 
-Which text in the five repositories records who ruled what and when, which of it a check or a reader needs, and what the clean-up removes. The author's request is in [round 8](../author-input/interview-round-8.md), section Historical decision notes in documents. IDs are explained in the [glossary](../glossary.md).
+Which text in the five repositories records who ruled what and when, which of it a check or a reader needs, and what the clean-up removes.  IDs are explained in the [glossary](../glossary.md).
 
 ## Count
 
@@ -19,7 +19,6 @@ Many hits are not narration: a vendor document's revision date, a blog's author,
 ## Classes
 
 - Class a, kept: a check or the method reads it.
-  - [spec/author-input/](../author-input): earlier rulings, kept until the author says to delete them (rule 10 of CLAUDE.md writes no new record); [tools/spec_check.py](../../tools/spec_check.py) reads its question IDs.
   - Source lines of requirements and the brief: they name a ruling by its ID, which is the chain of DESIGN-8.
   - The question files with their answers: OPEN-QUESTIONS.md in each repository, agent-e2's resolved questions. Requirements and style baselines cite their IDs.
   - PCM's decisions.md: its IDs are cited about 1,090 times and spec_check reads its index.

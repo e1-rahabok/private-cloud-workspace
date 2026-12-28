@@ -1,6 +1,6 @@
 # Requirements: lab build
 
-An automatic build of nested virtual ESXi hosts with memory tiering in the author's lab, in the new repository [lab-build](https://github.com/e1-rahabok/lab-build) (empty today). The physical lab hosts have no memory tiering, so the tiering parts of Cluster Risk and Cluster Consumption cannot be tested without it (answer to Q-WS-38 in the [interview, round 1](../author-input/interview-round-1.md); SCOPE-17). It is built after release 1.0 (SCOPE-17). Other IDs are explained in the [glossary](../glossary.md).
+An automatic build of nested virtual ESXi hosts with memory tiering in the author's lab, in the new repository [lab-build](https://github.com/e1-rahabok/lab-build) (empty today). The physical lab hosts have no memory tiering, so the tiering parts of Cluster Risk and Cluster Consumption cannot be tested without it (answer to Q-WS-38; SCOPE-17). It is built after release 1.0 (SCOPE-17). Other IDs are explained in the [glossary](../glossary.md).
 
 ### R-LAB-001 One command builds the tiered nested hosts
 
@@ -67,4 +67,4 @@ Test scenarios:
 
 ## Questions for round two
 
-The questions on this file, with their decisions, are in the [interview, round 2](../author-input/interview-round-2.md): Q-WS-119 to Q-WS-122. None is open.
+The questions on this file, with their decisions, are: Q-WS-119 to Q-WS-122. None is open.

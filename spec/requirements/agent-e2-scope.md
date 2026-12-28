@@ -1,6 +1,6 @@
 # Requirements: the Agent E2 scope
 
-Contract [C6, the Agent E2 scope](../glossary.md#c6): the table of what Agent E2 answers, which PCM, isvara.io and a larger program read. Agent E2 owns the file, [`ai-knowledge/catalog/scope.yaml`](https://github.com/e1-rahabok/agent-e2/blob/main/ai-knowledge/catalog/scope.yaml); the workspace keeps the requirement on the contract and its check, `agent_e2_scope.py` in contract-checks (DESIGN-4). What the file holds, and its lint, are in agent-e2's [embedding.md](https://github.com/e1-rahabok/agent-e2/blob/main/project/requirements/embedding.md) (R-E2-041). The design choice is DESIGN-38. The author's input is in [2026-12-19-embeddable-agent-e2.md](../author-input/2026-12-19-embeddable-agent-e2.md). These requirements belong to milestone M4 in [ROADMAP.md](../../ROADMAP.md).
+Contract [C6, the Agent E2 scope](../glossary.md#c6): the table of what Agent E2 answers, which PCM, isvara.io and a larger program read. Agent E2 owns the file, [`ai-knowledge/catalog/scope.yaml`](https://github.com/e1-rahabok/agent-e2/blob/main/ai-knowledge/catalog/scope.yaml); the workspace keeps the requirement on the contract and its check, `agent_e2_scope.py` in contract-checks (DESIGN-4). What the file holds, and its lint, are in agent-e2's [embedding.md](https://github.com/e1-rahabok/agent-e2/blob/main/project/requirements/embedding.md) (R-E2-041). The design choice is DESIGN-38. The author's input is. These requirements belong to milestone M4 in [ROADMAP.md](../../ROADMAP.md).
 
 ### R-E2-044 The scope file is a contract, and a check keeps both sides in step
 
@@ -27,7 +27,7 @@ Test scenarios:
 
 Why: a caller takes Agent E2 as it is, through its service and its export. Its own use, the screens, the flows it passes and what it reads from the export, belongs in its own repository, next to the code that does it. Agent E2's repository documents Agent E2 itself. A caller's file that restates the service drifts from it, so the file links the contracts instead.
 
-Source: DESIGN-38; the author, 2026-12-20: "PCM and Isvara do no 1. It consumes Agent E2 as a whole. 1. in PCM. This should be documented in PCM. 2. in Isvara. This should be documented in Isvara." ([record](../author-input/2026-12-19-embeddable-agent-e2.md#calling-agent-e2-and-copying-agent-e2))
+Source: DESIGN-38; the author, 2026-12-20: "PCM and Isvara do no 1. It consumes Agent E2 as a whole. 1. in PCM. This should be documented in PCM. 2. in Isvara. This should be documented in Isvara."
 
 - Given PCM ([private-cloud-manager](https://github.com/e1-rahabok/private-cloud-manager)) and isvara.io ([isvara](https://github.com/e1-rahabok/isvara)), the two callers of Agent E2
 - When each documents its use
@@ -46,7 +46,7 @@ Test scenarios:
 
 Why: isvara.io takes Agent E2 as a snapshot, an export at one commit named in its `book/export-pin.json`, and moves to a newer commit in one update after the author says that Agent E2 is done. The snapshot's search terms and dashboard files name the flows the snapshot holds. Compared with the newest scope file, they fail as soon as Agent E2 renames or removes a flow, so isvara's own check on `main` went red on 2026-12-27 for two flows that Agent E2 changed in two pull requests, and no change in isvara can clear it without leaving the snapshot.
 
-Source: the author, 2026-12-24: "So we update isvara.io in a single shot" ([record](../author-input/2026-12-24-level-1-boxes-open-level-2.md#isvaraio-is-updated-later-once)); DESIGN-37 (the export at a pinned commit); "Changing a contract" in the [system design](../design/system.md#changing-a-contract) (the consumer moves, then the old shape goes).
+Source: the author, 2026-12-24: "So we update isvara.io in a single shot"; DESIGN-37 (the export at a pinned commit); "Changing a contract" in the [system design](../design/system.md#changing-a-contract) (the consumer moves, then the old shape goes).
 
 - Given isvara's `book/export-pin.json`, which names an agent-e2 commit, and a clone of agent-e2 that holds that commit
 - When the check `agent_e2_scope.py` reads the flow names in isvara's files

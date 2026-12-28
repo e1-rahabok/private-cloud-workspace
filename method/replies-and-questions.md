@@ -9,23 +9,23 @@ Core: [CLAUDE.md](../CLAUDE.md). Read before a reply to the author or a question
 - Ask for an approval only before a step starts, as permission to do it. Ask for a review only of finished work, and mark the work done after the review. Never call finished work approved.
 - Write for the author's background, as the brief's users section states it.
 - Name each thing by what it does. Leave out IDs, abbreviations, tool names and file paths; link every file or page the author must open or review.
-- Review of a diagram: show it in the message, live, so edits show at once ([record](../spec/author-input/2026-12-22-show-the-diagram.md)).
+- Review of a diagram: show it in the message, live, so edits show at once.
 - Separate what you know, what you believe and what you have not checked. Disagree when there is a reason.
-- When asking the author a question: first say what the thing is and why it is asked, in plain words, as if the author has not seen it; then the options with what each does, then a recommendation. A question that names a thing without saying what it is fails (author's record: [round 8](../spec/author-input/interview-round-8.md), section Quotes moved out of the rule files).
+- When asking the author a question: first say what the thing is and why it is asked, in plain words, as if the author has not seen it; then the options with what each does, then a recommendation. A question that names a thing without saying what it is fails.
 - Describe how two parts relate by what one sends to, reads from or needs from the other.
 - Answer a question about the plan with the rule of the specification that decides it. When no rule decides it: say so, and follow Stop and ask.
 - When a reply says that something will be done: do it in the same session, or first add it as a line of ROADMAP.md or a question in OPEN-QUESTIONS.md.
 
 ## Before asking the author to act
 
-- An action is a setting, a click or a command (author's record: [round 8](../spec/author-input/interview-round-8.md), section Try every tool before asking). Do it yourself with every tool the session has: connectors such as Vercel and GitHub, `gh` and API calls, the linked device.
+- An action is a setting, a click or a command (author's record:: connectors such as Vercel and GitHub, `gh` and API calls, the linked device.
 - A tool that cannot read a value back may still write it. Try the write before deciding it cannot be done.
 - The author is often on a phone: a blocking ask costs hours.
 
 ## Before acting
 
 - Read ROADMAP.md, the files the request touches, and the CLAUDE.md of each repository it touches.
-- Never invent a requirement, a name, a route or a rule. Build only from what the repositories document. When something is not documented: stop, ask the author for the input (section Stop and ask), write the answer into the specification, then build (author's record: [round 8](../spec/author-input/interview-round-8.md), section Never invent a requirement).
+- Never invent a requirement, a name, a route or a rule. Build only from what the repositories document. When something is not documented: stop, ask the author for the input (section Stop and ask), write the answer into the specification, then build.
 - Never build from a chat message. A build starts from a hand-off that names requirement IDs on the default branch.
 - The implementer and QA stop and report a gap to the architect, and never fill it.
 - Before asking the author: search the brief, requirements, glossary, recorded input and every open question, and quote them.

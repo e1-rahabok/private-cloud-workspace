@@ -6,8 +6,9 @@ child repository's folder named in tools/requirement_files.py, from clones next 
 Rules (spec/README.md, spec/requirements/README.md, R-WS-003, DESIGN-8):
 - A requirement is a heading "### R-AREA-nnn Title". Its ID is unique across all files.
 - It has a "Why:" line with its reason, unless it is dropped.
-- It has a "Source:" line naming at least one existing ID: a question (Q-WS-) in spec/author-input/ or
-  OPEN-QUESTIONS.md, a brief item (GOAL-, SCOPE-, PRINCIPLE-, CONSTRAINT-, ASSUMPTION-, RISK-, DEPENDENCY-)
+- It has a "Source:" line naming at least one existing ID: a question (Q-WS-) in OPEN-QUESTIONS.md or an
+  answered one (its number is below the highest in OPEN-QUESTIONS.md, or it is an intent question Q-WS-I; git
+  history keeps the answer, and the check reads no record of it), a brief item (GOAL-, SCOPE-, PRINCIPLE-, CONSTRAINT-, ASSUMPTION-, RISK-, DEPENDENCY-)
   in spec/brief.md, a design choice (DESIGN-) in spec/design/system.md, or a PCM decision (D-) in the
   private-cloud-manager clone. A WD- ID, from the retired decision log, fails.
 - It has at least one test scenario: a line "- T-AREA-nnnx (anywhere|lab, ...)" whose number is
@@ -65,13 +66,20 @@ def items(path: Path) -> dict[str, str]:
 
 def known_ids() -> set[str]:
     ids: set[str] = set()
-    for f in list((ROOT / "spec" / "author-input").glob("*.md")) + [ROOT / "OPEN-QUESTIONS.md"]:
-        if f.exists():
-            ids |= set(re.findall(r"^#{2,4} (Q-WS-I?\d+)\b", f.read_text(encoding="utf-8"), re.M))
+    oq = ROOT / "OPEN-QUESTIONS.md"
+    if oq.exists():
+        ids |= set(re.findall(r"^#{2,4} (Q-WS-I?\d+)\b", oq.read_text(encoding="utf-8"), re.M))
     ids |= {k for k in items(BRIEF) | items(DESIGN) if "#" not in k}
     if PCM_DECISIONS.exists():
         ids |= set(re.findall(r"^## (D-\d{3}) ", PCM_DECISIONS.read_text(encoding="utf-8"), re.M))  # one block per decision (D-134)
+    ids |= answered_questions(ids)
     return ids
+
+
+def answered_questions(ids: set[str]) -> set[str]:
+    """Q-WS- IDs of questions answered and removed from OPEN-QUESTIONS.md: every number below the highest still there, and the intent questions."""
+    highest = max((int(i[5:]) for i in ids if i[5:].isdigit()), default=0)
+    return {f"Q-WS-{n}" for n in range(1, highest)} | {f"Q-WS-I{n}" for n in range(1, 10)}
 
 
 # The lines each kind of item must have; every other kind needs a Why.

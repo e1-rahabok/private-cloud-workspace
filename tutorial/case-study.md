@@ -132,7 +132,7 @@ Four connected repositories make one product. A knowledge service answers like a
 
 ## Day fifteen: rulings that share one page
 
-- **The question.** The author looked at the Home page and ruled in seven messages. They are quoted in the author-input record, section "Home page: applications row, Tools row, quote and quiz row". Two application cards on their own row, and the quote and the quiz on another. The Tools row above the Book. The Book on a row of its own. A Tools heading with 2.5 cards. The Download card removed. The label Downloads, after the author answered "yes". A line between the footer links.
+- **The question.** The author looked at the Home page and ruled in seven messages. Two application cards on their own row, and the quote and the quiz on another. The Tools row above the Book. The Book on a row of its own. A Tools heading with 2.5 cards. The Download card removed. The label Downloads, after the author answered "yes". A line between the footer links.
 - **What the record shows.** In CI, the roadmap-line check failed on both pull requests: the start of the line was 17 characters and 25 were needed. QA's second report found three faults. The last row had unequal heights, 126 against 202 pixels. The old label "Download" was left in drawings and design text. The gaps between rows differed, and no requirement stated them. Pull request 192 removed the box "Since your last visit" while this one was open. QA passed the third round, and both pull requests merged.
 - **Lesson.** Search every repository for each old label before the first push, and write the gaps between rows into the requirement.
 
@@ -168,7 +168,7 @@ Four connected repositories make one product. A knowledge service answers like a
 
 ## Day twenty: the CPU flows by layer
 
-- **The question.** The author reviewed the VM CPU flow of Agent E2. The author asked for the same layering as for memory. Each of the Guest OS, the VM, the resource pool, the ESXi host and the cluster gets one flow file. A lower layer causes the upper one, so a flow hands off only downward. The rulings are in the author's record, section "The CPU flows" (spec/author-input/2026-12-20-level-2-flows.md).
+- **The question.** The author reviewed the VM CPU flow of Agent E2. The author asked for the same layering as for memory. Each of the Guest OS, the VM, the resource pool, the ESXi host and the cluster gets one flow file. A lower layer causes the upper one, so a flow hands off only downward.
 - **What happened.** The builder rewrote the VM flow and wrote four new ones. Every check names a catalog row. The metric files of the VCF vCommunity Adapter hold the same numbers as the catalog, so no number is typed in a flow. The last step is the same everywhere: events, logs, then Broadcom KB articles. The first push failed CI twice. The workspace branch had to contain the head of main. The roadmap line had to be on main before the check on the other repository could pass. Then QA found that the merge of main had kept an old copy of a review page, which undid another thread's wording.
 - **The retrieval check.** The reading budget is fixed. The new flows are relevant, so they take space from the files at the end of the list. Complete questions fell from 252 to 251 of 291. The main file was never missing. Trimming the flows changed nothing, so QA accepted the loss.
 - **Lesson.** When two repositories use one branch name, merge main into both before the first push, and take pages you did not change from main again. After a rewrite, measure retrieval before and after, and name the cause of each lost file. Put the author's review rules in the file that owns them, so the next flow follows them.
@@ -349,3 +349,4 @@ Four connected repositories make one product. A knowledge service answers like a
 | Working with the agent | Read every file a change reaches before you recommend it |
 | Working with the agent | When a rule is removed, fix its tutorial chapter and map in the same change |
 | Checks | A move of text can shift a retrieval number: run the check before and after |
+| Checks | Before deleting a record, list each check that reads it |

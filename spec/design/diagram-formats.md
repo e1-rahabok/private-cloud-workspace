@@ -1,6 +1,6 @@
 # Diagram formats
 
-Why the repositories hold two formats, so nobody has to find the reason again (author's record: [diagram formats](../author-input/2026-12-24-diagram-formats.md), [health check and pillars](../author-input/2026-12-24-health-check-and-pillars.md)).
+Why the repositories hold two formats, so nobody has to find the reason again.
 
 - GitHub draws a Mermaid chart inside a Markdown file. It also shows an SVG file as a picture on the file's own page (tested). Whether it shows an SVG embedded in Markdown with an image tag was not tested here, so this record claims nothing about it.
 - Agent E2's loader leaves Mermaid charts out of the model's text ([`knowledge_loader.py`](https://github.com/e1-rahabok/agent-e2/blob/main/harness/knowledge_loader.py)). The model reads the numbered steps and the tables, so every fact in a chart is also in the text.

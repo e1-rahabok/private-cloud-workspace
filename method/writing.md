@@ -8,7 +8,7 @@ Core: [CLAUDE.md](../CLAUDE.md). Read before writing text.
 - It holds no ID, code name, milestone number or abbreviation that the reader was not given on the page.
 - It explains each term where it first appears.
 - It holds no sentence about the text itself.
-- Before it goes out: read it once as that reader, and rewrite each line the reader could not follow (author's record: [round 8](../spec/author-input/interview-round-8.md), section Quotes moved out of the rule files).
+- Before it goes out: read it once as that reader, and rewrite each line the reader could not follow.
 - A new ID prefix, term or heading must be guessable from itself and overlap no existing one. When a name stops being true: rename it in every file.
 
 ## In this project
