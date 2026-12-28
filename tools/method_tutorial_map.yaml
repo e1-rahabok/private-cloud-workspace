@@ -62,7 +62,7 @@ method:
     sha: 895e99f87b79
     skip: "this project's lab, hosting and VMware facts; the tutorial teaches the general rule in the chapter Working with the agent, section Facts of your field"
   project-chat-and-threads.md:
-    sha: 8b6e906d5828
+    sha: 50dfab25428d
     skip: "how this project's chat session starts and reports its threads; the tutorial teaches the three roles, the hand-offs and the rulings without the platform's names"
   quality-assurance.md:
     sha: 7b926c75e75b
@@ -88,7 +88,7 @@ method:
     taught:
       - [working-with-the-agent.md, "A budget caps a step and approves none"]
   where-rules-live.md:
-    sha: 7168a6094bab
+    sha: 777952b8b380
     taught:
       - [working-with-the-agent.md, "Place of rules and facts"]
   writing.md:
