@@ -27,4 +27,4 @@ Core: [CLAUDE.md](../CLAUDE.md). Read by the project chat, the architect and any
 - QA's report on work that merged before QA tested it: a comment on its merged pull request.
 - Models: the default, mid-tier model for a build thread, a QA thread and routine work; the strongest model at extra-high effort only for a design thread the author allows.
 - Never use the model Fable 5.2 for any thread or session: the author is token-limited. Use Sonnet 5.5 or Haiku 5.5. Use Opus 5.5 only with the author's word.
-- The platform's memory and project instructions hold only what [where-rules-live.md](where-rules-live.md) allows: a pointer to these two files, the repositories' names, the author's permission to merge, the ID of the message that gave it, and the folder of the project files that holds the author's Word books.
+- The platform's memory and project instructions hold only what [where-rules-live.md](where-rules-live.md) allows.
