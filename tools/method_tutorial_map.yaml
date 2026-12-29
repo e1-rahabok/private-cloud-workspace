@@ -62,7 +62,7 @@ method:
     sha: 895e99f87b79
     skip: "this project's lab, hosting and VMware facts; the tutorial teaches the general rule in the chapter Working with the agent, section Facts of your field"
   project-chat-and-threads.md:
-    sha: 801b33761eea
+    sha: 21ffbdc182be
     skip: "how this project's chat session starts and reports its threads; the tutorial teaches the three roles, the hand-offs and the rulings without the platform's names"
   quality-assurance.md:
     sha: 7b926c75e75b
