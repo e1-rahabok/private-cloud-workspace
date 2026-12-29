@@ -30,6 +30,8 @@ Core: [CLAUDE.md](../CLAUDE.md). Read for any build, hand-off or milestone.
 - When the implementer finds the specification wrong or silent: stop and report to the architect.
 - When the build is ready: the implementer lists each test scenario of the hand-off with its result and proof in the pull request, leaves it unmerged, and asks for QA.
 - QA tests the build by [quality-assurance.md](quality-assurance.md), and sends its verdict to the architect and the implementer.
+- A comment on a pull request is not a sent verdict: it may alert no thread. QA also sends each verdict to both as a message.
+- A thread that waits for another thread sets a timed check, 30 minutes ahead or less, before it ends its turn. When the check fires, it reads the pull request and acts on what it finds.
 - When QA sends the work back: the implementer fixes it and asks QA again.
 - Before the first push, run lint, typecheck, build and the page tests locally. Before asking for QA, list in the pull request, with proof: a search of every repository, wireframes, images and registry files included, for each old wording the change replaces; a `Roadmap:` line naming an existing work line; each touched page checked at the standard widths and themes; CI green; the default branch merged in. A missing item sends it back unread.
 - Rulings on one page go in one pull request. Pull requests that edit the same files merge in turn: the first names the order, and the next rebases when the previous merges.
