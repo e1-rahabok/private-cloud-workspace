@@ -21,10 +21,12 @@ Core: [CLAUDE.md](../CLAUDE.md). Read by the project chat, the architect and any
 - When a question to the author depends on a conflict between two sources: build no side-by-side page, render or comparison. Give a link to each file, and under each link the exact text to search for in that file, and nothing else.
 - A thread that needs the author's input writes it with full context, never a short yes or no: what the thing is, why it is asked, what each option changes for the author's users, and the recommendation. When the matter is method or specification, decide it and say so.
 - The project chat resolves a thread by itself, with no announcement, once the thread's work is finished and each of its pull requests is merged or closed. The author never has to ask for it. An idle thread is not a finished one.
-- The project chat posts no line about housekeeping, such as resolving a thread or tidying the list. It posts only a result, a question, a failure or a state of the open threads.
+- The project chat posts only a result, a question, a failure or a state of the open threads, never housekeeping such as resolving a thread.
 - When a blocker stops all merges: tell the author at once, in its own message.
 - Settings work (repository, Vercel, secrets, rulesets) runs in a session on the author's laptop, never in a cloud session ([spec/design/one-time-setup.md](../spec/design/one-time-setup.md)).
 - QA's report on work that merged before QA tested it: a comment on its merged pull request.
 - Models: the default, mid-tier model for a build thread, a QA thread and routine work; the strongest model at extra-high effort only for a design thread the author allows.
 - Never use the model Fable 5.2 for any thread or session: the author is token-limited. Use Sonnet 5.5 or Haiku 5.5. Use Opus 5.5 only with the author's word.
 - The platform's memory and project instructions hold only what [where-rules-live.md](where-rules-live.md) allows.
+- Open handoffs: each one has a row in the project file `handoffs/ledger.md` (columns: From, To, What waits with the pull request and head, Since, Next check, State). The sender writes the row in the same step; the receiver deletes it when it acts. Read the file just before each write.
+- The project chat reads the ledger at every wake and, while a row is open, checks it every 20 minutes or less. It chases a row idle for 30 minutes, with a new thread when the receiver is gone. A new project chat reads the ledger before its first post and lists the open rows in it.

@@ -1135,3 +1135,25 @@ Test scenarios:
   - Why: a colour without a meaning was the author's complaint on Build Your AI, and the tutorial had the same fault.
 - T-WS-052c (anywhere, a fresh reader given only the six step pages, before the merge): says in one sentence what to do in each step, and names each word that no page explained; the reader's findings are answered in the pull request.
   - Why: a short page can lose the sentence that made it clear.
+
+### R-WS-053 Every open handoff is on one list that a replacement chat can read
+
+Why: on 2026-12-29 a failed QA verdict was sent to the project chat, which was replaced soon after, and nobody acted on it for about eight hours. The handoff existed only in the replaced session's context. The method told a waiting thread to set a timed check (roles-and-order-of-work.md), and nothing told a new project chat who was waiting on whom.
+
+Source: the author, 2026-12-29: "ledge", answering the proposal of an in-flight handoff ledger; R-WS-041; DESIGN-34.
+
+Milestone: M4.6.
+
+- Given a thread that hands work to another thread or role, or waits on the author
+- When it hands off
+- Then it adds or updates one row in `handoffs/ledger.md` of the project files in the same step, with From, To, What waits (the pull request and its head commit), Since, Next check and State
+- And the thread that receives the handoff deletes the row when it acts, and git keeps no copy because the file is a working list and holds no rule
+- And the project chat reads the ledger at every wake of its own, sets a timed check at most 20 minutes ahead while any row is open, and chases a row with no change for 30 minutes
+- And a new project chat session reads the ledger before its first post and lists the open rows in it
+- And the rules stay in [project-chat-and-threads.md](../../method/project-chat-and-threads.md), and the platform's memory holds only a pointer to it
+
+Test scenarios:
+- T-WS-053a (anywhere, manual by QA, would fail if the reason were not met): QA reads the section Open handoffs of project-chat-and-threads.md and `handoffs/ledger.md`. The file has the six columns; the section names who adds, who deletes, the 20-minute check and the 30-minute chase; and the platform's memory holds no rule of it.
+  - Why: a column or a rule that is missing leaves the gap of 2026-12-29 open.
+- T-WS-053b (anywhere, manual by QA, case of 2026-12-29): QA plays the case: a build thread asks for QA, and the project chat is then replaced. The new session reads only the repository and the ledger and names the pull request, the thread it waits on and its next check. A ledger that does not let it do so fails.
+  - Why: the replacement of the chat is the event that dropped the handoff.
