@@ -13,7 +13,7 @@ Nothing was measured to reach this. It was a design call. This note weighs it ag
 ## Agent E2 today
 
 - **The model is frozen.** Gemma 4 31B with open weights, the model of release 1.0 ([SCOPE-6](../brief.md), Agent E2 in release 1.0). Nobody changes its weights.
-- **The knowledge reaches the model at answer time.** For each question, agent code picks up to 32,000 tokens of knowledge files (the reading set), looks up exact values in the catalog, computes figures with a calculator, and puts the misconceptions that matter most at the top of every prompt ([harness/AGENT.md](https://github.com/e1-rahabok/agent-e2/blob/main/harness/AGENT.md)). The model reads and writes; code decides what it reads.
+- **The knowledge reaches the model at answer time.** For each question, agent code picks up to 33,000 tokens of knowledge files (the reading set), looks up exact values in the catalog, computes figures with a calculator, and puts the misconceptions that matter most at the top of every prompt ([harness/AGENT.md](https://github.com/e1-rahabok/agent-e2/blob/main/harness/AGENT.md)). The model reads and writes; code decides what it reads.
 - **One fact has one home.** A change to a knowledge file reaches the next answer, with no training step. The answer cites the files it used, and the person can open them ([SCOPE-8](../brief.md), the isvara.io rebuild).
 
 ## Fine-tuning in this setting
