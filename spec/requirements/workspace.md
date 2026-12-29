@@ -1135,3 +1135,31 @@ Test scenarios:
   - Why: a colour without a meaning was the author's complaint on Build Your AI, and the tutorial had the same fault.
 - T-WS-052c (anywhere, a fresh reader given only the six step pages, before the merge): says in one sentence what to do in each step, and names each word that no page explained; the reader's findings are answered in the pull request.
   - Why: a short page can lose the sentence that made it clear.
+
+### R-WS-053 Every open handoff is a file that a replacement chat can list
+
+Why: on 2026-12-29 a failed QA verdict was sent to the project chat, which was replaced soon after, and nobody acted on it for about eight hours. The handoff existed only in the replaced session's context. The method told a waiting thread to set a timed check (roles-and-order-of-work.md), and nothing told a new project chat who was waiting on whom. One file for each handoff, in a folder where other threads also write, cannot lose a row to a write at the same moment, which one shared list would.
+
+Source: the author, 2026-12-29: "ledge", answering the proposal of an in-flight handoff ledger; R-WS-041; DESIGN-34.
+
+Milestone: M4.6.
+
+- Given a thread that hands work to a thread or role, or waits on the author
+- When it hands off
+- Then it writes one file in `handoffs/open/` of the project files in the same step and lists the folder to see it, with the lines From, To, What waits (the pull request and its head commit), Since, Next check and State (QA, fix, merge or author)
+- And a receiver that finds a handoff with no file writes it
+- And the receiver moves Next check ahead while it works, and deletes the file when it acts
+- And the project chat lists the folder at every wake of its own, and every 20 minutes while a file is there whose State is not author
+- And it chases a file whose Next check has passed, unless State is author, and starts a new thread when the receiver is gone
+- And a new project chat session lists the folder before its first post and names each file
+- And the rules are in [project-chat-and-threads.md](../../method/project-chat-and-threads.md), [CLAUDE-PROJECT.md](../../CLAUDE-PROJECT.md) points to the folder, and the platform's memory holds only that pointer
+
+Test scenarios:
+- T-WS-053a (anywhere, manual by QA, would fail if the reason were not met): QA reads the Open handoffs lines of project-chat-and-threads.md and the folder `handoffs/open/`. Each line named in the requirement is in the text, and CLAUDE-PROJECT.md and the platform's memory each hold a pointer and no rule.
+  - Why: a missing line or pointer leaves the gap of 2026-12-29 open.
+- T-WS-053b (anywhere, manual by QA, case of 2026-12-29): QA writes the file as the sender of a QA request would. A fresh session is given only the repository and the project files, and names the pull request, the thread it waits on and its next check. A file that does not let it do so fails.
+  - Why: the replacement of the chat is the event that dropped the handoff.
+- T-WS-053c (anywhere, manual by QA): QA writes a file whose Next check has passed with the receiver gone. The project chat chases it and starts a new thread with the same hand-off. A file whose State is author, or whose Next check is ahead, is left alone.
+  - Why: a long healthy run and a wait on the author must not be chased.
+- T-WS-053d (anywhere, manual by QA): a thread hands off and writes no file. The receiver writes it on receipt. A receiver that neither writes nor acts fails.
+  - Why: a sender that forgets must not hide the handoff.

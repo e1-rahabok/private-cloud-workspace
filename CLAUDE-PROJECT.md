@@ -14,6 +14,7 @@ Rules and paths of this project: Private Cloud Manager and its repositories, coo
 
 - Repositories: this one and the four in [README.md](README.md), section The children repositories.
 - The author's Word books: the project files, folder `book`.
+- Open handoffs: the folder `handoffs/open/` of the project files ([method/project-chat-and-threads.md](method/project-chat-and-threads.md)).
 - The author's standing permission to merge without asking: project chat message `cmsg_01X3UxyLa4XBDY98p6LoBNC41S4y8dmtawn2dfDZroLKuP`. When a permission mode blocks a merge: attach it ([method/git-and-merging.md](method/git-and-merging.md)).
 
 ## Checks before each commit
