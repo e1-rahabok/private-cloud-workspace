@@ -1149,7 +1149,7 @@ Milestone: M4.6.
 - Then it writes one file in `handoffs/open/` of the project files in the same step and lists the folder to see it, with the lines From, To, What waits (the pull request and its head commit), Since, Next check and State (QA, fix, merge or author)
 - And a receiver that finds a handoff with no file writes it
 - And the receiver moves Next check ahead while it works, and deletes the file when it acts
-- And the project chat lists the folder at every wake of its own, and every 20 minutes or less while a file is there
+- And the project chat lists the folder at every wake of its own, and every 20 minutes while a file is there whose State is not author
 - And it chases a file whose Next check has passed, unless State is author, and starts a new thread when the receiver is gone
 - And a new project chat session lists the folder before its first post and names each file
 - And the rules are in [project-chat-and-threads.md](../../method/project-chat-and-threads.md), [CLAUDE-PROJECT.md](../../CLAUDE-PROJECT.md) points to the folder, and the platform's memory holds only that pointer

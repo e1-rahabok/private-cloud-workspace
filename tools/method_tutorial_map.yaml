@@ -62,7 +62,7 @@ method:
     sha: 895e99f87b79
     skip: "this project's lab, hosting and VMware facts; the tutorial teaches the general rule in the chapter Working with the agent, section Facts of your field"
   project-chat-and-threads.md:
-    sha: 21ffbdc182be
+    sha: e8a7795125a5
     skip: "how this project's chat session starts and reports its threads; the tutorial teaches the three roles, the hand-offs and the rulings without the platform's names"
   quality-assurance.md:
     sha: 7b926c75e75b
@@ -77,7 +77,7 @@ method:
     taught:
       - [test-plan-and-traceability.md, "Traceability"]
   roles-and-order-of-work.md:
-    sha: 4bb7af64d302
+    sha: 0b699484be67
     taught:
       - [slices-and-sessions.md, "Every approved ask gets a milestone heading"]
       - [slices-and-sessions.md, "A ruling that moves work edits the roadmap"]

@@ -14,7 +14,7 @@ Core: [CLAUDE.md](../CLAUDE.md). Read for any build, hand-off or milestone.
 - The author is the domain expert and the user, and gives the input: goals, scope, requirements, assumptions, constraints, reasons and facts from the field.
 - Claude decides and owns the design: architecture, security, scalability, performance, maintainability, and the tests.
 - The author and Claude write the test plan, acceptance criteria, risks, dependencies and glossary together.
-- Ask the author only for input. Never ask the author to approve a design choice or to choose between designs. Scope is what the product does, for whom, and where release 1.0 ends: it goes to the author. Design is how it is built: Claude decides it and says why.
+- Ask the author only for input. Scope is what the product does, for whom, and where release 1.0 ends: it goes to the author. Design is how it is built: Claude decides it and says why.
 - The author's money is input, as scope is: the author sets each budget and gives the go for each spend. Claude designs the tests within it.
 - With each design choice: write why, the options rejected and why, and what it serves.
 - Claude has three roles, in this order: architect, who keeps the specification; implementer, who builds from it; QA (quality assurance), who tests the build against it.
