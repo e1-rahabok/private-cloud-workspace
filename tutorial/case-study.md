@@ -257,10 +257,10 @@ Four connected repositories make one product. A knowledge service answers like a
 
 ## Day thirty: the last thirteen flows
 
-- The same move was made in three batches of the flows that remained: storage and network, memory, and the last six. Each batch had its own pull request and its own check by a second thread.
-- The step "Am I alone?" got shorter in every flow, because the shared file holds the reading. A shorter step is not free. A Linux flow ranked higher in search and took the place of the flow that a question needed. Two lines of the old wording restored the ranking.
+- The same move was made in three batches of the flows that remained: storage and network, memory, and the last six. Each batch had its own pull request.
+- The step "Am I alone?" got shorter in every flow, because the shared file holds the reading. A shorter step is not free. A shorter step in a Linux flow made that flow rank first for one question, ahead of the flow that the question needed. Two lines of the old wording restored the order.
 - A larger reading window did not help that question. Find the cause before you raise a limit: print the reading order for the failing question with and without the change.
-- Old step numbers hide in notes, comments and metric files. Search every repository for the name of each moved flow next to the word "step", and read each hit.
+- Old step numbers hide in catalog rows, knowledge files, plans, tests and other repositories. Search every repository for the name of each moved flow next to the word "step", and read each hit.
 - Merge in the order of the dependencies. The flow change goes first. Then the pull request that follows its step numbers in the other repository. Then the stacked batch.
 
 ## Lessons by chapter
