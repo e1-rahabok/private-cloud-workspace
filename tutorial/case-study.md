@@ -265,7 +265,7 @@ Four connected repositories make one product. A knowledge service answers like a
 
 ## Day thirty-one: NUMA in one place
 
-- **The question.** The author moved the NUMA check from the VM CPU flow to the VM flow, because NUMA covers the CPU and the memory, and added a source note.
+- **The question.** The author moved the NUMA check from the VM CPU flow to the VM flow, because NUMA covers the CPU and the memory. A new source note came with it.
 - **What the review found.** The move left parts behind. The CPU flow still named the removed step, and seven links broke. One of the three commits held no change. A check now fails when a technology flow gets a NUMA step or loses its pointer to the VM flow.
 - **What QA found.** The builder cited a Broadcom page for the meaning of some counters. The page names the command and explains another fault. The builder had read only the summary of a search engine, which mixes several pages. The same page held a cause that the flow lacked: memory that is placed on another node when the VM starts.
 
