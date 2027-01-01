@@ -396,3 +396,4 @@ Four connected repositories make one product. A knowledge service answers like a
 | Requirements | For each instruction, name who acts, what they read and what each result means |
 | Checks | Put an exception next to the line it limits; the model passes over the last line |
 | Checks | Ask the real model with one value missing, and see if it clears the cause |
+| Checks | If an answer lacks a sentence, read the draft: a later step can remove it |
