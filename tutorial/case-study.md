@@ -276,6 +276,7 @@ Four connected repositories make one product. A knowledge service answers like a
 - **The repair.** Each line now collects a value, reads it, chooses the next step, advises a named person, or sets a limit on the advice. A check fails on a vague verb and on an order to change something. The author reviewed the first flow before the other nine followed.
 - **What QA found.** One step called a setting "not the cause" when it was equal on every host. The corrected text was right, and 9 of 11 answers of the real model still drew the wrong conclusion. The exception stood in the last line of the step. It was moved next to the line it limits, and 8 of 8 answers were right.
 - **The last sixteen flows.** Each reading got a line that says when its cause is ruled out. QA found eight such lines that were wrong: another line or file still held the cause open. One said that a host takes no memory when its swap rates are 0, and the balloon was still taking it. The builder then asked the same question of every other line of this kind and found fifteen more.
+- **The health checks and decision trees.** The same form went to the last 21 files. The model called a resource pool healthy when nobody had given it a reading. A general line, that a missing value is no finding, did not stop it. A line at the result did: healthy only when every value of the first phase is given and nothing was found. QA also found advice that can cut a network, and the same advice stood in two flows that had passed before.
 - **Lesson.** Correct text is half of the work. Ask the real model the question that the step answers, with one value missing.
 
 ## Day thirty-three: research from another model
@@ -408,3 +409,5 @@ Four connected repositories make one product. A knowledge service answers like a
 | Checks | Before a line rules out a cause, search for another line that still holds it open |
 | Trust | Use another model's research as leads; cite only the source you opened |
 | Checks | Check the test question too: facts of another case in it can cause the wrong answer |
+| Checks | Put the condition for a good result next to the line that gives the result |
+| Checks | When QA finds a wrong line, search all files for the same advice |
