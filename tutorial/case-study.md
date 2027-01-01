@@ -269,6 +269,14 @@ Four connected repositories make one product. A knowledge service answers like a
 - **What the review found.** The move left parts behind. The CPU flow still named the removed step, and seven links broke. One of the three commits held no change. A check now fails when a technology flow gets a NUMA step or loses its pointer to the VM flow.
 - **What QA found.** The builder cited a Broadcom page for the meaning of some counters. The page names the command and explains another fault. The builder had read only the summary of a search engine, which mixes several pages. The same page held a cause that the flow lacked: memory that is placed on another node when the VM starts.
 
+## Day thirty-two: instructions that the model can carry out
+
+- **The question.** The author read "Find why" in a troubleshooting flow and asked who finds out, where, and what comes out of it. The model reads text and writes text. It opens no system and changes nothing.
+- **What was wrong.** Many lines said "read" or "compare" and stopped. Others gave the model an order that only a person can carry out.
+- **The repair.** Each line now collects a value, reads it, chooses the next step, advises a named person, or sets a limit on the advice. A check fails on a vague verb and on an order to change something. The author reviewed the first flow before the other nine followed.
+- **What QA found.** One step called a setting "not the cause" when it was equal on every host. The corrected text was right, and 9 of 11 answers of the real model still drew the wrong conclusion. The exception stood in the last line of the step. It was moved next to the line it limits, and 8 of 8 answers were right.
+- **Lesson.** Correct text is half of the work. Ask the real model the question that the step answers, with one value missing.
+
 ## Lessons by chapter
 
 | Chapter | Lesson |
@@ -383,3 +391,6 @@ Four connected repositories make one product. A knowledge service answers like a
 | Requirements | When a check moves to another flow, leave a pointer and test for it |
 | Trust | A search summary mixes pages: check which page holds each fact |
 | Trust | Read the title and purpose of a page before you cite it |
+| Requirements | For each instruction, name who acts, what they read and what each result means |
+| Checks | Put an exception next to the line it limits; the model passes over the last line |
+| Checks | Ask the real model with one value missing, and see if it clears the cause |
