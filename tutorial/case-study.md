@@ -383,3 +383,4 @@ Four connected repositories make one product. A knowledge service answers like a
 | Requirements | When a check moves to another flow, leave a pointer and test for it |
 | Trust | A search summary mixes pages: check which page holds each fact |
 | Trust | Read the title and purpose of a page before you cite it |
+| Checks | When a test fails, read the failing answers first: the grader can be the fault |
