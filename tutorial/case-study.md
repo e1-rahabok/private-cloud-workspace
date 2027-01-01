@@ -392,6 +392,7 @@ Four connected repositories make one product. A knowledge service answers like a
 | Trust | A search summary mixes pages: check which page holds each fact |
 | Trust | Read the title and purpose of a page before you cite it |
 | Checks | When a test fails, read the failing answers first: the grader can be the fault |
+| Checks | Test a new rule also on a case where it must not act |
 | Requirements | For each instruction, name who acts, what they read and what each result means |
 | Checks | Put an exception next to the line it limits; the model passes over the last line |
 | Checks | Ask the real model with one value missing, and see if it clears the cause |
