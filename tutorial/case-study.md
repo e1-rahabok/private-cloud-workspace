@@ -410,4 +410,4 @@ Four connected repositories make one product. A knowledge service answers like a
 | Trust | Use another model's research as leads; cite only the source you opened |
 | Checks | Check the test question too: facts of another case in it can cause the wrong answer |
 | Checks | Put the condition for a good result next to the line that gives the result |
-| Checks | When QA finds a wrong line, search every file for the same advice, also the files that passed |
+| Checks | When QA finds a wrong line, search all files for the same advice |
