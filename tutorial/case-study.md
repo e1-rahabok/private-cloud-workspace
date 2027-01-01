@@ -275,6 +275,7 @@ Four connected repositories make one product. A knowledge service answers like a
 - **What was wrong.** Many lines said "read" or "compare" and stopped. Others gave the model an order that only a person can carry out.
 - **The repair.** Each line now collects a value, reads it, chooses the next step, advises a named person, or sets a limit on the advice. A check fails on a vague verb and on an order to change something. The author reviewed the first flow before the other nine followed.
 - **What QA found.** One step called a setting "not the cause" when it was equal on every host. The corrected text was right, and 9 of 11 answers of the real model still drew the wrong conclusion. The exception stood in the last line of the step. It was moved next to the line it limits, and 8 of 8 answers were right.
+- **The last sixteen flows.** Each reading got a line that says when its cause is ruled out. QA found eight such lines that were wrong: another line or file still held the cause open. One said that a host takes no memory when its swap rates are 0, and the balloon was still taking it. The builder then asked the same question of every other line of this kind and found fifteen more.
 - **Lesson.** Correct text is half of the work. Ask the real model the question that the step answers, with one value missing.
 
 ## Lessons by chapter
@@ -397,3 +398,4 @@ Four connected repositories make one product. A knowledge service answers like a
 | Checks | Put an exception next to the line it limits; the model passes over the last line |
 | Checks | Ask the real model with one value missing, and see if it clears the cause |
 | Checks | If an answer lacks a sentence, read the draft: a later step can remove it |
+| Checks | Before a line rules out a cause, search for another line that still holds it open |
