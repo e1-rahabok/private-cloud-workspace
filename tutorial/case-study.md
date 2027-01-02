@@ -286,6 +286,13 @@ Four connected repositories make one product. A knowledge service answers like a
 - **What QA found.** Two other files still gave the old, incomplete advice, and the model read one of them. The builder had searched for the name of the option and had not read each hit against the new fact.
 - **What QA corrected in its own work.** Its test questions carried the page facts of another VM. Some wrong answers came from those facts and not from the files.
 
+## Day thirty-four: a grader that contradicted itself
+
+- **The fault.** An automatic grader failed a right answer, and its own reason said that the answer was right. It wrote the score first and the reason after. The same answer got the wrong mark in about half of its gradings.
+- **The correction.** The grader now compares the answer with the key first and writes the score last. It grades three times, and the middle score counts.
+- **What three gradings did not settle.** On one question the key did not say where a wrong answer begins, so the gradings split evenly. One line in the key settled it.
+- **What the author added.** The author read one marked answer and found a fault that the key did not test. The builder wrote the rule down with the word "together", and the model took it for a sum. The author then said when the two values are added and when not.
+
 ## Lessons by chapter
 
 | Chapter | Lesson |
@@ -411,3 +418,6 @@ Four connected repositories make one product. A knowledge service answers like a
 | Checks | Check the test question too: facts of another case in it can cause the wrong answer |
 | Checks | Put the condition for a good result next to the line that gives the result |
 | Checks | When QA finds a wrong line, search all files for the same advice |
+| Checks | Ask a grader for the comparison first and the score last |
+| Checks | If repeated gradings split, look for the line that the key does not draw |
+| Trust | When an expert's rule has two readings, ask which one before you write it |
